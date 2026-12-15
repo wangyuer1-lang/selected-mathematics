@@ -1,9 +1,9 @@
-# Selected papers in mathematics
+# Selected Papers in Mathematics
 
 **Yue Wang** · Tohoku University, Japan  
 15 December 2026 · 59 papers · 1,198 pages · 56 preprints and 3 Zenodo records
 
-[Browse by subject](#subjects) · [Download the collection](https://github.com/wangyuer1-lang/selected-mathematics/archive/refs/heads/main.zip) · [Reproducibility](REPRODUCIBILITY.md) · [BibTeX](papers.bib)
+[Browse by subject](#subjects) · [Download the collection](https://github.com/wangyuer1-lang/math-papers/archive/refs/heads/main.zip) · [Reproducibility](REPRODUCIBILITY.md) · [BibTeX](papers.bib)
 
 How much of an object survives a local observation? These papers study reconstruction, the structure of ambiguities, and the cost of extra measurements. A related group of papers studies existence and counting under algebraic constraints. Each directory contains a complete manuscript, its LaTeX source, a citation and the accompanying checks. To search by field, paper number or keyword, extract the ZIP and open `index.html` in your browser. The catalogue works offline.
 
