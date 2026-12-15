@@ -1,0 +1,5 @@
+through order 3 [('tests', 32), ('three colours, distinct', 8), ('two colours, at least n-1 directions', 12), ('two colours, distinct', 12)]
+through order 4 [('tests', 864), ('three colours, distinct', 296), ('two colours, at least n-1 directions', 204), ('two colours, distinct', 204)]
+through order 5 [('extra recognitions by support', 480), ('tests', 41824), ('three colours, distinct', 18536), ('two colours, at least n-1 directions', 6924), ('two colours, distinct', 7404)]
+signed matrices and nonzero probes passed
+all 110 directions distinct for the even paths from order 2 to 20

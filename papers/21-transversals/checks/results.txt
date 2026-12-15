@@ -1,0 +1,11 @@
+-- balance.py
+PASS {'trials': 462, 'vanishing': 214} 17 block examples 13 exhaustive covers
+-- nilrank.py
+PASS 59049 graphs 61173 links {'identities': 1920, 'sunflower_petals': [1, 2, 5, 20, 128]}
+[8, 11, 16, 19, 24]
+-- independent.py
+PASS {'labelled': 268435456, 'counts': [1, 2, 8, 40, 102, 244, 562, 1264], 'survivors': 70, 'bipartite': 35, 'twoCliques': 35} 1099 decompositions 10 examples
+-- transversal.py
+PASS {'5': {'d10 extra0': 1506, 'd8 extra0': 546, 'd8 extra2': 390, 'd8 extra4': 15, 'd9 extra0': 1246}, '7': {'d10 extra0': 1206, 'd8 extra0': 349, 'd8 extra2': 153, 'd8 extra4': 2, 'd9 extra0': 785}} 5772 {'typeSizes': [(1, 4, 4), (2, 3, 4), (3, 3, 3)], 'swaps': 296}
+seven {'0': 38, '3': 32} [0, 0, 0, 0, 0, 0, 0, 8, 1]
+eight {'0': 100, '2': 100, '6': 10} [0, 0, 0, 0, 0, 0, 0, 0, 25, 10, 1]

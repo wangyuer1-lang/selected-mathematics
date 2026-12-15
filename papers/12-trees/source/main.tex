@@ -1,0 +1,3183 @@
+\documentclass[12pt]{article}
+\usepackage[amsmath]{e-jc}
+\usepackage{mathtools,mathrsfs,array,booktabs,enumitem,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sh}{\operatorname{Sh}_{\QQ}(\NN)}
+\newcommand{\sh}{\mathbin{\sqcup\!\sqcup}}
+\newcommand{\shuffle}{\sh}
+\newcommand{\od}{\mathbin{\odot}}
+\newcommand{\cat}{\operatorname{cat}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\JDM}{\operatorname{JDM}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Comp}{\operatorname{Comp}}
+\newcommand{\CoeffSum}{\operatorname{CoeffSum}}
+\newcommand{\Tail}{\operatorname{Tail}}
+\newcommand{\comp}{\operatorname{comp}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\defect}{\operatorname{def}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\eps}{\eta}
+\newcommand{\del}{\partial}
+\newcommand{\bdel}{\bar\partial}
+\newcommand{\cob}{\delta}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{mainprop}[maintheorem]{Proposition}
+\title{Vertex-exposure words distinguish all trees}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\Copyright{The author.}
+\makeatletter\def\the@dateline{}\makeatother
+% Publication volume, paper number and DOI are assigned by the editors.
+\makeatletter
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\MSC{05C60, 05C05, 05C31, 16T30}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reveal the vertices of a graph one at a time and record, for each new vertex,
+how many of its neighbors have already appeared. We prove that the distribution
+of these words over all vertex orders determines every finite tree up to
+isomorphism. The resulting vertex-exposure enumerator $E_G$ is, after word
+reversal, the rank-sequence $\mathcal G$-invariant of the graph's coverage
+polymatroid. Our proof uses shuffle multiplication and an edge-deletion
+derivation to extract a weighted leaf core, then recovers its weights by
+Lie-cobracket pruning and centroid rigidity. For a rooted graph, splitting each
+word at every position after the root appears gives a rooted cut law; this law
+is complete on rooted trees and rooted connected unicyclic graphs. For a
+connected unicyclic graph, $E_G$ recovers the cycle length and the multiset of
+rooted trees attached to the cycle. It determines such a graph among all finite
+simple graphs when the cycle is a triangle or the maximum degree is attained
+only once. On connected unicyclic graphs, $E_G$ strictly refines both the full
+$U$-polynomial and the chromatic symmetric function.
+\end{abstract}
+\noindent\textbf{Keywords:} vertex-exposure enumerator; tree reconstruction;
+unicyclic graph; shuffle algebra; marked cut law; graph polynomial.
+
+
+\section{Introduction}\label{sec:introduction}
+Reveal vertices one at a time, recording only how many neighbors of each new
+vertex have already appeared.
+For a finite simple graph $G$ and a vertex ordering
+$\pi=(v_1,\ldots,v_n)$, let
+\begin{equation}\label{eq:increment}
+ b_i^G(\pi)=|N_G(v_i)\cap\{v_1,\ldots,v_{i-1}\}|,
+ \qquad E_G=\sum_{\pi}[b_1^G(\pi),\ldots,b_n^G(\pi)].
+\end{equation}
+The coefficients retain the entire distribution of exposure histories without
+retaining the vertex names. In Janson's vertex-uncovering process~\cite{Janson},
+the number of visible edges after step $k$ is $b_1+\cdots+b_k$; thus $E_G/n!$
+encodes the full distribution of the discrete edge-count trajectory.
+The successive orders of Agrawal, Erturk, and Louis~\cite{AgrawalErturkLouis}
+are precisely those with $b_i>0$ for every $i\ge2$, so their number is obtained
+by summing the corresponding coefficients of $E_G$.
+
+For a polyhedral interpretation, the vertex-coverage rank
+\[
+ \rho_G(S)=|\{e\in E(G):e\cap S\ne\varnothing\}|
+\]
+defines an integral polymatroid on $V(G)$, and reversing each exposure word
+gives its rank-sequence $\mathcal G$-invariant~\cite{Derksen}.
+For fixed ground-set size and total rank, Derksen and
+Fink~\cite[Theorem 1.4]{DerksenFink} prove that the coefficients of
+$\mathcal G$ span all rational-valued valuative invariants of polymatroids.
+Our main result therefore says that a finite tree is determined by this
+universal valuative invariant of its coverage polymatroid.
+
+Two operations make these words useful for reconstruction: disjoint union
+becomes shuffle multiplication, while deleting an edge becomes a word derivation.
+For trees, a third operation, passage to shuffle indecomposables, suppresses
+disconnected pieces without losing the unweighted tree law. Together these operations recover one weighted leaf core, whose weights
+we locate using ordered pruning and centroid structure.
+
+\begin{maintheorem}[Tree reconstruction]\label{p3:thm:main}
+For finite trees $T,H$, equality $E_T=E_H$ implies $T\cong H$.
+\end{maintheorem}
+
+For a distinguished vertex $r$, splitting each exposure word at every position
+after $r$ has appeared and recording the two pieces gives the rooted cut law
+$K_{G,r}$. More generally, the marked cut law $K_{G,S}$ allows cuts after
+all vertices of $S$ have appeared; its precise definition is given in
+Section~\ref{sec:preliminaries}.
+\begin{maintheorem}[Rooted reconstruction]\label{main:B}
+The rooted cut law is complete on finite rooted trees and on finite rooted
+connected unicyclic graphs.
+\end{maintheorem}
+
+\begin{maintheorem}[Cycle extraction]\label{main:C}
+Let $G$ be connected and unicyclic. Its enumerator $E_G$ determines the cycle
+length, the cut law marked by the original cycle vertices, and the multiset
+of all rooted trees attached to that cycle. If $G$ has a unique maximum-degree
+vertex or its cycle has length three, then $E_H=E_G$ implies $H\cong G$ for
+every finite simple graph $H$.
+\end{maintheorem}
+
+\begin{maintheorem}[Shuffle structure and deletion]\label{main:D}
+A nonempty graph is connected if and only if its exposure enumerator is
+shuffle-irreducible. Factorization recovers the multiset of component enumerators, and the invariant is complete on cographs. The derivation
+\[
+ \partial[a_1,\ldots,a_n]
+ =\sum_{i:a_i>0}a_i[a_1,\ldots,a_i-1,\ldots,a_n]
+\]
+satisfies $\partial E_G=\sum_{e\in E(G)}E_{G-e}$ and is injective on graphical
+enumerators with at least four edges. This threshold is sharp.
+\end{maintheorem}
+
+\begin{mainprop}[Strict refinement on the unicyclic class]\label{main:E}
+On connected unicyclic graphs, $E_G$ determines the full $U$-polynomial and
+the chromatic symmetric function $X_G$. There are two twelve-vertex connected
+unicyclic graphs with the same $U$-polynomial and different exposure
+enumerators. Thus both recoveries are strict on this class.
+\end{mainprop}
+
+\paragraph{Consequences.}
+Completeness turns the deck recoveries in Section~\ref{sec:lowering} into
+graph reconstruction: first recover $E_G$ from the cards, then recover $G$.
+This gives another proof route to Kelly's tree reconstruction
+theorem~\cite{Kelly} and to cases of Manvel's reconstruction theorem for
+unicyclic graphs~\cite{ManvelUnicyclic}. These vertex-reconstruction conclusions are classical, as are their edge-deck
+versions: Greenwell~\cite{Greenwell} showed that the edge deck determines the
+vertex deck for graphs with at least four edges and no isolated vertices.
+\begin{corollary}[Reconstruction from decks]\label{cor:deck-reconstruction}
+Let $G$ be a finite tree, or a connected unicyclic graph whose cycle is a
+triangle or whose maximum degree is attained at a unique vertex.
+If $G$ has at least three vertices, its vertex deck determines $G$ among all
+finite simple graphs. If $G$ has at least four edges, its edge deck also
+determines $G$ among all finite simple graphs.
+\end{corollary}
+The proof appears at the end of Section~\ref{sec:lowering}. More generally,
+is $E_G$ complete on all finite simple graphs? An affirmative answer would
+imply both the vertex-reconstruction conjecture for graphs on at least three
+vertices and the edge-reconstruction conjecture for graphs with at least four
+edges. Section~\ref{sec:boundaries} states the question alongside its
+computational evidence and the obstruction for hypergraphs.
+
+\subsection{Relation to other invariants}
+The base polytope of the coverage polymatroid is the graphical zonotope
+\[
+ \sum_{uv\in E(G)}\operatorname{conv}(e_u,e_v).
+\]
+The generic-weight enumerator of that zonotope equals Stanley's
+$X_G$~\cite{BJR,Stanley}; generalized permutahedra provide a broader algebraic
+setting for such functions~\cite{AguiarArdila,Grujic}.
+For generic-weight enumerators, the valuation identity of
+Billera, Jia, and Reiner~\cite[Theorem 9.2(vi)]{BJR}, in its corrected version,
+applies to subdivisions that introduce no new vertices.
+The finite relation in Section~\ref{sec:boundaries} separates these two
+enumerators: no uniform linear map from $E_G$ to $X_G$ exists on all simple
+graphs.
+The recoveries in Proposition~\ref{main:E} use the structure of the unicyclic
+class. For trees, Theorem~\ref{p3:thm:main} permits recovery of any isomorphism
+invariant after the tree has been reconstructed.
+
+Complete invariants of trees are already known. Liu~\cite{Liu} gives a
+tree-distinguishing polynomial, Hasebe and Tsujie~\cite{HasebeTsujie} use order
+quasisymmetric functions, Loehr and Warrington~\cite{LoehrWarrington} study a
+rooted chromatic symmetric function, and Burghart~\cite{Burghart} proves
+completeness of two bivariate polynomials on rooted forests, motivated by
+random destruction processes. Our question concerns the specific
+distribution in~\eqref{eq:increment}, defined on all finite graphs, together
+with its shuffle and deletion operations.
+
+Nishimura~\cite{Nishimura} proves that the $k=2$ Kneser chromatic function
+distinguishes trees. Miezaki, Munemasa, Nishimura, Sakuma, and
+Tsujie~\cite{MiezakiEtAl} construct complete chromatic functions using universal
+graph series. These constructions encode graphs through homomorphism counts;
+the invariant studied here records the distribution of earlier-neighbor
+counts and supports reconstruction through shuffle and edge-deletion operations.
+
+Stanley's question whether $X_T$ distinguishes all trees is a different
+injectivity problem~\cite{Stanley,MartinMorinWagner}. Aliste-Prieto, Martin,
+Wagner, and Zamora~\cite{AMWZ} recover Crew's generalized degree polynomial
+from $X_T$, and Liu and Tang~\cite{LiuTang} recover further degree and
+leaf-adjacency information. Our leaf-core class retains the joint attachment
+structure needed for the reconstruction of $T$ from $E_T$.
+
+For unicyclic graphs, chromatic symmetric functions have both reconstruction
+results and nonisomorphic collisions~\cite{OrellanaScott,BinghamEtAl,Bingham}.
+The $U$-polynomial of Noble and Welsh~\cite{NobleWelsh} encodes spanning
+subgraph component sizes and nullities. We recover that full polynomial after
+separating cycle-edge deletions from bridge deletions. Zhang and
+Fan~\cite{ZhangFan} prove that degree-similar unicyclic graphs are isomorphic.
+Our two-marked tree step uses Krasikov's branch-interchange
+theorem~\cite{Krasikov}, in the precise form stated by Asciak, Lauri, Myrvold,
+and Pannone~\cite[Theorem 2.2]{Asciak}.
+
+\subsection{Proof organization}
+Section~\ref{sec:preliminaries} fixes the algebra and marked cuts used in
+Sections~\ref{p1:sec:factorization} and~\ref{sec:lowering} to prove
+Theorem~\ref{main:D}. Section~\ref{sec:trees} proves
+Theorem~\ref{p3:thm:main}: the leaf tower extracts a weighted core,
+the critical quotient recovers its underlying tree, and pruning followed by
+centroid rigidity recovers the weights. Section~\ref{p2:sec:cut-law} establishes rooted tree reconstruction, while
+Section~\ref{sec:unicyclic} proves the remaining assertions of
+Theorems~\ref{main:B} and~\ref{main:C} and Proposition~\ref{main:E}. Exact computations are collected in
+Appendix~\ref{app:computations}.
+
+\section{Preliminaries}\label{sec:preliminaries}
+We develop the word operations used in the reconstruction proofs: shuffle
+factorization separates components, while cuts and Lie functionals extract
+connected subgraphs. Throughout, a tree is nonempty; the empty graph is
+allowed as a forest and has enumerator $E_{\varnothing}=1$.
+We use \emph{law} for an unnormalized enumerator that records multiplicities
+of exposure words or cut-word pairs, including weighted versions.
+
+The algebraic operations below have concrete meanings on words. Shuffle
+multiplication interleaves two words, preserving each internal order and
+counting all choices; deconcatenation cuts one word at every possible position.
+These operations record, respectively, combining disconnected graphs and
+separating an exposure history into a prefix and a suffix. With the usual
+order on the nonnegative letters, a Lyndon word is a nonempty word strictly
+smaller in lexicographic order than each of its nonempty proper suffixes.
+Radford's theorem identifies the rational shuffle algebra with a polynomial
+algebra freely generated by the Lyndon words~\cite{Radford,MelanconReutenauer}.
+In particular, it is a unique factorization domain: each polynomial involves
+only finitely many generators, and adjoining the remaining independent
+generators preserves its irreducible factors.
+
+The ideal $I$ of word sums with zero constant term contains all graph
+enumerators except that of the empty graph. Passing to $I/I^2$ sets every
+product of two positive-length sums to zero, so disconnected graphs vanish.
+To read this quotient, we pair word coefficients with Lie polynomials,
+formed by iterated commutators for concatenation. Such polynomials annihilate
+shuffle products of two nonempty words; this is the shuffle--Lie duality
+developed in~\cite{MelanconReutenauer}, with the needed annihilation argument
+proved in Lemma~\ref{p3:lem:Lie-annihilates}. The quotient and these probes
+are thus a way to isolate connected pieces using linear operations.
+
+For a first example, direct enumeration of the orders of the three-vertex
+path gives
+\begin{equation}\label{eq:small-exposure-examples}
+ E_{P_3}=4[0,1,1]+2[0,0,2],\qquad
+ [0,0,0,3]E_{P_4}=0,\qquad [0,0,0,3]E_{K_{1,3}}=6,
+\end{equation}
+where the last two expressions denote word coefficients. In $P_3$, placing
+the middle vertex last gives the two orders contributing $[0,0,2]$; the
+other four give $[0,1,1]$. In the star, the six orders placing its center
+last give $[0,0,0,3]$; the path $P_4$ has no degree-three vertex.
+
+\subsection{Exposure words and the shuffle algebra}
+Let $\A$ be the $\QQ$-vector space with basis the finite words on
+$\NN=\{0,1,2,\ldots\}$, including the empty word $\varnothing=1$. The counit $\varepsilon$ equals one on the empty word and zero on nonempty words.  For a word
+$w=[a_1,\ldots,a_N]$, write
+\[
+ |w|=N,\qquad \Sigma(w)=\sum_{i=1}^N a_i.
+\]
+We use the bidecomposition by word length and letter sum,
+\[
+ \A=\bigoplus_{N,e\ge0}\A_{N,e}.
+\]
+For a finite graph $G$, write $\Comp(G)$ for its set of connected components and $\kappa(G)=|\Comp(G)|$.
+
+For words $u$ and $v$, their shuffle product $u\sh v$ is the sum of all interleavings that preserve the internal order of the letters of $u$ and $v$, counted with multiplicity.  Extending bilinearly gives the rational shuffle algebra
+\[
+ \Sh=(\A,\sh).
+\]
+Its deconcatenation coproduct is
+\begin{equation}\label{p3:eq:deconcat}
+ \Delta[a_1,\ldots,a_N]
+ =\sum_{k=0}^N[a_1,\ldots,a_k]\otimes[a_{k+1},\ldots,a_N].
+\end{equation}
+We write $\Delta_{r,N-r}$ for the component of tensor word lengths $(r,N-r)$.
+
+Let
+\[
+ I=\bigoplus_{N\ge1}\A_N
+\]
+be the augmentation ideal and
+\begin{equation}\label{p3:eq:Q-def}
+ Q=I/I^2,
+ \qquad I^2=\Span_{\QQ}\{f\sh g:f,g\in I\}.
+\end{equation}
+We call $Q$ the \emph{indecomposable quotient}.  Since $I^2$ is bihomogeneous, $Q=\bigoplus Q_{N,e}$ inherits the two
+gradings; we denote the projection by $\pi_Q:I\to Q$ and the class of
+$F\in I$ by $[F]$ when no ambiguity is possible.
+
+\subsection{Weighted exposure laws}
+Let $G$ be a nonempty finite simple graph and let $\lambda:V(G)\to\NN$ be a vertex weight.  Define the weighted exposure enumerator
+\begin{equation}\label{p3:eq:weighted-exposure}
+ E_{G,\lambda}
+ =\sum_{\pi=(v_1,\ldots,v_N)}
+ [b_1^G(\pi)+\lambda(v_1),\ldots,b_N^G(\pi)+\lambda(v_N)].
+\end{equation}
+Thus $E_{G,0}=E_G$.  For $A\subseteq V(G)$ write $\lambda(A)=\sum_{v\in A}\lambda(v)$, and let $e_v$ denote unit weight at $v$.  Put
+\begin{equation}\label{p3:eq:q-def}
+ q(G,\lambda)=\pi_Q(E_{G,\lambda})\in Q.
+\end{equation}
+If $G$ is a tree on $N$ vertices, then $E_G\in\A_{N,N-1}$.
+
+\begin{lemma}[Disjoint union]\label{p3:lem:disjoint-union}
+If $G=G_1\sqcup G_2$ is a disjoint union and both parts are nonempty, then
+\[
+ E_{G,\lambda}
+ =E_{G_1,\lambda|_{G_1}}\sh E_{G_2,\lambda|_{G_2}}.
+\]
+Consequently $q(G,\lambda)=0$ whenever $G$ is disconnected.
+\end{lemma}
+
+\begin{proof}
+A vertex order of $G_1\sqcup G_2$ consists uniquely of internal orders on
+the two components and an interleaving of them. Because there are no cross
+edges, interleaving leaves every exposure increment unchanged, so summing
+over these choices gives the shuffle product. Both factors lie in $I$,
+and hence this product has zero class in $I/I^2$.
+\end{proof}
+
+This is the mechanism that will repeatedly enforce connectivity: after projecting a tensor factor to $Q$, every disconnected induced subgraph disappears.
+
+\subsection{Lie probes}
+To read the indecomposable quotient, we use Lie polynomials for word
+concatenation: its commutator $[A,B]=AB-BA$ generates the free Lie algebra
+$\Lie\subset\A$.  Let
+$\langle\cdot,\cdot\rangle$ be coefficient pairing in the word basis.
+
+\begin{lemma}[Lie functionals vanish on shuffle products]\label{p3:lem:Lie-annihilates}
+If $L\in\Lie$ and $u,v$ are nonempty words, then
+\[
+ \langle u\sh v,L\rangle=0.
+\]
+Hence $F\mapsto\langle F,L\rangle$ descends to a linear functional on $Q$.
+\end{lemma}
+
+\begin{proof}
+Under the unshuffle coproduct on the concatenation algebra, every Lie element is primitive:
+$\Delta_{\rm unsh}(L)=L\otimes1+1\otimes L$.  Shuffle and unshuffle are dual, so
+\[
+ \langle u\sh v,L\rangle
+ =\langle u\otimes v,\Delta_{\rm unsh}(L)\rangle=0
+\]
+when both $u$ and $v$ are nonempty.
+\end{proof}
+
+\subsection{The Lie cobracket on indecomposables}
+Antisymmetrizing deconcatenation gives an operation on $Q$ that records
+connected cuts. Its iterates will track ordered pruning of the weighted
+leaf core in the proof of Theorem~\ref{p3:thm:main}.
+Let
+\[
+ \bar\Delta F=\Delta F-1\otimes F-F\otimes1
+\]
+be reduced deconcatenation, and let $\tau(a\otimes b)=b\otimes a$.
+
+\begin{lemma}[Cobracket on $Q$]\label{p3:lem:cobracket-well-defined}
+The formula
+\begin{equation}\label{p3:eq:cobracket-def}
+ \cob([F])=(\pi_Q\otimes\pi_Q)(1-\tau)\bar\Delta F
+\end{equation}
+defines a well-defined linear map
+\[
+ \cob:Q\longrightarrow Q\otimes Q.
+\]
+\end{lemma}
+
+\begin{proof}
+Deconcatenation is an algebra morphism for the shuffle product.  If
+$F,G\in I$, then modulo terms whose first or second tensor factor lies in $I^2$,
+\[
+ \bar\Delta(F\sh G)\equiv F\otimes G+G\otimes F.
+\]
+Every other positive-bidegree term contains a shuffle product in at least
+one tensor factor, while the displayed cross term is symmetric and is killed
+by $(1-\tau)$ after projection to $Q\otimes Q$. This puts $I^2$ in the kernel
+of the right side of \eqref{p3:eq:cobracket-def}.
+\end{proof}
+
+For $k\ge1$ define the right-comb iterate
+\begin{equation}\label{p3:eq:right-comb}
+ \cob_k^{\mathrm R}
+ =(1^{\otimes k-1}\otimes\cob)\cdots(1\otimes\cob)\cob:
+ Q\to Q^{\otimes(k+1)}.
+\end{equation}
+
+
+For $F\in \A_{n-1}$ and $d\in\NN$, let $F[d]$ denote the result of
+appending $d$ to every word of $F$.
+
+\begin{proposition}[Vertex recursion]\label{p1:prop:vertex-recursion}
+For every nonempty finite simple graph $G$,
+\begin{equation}\label{p1:eq:vertex-recursion}
+ E_G=\sum_{v\in V(G)}E_{G-v}[d_G(v)].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Group the permutations of $V(G)$ by their last vertex $v$.  Its final
+letter is $d_G(v)$, and the preceding word is the exposure word of the
+restricted permutation in $G-v$.
+\end{proof}
+
+\begin{corollary}[Basic readable data]\label{p1:cor:basic-data}
+The exposure enumerator determines $|V(G)|$, $|E(G)|$, the degree
+sequence, and the number of connected components of $G$.
+\end{corollary}
+
+\begin{proof}
+The assertion holds for the empty graph, while for a nonempty graph the
+word length and coordinate sum give $|V|$ and $|E|$.  The total
+coefficient of words ending in $d$, divided by $(n-1)!$, is the number
+of degree-$d$ vertices.  Every component contributes at least one zero to every exposure word,
+and this bound is attained by concatenating connected growth orders of the
+components. The minimum number of zero letters in a support word therefore
+equals the number of components.
+\end{proof}
+
+Set $\mathsf C_0(1)=1$ and, for $n\ge1$, define $\mathsf C_n$ on the span of words satisfying $0\le a_i\le i-1$ by
+\begin{equation}\label{p1:eq:complement-operator}
+ \mathsf C_n[a_1,\ldots,a_n]
+ =[0,1-a_2,2-a_3,\ldots,n-1-a_n].
+\end{equation}
+
+\begin{proposition}[Complement]\label{p1:prop:complement}
+For every $n$-vertex graph $G$,
+\begin{equation}\label{p1:eq:complement}
+ E_{\overline G}=\mathsf C_n(E_G).
+\end{equation}
+In particular, $\mathsf C_n$ is an involution on the span of graphical
+exposure enumerators.
+\end{proposition}
+
+\begin{proof}
+Among the $i-1$ earlier vertices, exactly $b_i^G(\pi)$ are adjacent to
+$v_i$ in $G$, and the remaining $i-1-b_i^G(\pi)$ are adjacent to it in
+$\overline G$.
+\end{proof}
+
+
+\subsection{Marked cuts and coverage ranks}
+Marked cuts record which prescribed vertices have appeared before a cut.
+They supply the rooted invariant of Theorem~\ref{main:B} and the original-cycle
+marks recovered in Theorem~\ref{main:C}.
+For $S\subseteq V(G)$ define
+\begin{equation}\label{eq:marked-cut}
+ K_{G,S}=\sum_{\pi}\ \sum_{k:S\subseteq\{v_1,\ldots,v_k\}}
+ [b_1,\ldots,b_k]\otimes[b_{k+1},\ldots,b_n].
+\end{equation}
+The component of left length $k$ is denoted $K_{G,S}^{(k,n-k)}$.
+Write $K_{G,r}=K_{G,\{r\}}$ and $K_{G,\varnothing}=\Delta E_G$.
+The marks are unordered, and the tensor algebra $\mathcal T=\A\otimes\A$
+has double-shuffle multiplication
+$(u\otimes v)\od(u'\otimes v')=(u\sh u')\otimes(v\sh v')$.
+Right augmentation $\varepsilon_R=\mathrm{id}\otimes\varepsilon$ gives
+$\varepsilon_R(K_{G,S})=E_G$. For disjoint marked components,
+\begin{equation}\label{eq:marked-product}
+ K_{G,S}=\mathop{\bigodot}_{i}K_{G_i,S\cap V(G_i)}.
+\end{equation}
+Indeed, orders and cuts restrict to each component, and the left and right
+orders interleave independently. Radford's theorem~\cite{Radford} makes
+$\A$ and $\mathcal T$ polynomial rings on one and two copies of the Lyndon
+generators, respectively, hence unique factorization domains.
+
+For a fixed prefix set $U$, the suffix has weight
+$\lambda_U(v)=|N_G(v)\cap U|$. Consequently,
+\begin{equation}\label{eq:marked-prefix}
+ K_{G,S}=\sum_{U\supseteq S} E_{G[U]}\otimes E_{G-U,\lambda_U}.
+\end{equation}
+Choosing the two internal orders proves the formula, with no interleaving
+factor since the prefix and suffix are consecutive.
+
+The function $\rho_G$ in Section~\ref{sec:introduction} is a sum of rank-one
+edge coverage functions, so it is normalized, increasing, and submodular.
+Its rank increments along an order count edges to later vertices.
+Reversing that order gives
+$\mathcal G(\rho_G)=\rev(E_G)$, where
+$\rev[a_1,\ldots,a_n]=[a_n,\ldots,a_1]$~\cite{Derksen}.
+
+
+\begin{remark}[The last-two marginal]
+For $n\ge2$, let $N_a$ count degree-$a$ vertices and let $M_{a,b}$ count
+oriented edges whose endpoint degrees are $(a,b)$. The coefficient
+sum $Q_{a,b}$ of words ending in $[a,b]$, divided by $(n-2)!$, satisfies
+\[
+ Q_{a,b}=N_aN_b-\delta_{ab}N_a-M_{a,b}+M_{a+1,b}.
+\]
+The last vertex exposes all its neighbors; the penultimate one misses just
+the last vertex when they are adjacent. Descending in $a$ recovers the joint degree matrix, whose entries for
+trees are also recoverable from the generalized degree polynomial~\cite{LiuTang}.
+\end{remark}
+
+\section{Shuffle factorization and cographs}\label{p1:sec:factorization}
+We prove the factorization and cograph assertions of Theorem~\ref{main:D}.
+The key observation is that a connected graph has an exposure word with one
+zero, whereas shuffling two words that begin with zero produces at least two zeros.
+
+We use the classical theorem that the rational shuffle algebra on a
+totally ordered alphabet is a polynomial algebra freely generated by
+Lyndon words; see Melancon and Reutenauer \cite{MelanconReutenauer}.
+In this unique factorization domain, let $\mathcal L_0$ be the set of
+Lyndon words whose first letter is $0$, and put
+$\mathcal B=\QQ[\mathcal L_0]$.
+
+\begin{lemma}[The first-zero subalgebra]\label{p1:lem:first-zero}
+One has
+\begin{equation}\label{p1:eq:first-zero}
+ \mathcal B=\QQ\,1\oplus
+ \Span_{\QQ}\{w:w\text{ begins with }0\}.
+\end{equation}
+Moreover, $\mathcal B$ is factorially closed in $\Sh$: if
+$0\ne fg\in\mathcal B$, then $f,g\in\mathcal B$.
+\end{lemma}
+
+\begin{proof}
+We first prove the span identity by Lyndon triangularity and then prove
+factorial closure using the remaining Lyndon variables.
+
+\emph{Step 1. The span identity.} Shuffle multiplication preserves the span of words beginning in $0$.
+For the converse inclusion, take a word $w$ beginning in $0$ and its
+Chen--Fox--Lyndon factorization into a nonincreasing sequence of Lyndon words.  Each factor begins in $0$: the first one does, and a later
+factor beginning in a positive letter would be strictly larger than the
+first, contradicting the nonincreasing order.
+
+Radford's triangularity theorem \cite{Radford} states that if
+$w=\ell_1\cdots\ell_k$ is the Chen--Fox--Lyndon factorization, with
+$\ell_1\ge\cdots\ge\ell_k$, then
+\[
+ \ell_1\sh\cdots\sh\ell_k=c\,w+\sum_{u<w}c_u\,u
+\]
+for a positive integer $c$, the sum running over words $u$ that are
+lexicographically smaller than $w$ and have the same multiset of
+letters.  Every $\ell_i$ begins in $0$, so every word occurring on the
+left side begins in $0$; hence so does every $u$ in the correction
+term.  The set of words with a fixed multiset of letters is finite, so
+increasing induction on the lexicographic order inside that set shows
+that every word beginning in $0$ lies in $\mathcal B$, proving
+\eqref{p1:eq:first-zero}.  
+
+\emph{Step 2. Factorial closure.} The full shuffle algebra is the polynomial extension
+\[
+ \Sh=\mathcal B[\mathcal L\setminus\mathcal L_0].
+\]
+For any monomial order in the outside Lyndon variables, the leading
+outside monomial of a product is the product of those of its factors.
+If the product contains none of these variables, both leading monomials
+are constant, so neither factor contains an outside variable.
+\end{proof}
+
+\begin{theorem}[Connectivity and shuffle irreducibility]\label{p1:thm:connectivity}
+For every nonempty finite simple graph $G$,
+\[
+ G\text{ is connected}
+ \quad\Longleftrightarrow\quad
+ E_G\text{ is irreducible in }\Sh.
+\]
+Consequently, the unique factorization of $E_G$ recovers the multiset
+of exposure enumerators of the connected components of $G$.
+\end{theorem}
+
+\begin{proof}
+We prove irreducibility for connected graphs by counting zeros, then
+factor disconnected graphs and normalize their components.
+
+\emph{Step 1. Connected graphs.} Every exposure word begins in $0$, so $E_G\in\mathcal B$. For connected $G$,
+we choose a spanning tree and order its root first, followed by every other
+vertex after its parent; the resulting exposure word has exactly one zero.
+
+If $E_G=fg$ were a nontrivial factorization, homogeneity in word length
+would allow $f$ and $g$ to be taken homogeneous of positive word
+length.  Lemma~\ref{p1:lem:first-zero} puts both factors in $\mathcal B$, so every
+word in either factor contains a zero and every word in their shuffle
+product contains at least two, a contradiction.
+
+\emph{Step 2. Component recovery.} Conversely, if $G=G_1\sqcup\cdots\sqcup G_c$ with $c\ge2$, then
+Lemma~\ref{p3:lem:disjoint-union} gives a nontrivial factorization
+\[
+ E_G=E_{G_1}\sh\cdots\sh E_{G_c}.
+\]
+The normalization of an irreducible factor is fixed by its word length
+$n_i$ and the requirement that the sum of its coefficients be $n_i!$.
+Thus unique factorization recovers the multiset of component
+enumerators.
+\end{proof}
+
+Recall that a cograph is a graph obtained from $K_1$ by repeated
+disjoint union and complementation; equivalently, it is $P_4$-free.
+
+\begin{theorem}[Cographs]\label{p1:thm:cographs}
+If $G$ and $H$ are cographs, then
+\[
+ E_G=E_H\quad\Longrightarrow\quad G\cong H.
+\]
+\end{theorem}
+
+\begin{proof}
+We induct on the number of vertices, starting with the cases of at most
+one vertex, and suppose that $E_G=E_H$ for cographs $G,H$ on $n\ge2$ vertices.
+
+If $G$ is disconnected, Corollary~\ref{p1:cor:basic-data} shows that $H$ is
+also disconnected, and Theorem~\ref{p1:thm:connectivity} matches the multisets
+of component exposure enumerators.  Every component is a smaller
+cograph, so induction matches the components up to isomorphism.
+
+If $G$ is connected, then Corollary \ref{p1:cor:basic-data} shows that $H$
+is connected as well, and the standard recursive property of cographs
+implies that both $\overline G$ and $\overline H$ are disconnected.  Proposition~\ref{p1:prop:complement} gives $E_{\overline G}=E_{\overline H}$,
+so the disconnected case gives $\overline G\cong\overline H$ and
+consequently $G\cong H$.
+\end{proof}
+
+\begin{remark}
+The proof is algorithmic at the level of exact symbolic data: alternate
+shuffle factorization of disconnected graphs with the complement
+involution for connected cographs.  This recovers the cotree, up to the
+usual associativity and commutativity of equal-type nodes.
+\end{remark}
+
+For comparison with the exposure reconstruction of cographs,
+Tsujie~\cite{Tsujie} proves a chromatic-symmetric reconstruction result
+for trivially perfect graphs.
+
+
+\section{Lowering and graphical antiderivatives}\label{sec:lowering}
+We prove the deletion assertions of Theorem~\ref{main:D} and the deck
+recoveries used in Corollary~\ref{cor:deck-reconstruction}. Lowering a letter
+counts deletions of real edges or weight units; a tail recursion then recovers
+the original enumerator once the isolated vertices have been counted.
+
+Define the lowering operator on a word by
+\begin{equation}\label{p3:eq:lowering}
+ \del[a_1,\ldots,a_N]
+ =\sum_{i:a_i>0}a_i[a_1,\ldots,a_i-1,\ldots,a_N],
+\end{equation}
+and extend linearly.
+
+\begin{lemma}[Shuffle derivation]\label{p3:lem:lowering-derivation}
+For $F,G\in\Sh$,
+\[
+ \del(F\sh G)=(\del F)\sh G+F\sh(\del G).
+\]
+Consequently $\del(I^2)\subseteq I^2$ and $\del$ induces
+$\bdel:Q\to Q$.
+\end{lemma}
+
+\begin{proof}
+Grouping lowered letters according to which factor they came from gives
+the two terms of the derivation identity.
+\end{proof}
+
+\begin{theorem}[Weighted ghost-edge lowering]\label{p3:thm:weighted-lowering}
+For every finite simple graph $P$ and weight $\lambda:V(P)\to\NN$,
+\begin{equation}\label{p3:eq:word-lowering-weighted}
+ \del E_{P,\lambda}
+ =\sum_{v:\lambda(v)>0}\lambda(v)E_{P,\lambda-e_v}
+  +\sum_{e\in E(P)}E_{P-e,\lambda}.
+\end{equation}
+If $P$ is a tree, then in $Q$,
+\begin{equation}\label{p3:eq:q-lowering-weighted}
+ \bdel q(P,\lambda)
+ =\sum_{v:\lambda(v)>0}\lambda(v)q(P,\lambda-e_v).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a fixed vertex order, regard the letter $b^P(v)+\lambda(v)$ at the
+position of $v$ as a sum of units.  The
+$\lambda(v)$ weight units each lower the same letter and give the first sum in
+\eqref{p3:eq:word-lowering-weighted}.  Every remaining unit corresponds to a true edge whose earlier endpoint has already appeared; deleting that edge lowers exactly the later endpoint's letter and changes no other letter.  Summing over orders and edges gives the second sum.
+
+If $P$ is a tree, $P-e$ is disconnected for every edge $e$, so
+Lemma~\ref{p3:lem:disjoint-union} kills the entire edge-deletion sum after projection to $Q$.
+\end{proof}
+
+\begin{theorem}[Binomial moment tower]\label{p3:thm:moment-tower}
+Let $P$ be a nonempty tree, let $\lambda:V(P)\to\NN$, and put $m=|\lambda|$. For $0\le s\le m$ define
+\[
+ F_s(P,\lambda)
+ =\sum_{\substack{\mu\le\lambda\\|\mu|=s}}
+ \binom{\lambda}{\mu}q(P,\mu),
+ \qquad
+ \binom{\lambda}{\mu}=\prod_v\binom{\lambda(v)}{\mu(v)}.
+\]
+Then
+\begin{equation}\label{p3:eq:moment-tower}
+ \bdel^{m-s}q(P,\lambda)=(m-s)!F_s(P,\lambda).
+\end{equation}
+In particular,
+\begin{equation}\label{p3:eq:lower-to-unweighted}
+ \bdel^m q(P,\lambda)=m![E_P].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Iterating \eqref{p3:eq:q-lowering-weighted} reaches a fixed
+$\mu\le\lambda$ after $m-s$ lowerings by removing
+$\lambda(v)-\mu(v)$ units at each vertex.  The product of the falling factorial weights and the multinomial number of ways to interleave the removals is
+\[
+ (m-s)!\prod_v\binom{\lambda(v)}{\mu(v)}.
+\]
+Summing over $\mu$ gives \eqref{p3:eq:moment-tower}.
+\end{proof}
+
+
+\begin{corollary}[Edge-deletion identity]\label{p1:thm:edge-deletion}
+For every finite simple graph $G$,
+\begin{equation}\label{p1:eq:edge-deletion}
+ \partial E_G=\sum_{e\in E(G)}E_{G-e}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Set $\lambda=0$ in Theorem~\ref{p3:thm:weighted-lowering}.
+\end{proof}
+
+The right side of \eqref{p1:eq:edge-deletion} forgets which edge card
+produced which term.  We now show that this aggregate nevertheless
+determines $E_G$ once $|E(G)|\ge4$.
+
+For a word sum $F$, write $F[k]$ for appending $k$, and let
+$\Tail_k(F)$ delete the last letter from all terms ending in $k$.  Set
+\begin{equation}\label{p1:eq:BdSk}
+ B_d(G)=\sum_{v:d_G(v)=d}E_{G-v},
+ \qquad S_k(G)=\Tail_k(\partial E_G).
+\end{equation}
+
+\begin{lemma}[Tail recursion]\label{p1:lem:tail-recursion}
+For every $k\ge0$,
+\begin{equation}\label{p1:eq:tail-recursion}
+ S_k(G)=\partial B_k(G)+(k+1)B_{k+1}(G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The append operation satisfies
+\[
+ \partial(F[d])=(\partial F)[d]+dF[d-1].
+\]
+Apply this to the vertex recursion \eqref{p1:eq:vertex-recursion} and
+collect terms according to their last letter.
+\end{proof}
+
+\begin{theorem}[Isolate-free antiderivative]\label{p1:thm:isolate-free}
+If $G$ is nonempty and has no isolated vertices, then $\partial E_G$ uniquely determines
+$E_G$.  Explicitly, one recovers
+\begin{equation}\label{p1:eq:B-recursion}
+ B_0(G)=0,
+ \qquad
+ B_{k+1}(G)=\frac{S_k(G)-\partial B_k(G)}{k+1},
+\end{equation}
+and then
+\begin{equation}\label{p1:eq:E-from-B}
+ E_G=\sum_{d\ge1}B_d(G)[d].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Starting from $B_0=0$, which follows from the absence of isolated vertices,
+we use \eqref{p1:eq:tail-recursion} to recover $B_1,B_2,\ldots$ successively.
+The vertex recursion grouped by degree then gives \eqref{p1:eq:E-from-B}.
+\end{proof}
+
+\subsection{Recovering isolated vertices}\label{p1:sec:antiderivative}
+
+We complete the antiderivative argument by recovering the isolate count
+from the last-letter marginal of $\partial E_G$. Its degree equation has
+a one-dimensional polynomial ambiguity, which graphical degree sums rule
+out when there are at least four edges. Let
+\begin{equation}\label{p1:eq:degree-polynomial}
+ P_G(t)=\sum_{k\ge0}N_k(G)t^k
+\end{equation}
+be the degree-counting polynomial.  If $F\in \A_n$, define
+\[
+ \lambda_k(F)=\frac1{(n-1)!}\sum_{w:w_n=k}[w]F.
+\]
+For $m=|E(G)|$, put
+$A_k=\lambda_k(\partial E_G)$ and $A_G(t)=\sum_kA_kt^k$.
+
+\begin{lemma}[Degree equation]\label{p1:lem:degree-equation}
+For every $k\ge0$,
+\begin{equation}\label{p1:eq:degree-equation}
+ A_k=(m-k)N_k+(k+1)N_{k+1},
+\end{equation}
+or equivalently
+\begin{equation}\label{p1:eq:degree-ode}
+ A_G(t)=mP_G(t)+(1-t)P_G'(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{p1:eq:edge-deletion},
+$A_k=\sum_{e\in E(G)}N_k(G-e)$.  A degree-$k$ vertex remains of degree
+$k$ in the $m-k$ edge cards obtained by deleting a nonincident edge.  A
+degree-$(k+1)$ vertex becomes degree $k$ in the $k+1$ cards obtained by
+deleting one of its incident edges.  Summing these two contributions proves \eqref{p1:eq:degree-equation}, and
+collecting coefficients in $t$ gives \eqref{p1:eq:degree-ode}.
+\end{proof}
+
+\begin{theorem}[Degree antiderivative]\label{p1:thm:degree-antiderivative}
+If $m\ge4$, then $\partial E_G$ uniquely determines $P_G(t)$ and, in
+particular, the number of isolated vertices.
+\end{theorem}
+
+\begin{proof}
+We find the possible difference between two degree polynomials and then
+exclude a nonzero difference using the total degree sum.
+
+\emph{Step 1. Polynomial ambiguity.} The word length gives $n$, and the coordinate sum of every word in
+$\partial E_G$ is $m-1$, so $m$ is known.  For two degree-counting polynomials $P,Q$ giving the same $A_G$, the
+difference $R=P-Q$ satisfies
+\[
+ mR+(1-t)R'=0,
+\]
+whose polynomial solutions are $R=C(1-t)^m$.
+
+\emph{Step 2. The graphical bound.} Because $P$ and $Q$ have integer coefficients, comparison of the
+constant terms shows that $C\in\mathbb Z$.  If $C\ne0$, we may interchange $P$ and $Q$ to obtain $C\ge1$.  For every
+even $k$, the coefficient relation forces
+$[t^k]P\ge C\binom mk$, while for every odd $k$ it forces
+$[t^k]Q\ge C\binom mk$.  Hence the sum of the degrees in each of the
+relevant graphs is at least
+\[
+ C\sum_{k\text{ of fixed parity}}k\binom mk=Cm2^{m-2}.
+\]
+For $m\ge4$, the bound $m2^{m-2}>2m$ contradicts the handshake lemma,
+which gives degree sum $2m$; hence $C=0$.
+\end{proof}
+
+Let $I_s$ be the edgeless graph on $s$ vertices and let $G^\circ$ be
+the graph obtained from $G$ by deleting all isolated vertices.  Then
+\begin{equation}\label{p1:eq:isolate-factor}
+ E_G=E_{G^\circ}\sh E_{I_s},
+ \qquad E_{I_s}=s![0^s].
+\end{equation}
+By Lemma \ref{p3:lem:lowering-derivation},
+\begin{equation}\label{p1:eq:isolate-derivative-factor}
+ \partial E_G=(\partial E_{G^\circ})\sh E_{I_s}.
+\end{equation}
+
+\begin{theorem}[Graphical antiderivative]\label{p1:thm:antiderivative-intro}
+For finite simple graphs $G,H$ with at least four edges,
+$\partial E_G=\partial E_H$ if and only if $E_G=E_H$.
+\end{theorem}
+\begin{proof}
+Suppose now that $G,H$ have at least four
+edges and $\partial E_G=\partial E_H$.  By Theorem
+\ref{p1:thm:degree-antiderivative}, they have the same degree sequence and
+hence the same number $s$ of isolated vertices.  Applying \eqref{p1:eq:isolate-derivative-factor} to both graphs lets us
+cancel the common nonzero factor $E_{I_s}$ in the shuffle integral domain,
+giving
+\[
+ \partial E_{G^\circ}=\partial E_{H^\circ}.
+\]
+Theorem~\ref{p1:thm:isolate-free} gives $E_{G^\circ}=E_{H^\circ}$,
+so shuffling both sides with $E_{I_s}$ proves $E_G=E_H$; the converse
+follows from linearity of $\partial$.
+\end{proof}
+
+\begin{proposition}[Sharpness]\label{p1:prop:sharpness}
+The edge threshold in Theorem \ref{p1:thm:antiderivative-intro} cannot be
+lowered.  In particular,
+\begin{align}
+ \partial E_{2K_2}
+ &=2E_{K_2\sqcup2K_1}
+ =\partial E_{P_3\sqcup K_1},\label{p1:eq:sharp-two}\\
+ \partial E_{K_{1,3}}
+ &=3E_{P_3\sqcup K_1}
+ =\partial E_{K_3\sqcup K_1},\label{p1:eq:sharp-three}
+\end{align}
+while the exposure enumerators on the two sides of each line are
+distinct.
+\end{proposition}
+
+\begin{proof}
+Every edge deletion in each graph in \eqref{p1:eq:sharp-two}, respectively
+\eqref{p1:eq:sharp-three}, gives the displayed common edge card.  The
+original graphs have different degree sequences, which are readable
+from their exposure enumerators.
+\end{proof}
+
+\begin{corollary}[Edge-deck recovery]\label{p1:cor:edge-deck}
+If $G$ has at least four edges, then its edge deck determines $E_G$.
+\end{corollary}
+
+\begin{proof}
+The edge deck determines the right side of \eqref{p1:eq:edge-deletion},
+and Theorem \ref{p1:thm:antiderivative-intro} supplies the unique graphical
+antiderivative.
+\end{proof}
+
+\begin{remark}
+The degree sequence is classically reconstructible from the edge deck;
+see Delorme, Favaron, and Rautenbach \cite{DelormeFavaronRautenbach}.
+Theorem \ref{p1:thm:degree-antiderivative} uses less labeled information:
+only the aggregate of the degree counts over all edge cards.  Its role
+here is to recover the isolate count needed for the word-level
+inversion.
+\end{remark}
+
+
+\subsection{The vertex-deck interface}\label{p1:sec:vertex-deck}
+The vertex recursion turns a vertex deck into an exposure enumerator.
+Combining this with the reconstruction theorems proves the vertex part of
+Corollary~\ref{cor:deck-reconstruction}; the graphical antiderivative gives
+the edge part.
+
+For $n\ge3$, the vertex deck determines $m=|E(G)|$ through
+\begin{equation}\label{p1:eq:vertex-deck-edges}
+ \sum_{v\in V(G)}|E(G-v)|=(n-2)m.
+\end{equation}
+It then determines each card degree by $d_G(v)=m-|E(G-v)|$, so
+Proposition~\ref{p1:prop:vertex-recursion} gives the following recovery.
+
+\begin{corollary}[Vertex-deck recovery]\label{p1:cor:vertex-deck}
+The vertex deck of a graph $G$ on at least three vertices determines
+$E_G$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:deck-reconstruction}]
+We first recover the enumerator from a vertex deck and identify the graph;
+we then obtain the same enumerator from an edge deck by the antiderivative.
+
+\emph{Step 1. Vertex decks.}
+Let $H$ be any finite simple graph with the same vertex deck as $G$, where
+$|V(G)|\ge3$. The number of cards determines the common vertex number $n$.
+Equation~\eqref{p1:eq:vertex-deck-edges} determines the common edge number
+$m$, and the degree associated with each card is $m$ minus its edge number.
+Appending that degree to the enumerator of the card and summing gives
+$E_G=E_H$ by Proposition~\ref{p1:prop:vertex-recursion}. 
+
+If $G$ is a tree, then $E_H=E_G$ determines that $H$ is connected by
+Theorem~\ref{p1:thm:connectivity}, and that $H$ has $n-1$ edges by
+Corollary~\ref{p1:cor:basic-data}. A connected graph with $n-1$ edges is a
+tree, so Theorem~\ref{p3:thm:main} gives $H\cong G$. If $G$ is one of the
+unicyclic graphs in the statement, Theorem~\ref{main:C} gives the same
+conclusion directly, allowing arbitrary $H$.
+
+\emph{Step 2. Edge decks.} Now suppose the edge decks agree and $G$ has $m\ge4$ edges, so the number
+of cards gives $|E(H)|=m$. Summing the card enumerators gives
+$\partial E_G=\partial E_H$ by~\eqref{p1:eq:edge-deletion}, and
+Theorem~\ref{p1:thm:antiderivative-intro} gives $E_G=E_H$ for these general
+graphs, including graphs with isolated vertices. Apply the preceding
+tree argument or Theorem~\ref{main:C} to finish.
+\end{proof}
+
+Greenwell's theorem~\cite{Greenwell}, together with the classical vertex
+results of Kelly~\cite{Kelly} and Manvel~\cite{ManvelUnicyclic}, also gives
+the edge-reconstruction conclusions of Corollary~\ref{cor:deck-reconstruction},
+since the graphs in question have no isolated vertices. The four-edge
+threshold in the graphical antiderivative theorem coincides with the
+threshold in Greenwell's edge-to-vertex-deck theorem.
+
+\section{Reconstruction of finite trees}\label{sec:trees}
+This section proves Theorem~\ref{p3:thm:main} by recovering the tree left
+after its leaves are removed, together with the number of leaves attached
+at each remaining vertex. Lowering recovers the smaller unweighted core
+for induction, while ordered pruning and centroid structure locate its
+weights. Figure~\ref{fig:tree-proof} records how these two branches meet
+in the final rigidity argument.
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw,rounded corners=2pt,align=center,text width=9.0cm,
+             inner sep=4pt,font=\small},
+ branch/.style={box,text width=5.5cm,minimum height=1.35cm},
+ flow/.style={-{Latex[length=2mm]},thick}]
+\node[box] (start) at (0,0) {$E_T$};
+\node[box,below=4mm of start] (leaf)
+ {Leaf Boolean tower and leaf count\\
+ Theorem~\ref{p3:thm:leaf-tower}, Lemma~\ref{p3:lem:leaf-count}};
+\node[box,below=4mm of leaf] (q)
+ {$q(P,\lambda)$, the weighted leaf core\\
+ Corollary~\ref{p3:cor:top-leaf-layer}};
+\node[branch,below=5mm of q,xshift=-3.2cm] (ep)
+ {Lowering and {\L}ukasiewicz basis: $E_P$\\
+ Theorem~\ref{p3:thm:moment-tower},
+ Corollary~\ref{p3:cor:tree-law-survives}};
+\node[branch,below=5mm of q,xshift=3.2cm] (lie)
+ {Ordered Lie-cobracket pruning\\
+ Theorem~\ref{p3:thm:pruning-polynomial}};
+\node[branch,below=4mm of ep] (p)
+ {Underlying core $P$\\
+ Strong induction in the proof of Theorem~\ref{p3:thm:main}};
+\node[branch,below=4mm of lie] (c)
+ {Connected-core polynomial $C_{P,\lambda}$\\
+ Theorem~\ref{p3:thm:bridge}};
+\node[box,below=5mm of p,xshift=3.2cm] (centroid)
+ {Centroid filter: one or two halves\\
+ Propositions~\ref{p3:prop:single-centroid-recovery},
+ \ref{p3:prop:sum-product-halves}};
+\node[box,below=4mm of centroid] (rooted)
+ {Weighted rooted-subtree polynomials\\
+ Theorem~\ref{p3:thm:weighted-rigidity}};
+\node[box,below=4mm of rooted] (ufd)
+ {Eisenstein and unique factorization\\
+ Lemma~\ref{p3:lem:S-irreducible},
+ Theorem~\ref{p3:thm:S-complete}};
+\node[box,below=4mm of ufd] (end)
+ {Recover $(P,\lambda)$ and reattach leaves: $T$\\
+ Theorem~\ref{p3:thm:main}};
+\draw[flow] (start)--(leaf);
+\draw[flow] (leaf)--(q);
+\draw[flow] (q)--(ep);
+\draw[flow] (q)--(lie);
+\draw[flow] (ep)--(p);
+\draw[flow] (lie)--(c);
+\draw[flow] (p)--(centroid);
+\draw[flow] (c)--(centroid);
+\draw[flow] (centroid)--(rooted);
+\draw[flow] (rooted)--(ufd);
+\draw[flow] (ufd)--(end);
+\end{tikzpicture}
+\caption{The reconstruction of a tree from its exposure enumerator.
+The two branches distinguish recovery of the underlying core from recovery
+of its weights.}\label{fig:tree-proof}
+\end{figure}
+\clearpage
+
+\subsection{The leaf Boolean tower}
+We first extract the weighted leaf core from $E_T$. A zero prefix selects
+an independent set, and projection of the suffix to $Q$ retains precisely
+the selections consisting of leaves.
+
+Let $T$ be a tree on $n\ge3$ vertices, with leaf set $L(T)$ and
+$m=|L(T)|$.  The leaf core is
+\[
+ P=T-L(T),
+\]
+and its leaf weight is
+\begin{equation}\label{p3:eq:leaf-weight}
+ \lambda(v)=|N_T(v)\cap L(T)|,
+ \qquad v\in V(P).
+\end{equation}
+The graph $P$ is a nonempty tree and $|\lambda|:=\sum_v\lambda(v)=m$.
+
+\begin{lemma}[Leaf-set criterion]\label{p3:lem:leaf-set-criterion}
+For $\emptyset\ne S\subsetneq V(T)$, the conditions that $S$ is independent
+and $T-S$ is connected hold if and only if $S\subseteq L(T)$.
+\end{lemma}
+
+\begin{proof}
+If $S\subseteq L(T)$, then $S$ is independent for $n\ge3$, and deleting any set of leaves leaves a connected tree.
+
+Conversely, if $S$ is independent and $T-S$ is connected, then every
+neighbor of any fixed $s\in S$ lies in $T-S$.  If $s$ had two distinct neighbors $u,w$, then the connected graph $T-S$ would contain a path from $u$ to $w$; together with the edges $us$ and $sw$ this would create a cycle in $T$.  Thus $\deg_T(s)=1$, so $s$ is a leaf.
+\end{proof}
+
+For a word tensor, $\operatorname{coeff}_{0^t}$ means coefficient extraction of the left word $[0,\ldots,0]$ of length $t$.
+
+\begin{theorem}[Leaf Boolean extraction]\label{p3:thm:leaf-tower}
+For every $1\le t\le n-1$,
+\begin{equation}\label{p3:eq:leaf-tower}
+ (\operatorname{coeff}_{0^t}\otimes\pi_Q)\Delta_{t,n-t}E_T
+ =t!\sum_{\substack{J\subseteq L(T)\\|J|=t}}
+ q(T-J,\lambda_J),
+\end{equation}
+where
+\[
+ \lambda_J(v)=|N_T(v)\cap J|.
+\]
+\end{theorem}
+
+\begin{proof}
+We count independent prefixes before projection, then use connectedness
+of the suffix to select the leaf subsets.
+
+\emph{Step 1. Independent prefixes.} Before projection to $Q$, consider the prefix of an exposure word: the first $t$ letters are all zero exactly when the first $t$ vertices form an independent set $S$: an edge inside $S$ would contribute at least one to the later endpoint, while an independent $S$ contributes zero at every one of its first $t$ positions.
+
+For each such $S$, the first $t$ vertices may be ordered in $t!$ ways.  In the suffix, a vertex $v\in T-S$ sees, in addition to earlier vertices of $T-S$, all of its neighbors in $S$, because every vertex of $S$ occurs earlier.  The suffix orders therefore contribute $E_{T-S,\lambda_S}$, giving
+\[
+ \operatorname{coeff}_{0^t}\Delta_{t,n-t}E_T
+ =t!\sum_{\substack{S\text{ independent}\\|S|=t}}E_{T-S,\lambda_S}.
+\]
+\emph{Step 2. Leaf selection.} After applying $\pi_Q$ to the suffix, Lemma~\ref{p3:lem:disjoint-union} annihilates every term for which $T-S$ is disconnected.  By Lemma~\ref{p3:lem:leaf-set-criterion}, the surviving independent sets
+are the $t$-subsets of $L(T)$.
+\end{proof}
+
+\begin{corollary}[Top leaf layer]\label{p3:cor:top-leaf-layer}
+At $t=m$, the single term on the right side of \eqref{p3:eq:leaf-tower}
+shows that $E_T$ determines
+\begin{equation}\label{p3:eq:top-leaf-core}
+ q(P,\lambda),
+ \qquad P=T-L(T),\quad
+ \lambda(v)=|N_T(v)\cap L(T)|.
+\end{equation}
+Once $(P,\lambda)$ is known, $T$ is recovered uniquely by attaching $\lambda(v)$ leaves to each $v\in P$.
+\end{corollary}
+
+Section~\ref{p3:sec:assembly} recovers $m$ as the highest nonzero layer
+of this tower.
+
+\subsection{A {\L}ukasiewicz basis for the critical indecomposable space}
+\label{p3:sec:lukasiewicz}
+
+We show that the critical quotient retains the full unweighted tree
+enumerator, allowing the smaller core to be reconstructed by induction.
+A unitriangular pairing with Lie polynomials gives an explicit
+{\L}ukasiewicz basis and an inverse to the quotient map.
+
+\subsubsection{{\L}ukasiewicz words and defect}
+For a word $w$, define
+\[
+ \defect(w)=|w|-\Sigma(w).
+\]
+Let $\mathcal L_N$ be the set of words $a=[a_1,\ldots,a_N]$ such that
+\begin{equation}\label{p3:eq:Lukasiewicz-set}
+ \Sigma(a)=N-1,
+ \qquad
+ \sum_{i=1}^k a_i\le k-1\quad(1\le k\le N).
+\end{equation}
+Equivalently, $\defect(a)=1$ and every nonempty prefix has defect at least $1$.
+
+For a plane rooted tree $S$, list vertices in postorder and record at each vertex its number of children.  If the ordered root branches are $S_1,\ldots,S_d$, the resulting word $\omega(S)$ satisfies
+\begin{equation}\label{p3:eq:postorder-code}
+ \omega(S)=\omega(S_1)\cdots\omega(S_d)[d].
+\end{equation}
+This is the standard reverse-Polish {\L}ukasiewicz coding and is a bijection from plane rooted trees on $N$ vertices to $\mathcal L_N$.
+
+\begin{lemma}[Defect structure]\label{p3:lem:defect-structure}
+Let $w=\omega(S)$ for a plane rooted tree $S$.  Then:
+\begin{enumerate}[label=(\roman*)]
+\item $\defect(w)=1$;
+\item every nonempty prefix of $w$ has defect at least $1$;
+\item every nonempty proper suffix of $w$ has defect at most $0$;
+\item every nonempty prefix of a concatenation
+$\omega(S_1)\cdots\omega(S_r)$ has defect at least $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We induct on $|S|$, with assertion (i) following because the sum of the
+child counts is the number of edges, $|S|-1$.
+
+For (ii) and (iv), a prefix of
+$\omega(S_1)\cdots\omega(S_d)$ consists of some number of complete branch words, each of defect $1$, followed by a prefix of the next branch word.  The induction hypothesis gives defect at least $1$ whenever the prefix is nonempty.  Including the final root letter $[d]$ changes the accumulated defect by $1-d$, so the complete word has defect $d+(1-d)=1$.
+
+For (iii), a nonempty proper suffix has the form
+\[
+ s_j\,\omega(S_{j+1})\cdots\omega(S_d)[d],
+\]
+where $s_j$ is a suffix of $\omega(S_j)$, possibly empty.  Its defect is
+\[
+ \defect(s_j)+(d-j)+(1-d)=\defect(s_j)+1-j.
+\]
+If $s_j$ is empty or a proper nonempty suffix, induction gives the required bound.  If $s_j=\omega(S_j)$, properness of the total suffix forces $j\ge2$, and the defect is $1+1-j\le0$.
+\end{proof}
+
+\subsubsection{Dimension of the critical space}
+\begin{lemma}\label{p3:lem:critical-dim}
+For $N\ge1$,
+\[
+ \dim_{\QQ}Q_{N,N-1}=C_{N-1}
+ =\frac1N\binom{2N-2}{N-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+The rational shuffle algebra is the polynomial algebra freely generated by Lyndon words~\cite{Radford,MelanconReutenauer}.  Therefore $Q=I/I^2$ has, in every bidegree, a basis indexed by Lyndon words of that bidegree.
+
+A word of length $N$ and letter sum $N-1$ cannot be a nontrivial power: if it consisted of $r>1$ repetitions of a shorter block, then $r$ would divide both $N$ and $N-1$, impossible.  Hence every cyclic orbit in this bidegree is aperiodic, has size $N$, and contains exactly one Lyndon word.  There are
+$\binom{2N-2}{N-1}$ words of length $N$ and sum $N-1$, giving the stated dimension.
+\end{proof}
+
+\subsubsection{A unitriangular Lie pairing}
+For a plane rooted tree $T$ with ordered root branches $T_1,\ldots,T_d$, define recursively
+\begin{equation}\label{p3:eq:Lie-probe}
+ L_T=[L_{T_1},[L_{T_2},\ldots,[L_{T_d},x_d]\ldots]],
+ \qquad L_{\bullet}=x_0,
+\end{equation}
+where $x_j$ denotes the one-letter word $[j]$.  Every term in the expansion of $L_T$ has the same multiset of letters as $\omega(T)$ and hence has defect $1$.
+
+Order plane rooted trees by the lexicographic order of their preorder subtree-size signatures
+\begin{equation}\label{p3:eq:sigma}
+ \sigma(T)=(|T_v|:v\text{ in preorder}),
+\end{equation}
+which uniquely determine the plane rooted tree.
+
+\begin{theorem}[Unitriangular pairing]\label{p3:thm:unitriangular}
+For plane rooted trees $S,T$ on $N$ vertices,
+\[
+ \langle\omega(S),L_T\rangle\ne0
+ \quad\Longrightarrow\quad
+ \sigma(S)\ge_{\rm lex}\sigma(T),
+\]
+and
+\[
+ \langle\omega(T),L_T\rangle=1.
+\]
+\end{theorem}
+
+\begin{proof}
+We induct on $N$, starting with the one-vertex tree, by first forcing the
+root letter to the end and then comparing branch lengths and signatures.
+Write the ordered root branches of $T$ as $T_1,\ldots,T_d$ and those of $S$
+as $S_1,\ldots,S_e$.
+
+\emph{Step 1: the root letter is forced to the end.}
+In any word appearing in $L_T$, the segment to the right of the block $x_d$ is a concatenation of complete branch blocks, each of defect $1$.  If this segment were nonempty, its defect would be positive.  But every nonempty proper suffix of the tree word $\omega(S)$ has defect at most $0$ by Lemma~\ref{p3:lem:defect-structure}.  A contribution to $\langle\omega(S),L_T\rangle$ is therefore possible
+only when $x_d$ is final, which also forces $e=d$.
+
+\emph{Step 2: there is a unique expansion term with $x_d$ last.}
+Expand each bracket in \eqref{p3:eq:Lie-probe} as
+$[L_{T_i},R]=L_{T_i}R-RL_{T_i}$, with the letter $x_d$ remaining inside $R$.  Choosing the second term at any stage places the entire block $L_{T_i}$ to the right of $x_d$, contradicting Step~1.  Hence the only surviving expansion term is
+\begin{equation}\label{p3:eq:unique-last-term}
+ L_{T_1}L_{T_2}\cdots L_{T_d}x_d,
+\end{equation}
+with sign $+1$.
+
+\emph{Step 3: cumulative branch lengths dominate.}
+Write
+\[
+ \omega(S)=\omega(S_1)\cdots\omega(S_d)[d]
+\]
+and let
+$M_j=|S_1|+\cdots+|S_j|$ and
+$N_j=|T_1|+\cdots+|T_j|$.  We claim $M_j\ge N_j$ for every $j$; if instead $M_j<N_j$, then position
+$M_j+1$ in the word
+\eqref{p3:eq:unique-last-term} lies in some block $w_k$ coming from $L_{T_k}$, with $k\le j$.  Let $p$ be the (possibly empty) prefix of $w_k$ lying among the first $M_j$ positions, and let $A$ be the nonempty remaining suffix of $w_k$, beginning at position $M_j+1$.  In the $S$-decomposition, $A$ is a nonempty prefix of the forest word
+$\omega(S_{j+1})\cdots\omega(S_d)$, so
+$\defect(A)\ge1$ by Lemma~\ref{p3:lem:defect-structure}(iv).
+
+On the other hand, the prefix through position $M_j$ consists, in the $S$-decomposition, of exactly $j$ complete tree words and has defect $j$.  In the $T$-block decomposition it consists of $k-1$ complete blocks followed by $p$, so
+$\defect(p)=j-k+1$.  Since every word of $L_{T_k}$ has defect $1$,
+\[
+ \defect(A)=1-(j-k+1)=k-j\le0,
+\]
+a contradiction.
+
+\emph{Step 4: lexicographic induction.}
+The inequalities $M_j\ge N_j$ from Step~3 compare the branch sizes in
+$\sigma(T)=(N,\sigma(T_1),\ldots,\sigma(T_d))$, beginning with the
+second coordinate $|T_1|$.
+
+If $M_1>N_1$, then $|S_1|>|T_1|$, so the second coordinates already give
+$\sigma(S)>_{\rm lex}\sigma(T)$.
+
+When $M_1=N_1$, that is $|S_1|=|T_1|$, the block $w_1$
+of \eqref{p3:eq:unique-last-term} occupies the positions of $\omega(S_1)$, so a term of \eqref{p3:eq:unique-last-term} can contribute to $\langle\omega(S),L_T\rangle$ only when $w_1=\omega(S_1)$, and the coefficient factors as
+\[
+ \langle\omega(S),L_T\rangle
+ =\langle\omega(S_1),L_{T_1}\rangle\cdot
+ \bigl[\,\omega(S_2)\cdots\omega(S_d)[d]\,\bigr]
+ \bigl(L_{T_2}\cdots L_{T_d}\,x_d\bigr).
+\]
+Nonvanishing of the left factor forces $\sigma(S_1)\ge_{\rm lex}\sigma(T_1)$ by the induction hypothesis on $N$, since $|T_1|<N$.  If that inequality is strict then $\sigma(S)>_{\rm lex}\sigma(T)$ and we are done.  If $\sigma(S_1)=\sigma(T_1)$, then $S_1=T_1$ because the preorder signature determines the plane rooted tree, and the left factor equals $1$.  The right factor is the same problem for the branch lists $(S_2,\ldots,S_d)$ and $(T_2,\ldots,T_d)$, with the cumulative inequalities $M_j\ge N_j$ inherited from Step~3, so the argument repeats as a downward induction on the number of remaining branches.
+
+If every stage gives equality then $S_i=T_i$ for all $i$, hence $S=T$, and the total coefficient is the sign $+1$ from Step~2 times the branch diagonal coefficients, hence $1$.
+\end{proof}
+
+\begin{theorem}[{\L}ukasiewicz basis]\label{p3:thm:Lukasiewicz-basis}
+The natural projection
+\begin{equation}\label{p3:eq:Lukasiewicz-isom}
+ \theta_N:\Span_{\QQ}(\mathcal L_N)\longrightarrow Q_{N,N-1}
+\end{equation}
+is an isomorphism.
+\end{theorem}
+
+\begin{proof}
+The linear functionals on $Q$ defined by the $L_T$ through
+Lemma~\ref{p3:lem:Lie-annihilates} have pairing matrix
+$\bigl(\langle\omega(S),L_T\rangle\bigr)$, which is unitriangular by Theorem~\ref{p3:thm:unitriangular} when the
+plane rooted trees are ordered by $\sigma$.  Therefore the classes of the $C_{N-1}$ words in $\mathcal L_N$ are linearly independent in $Q_{N,N-1}$.  Lemma~\ref{p3:lem:critical-dim} shows that the target has the same dimension.
+\end{proof}
+
+\begin{corollary}[Tree laws survive the quotient]\label{p3:cor:tree-law-survives}
+For every tree $B$ on $N$ vertices, every word in $E_B$ lies in $\mathcal L_N$, and hence
+\[
+ \theta_N^{-1}([E_B])=E_B.
+\]
+In particular,
+\begin{equation}\label{p3:eq:critical-injectivity}
+ [E_B]=[E_{B'}]\quad\Longrightarrow\quad E_B=E_{B'}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For an exposure word of a tree, the sum of the first $k$ letters equals the number of edges induced by the first $k$ exposed vertices.  This induced forest has at most $k-1$ edges, while the total letter sum
+is $N-1$, so every support word satisfies \eqref{p3:eq:Lukasiewicz-set}
+and Theorem~\ref{p3:thm:Lukasiewicz-basis} applies.
+\end{proof}
+
+\begin{corollary}[Normalized critical functional]\label{p3:cor:epsilon}
+For $s\ge1$, define
+\begin{equation}\label{p3:eq:epsilon}
+ \eps_s:Q_{s,s-1}\longrightarrow\QQ,
+ \qquad
+ \eps_s(\xi)=\frac1{s!}\CoeffSum(\theta_s^{-1}(\xi)).
+\end{equation}
+Then for every $s$-vertex tree $B$,
+\begin{equation}\label{p3:eq:epsilon-tree}
+ \eps_s([E_B])=1.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{p3:cor:tree-law-survives} identifies the inverse image of $[E_B]$ with $E_B$ itself.  The coefficient sum of $E_B$ is the number of vertex orders, namely $s!$.
+\end{proof}
+
+The functional $\eps_s$ acts on the entire space $Q_{s,s-1}$, with
+\eqref{p3:eq:epsilon-tree} specifying its value on each tree class.
+
+\subsection{Ordered multi-cut pruning from the Lie cobracket}
+\label{p3:sec:pruning}
+
+We now recover joint attachment information from the weighted core by
+iterating connected cuts. Tracking the signed weight shifts through a
+pruning history produces a polynomial that will encode all connected cores.
+
+\subsubsection{The one-cut identity}
+For $A\subseteq V(P)$ and $B=V(P)\setminus A$, define the boundary shift on $B$ by
+\[
+ d_A(v)=|N_P(v)\cap A|,\qquad v\in B.
+\]
+
+\begin{lemma}[Fixed-prefix deconcatenation]\label{p3:lem:fixed-prefix-deconcat}
+For a weighted graph $(G,\lambda)$ and a nonempty proper vertex set $A$, the total contribution to the reduced deconcatenation $\bar\Delta E_{G,\lambda}$ from vertex orders whose prefix vertex set is exactly $A$ is
+\begin{equation}\label{p3:eq:fixed-prefix-deconcat}
+ E_{G[A],\lambda|_A}\otimes
+ E_{G[B],\lambda|_B+d_A},
+ \qquad B=V(G)\setminus A.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Once the prefix set is fixed, a global order is uniquely a choice of an internal order of $A$ followed by an internal order of $B$.  Prefix letters see only vertices of $A$, while a suffix vertex $v\in B$
+sees all of its neighbors in $A$ before the cut, contributing the fixed
+shift $d_A(v)$ in addition to its earlier neighbors inside $B$.  Thus the two internal orders contribute exactly the tensor product in \eqref{p3:eq:fixed-prefix-deconcat}, with no additional binomial or factorial multiplicity.
+\end{proof}
+
+Let $P$ be a tree and let an edge $ab$ split it into two connected sides $A\ni a$ and $B\ni b$.  We regard $(A,a;B,b)$ and $(B,b;A,a)$ as the two orientations of this edge cut.
+
+\begin{lemma}[One-cut ghost identity]\label{p3:lem:one-cut-ghost}
+For a weighted tree $(P,\lambda)$,
+\begin{equation}\label{p3:eq:one-cut-ghost}
+ \cob q(P,\lambda)
+ =\sum_{(A,a;B,b)}
+ \Bigl(
+ q(A,\lambda|_A)\otimes q(B,\lambda|_B+e_b)
+ -q(A,\lambda|_A+e_a)\otimes q(B,\lambda|_B)
+ \Bigr),
+\end{equation}
+where the sum is over oriented edge cuts.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{p3:lem:fixed-prefix-deconcat}, the contribution of a prefix set $A$ and complementary suffix $B$ is the tensor product of the two induced weighted exposure laws, with boundary shift $d_A$ on the suffix.  After applying $\pi_Q$ to both tensor factors, Lemma~\ref{p3:lem:disjoint-union} kills the term unless both $P[A]$ and $P[B]$ are connected.  Since $P$ is a tree, this happens exactly when one edge $ab$ joins the two sides.  For the orientation $(A,a;B,b)$ the surviving term of $\bar\Delta$ is therefore
+\[
+ q(A,\lambda|_A)\otimes q(B,\lambda|_B+e_b),
+\]
+because the unique cross edge adds one unit at its later, $B$-side endpoint $b$.
+
+Antisymmetrizing adds the reversed side choice, which contributes after
+the tensor swap
+$-q(A,\lambda|_A+e_a)\otimes q(B,\lambda|_B)$.  Summing over oriented cuts gives \eqref{p3:eq:one-cut-ghost}, with the plus
+term placing a ghost at the far endpoint and the minus term at the near endpoint.
+\end{proof}
+
+\subsubsection{Pruning histories}
+A \emph{right-pruning history of depth $k$} is a sequence
+\[
+ R_0=P\supset R_1\supset\cdots\supset R_k
+\]
+constructed as follows.  At step $i$, choose an oriented edge cut of the current connected core $R_{i-1}$, prune the near-side component $C_i$, and retain the far-side component $R_i$.  Set
+\[
+ C_{k+1}=R_k.
+\]
+Thus $(C_1,\ldots,C_{k+1})$ is an ordered partition of $V(P)$ into connected subtrees.  For the cut made at step $i$, let $a_i\in C_i$ be its near endpoint and let $b_i\in R_i$ be its far endpoint.  Because later pruning may remove the vertex $b_i$ from the current core, there is a unique index
+\begin{equation}\label{p3:eq:jhi}
+ j_h(i)>i
+\end{equation}
+such that $b_i\in C_{j_h(i)}$ in the final ordered partition.
+
+For a length tuple
+$\mathbf n=(n_1,\ldots,n_{k+1})$, write
+$\pr_{\mathbf n}$ for the projection of $Q^{\otimes(k+1)}$ onto tensor word lengths $n_1,\ldots,n_{k+1}$, retaining all letter-sum gradings.
+
+The following operator erases weights while recording their total number.  For fixed $n$ define
+\begin{equation}\label{p3:eq:shift-removal}
+ \mathscr R_{n,x}:\bigoplus_{r\ge0}Q_{n,n-1+r}\longrightarrow Q_{n,n-1}[x]
+\end{equation}
+by
+\begin{equation}\label{p3:eq:shift-removal-formula}
+ \mathscr R_{n,x}(\xi)
+ =\sum_{r\ge0}\frac{x^r}{r!}\,
+ \bdel^r\bigl(\pr_{Q_{n,n-1+r}}\xi\bigr).
+\end{equation}
+
+\begin{lemma}[Weight erasure]\label{p3:lem:weight-erasure}
+If $C$ is an $n$-vertex tree and $\mu:V(C)\to\NN$, then
+\begin{equation}\label{p3:eq:weight-erasure-tree}
+ \mathscr R_{n,x}(q(C,\mu))=x^{|\mu|}[E_C].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The class $q(C,\mu)$ lies in bidegree $(n,n-1+|\mu|)$, so only the $r=|\mu|$ summand of \eqref{p3:eq:shift-removal-formula} contributes.  Theorem~\ref{p3:thm:moment-tower} gives
+$\bdel^{|\mu|}q(C,\mu)=|\mu|![E_C]$.
+\end{proof}
+
+\begin{theorem}[Ordered multi-cut pruning polynomial]\label{p3:thm:pruning-polynomial}
+Let $(P,\lambda)$ be a weighted tree and let $k\ge1$.  Fix a final ordered component-length tuple
+$\mathbf n=(n_1,\ldots,n_{k+1})$.  Then $q(P,\lambda)$ determines
+\begin{equation}\label{p3:eq:pruning-polynomial}
+ \boxed{
+ \sum_h
+ \left(\prod_{i=1}^k(x_{j_h(i)}-x_i)\right)
+ \prod_{s=1}^{k+1}x_s^{\lambda(C_s)}
+ \bigotimes_{s=1}^{k+1}[E_{C_s}]
+ }
+\end{equation}
+where $h$ runs over all right-pruning histories with
+$|C_s|=n_s$.
+\end{theorem}
+
+\begin{proof}
+We expand the iterated cuts with their signed ghost weights, then erase
+the weights and sum the choices for each history.
+
+\emph{Step 1. Signed pruning histories.} We expand the right-comb cobracket \eqref{p3:eq:right-comb} applied to
+$q(P,\lambda)$ before using the weight-erasing maps.
+
+At the first cut, Lemma~\ref{p3:lem:one-cut-ghost} gives two possibilities for each oriented edge cut: with sign $+1$, a ghost unit is placed at the far endpoint in the retained core; with sign $-1$, a ghost unit is placed at the near endpoint in the pruned component.  The next cobracket acts only on the retained factor, so
+Lemma~\ref{p3:lem:one-cut-ghost} applies again to that weighted tree,
+with each existing ghost unit following the component containing its vertex.  Inducting on the number of cuts, every term of
+$\cob_k^{\mathrm R}q(P,\lambda)$ is indexed by
+\begin{enumerate}[label=(\alph*)]
+\item a right-pruning history $h$, and
+\item for each cut $i$, a choice between a far ghost of sign $+1$ at $b_i$ and a near ghost of sign $-1$ at $a_i$.
+\end{enumerate}
+At every stage the $Q$-projection kills a disconnected side, so every
+surviving split prunes and retains connected subtrees.
+
+\emph{Step 2. Weight erasure and summation.} For a fixed history $h$, project to its final length tuple $\mathbf n$ and apply
+\[
+ \mathscr R_{n_1,x_1}\otimes\cdots\otimes
+ \mathscr R_{n_{k+1},x_{k+1}}.
+\]
+By Lemma~\ref{p3:lem:weight-erasure}, the original vertex weights contribute
+\[
+ \prod_{s=1}^{k+1}x_s^{\lambda(C_s)}
+ \bigotimes_{s=1}^{k+1}[E_{C_s}].
+\]
+For cut $i$, choosing the far ghost places one extra weight unit at $b_i$, which belongs finally to $C_{j_h(i)}$ and therefore contributes $+x_{j_h(i)}$.  Choosing the near ghost places one extra unit at $a_i\in C_i$ and contributes $-x_i$.  The $2^k$ independent ghost choices thus factor as
+\[
+ \prod_{i=1}^k(x_{j_h(i)}-x_i).
+\]
+Summing over all histories with the prescribed length tuple proves \eqref{p3:eq:pruning-polynomial}.  Every operation used, cobracket, bidegree projection, lowering, and tensoring, is canonical and linear, so the displayed polynomial is determined by $q(P,\lambda)$.
+\end{proof}
+
+\begin{remark}[Where the signs and gradings enter]\label{p3:rem:pruning-conventions}
+The minus sign in each factor of \eqref{p3:eq:pruning-polynomial} comes
+from the tensor swap in the antisymmetrized coproduct.  The variables $x_s$ are introduced only after projection to the bidegree $(n_s,n_s-1+r)$ and therefore record the number of ghost/weight units removed by lowering, not word positions.  This prevents an ambiguity between the length grading and the letter-sum grading.
+\end{remark}
+
+\subsubsection{The center-star specialization}
+Writing $m=|\lambda|$, specialize \eqref{p3:eq:pruning-polynomial} by setting
+\[
+ x_1=\cdots=x_k=X,
+ \qquad x_{k+1}=Y.
+\]
+
+\begin{corollary}[Center-star specialization]\label{p3:cor:center-star}
+For every $h\ge1$ and $k\ge1$, $q(P,\lambda)$ determines
+\begin{equation}\label{p3:eq:Xi-hk}
+ \Xi_{h,k}=(Y-X)^k
+ \sum_{\substack{\emptyset\ne C\subseteq V(P)\\P[C]\text{ connected}\\|C|=h,\;\kappa(P-C)=k}}
+ X^{m-\lambda(C)}Y^{\lambda(C)}
+ \left(\mathop{\od}_{B\in\Comp(P-C)}[E_B]\right)
+ \otimes[E_C],
+\end{equation}
+where the outer product lies in
+$\Sym(\bigoplus_s Q_{s,s-1})$.
+\end{corollary}
+
+\begin{proof}
+We identify the histories surviving the specialization and then count
+the orders that yield each connected core.
+
+\emph{Step 1. Surviving histories.} A factor $x_{j_h(i)}-x_i$ vanishes after the specialization unless
+$j_h(i)=k+1$, because all earlier slots carry the same variable $X$.  A history survives exactly when every pruned component attaches directly
+to the final core $C=C_{k+1}$ in the quotient tree, in which case each cut
+contributes $Y-X$.
+
+\emph{Step 2. Multiplicity.} For such a connected core $C$ with $\kappa(P-C)=k$, the $k$ complementary
+components may be pruned in any of the $k!$ orders,
+each giving a valid history because every component is attached to $C$
+by its unique bridge edge.  Passing from the ordered outer tensor factors to the symmetric algebra sends all $k!$ histories to the same product
+$\mathop{\od}_{B\in\Comp(P-C)}[E_B]$.  Dividing by $k!$ gives the normalization in \eqref{p3:eq:Xi-hk}, with the
+original weights contributing $X^{m-\lambda(C)}Y^{\lambda(C)}$.
+
+Finally sum over all ordered length tuples whose final slot has length $h$.  Even when two complementary components are isomorphic, they are distinct vertex subsets and still give $k!$ pruning orders; the normalization is therefore unchanged.
+\end{proof}
+
+\subsection{From pruning to a connected-core polynomial}
+\label{p3:sec:bridge}
+We convert the pruning polynomial into connected-core data by replacing
+each complementary tree class with its size label. The normalized critical
+functionals make this contraction linear and supply the polynomial used
+in the centroid argument.
+
+Define
+\begin{equation}\label{p3:eq:connected-core-poly}
+ C_{P,\lambda}(x,y,z;\mathbf t)
+ =\sum_{\substack{\emptyset\ne C\subseteq V(P)\\P[C]\text{ connected}}}
+ x^{|C|}y^{\kappa(P-C)}z^{\lambda(C)}
+ \prod_{B\in\Comp(P-C)}t_{|B|}.
+\end{equation}
+Different connected sets are allowed to contribute the same monomial; their contributions then add as coefficients.
+
+\begin{theorem}[Bridge to connected-core data]\label{p3:thm:bridge}
+The class $q(P,\lambda)$, together with the readable numbers $|P|$ and
+$m=|\lambda|$, determines the polynomial $C_{P,\lambda}$.
+\end{theorem}
+
+\begin{proof}
+We remove the known pruning factor, contract each tree class to its
+size label, and assemble the connected-core layers.
+
+\emph{Step 1. Normalization and contraction.} For $h,k\ge1$, divide the expression in Corollary~\ref{p3:cor:center-star}
+by the known nonzero polynomial $(Y-X)^k$; equivalently, since $\QQ[X,Y]$ is an integral domain and the divisibility is part of the derived expression, take the unique quotient.  Use the normalized convention of Corollary~\ref{p3:cor:center-star}, in which the factor $k!$ has already been removed.
+
+Define a linear map on generators
+\[
+ Q_{s,s-1}\longrightarrow\QQ[t_1,t_2,\ldots],
+ \qquad \xi\longmapsto t_s\eps_s(\xi),
+\]
+and extend it multiplicatively by the universal property of the symmetric algebra:
+\[
+ \chi:\Sym\left(\bigoplus_sQ_{s,s-1}\right)
+ \longrightarrow\QQ[t_1,t_2,\ldots].
+\]
+Applying $\chi$ to the outer factor and $\eps_h$ to the core factor
+sends each tree class to $1$ apart from its size label $t_{|B|}$, by
+Corollary~\ref{p3:cor:epsilon}, and gives
+\begin{align}\label{p3:eq:bridge-layer}
+ (\chi\otimes\eps_h)
+ \left(\frac{\Xi_{h,k}}{(Y-X)^k}\right)
+ ={}&
+ \sum_{\substack{C\text{ connected}\\|C|=h,\;\kappa(P-C)=k}}
+ X^{m-\lambda(C)}Y^{\lambda(C)}
+ \prod_{B\in\Comp(P-C)}t_{|B|}.
+\end{align}
+\emph{Step 2. Assembly of the layers.} Set $X=1$ and $Y=z$, multiply the $(h,k)$ layer by $x^hy^k$, and sum over all $h,k\ge1$.  Adding the missing $k=0$ layer, the known monomial $x^{|P|}z^m$
+corresponding to $C=P$, completes \eqref{p3:eq:connected-core-poly}.
+\end{proof}
+
+\begin{remark}\label{p3:rem:no-tree-independence}
+The contraction in Theorem~\ref{p3:thm:bridge} applies $\eps_s$ to the
+full spaces $Q_{s,s-1}$, so it is well-defined even when tree exposure
+classes satisfy linear relations.
+\end{remark}
+
+\subsection{A complete weighted rooted-subtree polynomial}
+\label{p3:sec:rooted-poly}
+
+We construct a complete polynomial invariant of weighted rooted trees
+for use in the centroid argument. Its root-branch recursion allows unique
+factorization to recover the root weight and the multiset of branches.  The recursion of Lemma~\ref{p3:lem:S-recursion} below is the weighted analogue of Liu's recursion $P(T)=y+\prod_iP(T_i)$ for rooted trees~\cite[Section~2]{Liu}, with an additional variable $x$ marking cardinality and an additional variable $z$ marking weight, and Theorem~\ref{p3:thm:S-complete} is correspondingly a weighted refinement of \cite[Theorem~2.8]{Liu}, established by the same unique-factorization mechanism.    Other complete rooted invariants appear in Burghart~\cite{Burghart}, Hasebe and Tsujie~\cite{HasebeTsujie}, and Loehr and Warrington~\cite{LoehrWarrington}.
+
+Let $(R,r)$ be a rooted tree and let $\mu:V(R)\to\NN$.  Define
+\begin{equation}\label{p3:eq:rooted-S}
+ S_{R,r,\mu}(x,y,z)
+ =y+
+ \sum_{\substack{\emptyset\ne A\subseteq V(R)\\R[A]\text{ connected},\;r\in A}}
+ x^{|A|}y^{\kappa(R-A)}z^{\mu(A)}.
+\end{equation}
+The initial term $y$ is a convenient empty-choice marker.
+
+\begin{lemma}[Root-branch recursion]\label{p3:lem:S-recursion}
+Let $(R_1,r_1),\ldots,(R_d,r_d)$ be the rooted branches obtained by deleting $r$, and put
+$S_i=S_{R_i,r_i,\mu|_{R_i}}$.  Then
+\begin{equation}\label{p3:eq:S-recursion}
+ S_{R,r,\mu}=y+xz^{\mu(r)}\prod_{i=1}^dS_i,
+\end{equation}
+with the empty product equal to $1$.
+\end{lemma}
+
+\begin{proof}
+A connected set $A$ containing $r$ chooses independently in each root branch either nothing, in which case the entire branch is one component of $R-A$ and contributes the term $y$, or a nonempty connected set $A_i$ containing $r_i$.  The latter condition is forced because a connected vertex set in a tree contains the unique path between any two of its vertices.  Since components of $R-A$ cannot merge across distinct root branches,
+the exponents of $x,y,z$ add branchwise and give the product formula.
+\end{proof}
+
+\begin{lemma}[Irreducibility]\label{p3:lem:S-irreducible}
+For every nonempty weighted rooted tree $(R,r,\mu)$,
+$S_{R,r,\mu}$ is irreducible in $\ZZ[x,y,z]$.
+\end{lemma}
+
+\begin{proof}
+Viewed as a polynomial in $x$ over $\ZZ[y,z]$, $S=S_{R,r,\mu}$ has
+constant coefficient $y$, which is divisible by $y$ but not by $y^2$.  Every coefficient of $x^j$ for $1\le j<|R|$ is divisible by $y$: a proper nonempty connected set has nonempty complement, so $\kappa(R-A)\ge1$.  The leading coefficient of $x^{|R|}$ is $z^{|\mu|}$, coming only from $A=V(R)$, and is not divisible by $y$.
+
+Thus Eisenstein's criterion with the prime element $y\in\ZZ[y,z]$ gives irreducibility over $\operatorname{Frac}(\ZZ[y,z])[x]$.  The polynomial is primitive in $x$ because a common divisor of its
+coefficients divides $\gcd(y,z^{|\mu|})=1$ (with $z^0=1$ when
+$|\mu|=0$), so Gauss's lemma gives irreducibility in $\ZZ[x,y,z]$.
+\end{proof}
+
+\begin{theorem}[Rooted weighted completeness]\label{p3:thm:S-complete}
+For finite weighted rooted trees,
+\[
+ S_{R,r,\mu}=S_{R',r',\mu'}
+ \quad\Longleftrightarrow\quad
+ (R,r,\mu)\cong(R',r',\mu').
+\]
+\end{theorem}
+
+\begin{proof}
+We prove the forward implication by induction on $|R|$, recovering the
+root weight first and then factoring to recover the branches.
+
+\emph{Step 1. The root weight.} By \eqref{p3:eq:S-recursion},
+\begin{equation}\label{p3:eq:S-minus-y}
+ S-y=xz^{\mu(r)}\prod_iS_i.
+\end{equation}
+Each $S_i$ has $x$-constant term $y$, hence $z$-adic valuation zero.  Therefore
+\begin{equation}\label{p3:eq:root-weight-recovery}
+ \mu(r)=v_z(S-y).
+\end{equation}
+\emph{Step 2. The rooted branches.} After dividing \eqref{p3:eq:S-minus-y} by $xz^{\mu(r)}$, we obtain
+$\prod_iS_i$.  The ring $\ZZ[x,y,z]$ is a UFD, and every $S_i$ is irreducible by Lemma~\ref{p3:lem:S-irreducible}.  Unique factorization recovers the multiset of associate classes, whose
+signs are fixed by the normalization
+$S_i(0,y,z)=+y$.
+
+We have recovered the multiset $\{S_i\}$ and the root weight; since every
+branch is smaller than $R$, induction recovers each weighted rooted branch.  Attaching the recovered branch multiset to a root of weight $\mu(r)$ reconstructs $(R,r,\mu)$.
+\end{proof}
+
+\subsection{Centroid rigidity for weighted tree cores}
+\label{p3:sec:centroid}
+
+We recover the weight orbit on a fixed underlying tree from the
+connected-core polynomial. Complementary component sizes select either
+the rooted invariant at a unique centroid or the sum and product of
+the two rooted half invariants.
+
+\subsubsection{Centroids}
+For a vertex $v$ of an $n$-vertex tree $P$, let
+\[
+ M(v)=\max\{|D|:D\in\Comp(P-v)\}.
+\]
+A centroid is a vertex minimizing $M(v)$.
+
+\begin{lemma}[Centroid structure]\label{p3:lem:centroid-structure}
+A finite tree has either one centroid $c$, in which case every component of $P-c$ has size strictly less than $n/2$, or two adjacent centroids $c_0,c_1$, in which case $n=2h$ and deleting the edge $c_0c_1$ produces two $h$-vertex halves $H_0\ni c_0$ and $H_1\ni c_1$.  The centroid set is invariant under $\Aut(P)$.
+\end{lemma}
+
+\begin{proof}
+We descend to a balanced vertex, classify the possible balanced vertices,
+and then identify them with the centroids.
+
+\emph{Step 1. Existence.} This is the classical centroid theorem of Jordan~\cite{Jordan}; we include the short argument needed here.  If a vertex $v$ has a branch $D$ of size $s>n/2$ through a neighbor $u$, then after moving from $v$ to $u$, the component containing $v$ has size $n-s<s$, while every other component of $P-u$ is contained in $D-u$ and has size at most $s-1$.  The strict decrease $M(u)<s=M(v)$ allows us to repeat this descent until
+all branches have size at most $n/2$.
+
+\emph{Step 2. Classification.} Call such a vertex balanced, and suppose two balanced vertices $u,v$
+are joined by a path $u=v_0,v_1,\ldots,v_r=v$ of length at least two.  Let $s_i$ be the size of the component of $P-v_i$ containing $v_{i+1}$.  Then $s_0\le n/2$ because $u$ is balanced, while $s_{r-1}\ge n/2$ because the component of $P-v$ containing $v_{r-1}$ has size $n-s_{r-1}\le n/2$.  But for $r\ge2$ the forward components are strictly nested, so $s_{r-1}<s_0$, a contradiction.  Two balanced vertices must therefore be adjacent, and both sides of
+their common edge have size at most $n/2$, forcing each to have size $n/2$.
+
+\emph{Step 3. Centroids and invariance.} It follows that there is either one balanced vertex, whose branch sizes are all strictly below $n/2$, or two adjacent balanced vertices separated by an equal-halves edge.  Every unbalanced vertex has $M(v)>n/2$, whereas a balanced vertex has $M(v)\le n/2$; in the two-vertex case both balanced vertices have $M=n/2$.  Therefore the balanced vertices are exactly the centroids and have the asserted structure.  Finally, $M(v)$ is preserved by automorphisms, so the centroid set is invariant.
+\end{proof}
+
+\subsubsection{One centroid}
+\begin{lemma}[Centroid filter]\label{p3:lem:single-centroid-filter}
+Suppose $P$ has unique centroid $c$.  For every nonempty connected set $C\subseteq V(P)$,
+\begin{equation}\label{p3:eq:single-centroid-filter}
+ c\in C
+ \quad\Longleftrightarrow\quad
+ \max_{B\in\Comp(P-C)}|B|<\frac n2,
+\end{equation}
+with the maximum of the empty set taken to be $0$.
+\end{lemma}
+
+\begin{proof}
+If $c\in C$, each complementary component is contained in one branch of $P-c$, hence has size $<n/2$ by Lemma~\ref{p3:lem:centroid-structure}.
+
+Conversely, if $c\notin C$, connectedness places $C$ in one branch $D$
+of $P-c$.  The connected graph $P-D$ is disjoint from $C$ and lies inside the
+component of $P-C$ containing $c$, whose size is therefore at least
+$n-|D|>n/2$.
+\end{proof}
+
+\begin{proposition}[Recovery in the one-centroid case]\label{p3:prop:single-centroid-recovery}
+If $P$ has unique centroid $c$, then $C_{P,\lambda}$ determines
+$S_{P,c,\lambda}$ and hence determines the weighted tree $(P,\lambda)$ up to isomorphism.
+\end{proposition}
+
+\begin{proof}
+In \eqref{p3:eq:connected-core-poly}, retain precisely the monomials for which every factor $t_s$ has index $s<n/2$.  By Lemma~\ref{p3:lem:single-centroid-filter}, these are exactly the connected sets containing $c$.  Setting all $t_s=1$ and adding $y$ gives $S_{P,c,\lambda}$, from which
+Theorem~\ref{p3:thm:S-complete} recovers the weighted rooted tree
+$(P,c,\lambda)$.  Since every automorphism fixes the unique centroid, this is equivalent to the unrooted weighted isomorphism class.
+\end{proof}
+
+\subsubsection{Two centroids}
+Suppose now that $P$ has centroids $c_0,c_1$, $n=2h$, and halves
+$H_0,H_1$ as in Lemma~\ref{p3:lem:centroid-structure}.  Put
+\[
+ S_i=S_{H_i,c_i,\lambda|_{H_i}},
+ \qquad A_i=S_i-y.
+\]
+
+\begin{lemma}[Three complementary-size regimes]\label{p3:lem:double-centroid-classification}
+For a nonempty connected set $C\subseteq V(P)$, let
+$\mathsf{sz}(C)$ be the multiset of sizes of the components of $P-C$.
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item $C$ contains exactly one centroid if and only if $\mathsf{sz}(C)$ contains exactly one entry equal to $h$;
+\item $C$ contains both centroids if and only if every entry of $\mathsf{sz}(C)$ is $<h$;
+\item if $C$ contains neither centroid, then $\mathsf{sz}(C)$ contains an entry $>h$ and no entry equal to $h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $C$ contains $c_i$ but not $c_{1-i}$, connectedness forces
+$C\subseteq H_i$, leaving the opposite half $H_{1-i}$ as one whole
+component of $P-C$ of size $h$.  All other components lie inside $H_i-c_i$ and have size at most $h-1$.
+
+If both centroids lie in $C$, every complementary component lies inside one of the graphs $H_i-c_i$ and therefore has size at most $h-1$.
+
+If neither centroid lies in $C$, then $C$ is contained in one component
+$D$ of $P-\{c_0,c_1\}$, say $D\subseteq H_i-c_i$.  Since $|D|\le h-1$, the component of $P-C$ containing $c_i$ contains $P-D$ and has size at least $h+1$.  All other components lie inside $D-C$ and have size $<h$, so none of
+the components has size $h$.
+
+The three size patterns, exactly one $h$, all $<h$, and one $>h$ with no $h$, are mutually exclusive, proving the converses in (i) and (ii) as well.
+\end{proof}
+
+\begin{proposition}[Sum and product of half invariants]\label{p3:prop:sum-product-halves}
+In the two-centroid case, $C_{P,\lambda}$ determines
+\[
+ \Sigma=A_0+A_1,
+ \qquad
+ \Pi=A_0A_1,
+\]
+and therefore determines the unordered pair $\{S_0,S_1\}$.
+\end{proposition}
+
+\begin{proof}
+We extract the sum and product of the half invariants from two size
+regimes and then recover the unordered pair.
+
+\emph{Step 1. The sum.} To extract $\Sigma$, retain from $C_{P,\lambda}$ the monomials containing a factor $t_h$.  By Lemma~\ref{p3:lem:double-centroid-classification}, these are exactly the connected sets containing one centroid.  The single factor $t_h$ represents the entire opposite half; remove it,
+set every remaining $t_s=1$, and reduce the exponent of $y$ by one.  The resulting sum is
+\[
+ \sum_{i=0}^1
+ \sum_{\substack{C\subseteq H_i\text{ connected}\\c_i\in C}}
+ x^{|C|}y^{\kappa(H_i-C)}z^{\lambda(C)}
+ =A_0+A_1.
+\]
+
+\emph{Step 2. The product.} To extract $\Pi$, retain the monomials all of whose $t$-indices are $<h$ and set every $t_s=1$.  Lemma~\ref{p3:lem:double-centroid-classification} says these are exactly the connected sets containing both centroids.  Such sets correspond bijectively to pairs of connected sets
+$C_i\subseteq H_i$ containing $c_i$, through $C=C_0\cup C_1$.  Moreover
+\[
+ |C|=|C_0|+|C_1|,
+ \qquad \lambda(C)=\lambda(C_0)+\lambda(C_1),
+\]
+and complementary components do not merge across the deleted centroid edge, so
+\[
+ \kappa(P-C)=\kappa(H_0-C_0)+\kappa(H_1-C_1).
+\]
+Hence this layer is $A_0A_1$.
+
+\emph{Step 3. The unordered pair.} Finally, suppose another pair $B_0,B_1$ has the same sum and product.  In the integral domain $\ZZ[x,y,z]$,
+\[
+ (A_0-B_0)(A_0-B_1)
+ =A_0^2-\Sigma A_0+\Pi=0.
+\]
+It follows that $A_0$ equals $B_0$ or $B_1$, so the unordered pairs
+coincide and adding $y$ recovers $\{S_0,S_1\}$.
+\end{proof}
+
+\begin{theorem}[Fixed-core weighted rigidity]\label{p3:thm:weighted-rigidity}
+Let $P,P'$ be isomorphic trees and let $\lambda,\lambda'$ be nonnegative vertex weights.  If
+\[
+ C_{P,\lambda}=C_{P',\lambda'},
+\]
+then
+\[
+ (P,\lambda)\cong(P',\lambda').
+\]
+Equivalently, for a fixed underlying tree $P$, the polynomial $C_{P,\lambda}$ determines the $\Aut(P)$-orbit of $\lambda$.
+\end{theorem}
+
+\begin{proof}
+We separate the one-centroid and two-centroid cases, then decode the
+rooted invariant or the unordered pair of half invariants.
+
+\emph{Step 1. The centroid cases.} For $|P|=1$, the polynomial $xz^{\lambda(v)}$ determines the weight;
+for a larger tree with one centroid,
+Proposition~\ref{p3:prop:single-centroid-recovery} applies.
+
+The two cases are in fact distinguished by $C_{P,\lambda}$ itself, which we record although the hypothesis already fixes $P$.  The centroid is unique for odd $n=|P|$, while for $n=2h$ the two-centroid
+case occurs exactly when some monomial of $C_{P,\lambda}$ contains the variable $t_h$: in the one-centroid case no component of $P-C$ has size exactly $n/2$, since for $c\in C$ every such component has size $<n/2$ by Lemma~\ref{p3:lem:single-centroid-filter}, while for $c\notin C$ the component containing $c$ has size $>n/2$ and every other component lies inside a branch of $P-c$ and hence has size $<n/2$.
+
+\emph{Step 2. Rejoin the two halves.} If $P$ has two centroids, Proposition~\ref{p3:prop:sum-product-halves} recovers the unordered pair $\{S_0,S_1\}$.  Theorem~\ref{p3:thm:S-complete} decodes these as the unordered pair of weighted rooted halves
+\[
+ \bigl\{(H_0,c_0,\lambda|_{H_0}),
+ (H_1,c_1,\lambda|_{H_1})\bigr\}.
+\]
+Joining the recovered roots by an edge reconstructs $(P,\lambda)$ up
+to interchange of its two centroid halves.
+\end{proof}
+
+\subsection{Assembly of the tree-completeness theorem}
+\label{p3:sec:assembly}
+
+We assemble the preceding steps into the proof of Theorem~\ref{p3:thm:main}.
+The highest nonzero leaf layer determines the leaf count; induction
+recovers the smaller core, and weighted rigidity locates its attachments.
+
+\begin{lemma}[Leaf count]\label{p3:lem:leaf-count}
+Let $T$ be a tree on $n\ge3$ vertices.  For $1\le t\le n-1$, put
+\[
+ \Sigma_t(T)
+ =(\operatorname{coeff}_{0^t}\otimes\pi_Q)
+ \Delta_{t,n-t}E_T.
+\]
+Then
+\begin{equation}\label{p3:eq:leaf-count}
+ |L(T)|=\max\{t:\Sigma_t(T)\ne0\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $t>|L(T)|$, Theorem~\ref{p3:thm:leaf-tower} gives $\Sigma_t(T)=0$.  At
+$t=m=|L(T)|$, Corollary~\ref{p3:cor:top-leaf-layer} gives
+$\Sigma_m(T)=m!q(P,\lambda)$.  This class is nonzero, since otherwise applying $\bdel^m$ and using
+\eqref{p3:eq:lower-to-unweighted} would give $[E_P]=0$.  This contradicts the injectivity of the projection on
+$\Span(\mathcal L_{|P|})$ from Theorem~\ref{p3:thm:Lukasiewicz-basis},
+since $E_P\ne0$ lies in that space; hence $\Sigma_m(T)\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p3:thm:main}]
+We use strong induction on $n$, first recovering the smaller core and
+then its weights. The word length determines $n$, and the cases $n\le2$
+hold because there is only one tree of each of those orders.
+
+Assume $n\ge3$, that the theorem holds for all smaller trees, and that
+$E_T=E_H$.
+
+\emph{Step 1. Recover the underlying core.} By Lemma~\ref{p3:lem:leaf-count}, $T$ and $H$ have the same number $m$ of leaves.  Let
+$(P_T,\lambda_T)$ and $(P_H,\lambda_H)$ be their weighted leaf cores.  The top leaf layer gives
+\begin{equation}\label{p3:eq:q-core-equality}
+ q(P_T,\lambda_T)=q(P_H,\lambda_H).
+\end{equation}
+Apply $\bdel^m$ and Theorem~\ref{p3:thm:moment-tower} to obtain
+\[
+ [E_{P_T}]=[E_{P_H}].
+\]
+Corollary~\ref{p3:cor:tree-law-survives} upgrades this to
+\[
+ E_{P_T}=E_{P_H}.
+\]
+A tree on at least three vertices has at least two leaves, so
+\[
+ |P_T|=|P_H|=n-m\le n-2<n.
+\]
+The induction hypothesis therefore gives an isomorphism
+$P_T\cong P_H$; identify both with an abstract tree $P$.
+
+\emph{Step 2. Recover the weights and reattach the leaves.} Theorem~\ref{p3:thm:bridge}, applied to \eqref{p3:eq:q-core-equality}, gives
+\[
+ C_{P,\lambda_T}=C_{P,\lambda_H}.
+\]
+The weighted rigidity theorem, Theorem~\ref{p3:thm:weighted-rigidity}, yields
+\[
+ (P,\lambda_T)\cong(P,\lambda_H).
+\]
+Finally, attaching $\lambda_T(v)$ leaves at each vertex $v$ and
+transporting them across the weighted isomorphism extends it to
+an isomorphism $T\cong H$.
+\end{proof}
+
+\begin{corollary}\label{p3:cor:tree-coverage}
+The vertex-exposure enumerator is a complete isomorphism invariant of finite trees.
+\end{corollary}
+
+
+\section{The rooted cut law}\label{p2:sec:cut-law}
+We prove the rooted-tree assertion of Theorem~\ref{main:B} and develop
+the branch extraction used for rooted unicyclic graphs. The cut layers
+locate the root in an ordering, allowing us to delete it and factor the
+result into connected marked branches.
+
+\subsection{Root-position layers}
+Let $(G,r)$ be rooted and connected, and write $p_\pi(r)=\pos_\pi(r)$.
+The marked cut definition~\eqref{eq:marked-cut} specializes to
+\begin{equation}\label{p2:eq:cut-law}
+ K_{G,r}=\sum_\pi\sum_{k=p_\pi(r)}^n
+ [b_1,\ldots,b_k]\otimes[b_{k+1},\ldots,b_n].
+\end{equation}
+Let $K_{G,r}^{(k,n-k)}$ denote the component of tensor word lengths
+$(k,n-k)$, and let $\cat$ concatenate the two words in a basis tensor.
+Set
+\[
+ C_k=\cat\bigl(K_{G,r}^{(k,n-k)}\bigr),\qquad C_0=0.
+\]
+Then
+\begin{equation}\label{p2:eq:root-position-layers}
+ C_k=\sum_{\pi:p_\pi(r)\le k}w_G(\pi),
+ \qquad
+ R_k=C_k-C_{k-1}=\sum_{\pi:p_\pi(r)=k}w_G(\pi).
+\end{equation}
+These differences retain the position of the root; in particular, every
+word in $R_n$ ends in $d_G(r)$, making the root degree readable.
+
+The right augmentation from Section~\ref{sec:preliminaries} satisfies
+\begin{equation}\label{p2:eq:right-augmentation}
+ \varepsilon_R(K_{G,r})=E_G.
+\end{equation}
+\subsection{Irreducibility of marked laws}
+Connected marked laws inherit irreducibility from their unmarked
+exposure enumerators. This lets us recover the individual branches
+from the product constructed in the next subsection.
+\begin{lemma}[Connected marked factors]\label{u:marked-irreducible}\label{p2:thm:cut-irreducible}
+If $H$ is nonempty and connected and $S\subseteq V(H)$, then $K_{H,S}$
+is irreducible in $\mathcal A\otimes\mathcal A$.
+If $S\ne\varnothing$, its minimum left length is $|S|$.
+\end{lemma}
+\begin{proof}
+With the grading by total word length, a nontrivial factorization has
+positive-length homogeneous factors. Their right augmentations are
+nonzero, since their product is $E_H\ne0$, and remain of positive length.
+This contradicts irreducibility of $E_H$
+(Theorem~\ref{p1:thm:connectivity}). The minimum-left-length assertion
+follows directly from the marked-cut definition: all marks must be in
+the prefix, and an order beginning with $S$ attains this minimum.
+\end{proof}
+Factors of total length $s$ are normalized by
+\begin{equation}\label{u:normalization}
+ \CoeffSum\bigl(\varepsilon_R(K_{H,S})\bigr)=s!,
+ \qquad \varepsilon_R=\operatorname{id}\otimes\varepsilon,
+\end{equation}
+where $\CoeffSum$ is the sum of coefficients. Thus factor
+recovery gives actual laws rather than scalar multiples.
+
+
+\subsection{Root-deletion factorization}\label{u:root-deletion}
+We extract the product of the marked components left by deleting the
+root. Selecting the root at full exposure places all its neighbors before
+it, so deleting it preserves the remaining letters.
+For connected $(G,r)$, use the root-position layers
+in~\eqref{p2:eq:root-position-layers}.
+For each $R_k$, retain words whose $k$th letter equals $d_G(r)$, delete
+that letter, and split immediately before the former root position.
+Sum over $k$, and denote the resulting double-word element by
+$\mathscr B(K_{G,r})$.
+\begin{proposition}[Branch-product extraction]\label{u:branch-product}
+Let $F_1,\ldots,F_t$ be the components of $G-r$, and put
+$S_i=N_G(r)\cap V(F_i)$. Then
+\begin{equation}\label{u:branch-product-equation}
+ \mathscr B(K_{G,r})=\bigodot_{i=1}^t K_{F_i,S_i}.
+\end{equation}
+The law $K_{G,r}$ therefore determines the multiset of connected marked
+factors on the right.
+\end{proposition}
+\begin{proof}
+The root has exposure $d_G(r)$ precisely when all its neighbors
+precede it. Deleting the root leaves each $S_i$ entirely to the left of the cut
+and preserves later exposures, since every neighbor is already on the left. Conversely, an order and
+an admissible cut in each $F_i$, together with an interleaving on each
+side, give a unique order of $G$ after inserting $r$ at the cut.
+This bijection gives~\eqref{u:branch-product-equation} with the
+double-shuffle multiplicities and no extra factorial.
+
+Because $G$ is connected, all $S_i$ are nonempty, and
+Lemma~\ref{u:marked-irreducible} with normalization~\eqref{u:normalization}
+recovers the factor multiset; the one-vertex case gives the empty product $1$.
+\end{proof}
+
+
+\begin{corollary}[Root-branch factorization]\label{p2:thm:branch-factorization}
+If $(T,r)$ is a rooted tree with rooted branches $(T_i,r_i)$,
+$1\le i\le d=d_T(r)$, then
+\begin{equation}\label{p2:eq:branch-factorization}
+ \mathscr B(K_{T,r})=\bigodot_i K_{T_i,r_i}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Each component of $T-r$ contains exactly one neighbor $r_i$ of $r$;
+apply Proposition~\ref{u:branch-product}.
+\end{proof}
+
+\subsection{Completeness for rooted trees}
+For a tree, each root-deletion component carries a single mark.
+The branch product therefore gives smaller rooted trees to which
+induction applies, completing this part of Theorem~\ref{main:B}.
+
+\begin{theorem}[Rooted cut-law completeness]\label{p2:thm:rooted-complete}
+For finite rooted trees,
+\[
+ K_{T,r}=K_{T',r'}
+ \quad\Longleftrightarrow\quad
+ (T,r)\cong(T',r').
+\]
+\end{theorem}
+
+\begin{proof}
+We prove the forward implication by induction on the number of vertices,
+starting with the one-vertex tree and recovering larger trees from their
+rooted branches. From the cut law we recover the root degree and the product
+$\mathscr B(K_{T,r})$.  By Lemma~\ref{p2:thm:cut-irreducible}, every
+factor on the right side of \eqref{p2:eq:branch-factorization} is
+irreducible.  Unique factorization therefore determines the multiset of
+associate classes of the rooted branch laws.
+
+The total degree of a factor gives the branch size $n_i$, which fixes
+its scalar normalization through the coefficient sum $n_i!$ of its
+right augmentation.  Hence
+the exact multiset
+\[
+ \bigl\{\!\bigl\{K_{T_1,r_1},\ldots,K_{T_d,r_d}\bigr\}\!\bigr\}
+\]
+is recovered.  By induction, each factor determines its rooted branch, and attaching
+this multiset of branches to the root reconstructs $(T,r)$.
+\end{proof}
+
+\section{Unicyclic reconstruction and cycle extraction}\label{sec:unicyclic}
+We complete Theorem~\ref{main:B}, prove the cycle-extraction assertions
+of Theorem~\ref{main:C}, and establish Proposition~\ref{main:E}. Two marked
+vertices suffice to reconstruct a tree, while a forest projection separates
+cycle edges from bridges and recovers the rooted attachments and the full
+$U$-polynomial.
+\subsection{Weighted forests and connected marked factors}
+\label{u:weighted-interface}
+The two-marked and cycle arguments use weighted forests as intermediate
+data. We collect the consequences of the tree proof that recover these
+forests and justify their factorization.
+Let $\mathcal A$ be the rational shuffle algebra and
+$\pi_Q:I\longrightarrow Q=I/I^2$ its indecomposable quotient. Write
+$\theta_s^{-1}:Q_{s,s-1}\longrightarrow\Span(\mathcal L_s)$ for the inverse of the
+critical section of Theorem~\ref{p3:thm:Lukasiewicz-basis}. Thus, for every
+$s$-vertex tree $T$,
+\begin{equation}\label{u:critical-section}
+  \theta_s^{-1}(\pi_Q(E_T))=E_T,\qquad \pi_Q(E_T)\ne0.
+\end{equation}
+The weighted lowering identity of
+Theorem~\ref{p3:thm:weighted-lowering} gives, with
+$m=\sum_v\lambda(v)$,
+\begin{equation}\label{u:weighted-lowering}
+ \bar\partial^{\,m}\pi_Q(E_{T,\lambda})=m!\pi_Q(E_T).
+\end{equation}
+Theorems~\ref{p3:thm:bridge} and~\ref{p3:thm:weighted-rigidity}
+show that $\pi_Q(E_{T,\lambda})$ determines the connected-core polynomial
+of~\eqref{p3:eq:connected-core-poly} and, for fixed $T$, the weight orbit.
+
+\begin{lemma}[Weighted forests]\label{u:weighted-forests}
+The enumerator $E_{F,\lambda}$ determines every finite forest with
+nonnegative integer vertex weights, up to weight-preserving isomorphism.
+If $F$ is a nonempty tree, its weighted enumerator is irreducible.
+\end{lemma}
+\begin{proof}
+We prove irreducibility and recovery for a weighted tree, then apply
+unique factorization to its forest products.
+
+\emph{Step 1. Weighted trees.} For a tree $F=T$ on $N$ vertices, word length and letter sum $L$ give
+$m=L-N+1$, so equations~\eqref{u:weighted-lowering}
+and~\eqref{u:critical-section} imply $\pi_Q(E_{T,\lambda})\ne0$.
+A nontrivial factorization of the length-homogeneous element
+$E_{T,\lambda}$ would have two positive-length homogeneous factors,
+placing it in $I^2$, a contradiction. To justify homogeneity of the
+factors, compare the minimum and maximum nonzero lengths in each factor;
+in a graded domain, the extreme products cannot cancel. Degree-zero
+factors are rational units.
+
+Lowering followed by $\theta_N^{-1}$ recovers $E_T$, from which
+Theorem~\ref{p3:thm:main} recovers $T$, and the connected-core polynomial
+then determines the weight orbit.
+
+\emph{Step 2. Forests.} For a forest, we factor the component shuffle product and normalize each factor
+of length $s$ to coefficient sum $s!$, so the tree argument recovers every
+weighted component; the empty forest corresponds to $1$.
+\end{proof}
+
+\subsection{Two marks on a tree}\label{u:two-marks}
+Deleting a root on a cycle leaves a tree with two marked vertices.
+We show that its first and last cut layers recover it by combining the
+weighted deletion forest with branch-interchange rigidity.
+For $S=\{a,b\}\subseteq V(T)$, put
+$\lambda_S(v)=|N_T(v)\cap S|$ for $v\notin S$.
+The first allowed prefix is exactly $S$, so the prefix-set coproduct
+formula gives
+\begin{equation}\label{u:first-cut}
+ K_{T,S}^{(2,n-2)}=E_{T[S]}\otimes E_{T-S,\lambda_S}.
+\end{equation}
+The left factor is $2[0,1]$ if $a,b$ are adjacent, and $2[0,0]$
+otherwise. Hence this layer recovers adjacency of the marks and, by
+Lemma~\ref{u:weighted-forests}, the entire weighted forest
+$(T-S,\lambda_S)$. Boundary weight one does not identify which mark
+was adjacent. The next proposition resolves this ambiguity when the
+underlying unmarked tree is known.
+
+For a tree $R$ with distinct vertices $a,b$ and rooted trees $A,B$, let
+$R_{a,b}(A,B)$ be obtained by identifying the roots of $A,B$ with $a,b$,
+respectively. We use the following classical result.
+\begin{theorem}[Krasikov's branch-interchange theorem]
+\label{u:krasikov}
+If $A$ and $B$ are not isomorphic as rooted trees and
+\[
+ R_{a,b}(A,B)\cong R_{a,b}(B,A),
+\]
+then $a$ and $b$ are in the same automorphism orbit of $R$.
+\end{theorem}
+This is Krasikov's theorem~\cite{Krasikov}, in the form stated in
+\cite[Theorem~2.2]{Asciak}.
+
+\begin{lemma}\label{u:orbit-swap}
+If two distinct vertices of a finite tree are in the same automorphism
+orbit, some automorphism exchanges them.
+\end{lemma}
+\begin{proof}
+Root the tree at its center, inserting a midpoint if the center is an
+edge, and take an automorphism $f$ with $f(a)=b$. These vertices have equal
+depth in the rooted tree. If $w$ is their
+lowest common ancestor, then $f(w)=w$: the image is the ancestor of $b$
+at the depth of $w$, which is $w$. The vertices $a,b$ lie in distinct
+branches $U,V$ below $w$, and $f|_U$ is a rooted isomorphism
+$U\longrightarrow V$ taking $a$ to $b$. Using this isomorphism on $U$, its inverse on $V$, and the identity
+elsewhere exchanges $a,b$; remove the inserted midpoint if necessary.
+\end{proof}
+
+\begin{proposition}[Two-point boundary rigidity]\label{u:boundary-rigidity}
+Suppose $T\cong T'$ are trees, $|S|=|S'|=2$, and
+\[
+ (T-S,\lambda_S)\cong(T'-S',\lambda_{S'}).
+\]
+Then $(T,S)\cong(T',S')$ as trees with unordered marked sets.
+\end{proposition}
+\begin{proof}
+We construct a common core, express the remaining ambiguity as a branch
+interchange, and use tree symmetry to match the marked pairs.
+
+\emph{Step 1. A common core.} Temporarily name the marks $a,b$. A component of $T-S$ can have at most
+one edge to each mark, since two such edges would create a cycle. If $a,b$ are adjacent, the common core is the edge $ab$, and every
+remaining component has total boundary weight one.
+
+If $a,b$ are not adjacent, the interior of their path lies in a unique
+component $D$ of total boundary weight two. Every other component has total boundary weight one, while the weight
+in $D$ is either two at a single vertex or one at each of two vertices. Add $a,b$ at these boundary sites
+to obtain a common core. Choosing the assignment of the two sites only
+names the unordered marks. Thus in both cases the two reconstructions
+have a common core and the same total multiset of remaining rooted
+branches. Each branch is rooted at its unique weight-one boundary vertex, leaving
+only its allocation to $a$ or $b$ undecided. The empty
+deletion forest is the two-vertex tree and needs no further argument.
+
+\emph{Step 2. Branch allocations.} Write the two allocations as $(U_a,U_b)$ and $(V_a,V_b)$, with
+$U_a\uplus U_b=V_a\uplus V_b$. Taking multiset intersections at each
+site gives collections $C_a,C_b,A_0,B_0$ such that
+\[
+\begin{aligned}
+ U_a&=C_a\uplus A_0,& V_a&=C_a\uplus B_0,\\
+ U_b&=C_b\uplus B_0,& V_b&=C_b\uplus A_0.
+\end{aligned}
+\]
+Attach the common collections $C_a,C_b$ to the core to obtain $R$, and
+form rooted trees $A,B$ from $A_0,B_0$ by giving the branches in each
+collection a new common root; an empty collection gives a single vertex. The two reconstructions are now $R_{a,b}(A,B)$ and
+$R_{a,b}(B,A)$; they are isomorphic because $T\cong T'$.
+
+\emph{Step 3. Matching the marks.} If $A\cong B$ as rooted trees, keep $R$ fixed and match the attachments.
+Otherwise Theorem~\ref{u:krasikov} and Lemma~\ref{u:orbit-swap} give an
+automorphism of $R$ exchanging $a,b$. Extending this automorphism to the attached copies of $A,B$ gives a
+marked isomorphism, as does the construction in the case $A\cong B$.
+\end{proof}
+
+\begin{theorem}[Two extreme layers suffice]\label{u:two-extreme-layers}
+For an $n$-vertex tree with two unordered marks, the layers
+$K^{(2,n-2)}$ and $K^{(n,0)}$ determine the marked isomorphism class.
+In particular, the full two-marked cut law is complete.
+\end{theorem}
+\begin{proof}
+The last layer $E_T\otimes1$ recovers the underlying tree by tree
+completeness, while equation~\eqref{u:first-cut} and
+Lemma~\ref{u:weighted-forests} recover the weighted deletion forest.
+Together these data determine the marked pair by
+Proposition~\ref{u:boundary-rigidity}.
+When $n=2$, the two layers coincide and the assertion is immediate.
+\end{proof}
+
+\begin{example}[Three marks on a five-vertex path]\label{u:three-marks}
+Take the path with vertices $0,1,2,3,4$ in that order, and let
+\[
+ S=\{0,1,3\},\qquad S'=\{0,2,3\}.
+\]
+These sets are not in the same orbit under path reversal, but their
+induced marked graphs are both an edge and an isolated vertex, and their
+weighted deletion forests are both two isolated vertices with weights one
+and two. Their $(3,2)$ and $(5,0)$ layers therefore agree. The middle
+layers are
+\[
+\begin{aligned}
+ K_{P_5,S}^{(4,1)}&=E_{P_2\sqcup P_2}\otimes[2]+E_{P_4}\otimes[1],\\
+ K_{P_5,S'}^{(4,1)}&=E_{P_1\sqcup P_3}\otimes[2]+E_{P_4}\otimes[1].
+\end{aligned}
+\]
+The coefficient of $[0,0,0,2]\otimes[2]$ is zero in the first and six
+in the second. Thus three marks can require an intermediate layer, which distinguishes
+the full cut laws in this example.
+\end{example}
+
+\subsection{Rooted unicyclic graphs}
+We now complete the rooted-unicyclic assertion of Theorem~\ref{main:B}
+by decoding the factors left after root deletion. The same extraction
+works from the unrooted enumerator when the maximum-degree vertex is unique.
+\begin{theorem}[Rooted unicyclic completeness]\label{u:rooted-unicyclic}
+If $G,H$ are connected unicyclic graphs, then
+\[
+ K_{G,r}=K_{H,s}\quad\Longleftrightarrow\quad(G,r)\cong(H,s).
+\]
+\end{theorem}
+\begin{proof}
+We reconstruct by induction on the number of vertices, using rooted
+tree completeness (Theorem~\ref{p2:thm:rooted-complete}) and
+Theorem~\ref{u:two-extreme-layers}. Applying Proposition~\ref{u:branch-product} recovers the factors, whose
+right augmentations give $E_{F_i}$. Word length and letter sum determine
+their vertex and edge counts, while minimum left length gives $|S_i|$.
+
+\emph{Case 1. The root lies on the cycle.} Every $F_i$ is a tree: the unique component
+containing the path left by removing $r$ from the cycle has two marks,
+and all remaining components have one.
+Recover the twice-marked tree by Theorem~\ref{u:two-extreme-layers} and
+each singly rooted tree by rooted tree completeness. Add a new vertex
+joined to all recovered marks.
+
+\emph{Case 2. The root lies off the cycle.} Exactly one $F_i$ is unicyclic and attaches
+to $r$ by a single bridge, giving one mark. It has fewer vertices and is
+recovered by induction, while all other factors are singly rooted trees.
+Again, join a new root to every recovered mark. The factor types
+identify which of the two cases applies, and the construction
+determines the rooted isomorphism class. The converse is invariance
+under rooted isomorphism.
+\end{proof}
+
+\begin{corollary}[Unique maximum degree]\label{u:unique-maximum}
+Let $G$ be a connected unicyclic graph with a unique maximum-degree
+vertex. If $E_H=E_G$ for any finite simple graph $H$, then $H\cong G$.
+\end{corollary}
+\begin{proof}
+With $d$ the maximum degree and $r$ its unique vertex, we delete each
+occurrence of $d$ in every word of $E_G$, split at its position, and sum
+the results. No other vertex can have exposure $d$,
+and the root has exposure $d$ exactly when all its neighbors precede
+it. The resulting branch product in~\eqref{u:branch-product-equation}
+reconstructs $G$ through the tree and rooted-unicyclic decoders used
+in Theorem~\ref{u:rooted-unicyclic}.
+
+The readable degree multiset and connectedness ensure that $H$
+satisfies the same hypotheses and gives the same reconstruction.
+Indeed, word length and letter sum give the vertex and edge counts;
+the coefficient sum of words ending in $d$, divided by $(n-1)!$, gives
+the number of degree-$d$ vertices. The minimum number of zero letters
+in a support word is the number of connected components. Each
+component contributes at least one zero, and an order growing from a
+root along a spanning tree attains one zero per component.
+\end{proof}
+The maximum-degree vertex need not lie on the cycle.
+
+\subsection{A forest projection in the shuffle algebra}
+\label{u:forest-projection-section}
+For Theorem~\ref{main:C}, we need an algebraic way to detect which
+prefixes contain the cycle. Exponentiating the critical section constructs
+a multiplicative projection that fixes forests and kills graphs containing
+a cycle.
+Define a linear map $\chi:\mathcal A\longrightarrow\mathcal A$ by
+$\chi(1)=0$ and, for homogeneous $w\in\mathcal A_{s,m}$ of positive
+length,
+\begin{equation}\label{u:chi}
+ \chi(w)=\begin{cases}
+ \theta_s^{-1}(\pi_Q(w)),&m=s-1,\\
+ 0,&m\ne s-1.
+ \end{cases}
+\end{equation}
+It is an infinitesimal character:
+\[
+ \chi(u\shuffle v)=\chi(u)\varepsilon(v)+\varepsilon(u)\chi(v),
+\]
+since $\pi_Q$ kills products of positive-length elements.
+For maps from $\mathcal A$ to a commutative algebra, write $*$ for
+convolution using deconcatenation and the target multiplication.
+Define
+\begin{equation}\label{u:projection-definition}
+ \Pi_{\mathrm f}=\exp_*(\chi)=\sum_{k\ge0}\frac{\chi^{*k}}{k!}.
+\end{equation}
+This series is finite in each word length: on a nonempty word, the $k$th
+term sums over decompositions into $k$ nonempty consecutive blocks, applies
+$\chi$ to each block, and shuffles the results.
+
+\begin{theorem}[Forest projection]\label{u:forest-projection}
+The map $\Pi_{\mathrm f}$ is a multiplicative idempotent endomorphism
+of the shuffle algebra. For every finite simple graph $H$,
+\begin{equation}\label{u:projection-on-graphs}
+ \Pi_{\mathrm f}(E_H)=\begin{cases}
+ E_H,&H\text{ is a forest},\\
+ 0,&H\text{ contains a cycle}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+We establish multiplicativity, evaluate the map on connected graphs,
+and prove idempotence by showing that the image is fixed.
+
+\emph{Step 1. Multiplicativity.} The convolution exponential of an infinitesimal character into a
+commutative algebra is a character. Here this can be seen directly by
+applying the infinitesimal identity to the iterated coproduct of a
+shuffle product: the $k$ applications of $\chi$ are distributed between
+the two factors in $\binom{k}{j}$ ways. Division by $k!$ gives the product of the two exponential series,
+proving that $\Pi_{\mathrm f}$ is multiplicative and unital.
+
+\emph{Step 2. Graphical values.} Every nonzero value of $\chi$ has defect one, and $\chi$ preserves both
+degrees on its support. Thus $\chi^{*k}$ can be nonzero only on input
+of defect $k$. For a connected tree $T$, $E_T$ has defect one, so
+\eqref{u:critical-section} gives
+$\Pi_{\mathrm f}(E_T)=\chi(E_T)=E_T$. For a connected graph containing
+a cycle, $m\ge n$, so no positive convolution power contributes; the
+zeroth term is also zero on its nonempty enumerator.
+Equation~\eqref{u:projection-on-graphs} for arbitrary graphs follows
+by component multiplication.
+
+\emph{Step 3. Idempotence.} The image of $\Pi_{\mathrm f}$ is contained in the shuffle subalgebra
+generated by all $\mathcal L_s$. On each such generator, only the first
+convolution power contributes, and $\chi$ is the identity because
+$\theta_s^{-1}$ inverts $\pi_Q$. By multiplicativity, $\Pi_{\mathrm f}$ fixes its image and is therefore
+idempotent.
+\end{proof}
+
+\begin{remark}\label{u:projection-scope}
+On graphical enumerators, the projection tests for cycles by retaining
+forests and annihilating graphs with a cyclic component.
+\end{remark}
+
+\subsection{Recovering the original cycle and its attached trees}
+\label{u:original-cycle-section}
+We prove the cycle-extraction part of Theorem~\ref{main:C} in three
+stages: recover the cycle-marked cut law, distinguish cycle deletions from
+bridge deletions, and factor after erasing the cycle. Keeping the original
+marks through these operations preserves the grouping of branches at each
+cycle vertex.
+For connected unicyclic $G$, denote its cycle vertex set by $C$, cycle
+edge set by $E_C$, and bridge set by $B$, with $g=|C|=|E_C|$ and
+$b=|B|=n-g$. For $v\in C$, let $(T_v,v)$ be the
+component containing $v$ after all cycle edges are deleted. This
+includes the cycle vertex itself; a bare cycle vertex contributes the
+one-vertex rooted tree. Set
+$P=\operatorname{id}-\Pi_{\mathrm f}$ and
+$\widetilde P=P\otimes\operatorname{id}$.
+
+\begin{proposition}[Original cycle marks]\label{u:cycle-marks}
+The ordinary enumerator determines
+\begin{equation}\label{u:cycle-marks-equation}
+ K_{G,C}=\widetilde P\Delta E_G.
+\end{equation}
+In particular, it determines $g$, the minimum left length of this law.
+\end{proposition}
+\begin{proof}
+In the prefix-set expansion of $\Delta E_G$, the induced graph $G[U]$
+contains a cycle if and only if $C\subseteq U$. Theorem~\ref{u:forest-projection} makes $P$ retain these summands with
+their suffix weights intact, giving the marked-prefix formula for $K_{G,C}$.
+A prefix equal to $C$ attains the minimum left length $g$.
+\end{proof}
+The operation on the right takes $E_G$ as its input; its minimum layer is
+\[
+ K_{G,C}^{(g,n-g)}=E_{C_g}\otimes E_{G-C,\lambda_C}.
+\]
+Lemma~\ref{u:weighted-forests} recovers the individual off-cycle branches
+from this layer. To group them at their common cycle vertices, we keep the
+original marks while deleting edges.
+
+For $D=\partial\otimes\operatorname{id}+\operatorname{id}\otimes\partial$,
+the following exponentials are finite formal series on each enumerator
+or cut law.
+\begin{lemma}[Edge deletion]\label{u:edge-deletion}
+For any graph $H$ and fixed marked set $S$,
+\begin{align}
+ e^{t\partial}E_H&=\sum_{J\subseteq E(H)}t^{|J|}E_{H-J},
+ \label{u:exponential-deletion}\\
+ e^{tD}K_{H,S}&=\sum_{J\subseteq E(H)}t^{|J|}K_{H-J,S}.
+ \label{u:marked-exponential-deletion}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a fixed ordering, assign each edge to its later endpoint. At a
+vertex of exposure $a$, lowering it by $j$ in the exponential has
+coefficient $\binom ajt^j$, which counts the ways to delete $j$ of
+these assigned edges. Multiplying over vertices selects each edge subset once, and this
+counting applies on both sides of a marked cut because its admissibility
+depends only on the order and the fixed set $S$.
+\end{proof}
+
+\begin{theorem}[Classified deletion laws]\label{u:classified-deletion}
+The ordinary enumerator $E_G$ determines the following two polynomials
+with word and double-word coefficients:
+\begin{align}
+ \Phi_G(\alpha,\beta)
+ &=e^{\alpha\partial}P e^{(\beta-\alpha)\partial}E_G\notag\\
+ &=\sum_{J\subseteq E(G)}
+   \alpha^{|J\cap E_C|}\beta^{|J\cap B|}E_{G-J},
+ \label{u:phi}\\
+ \Psi_G(\alpha,\beta)
+ &=e^{\alpha D}\widetilde P e^{(\beta-\alpha)D}K_{G,C}\notag\\
+ &=\sum_{J\subseteq E(G)}
+   \alpha^{|J\cap E_C|}\beta^{|J\cap B|}K_{G-J,C}.
+ \label{u:psi}
+\end{align}
+The marked set in every coefficient of $\Psi_G$ is the original cycle
+vertex set, even after the cycle has been destroyed.
+\end{theorem}
+\begin{proof}
+We first use the projection to retain bridge deletions, keeping the
+original marks in the cut version, and then apply a second exponential
+to assign separate weights to the two edge types.
+
+\emph{Step 1. Filter the first deletions.} Deleting any cycle edge from $G$ gives a forest; deleting only bridges
+leaves one cyclic component. Therefore
+\[
+ P e^{t\partial}E_G=\sum_{J\subseteq B}t^{|J|}E_{G-J}.
+\]
+\emph{Step 2. Preserve the original marks.} For the marked version, every admissible prefix for a fixed deletion
+set contains all of $C$. If no cycle edge was
+deleted, the prefix still contains the cycle and $\widetilde P$ keeps
+its contribution. If some cycle edge was deleted, the whole graph is
+a forest and $\widetilde P$ annihilates its contribution. Hence
+\[
+ \widetilde P e^{tD}K_{G,C}
+ =\sum_{J\subseteq B}t^{|J|}K_{G-J,C}.
+\]
+\emph{Step 3. Assign the final weights.} Now set $t=\beta-\alpha$ and apply the second deletion exponential.
+A finally deleted cycle edge must be deleted at the second stage,
+giving weight $\alpha$. A finally deleted bridge can be deleted at
+either stage, giving total weight $(\beta-\alpha)+\alpha=\beta$.
+More explicitly, if a final deletion set contains $c$ cycle edges and
+$d$ bridges, its coefficient is
+\[
+ \alpha^c\sum_{j=0}^d\binom dj(\beta-\alpha)^j\alpha^{d-j}
+ =\alpha^c\beta^d.
+\]
+This proves both formulas from the input $E_G$, using the recovered
+marked law in~\eqref{u:cycle-marks-equation}.
+\end{proof}
+In these compositions, read from right to left, the linear operator $P$
+filters the intermediate deletion terms by the presence of a cycle.
+
+\begin{theorem}[Rooted attachments]\label{u:rooted-attachments}
+For every connected unicyclic graph $G$, the ordinary enumerator
+determines the multiset
+\[
+ \mathcal T(G)=\{\!\{(T_v,v):v\in C\}\!\}
+\]
+of rooted isomorphism classes. There is no restriction on attachment
+sizes, repeated types, or cycle length.
+\end{theorem}
+\begin{proof}
+We erase the whole cycle while keeping its marks, then factor the result
+and decode each singly marked component.
+
+\emph{Step 1. Erase the cycle.} Extract the coefficient deleting all cycle edges and no bridges
+from~\eqref{u:psi}. The surviving graph is a disjoint union of the
+rooted trees $T_v$, with exactly one original mark in each component.
+Thus
+\begin{equation}\label{u:all-cycle-erasure}
+ [\alpha^g\beta^0]\Psi_G(\alpha,\beta)
+ =\bigodot_{v\in C}K_{T_v,v}.
+\end{equation}
+\emph{Step 2. Decode the factors.} Unique factorization, Lemma~\ref{u:marked-irreducible}, and
+normalization~\eqref{u:normalization} recover the multiset of rooted
+factors, with multiplicities. Rooted tree completeness then decodes each recovered factor, giving the
+rooted attachment multiset.
+\end{proof}
+
+\begin{corollary}[Triangle-core completeness]\label{u:triangle}
+If $G$ is connected and unicyclic with cycle length three, then
+$E_H=E_G$ implies $H\cong G$ for every finite simple graph $H$.
+\end{corollary}
+\begin{proof}
+The readable vertex count, edge count, and connectedness imply that
+$H$ is unicyclic. Proposition~\ref{u:cycle-marks} gives the same cycle
+length, and Theorem~\ref{u:rooted-attachments} gives the same three
+rooted attachments. Every matching of the three recovered attachments extends to a graph
+isomorphism, since every permutation of the triangle vertices is an
+automorphism.
+\end{proof}
+
+\subsection{Spanning forests and the full \texorpdfstring{$U$}{U}-polynomial}
+\label{u:forest-polynomial-section}
+We recover the full $U$-polynomial, proving the recovery assertion of
+Proposition~\ref{main:E}. A scalar version of the forest projection records
+component sizes, and the recovered cycle length converts the resulting
+forest data into the cyclic terms as well.
+The normalized critical functional of
+Corollary~\ref{p3:cor:epsilon} is
+\[
+ \eta_s(\xi)=\frac{\CoeffSum(\theta_s^{-1}(\xi))}{s!},
+ \qquad \xi\in Q_{s,s-1}.
+\]
+It satisfies $\eta_s(\pi_Q(E_T))=1$ for every $s$-vertex tree. Let
+$\mathbf x=(x_1,x_2,\ldots)$ be independent commuting variables.
+Define $\chi_{\mathbf x}(1)=0$, and on positive-length homogeneous
+words put
+\[
+ \chi_{\mathbf x}(w)=\begin{cases}
+ x_s\eta_s(\pi_Q(w)),&w\in\mathcal A_{s,s-1},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+This infinitesimal character has convolution exponential
+$\rho_{\mathbf x}=\exp_*(\chi_{\mathbf x})$, a character into
+$\mathbb Q[\mathbf x]$.
+
+\begin{lemma}\label{u:scalar-character}
+For any graph $H$,
+\[
+ \rho_{\mathbf x}(E_H)=\begin{cases}
+ \displaystyle\prod_{A\in\operatorname{Comp}(H)}x_{|A|},
+   &H\text{ is a forest},\\
+ 0,&H\text{ contains a cycle}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+A connected tree has defect one, so only the first convolution power
+survives and gives $x_{|H|}$. A connected graph containing a cycle has
+nonpositive defect, so every term vanishes. Multiplicativity gives
+the general statement, including the empty graph.
+\end{proof}
+
+For an edge set $F\subseteq E(G)$, let $\nu(F)$ be the integer
+partition of $n$ consisting of the component sizes of $(V(G),F)$;
+write $x_\nu=\prod_i x_{\nu_i}$. Define
+\begin{equation}\label{u:classified-forest-definition}
+ \mathcal F_G(u,v;\mathbf x)
+ =\sum_{\substack{F\subseteq E(G)\\(V(G),F)\text{ forest}}}
+   u^{|F\cap E_C|}v^{|F\cap B|}x_{\nu(F)}.
+\end{equation}
+\begin{proposition}\label{u:classified-forest-recovery}
+For a connected unicyclic graph, $E_G$ determines $\mathcal F_G$.
+Explicitly,
+\begin{equation}\label{u:classified-forest-recovery-equation}
+ \mathcal F_G(u,v;\mathbf x)
+ =u^gv^b\rho_{\mathbf x}\bigl(\Phi_G(u^{-1},v^{-1})\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Applying Lemma~\ref{u:scalar-character} coefficientwise to~\eqref{u:phi}
+retains only forest deletions, and converting deleted-edge counts to
+retained-edge counts gives~\eqref{u:classified-forest-recovery-equation}. The
+apparent Laurent powers cancel because at most $g$ cycle edges and
+$b$ bridges can be deleted.
+\end{proof}
+
+Use the convention
+\begin{equation}\label{u:U-definition}
+ U_G(\mathbf x,z)
+ =\sum_{F\subseteq E(G)}x_{\nu(F)}
+   (z-1)^{|F|-n+\kappa(V(G),F)}.
+\end{equation}
+For a unicyclic graph the exponent is zero or one. Let $C_G(\mathbf x)$
+be the component-size generating polynomial of spanning edge sets
+containing the cycle.
+\begin{theorem}[Full polynomial recovery on unicyclic graphs]
+\label{u:U-recovery}
+For every connected unicyclic graph $G$,
+\begin{align}
+ C_G(\mathbf x)&=\frac1g[u^{g-1}]\mathcal F_G(u,1;\mathbf x),
+ \label{u:cyclic-size-recovery}\\
+ U_G(\mathbf x,z)&=\mathcal F_G(1,1;\mathbf x)
+                  +(z-1)C_G(\mathbf x).
+ \label{u:U-recovery-equation}
+\end{align}
+Consequently $E_G$ determines both $U_G$ and the chromatic symmetric
+function $X_G$ on this class.
+\end{theorem}
+\begin{proof}
+We count each cyclic edge set through its one-cycle-edge deletions, then
+recover $U_G$ and apply edge inclusion--exclusion to obtain $X_G$.
+
+\emph{Step 1. Cyclic coefficients and $U_G$.} A spanning edge set has a cycle exactly when it contains every edge
+of $E_C$. Deleting one of its $g$ cycle edges gives a forest with
+exactly $g-1$ retained cycle edges, without changing any connected
+component. Conversely, each forest with $g-1$ cycle edges is obtained
+uniquely by adding its single missing cycle edge to form a cyclic set,
+and then remembering that missing edge. These forests count cyclic edge sets exactly $g$ times for each partition,
+proving~\eqref{u:cyclic-size-recovery}; separating nullity-zero and
+nullity-one terms then gives~\eqref{u:U-recovery-equation}.
+
+\emph{Step 2. The chromatic symmetric function.} The chromatic symmetric function is
+$X_G=\sum_{c\text{ proper}}\prod_{v\in V(G)}y_{c(v)}$ in commuting
+color variables. Its edge inclusion--exclusion expansion
+\cite{Stanley} is
+\[
+ X_G=\sum_{F\subseteq E(G)}(-1)^{|F|}p_{\nu(F)},
+ \qquad p_j=\sum_{i\ge1}y_i^j.
+\]
+If $f_\nu$ and $c_\nu$ are the coefficients in
+$\mathcal F_G(1,1;\mathbf x)$ and $C_G(\mathbf x)$, respectively, then
+\begin{equation}\label{u:X-recovery}
+ X_G=\sum_{\nu\vdash n}(-1)^{n-\ell(\nu)}(f_\nu-c_\nu)p_\nu.
+\end{equation}
+The signs follow because forest terms have $n-\ell(\nu)$ edges and
+cyclic terms have one more, with both coefficient families already
+recovered from $E_G$.
+\end{proof}
+
+\begin{remark}[Scope of the specialization]\label{u:specialization-scope}
+The recovery uses the unique cycle and its length through the classified
+deletion polynomial, making the formulas specific to connected unicyclic
+graphs.
+\end{remark}
+
+\subsection{An explicit pair with equal U and distinct E}
+\label{u:strictness-section}
+We finish Proposition~\ref{main:E} with a pair having equal
+$U$-polynomials and different attachment-size multisets. An edge-subset
+certificate proves the equality, while the classified forest polynomial
+separates their exposure enumerators.
+Let $G,H$ have vertex set $\{0,1,\ldots,11\}$ and edge sets
+\begin{align*}
+ E(G)&=\{01,12,23,14,05,06,67,68,89,\{9,10\},\{0,11\},\{8,11\}\},\\
+ E(H)&=\{01,12,23,14,05,56,67,58,59,\{9,10\},\{0,11\},\{9,11\}\},
+\end{align*}
+where $ij$ denotes the unordered pair $\{i,j\}$. Both have a four-cycle, with cyclically ordered rooted attachment sizes
+$(6,2,3,1)$ for $G$ and $(5,4,2,1)$ for $H$, so they are nonisomorphic.
+\begin{proposition}[Strictness over $U$]\label{u:strictness}
+For this pair, $U_G=U_H$ and $E_G\ne E_H$. Thus the ordinary exposure
+enumerator is strictly stronger than the full $U$-polynomial on
+connected unicyclic graphs.
+\end{proposition}
+\begin{proof}
+The equality of $U$ is an exact finite coefficient identity.
+The certificate in Appendix~\ref{u:certificate} exhausts the $2^{12}$
+edge subsets of each explicitly specified graph. The accompanying
+coefficient table has $115$ common nonzero coefficients in the basis
+$x_\nu(z-1)^j$.
+
+For the inequality, retaining every bridge and no cycle edge gives
+\[
+ [u^0v^8]\mathcal F_G=x_1x_2x_3x_6,
+ \qquad [u^0v^8]\mathcal F_H=x_1x_2x_4x_5.
+\]
+Therefore $\mathcal F_G\ne\mathcal F_H$, and
+Proposition~\ref{u:classified-forest-recovery} implies $E_G\ne E_H$.
+Equivalently, Theorem~\ref{u:rooted-attachments} separates their
+different rooted-attachment-size multisets. 
+\end{proof}
+
+
+\section{Boundaries and open questions}\label{sec:boundaries}
+We describe the remaining reconstruction questions after
+Theorems~\ref{p3:thm:main}--\ref{main:D}: recovering cyclic attachment
+order and distinguishing arbitrary graphs. Additive identities and a
+hypergraph collision clarify which extensions require further ideas.
+\subsection{The remaining unrooted reconstruction question}
+\label{u:open-question}
+There is a direct root-sum identity:
+\begin{equation}\label{u:root-sum}
+ \sum_{r\in V(G)}K_{G,r}
+ =\sum_{k=1}^n k\Delta_{k,n-k}E_G.
+\end{equation}
+For each fixed ordering and cut at $k$, exactly its $k$ prefix vertices
+qualify as a root. The resulting sum is determined by $E_G$, while recovery of its summand
+multiset remains an additive decomposition problem beyond the
+unique-factorization argument. If the maximum degree is repeated,
+each vertex attaining that degree can contribute the maximal letter once
+all of its neighbors have appeared. Grouping extracted terms by that
+vertex therefore gives the sum of its root-deletion branch products.
+Thus Corollary~\ref{u:unique-maximum} no longer follows by the same argument.
+
+Theorem~\ref{u:rooted-attachments} shows that ordinary exposure words
+determine every attached rooted tree, with multiplicity. Their arrangement around the cycle, modulo rotations and reflections,
+remains to be recovered, since one multiset can admit several arrangements. A triangle has no remaining arrangement ambiguity,
+which explains Corollary~\ref{u:triangle}. For longer cycles, the
+recovery in Theorem~\ref{u:classified-deletion} provides additional
+joint deletion information, but the preceding arguments do not prove
+that it resolves every arrangement.
+\begin{problem}\label{u:cycle-order-problem}
+If $G,H$ are connected unicyclic graphs with $E_G=E_H$, must the cyclic
+sequences of their rooted attachments be equivalent under a rotation
+or reflection?
+\end{problem}
+A possible approach is to recover cyclic order from the joint deletion
+data, or to find an additive decomposition of the available rooted sums.
+
+
+\subsection{Completeness for general graphs}
+\begin{problem}\label{problem:all-graphs}
+If $G,H$ are finite simple graphs and $E_G=E_H$, must $G\cong H$?
+\end{problem}
+An affirmative answer would imply the vertex-reconstruction conjecture for
+graphs on at least three vertices and the edge-reconstruction conjecture for
+graphs with at least four edges. Indeed, equality of the respective decks
+gives equality of enumerators by Corollaries~\ref{p1:cor:vertex-deck}
+and~\ref{p1:cor:edge-deck}, after which completeness would give isomorphism.
+In this implication sense, the completeness question is at least as hard as
+both reconstruction conjectures. Appendix~\ref{app:all-graphs} provides
+finite computational evidence; it does not settle the question for arbitrary
+orders. The following hypergraph example shows that the analogous
+completeness statement fails when edges may have more than two vertices.
+
+\begin{remark}[An obstruction to a universal linear chromatic map]
+On the common vertex set $\{0,1,2,3,4,5\}$, consider the following edge sets:
+\[
+\begin{array}{c|l}
+G_1&01,02,12,34,35,45\\
+G_2&01,02,13,24,35,45\\
+G_3&01,12,25,34,35,45\\
+G_4&02,14,25,34,35,45\\
+G_5&03,14,25,34,35,45.
+\end{array}
+\]
+Exact enumeration gives
+\begin{equation}\label{eq:linear-obstruction}
+ -E_{G_1}-E_{G_2}+6E_{G_3}-6E_{G_4}+2E_{G_5}=0.
+\end{equation}
+The complete coefficient certificate is supplied with the code. Both direct
+enumeration of all $720$ orders and subset dynamic programming give zero in
+each of the $45$ word coordinates. The numbers of proper two-colorings are
+respectively $0,2,0,0,0$, so their same linear combination is $-2$.
+Thus no rational linear map takes $E_G$ to the chromatic polynomial for every
+simple graph, and no such map takes $E_G$ to $X_G$. Whether $E_G$ determines $X_G$ on all graphs remains open.
+\end{remark}
+
+\begin{remark}[Boundary determinants]
+Rooted cut laws are irreducible but their products need not be linearly
+independent. For a rooted piece $(H,x)$ put $A(H,x)=K_{H,x}$. Let $B(H,x)$
+sum cuts strictly before $x$, increasing the letter of $x$ by one. For two
+pieces joined by a bridge $xy$, splitting cuts according to the sides of
+$x,y$ gives
+\[
+ K_{H\cup K+xy,x}-K_{H\cup K+xy,y}
+ =A(H,x)\od B(K,y)-B(H,x)\od A(K,y).
+\]
+Cuts with both endpoints on the same side cancel; separated endpoints give
+the two displayed terms. Writing $A_i=A(H_i,x_i)$, $B_i=B(H_i,x_i)$ and
+$D_{ij}=A_i\od B_j-B_i\od A_j$, commutativity gives
+\[
+ A_i\od D_{jk}-A_j\od D_{ik}+A_k\od D_{ij}=0.
+\]
+The six expanded terms cancel in pairs, illustrating an additive relation
+among root-product expressions; the tree proof reconstructs a weighted core
+through connected-core data.
+\end{remark}
+
+\begin{remark}[A hypergraph collision]\label{rem:hypergraph-collision}
+For a hypergraph, define an exposure word by counting each hyperedge
+when its final vertex appears; the following pair has equal enumerators
+and different isomorphism types.
+On the vertex set $V=\{0,1,2,3,4\}$, consider the simple $3$-uniform
+hypergraphs with edge sets
+\[
+ E(H_0)=\{012,014,034,234\},\qquad
+ E(H_1)=\{012,034,134,234\},
+\]
+where $ijk$ denotes $\{i,j,k\}$. Their full exposure enumerators agree:
+\[
+\begin{aligned}
+ E_{H_0}=E_{H_1}
+ ={}&36[0,0,0,1,3]+36[0,0,0,2,2]\\
+ &+12[0,0,1,0,3]+36[0,0,1,1,2].
+\end{aligned}
+\]
+To obtain this formula, let $v$ be the final vertex, put
+$d=d_H(v)$ and $t=4-d$, and let $u$ be the penultimate vertex.
+The exposure word is $[0,0,\varepsilon,t-\varepsilon,d]$, where
+$\varepsilon$ records whether $V\setminus\{u,v\}$ is an edge.
+For fixed $v$, precisely $t$ choices of $u$ give $\varepsilon=1$;
+each choice admits six orders of the first three vertices.
+Both degree multisets are $(2,2,2,3,3)$, giving the displayed formula.
+The hypergraphs are not isomorphic: replacing every hyperedge by its
+complementary pair gives $P_5$ for $H_0$ and $K_3\sqcup K_2$ for $H_1$. This operation commutes with relabeling,
+and these two ordinary graphs have different numbers of components.
+\end{remark}
+
+This example raises the question of which restricted hypergraph classes
+support an analogous completeness theorem. A separate question for graphs is whether selected
+exposure marginals already retain the weighted-core data used here.
+
+\appendix
+\section{Exact computations}\label{app:computations}
+The supplied Python standard-library programs check the reconstruction
+formulas on finite instances and provide the exhaustive certificates used
+for strictness and \eqref{eq:linear-obstruction}. The tables below specify
+the scope and method of each computation. From the archive root run
+\begin{center}\texttt{python code/run\_all.py}.\end{center}
+The file \texttt{code/claims\_map.csv} records each computational assertion,
+its script, its expected value, and its actual output. Detailed ranges and
+counts are listed in the generated table below.
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.57\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\toprule
+Check & Exact scope\\\midrule
+Critical Lie pairing & Lengths $1$--$7$; dimensions $1,1,2,5,14,42,132$\\
+Weighted rooted subtree polynomial & $30{,}639$ rooted inputs; $11{,}220$ weighted rooted classes\\
+Connected-core and centroid extraction & $5{,}304$ weight assignments on trees of orders $1$--$6$\\
+Weighted lowering & $142$ inputs on trees of orders $1$--$5$\\
+Leaf Boolean tower & $50$ layers on trees of orders $3$--$6$\\
+Full critical tensor pruning & $12$ cases, cut depths $1$--$4$\\
+Scalar-contracted pruning & $14$ cases, cut depths through $5$\\
+Rooted cut laws & $1{,}205$ rooted tree classes through order $10$\\
+Root-branch factorization & $486$ rooted tree classes through order $9$\\
+Bounded versus full products & $2{,}136$ checks through order $10$\\
+Unique-maximum extraction & $288$ trees through order $11$\\
+General graph identities & $208$ graph classes through order $6$\\
+Two-mark first layer & $136$ marked pairs on trees of orders $2$--$6$\\
+Unicyclic root factorization & $114$ roots, orders $3$--$6$\\
+Unicyclic unique-maximum slice & $11$ graphs, orders $3$--$6$\\
+Cycle marks, classified forests, and $U$ & $54$ graphs, orders $3$--$7$\\
+Complete original-cycle erasure & The same $54$ graphs\\
+All intermediate marked deletion layers & $21$ graphs, orders $3$--$6$\\
+Hypergraph collision & All $120$ orders and all $120$ relabelings\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the weighted polynomial checks, every vertex weight belongs to
+$\{0,1,2\}$ and every free tree of order at most six and every root are used.
+Connected-subset enumeration is compared with branch recursion and weighted
+rooted canonical forms. The lowering checks use all weights in $\{0,1\}$.
+The pruning inputs and weights are explicitly listed in the output JSON;
+the full-tensor checks use all critical Lie-dual coordinates, whereas the
+depth-five checks use the normalized critical functional.
+
+The small graph catalogue contains $1,2,4,11,34,156$ classes at orders
+$1,\ldots,6$, respectively; all their exposure enumerators are distinct.
+For the $1,2,5,13,33$ unicyclic classes of orders $3,\ldots,7$, the
+extraction tests construct the critical section from the
+Lie pairing and apply the word-level convolution projection and binomial
+lowering, then compare with independent order and edge-subset enumeration.
+The bounded-product and unique-maximum checks are retained as algebraic
+cross-checks, without a finite-rank completeness theorem.
+
+\subsection{Independent separation checks}
+\label{app:falsification}
+The program \texttt{code/falsification\_checks.py} generates exhaustive
+graph catalogues up to isomorphism and their invariants independently
+of the preceding programs. General graphs are generated by adding a vertex
+with every possible neighborhood and reduced by exact individualization and
+partition refinement. Trees are generated by adding a leaf and reduced by
+recursive rooted-tree codes, minimized over the root. Rooted graph classes
+retain the distinguished vertex throughout isomorphism testing.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.28\textwidth}p{0.65\textwidth}@{}}
+\toprule
+Statement & Independent check\\
+\midrule
+Theorem~\ref{p3:thm:main} & All $987$ tree classes of orders $1$--$12$ are separated by $E$.\\
+Theorem~\ref{main:B} & All $200$ rooted tree classes of orders $1$--$8$ and $754$ rooted connected unicyclic classes of orders $3$--$8$ are separated by $K$.\\
+Theorem~\ref{main:C} & All $109$ eligible unicyclic classes of orders $3$--$8$ are separated from every other graph of the same order and size.\\
+Theorem~\ref{main:D} & All $1{,}252$ nonempty graph classes through order $7$: $996$ connected Lie certificates and $256$ nontrivial shuffle factorizations; all $287$ cographs are separated.\\
+Graphical antiderivative & The $1{,}212$ classes with at least four edges have distinct derivatives. A three-edge collision occurs already at order $4$.\\
+Proposition~\ref{main:E} & An independent edge-subset computation gives the same $115$ coefficients of $U$, and direct exposure evaluations separate the twelve-vertex pair.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the cycle check the numbers of comparison graphs, including disconnected
+ones, are $1,2,6,21,65,221$ at orders $3,\ldots,8$, with size equal to order.
+The eligible counts are $1,1,4,10,26,67$; the remaining connected unicyclic
+counts are $0,1,1,3,7,22$. No exposure collision occurs in any of these six
+comparison catalogues. In particular, the $34$ unicyclic graphs outside the
+hypotheses of Theorem~\ref{main:C} are also separated within these ranges.
+
+For separation we evaluate the integer polynomial
+\[
+ P_G(x)=\sum_\pi\prod_{i=1}^n x_{i,b_i^G(\pi)}
+\]
+at two fixed points modulo $1{,}000{,}000{,}007$. A subset recurrence computes
+these values without enumerating all orders. For $K$, independent left and
+right variables record the two words, with an additional variable for the cut
+position. The points are generated from the two explicit seeds stored in the
+script. All evaluation vectors in each separation catalogue are distinct.
+Consequently they certify inequality of the integer enumerators, without an
+error probability; equal vectors would instead trigger a comparison of the
+full integer word coefficients. On all graphs through order five and all their
+roots, the recurrences are also checked against literal permutation sums.
+
+Theorem~\ref{main:D} is checked with complete integer word dictionaries.
+For each connected graph the program records a word with exactly one zero
+and a nonzero pairing with its left-nested Lie bracket. This certifies that
+its enumerator is outside $I^2$, hence cannot factor into positive-word-length
+shuffle factors. For each disconnected graph the product of the component
+enumerators is expanded and checked coefficient by coefficient. The cograph test uses the absence of an induced four-vertex path, while
+derivatives are compared as complete word dictionaries.
+
+For the twelve-vertex pair, breadth-first component searches over all $4096$
+edge subsets recompute $U$ independently of the disjoint-set implementation
+below. At the first evaluation point the exposure residues are $614634878$
+and $324332922$, respectively, giving a direct certificate that $E_G\ne E_H$.
+The script, exact outputs, evaluation seeds, and connected Lie witnesses
+are included in the accompanying archive.
+
+
+\subsection{Computational evidence for general-graph completeness}
+\label{app:all-graphs}
+The program \texttt{all\_graph\_separation.py} generates every isomorphism
+class of finite simple graphs through order nine. From the catalogue of
+order $n-1$, it adds a new vertex with every neighbor set for which the new
+vertex has minimum degree, and removes duplicates using exact canonical
+forms. This is exhaustive because deleting a minimum-degree vertex from
+any graph leaves a member of the previous catalogue. Canonicalization uses exact individualization and partition refinement,
+branching over every vertex except equivalent twins.
+
+The numbers of classes for orders $1,\ldots,9$ are
+\[
+ 1,\ 2,\ 4,\ 11,\ 34,\ 156,\ 1044,\ 12346,\ 274668.
+\]
+The catalogue through order eight contains $13598$ classes, and through
+order nine $288266$. The two evaluations defined in
+Appendix~\ref{app:falsification} are distinct for every pair of nonisomorphic
+graphs of the same order in this catalogue. Since different orders have different word lengths, the evaluations
+distinguish all enumerators in this catalogue, with no pair requiring
+exact tie resolution. The output records the catalogue counts and
+evaluation digests; timing information is provided in the code README. The same script directly enumerates all vertex
+orders for the examples in~\eqref{eq:small-exposure-examples}.
+
+\subsection{A finite certificate for the strictness pair}
+\label{u:certificate}
+The following standard-library Python code enumerates every spanning
+edge set, computes component sizes by a disjoint-set structure, and
+records nullity. Its dictionary gives the integer coefficient list
+of~\eqref{u:U-definition}. The classified-forest
+assertions verify the distinguishing coefficient used in
+Proposition~\ref{u:strictness}.
+\begin{verbatim}
+from collections import Counter
+
+G = [(0,1),(1,2),(2,3),(1,4),(0,5),(0,6),
+     (6,7),(6,8),(8,9),(9,10),(0,11),(8,11)]
+H = [(0,1),(1,2),(2,3),(1,4),(0,5),(5,6),
+     (6,7),(5,8),(5,9),(9,10),(0,11),(9,11)]
+CG = {(0,6),(6,8),(0,11),(8,11)}
+CH = {(0,5),(5,9),(0,11),(9,11)}
+
+def certificate(edges, cycle):
+    U, typed = Counter(), Counter()
+    for mask in range(1 << len(edges)):
+        parent = list(range(12))
+        def find(v):
+            while parent[v] != v:
+                parent[v] = parent[parent[v]]
+                v = parent[v]
+            return v
+        retained = []
+        for j, (v, w) in enumerate(edges):
+            if mask >> j & 1:
+                parent[find(v)] = find(w)
+                retained.append((v, w))
+        sizes = Counter(find(v) for v in range(12))
+        part = tuple(sorted(sizes.values()))
+        nullity = len(retained) - 12 + len(part)
+        U[part, nullity] += 1
+        if nullity == 0:
+            c = sum(edge in cycle for edge in retained)
+            typed[part, c, len(retained)-c] += 1
+    return U, typed
+
+ug, fg = certificate(G, CG)
+uh, fh = certificate(H, CH)
+assert ug == uh and len(ug) == 115
+assert sum(ug.values()) == 4096
+assert fg[(1,2,3,6), 0, 8] == 1
+assert fh[(1,2,3,6), 0, 8] == 0
+print("equal U; distinct classified forest polynomials")
+\end{verbatim}
+
+\section*{Data and code availability}
+The verification code and coefficient certificates accompany this article.
+Earlier scripts are available at
+\href{https://github.com/wangyuer1-lang/vertex-exposure-computations}{the public code repository}, with
+version 1.0.0 archived at \href{https://doi.org/10.5281/zenodo.22007163}
+{the Zenodo archive}. The accompanying archive also contains the new
+integration checks and records their relation to the earlier scripts.
+
+\section*{Acknowledgements}
+The author acknowledges OpenAI's GPT-5.6 Sol for assistance with the proofs
+and Codex for manuscript preparation. The author takes full responsibility
+for the content.
+
+\begin{thebibliography}{99}
+\bibitem{AgrawalErturkLouis}
+P.~Agrawal, A.~H.~Erturk, and A.~A.~Louis.
+\emph{Successive vertex orderings of graphs}.
+arXiv preprint (2026).
+\url{https://arxiv.org/abs/2604.07408v2}.
+
+\bibitem{AguiarArdila}
+M.~Aguiar and F.~Ardila.
+\emph{Hopf monoids and generalized permutahedra}.
+Mem. Amer. Math. Soc. 289, no. 1437 (2023).
+\url{https://doi.org/10.1090/memo/1437}.
+
+\bibitem{AMWZ}
+J.~Aliste-Prieto, J.~L.~Martin, J.~D.~Wagner, and J.~Zamora.
+\emph{Chromatic symmetric functions and polynomial invariants of trees}.
+Bull. Lond. Math. Soc. 56(11), 3452--3476 (2024).
+\url{https://doi.org/10.1112/blms.13144}.
+
+\bibitem{BJR}
+L.~J.~Billera, N.~Jia, and V.~Reiner.
+\emph{A quasisymmetric function for matroids}.
+European J. Combin. 30(8), 1727--1757 (2009).
+\url{https://doi.org/10.1016/j.ejc.2008.12.007}.
+Corrected version: \url{https://arxiv.org/abs/math/0606646v4} (2020).
+
+\bibitem{DelormeFavaronRautenbach}
+C.~Delorme, O.~Favaron, and D.~Rautenbach.
+\emph{On the reconstruction of the degree sequence}.
+Discrete Math. 259(1--3), 293--300 (2002).
+\url{https://doi.org/10.1016/S0012-365X(02)00374-6}.
+
+\bibitem{Derksen}
+H.~Derksen.
+\emph{Symmetric and quasi-symmetric functions associated to polymatroids}.
+J. Algebraic Combin. 30(1), 43--86 (2009).
+\url{https://doi.org/10.1007/s10801-008-0151-2}.
+
+\bibitem{DerksenFink}
+H.~Derksen and A.~Fink.
+\emph{Valuative invariants for polymatroids}.
+Adv. Math. 225, 1840--1892 (2010).
+\url{https://doi.org/10.1016/j.aim.2010.04.016}.
+
+\bibitem{Grujic}
+V.~Gruji\'c, M.~Pe\v{s}ovi\'c, and T.~Stojadinovi\'c.
+\emph{Weighted quasisymmetric enumerator for generalized permutohedra}.
+J. Algebraic Combin. 51, 247--272 (2020).
+\url{https://doi.org/10.1007/s10801-019-00874-x}.
+
+\bibitem{Janson}
+S.~Janson.
+\emph{Uncovering a graph}.
+Probab. Theory Related Fields 195, 689--740 (2026).
+\url{https://doi.org/10.1007/s00440-025-01401-9}.
+
+\bibitem{Liu}
+P.~Liu.
+\emph{A tree distinguishing polynomial}.
+Discrete Appl. Math. 288, 1--8 (2021).
+\url{https://doi.org/10.1016/j.dam.2020.08.019}.
+
+\bibitem{LiuTang}
+R.~I.~Liu and M.~Tang.
+\emph{Generalized degree polynomials of trees}.
+Trans. Amer. Math. Soc., published online (2026).
+\url{https://doi.org/10.1090/tran/9709}.
+
+\bibitem{MelanconReutenauer}
+G.~M\'elan\c{c}on and C.~Reutenauer.
+\emph{Lyndon words, free algebras and shuffles}.
+Canad. J. Math. 41(4), 577--591 (1989).
+\url{https://doi.org/10.4153/cjm-1989-025-2}.
+
+\bibitem{Radford}
+D.~E.~Radford.
+\emph{A natural ring basis for the shuffle algebra and an application to group schemes}.
+J. Algebra 58(2), 432--454 (1979).
+\url{https://doi.org/10.1016/0021-8693(79)90171-6}.
+
+\bibitem{Stanley}
+R.~P.~Stanley.
+\emph{A symmetric function generalization of the chromatic polynomial of a graph}.
+Adv. Math. 111(1), 166--194 (1995).
+\url{https://doi.org/10.1006/aima.1995.1020}.
+
+\bibitem{Tsujie}
+S.~Tsujie.
+\emph{The chromatic symmetric functions of trivially perfect graphs and cographs}.
+Graphs Combin. 34, 1037--1048 (2018).
+\url{https://doi.org/10.1007/s00373-018-1928-2}.
+
+\bibitem{Burghart}
+F.~Burghart.
+\emph{Polynomial invariants for rooted trees related to their random destruction}.
+Electron. J. Combin. 31(4), Paper P4.37 (2024).
+\url{https://doi.org/10.37236/11975}.
+
+\bibitem{HasebeTsujie}
+T.~Hasebe and S.~Tsujie.
+\emph{Order quasisymmetric functions distinguish rooted trees}.
+J. Algebraic Combin. 46, 499--515 (2017).
+\url{https://doi.org/10.1007/s10801-017-0761-7}.
+
+\bibitem{Kelly}
+P.~J.~Kelly.
+\emph{A congruence theorem for trees}.
+Pacific J. Math. 7(1), 961--968 (1957).
+\url{https://doi.org/10.2140/pjm.1957.7.961}.
+
+\bibitem{ManvelUnicyclic}
+B.~Manvel.
+\emph{Reconstruction of unicyclic graphs}.
+In F.~Harary (ed.), Proof Techniques in Graph Theory,
+Academic Press, New York, 103--107 (1969).
+
+\bibitem{LoehrWarrington}
+N.~A.~Loehr and G.~S.~Warrington.
+\emph{A rooted variant of Stanley's chromatic symmetric function}.
+Discrete Math. 347(3), 113805 (2024).
+\url{https://doi.org/10.1016/j.disc.2023.113805}.
+
+\bibitem{Jordan}
+C.~Jordan.
+\emph{Sur les assemblages de lignes}.
+J. Reine Angew. Math. 70, 185--190 (1869).
+\url{https://doi.org/10.1515/crll.1869.70.185}.
+
+\bibitem{Asciak}
+K.~Asciak, J.~Lauri, W.~Myrvold, and V.~Pannone.
+\emph{On the edge-reconstruction number of a tree}.
+Australas. J. Combin. 60(2), 169--190 (2014).
+\url{https://ajc.maths.uq.edu.au/pdf/60/ajc_v60_p169.pdf}.
+
+\bibitem{ZhangFan}
+Y.-L.~Zhang and Y.-Z.~Fan.
+\emph{Degree-similar Unicyclic Graphs are Isomorphic}.
+arXiv preprint (2026).
+\url{https://arxiv.org/abs/2607.16737}.
+
+\bibitem{Nishimura}
+Y.~Nishimura.
+\emph{The Kneser chromatic function distinguishes trees}.
+Discrete Math. 349(6), 115009 (2026).
+\url{https://doi.org/10.1016/j.disc.2026.115009}.
+
+\bibitem{MiezakiEtAl}
+T.~Miezaki, A.~Munemasa, Y.~Nishimura, T.~Sakuma, and S.~Tsujie.
+\emph{Universal graph series, chromatic functions, and their index theory}.
+J. Math. Soc. Japan 78(2), 471--494 (2026).
+\url{https://doi.org/10.2969/jmsj/93359335}.
+
+\bibitem{BinghamEtAl}
+A.~Bingham, L.~Johnston, C.~Lawson, R.~Orellana, J.~Pan, and C.~Sato.
+\emph{The Chromatic Symmetric Function for Unicyclic Graphs}.
+arXiv preprint (2025).
+\url{https://arxiv.org/abs/2505.06486}.
+
+\bibitem{Bingham}
+A.~Bingham.
+\emph{Unicyclic Graphs of Arbitrary Girth with the Same Chromatic Symmetric Function}.
+arXiv preprint (2026).
+\url{https://arxiv.org/abs/2607.09563}.
+
+\bibitem{OrellanaScott}
+R.~Orellana and G.~Scott.
+\emph{Graphs with Equal Chromatic Symmetric Functions}.
+Discrete Math. 320, 1--14 (2014).
+\url{https://doi.org/10.1016/j.disc.2013.12.006}.
+
+\bibitem{MartinMorinWagner}
+J.~L.~Martin, M.~Morin, and J.~D.~Wagner.
+\emph{On distinguishing trees by their chromatic symmetric functions}.
+J. Combin. Theory Ser. A 115(2), 237--253 (2008).
+\url{https://doi.org/10.1016/j.jcta.2007.05.008}.
+
+\bibitem{Krasikov}
+I.~Krasikov.
+\emph{Interchanging branches and similarity in a tree}.
+Graphs Combin. 7, 165--175 (1991).
+\url{https://doi.org/10.1007/BF01788141}.
+
+\bibitem{NobleWelsh}
+S.~D.~Noble and D.~J.~A.~Welsh.
+\emph{A weighted graph polynomial from chromatic invariants of knots}.
+Ann. Inst. Fourier (Grenoble) 49(3), 1057--1087 (1999).
+\url{https://doi.org/10.5802/aif.1706}.
+
+\bibitem{Greenwell}
+D.~L.~Greenwell.
+\emph{Reconstructing graphs}.
+Proc. Amer. Math. Soc. 30(3), 431--433 (1971).
+\url{https://doi.org/10.1090/S0002-9939-1971-0286699-3}.
+\end{thebibliography}
+\end{document}

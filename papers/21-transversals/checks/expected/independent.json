@@ -1,0 +1,111 @@
+{
+  "decompositionGraphs": 1099,
+  "examples": [
+    {
+      "enumerated": true,
+      "graph": "cliques",
+      "n": 1,
+      "nonemptySums": 4,
+      "pairs": 6,
+      "sets": 4,
+      "tau": 4
+    },
+    {
+      "enumerated": true,
+      "graph": "bipartite",
+      "n": 1,
+      "nonemptySums": 4,
+      "pairs": 4,
+      "sets": 4,
+      "tau": 4
+    },
+    {
+      "enumerated": true,
+      "graph": "cliques",
+      "n": 2,
+      "nonemptySums": 32,
+      "pairs": 12,
+      "sets": 16,
+      "tau": 7
+    },
+    {
+      "enumerated": true,
+      "graph": "bipartite",
+      "n": 2,
+      "nonemptySums": 32,
+      "pairs": 16,
+      "sets": 12,
+      "tau": 7
+    },
+    {
+      "enumerated": true,
+      "graph": "cliques",
+      "n": 3,
+      "nonemptySums": 192,
+      "pairs": 18,
+      "sets": 64,
+      "tau": 10
+    },
+    {
+      "enumerated": true,
+      "graph": "bipartite",
+      "n": 3,
+      "nonemptySums": 180,
+      "pairs": 36,
+      "sets": 40,
+      "tau": 10
+    },
+    {
+      "enumerated": true,
+      "graph": "cliques",
+      "n": 4,
+      "nonemptySums": 1024,
+      "pairs": 24,
+      "sets": 256,
+      "tau": 13
+    },
+    {
+      "enumerated": true,
+      "graph": "bipartite",
+      "n": 4,
+      "nonemptySums": 896,
+      "pairs": 64,
+      "sets": 140,
+      "tau": 13
+    },
+    {
+      "enumerated": false,
+      "graph": "cliques",
+      "n": 5,
+      "nonemptySums": 5120,
+      "pairs": 30,
+      "sets": 1024,
+      "tau": 16
+    },
+    {
+      "enumerated": false,
+      "graph": "bipartite",
+      "n": 5,
+      "nonemptySums": 4200,
+      "pairs": 100,
+      "sets": 504,
+      "tau": 16
+    }
+  ],
+  "extremal": {
+    "bipartite": 35,
+    "counts": [
+      1,
+      2,
+      8,
+      40,
+      102,
+      244,
+      562,
+      1264
+    ],
+    "labelled": 268435456,
+    "survivors": 70,
+    "twoCliques": 35
+  }
+}

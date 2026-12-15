@@ -1,0 +1,892 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C31, 05C05, 05C60, 05E05}
+% End of shared layout definitions.
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\comp}{\operatorname{comp}}
+\newcommand{\cf}[1]{[#1]}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\setlength{\emergencystretch}{1.3em}
+\title{Chromatic symmetric reconstruction with repeated rooted forests}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Chromatic symmetric reconstruction with repeated rooted forests},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix $k\ge3$, a tree $S$ of maximum degree at most $k$, and a
+nonempty multiset of rooted trees. At each vertex $v$ of $S$
+attach $k-\deg_S(v)$ copies of this multiset by joining every
+root to $v$. We prove that the resulting tree is determined
+among all trees by its ordinary chromatic symmetric function.
+In particular this holds when all nonleaf vertices have the
+same degree. The argument first identifies a product of rooted
+forest factors from an initial segment of its coefficients.
+Marking two large components then determines the allocation of
+the factors at each vertex. A triangular substitution recovers
+the internal tree. We also give a separate reconstruction
+criterion at a unique centroid and a sharp truncation result
+for an abstract class of polynomial factors.
+\end{abstract}
+
+\section{Trees with a common attachment rule}
+
+Stanley's question \cite{S} asks whether the chromatic symmetric
+function distinguishes finite trees up to isomorphism. A useful
+test of a reconstruction method is a tree with many repeated
+branches. Cutting off one branch reveals its order, but that
+order may be shared by many different rooted shapes. Even if
+all the external branches are known, their attachment vertices
+may still be ambiguous. We address these two issues separately.
+
+A rooted forest here is a finite nonempty multiset $\D$ of
+nonempty rooted trees. Attaching a copy of $\D$ to $v$ means
+taking disjoint new copies of its trees and joining each of
+their roots to $v$ by one new edge. There is no new common
+vertex. All trees in this paper are finite and unlabelled.
+
+\begin{maintheorem}\label{main}
+Let $k\ge3$ and let $S$ be a nonempty tree with $\Delta(S)\le k$.
+At each vertex $v$ attach $k-\deg_S(v)$ copies of the same rooted
+forest $\D$. The resulting tree $T$ is determined among all trees
+by its ordinary chromatic symmetric function.
+\end{maintheorem}
+
+Neither a decomposition of a competitor nor a bound on the degrees
+inside the attached trees is assumed. The parameters of one
+presentation of $T$ will be used in comparing it with a tree
+$T'$ having the same function. It is unnecessary to prove that
+the presentation itself is unique.
+
+\begin{corollary}\label{regular}
+A tree whose nonleaf vertices all have the same degree is
+determined among all trees by its chromatic symmetric function.
+The conclusion still holds if each leaf is replaced by a copy
+of one fixed rooted forest, attached to its former neighbour,
+when the common nonleaf degree is at least three.
+\end{corollary}
+\begin{proof}
+For common degree $k\ge3$ remove all original leaves to get $S$
+and use Theorem~\ref{main}, taking a one-vertex attachment for
+the first assertion. Trees with at most two vertices are immediate.
+For common degree two the tree is a path, recognizable from the
+degree sequence recovered below.
+\end{proof}
+
+For example, let $S$ be a path with three vertices and let $k=3$.
+Take one isolated root and a rooted edge as the two components
+of $\D$. The ends of $S$ each receive two copies and the middle
+receives one. The result has $18$ vertices. Its cut table does
+not label the original path or pair any of the five isolated
+roots with any of the five rooted edges.
+
+\paragraph{Related arguments.}
+The repeated-branch and centroid arguments in the Solved conjectures
+project \cite{hub,centroid,layers} provide closely related starting
+points. They include the case of at least three identical branches
+at a single hub, and a recovery test using depth $4dr$ for $r$
+different rooted types of order $d$ in a size layer. We use
+weighted power sums to obtain a recursive depth that accounts
+for the smaller layers. At the end of the proof we use a rooted
+polynomial of the kind studied in \cite{Liu,Burghart}. We give
+the necessary identities and inverse, including the step from
+the ordinary unrooted data to that polynomial.
+
+\section{The cut table and the polynomials of branches}
+\label{input}
+
+Write $X_T=\sum_\kappa\prod_{v\in V(T)}x_{\kappa(v)}$, summed
+over proper colourings by positive integers, and define
+\[
+ U_T(\mathbf h)=\sum_{J\subseteq E(T)}
+                  \prod_{B\in\comp(T-J)} h_{|B|}.
+\]
+The latter is the cut table. Indeed, by inclusion-exclusion on
+monochromatic edges, each set of edges forced monochromatic
+contributes the product of power sums for its components, with
+sign $(-1)$ to the number of forced edges \cite{S}. On a tree
+this number is $n$ minus the number of components, where $n=|T|$.
+Since the power sums indexed by partitions are a basis over
+$\Q$, $X_T$ and $U_T$ determine each other. The degree sequence
+also follows: if $c_j$ counts singleton components with multiplicity
+over all cuts of $j$ edges, then
+\[
+           \sum_j c_j x^j=\sum_{v} x^{\deg v}(1+x)^{n-1-\deg v}.
+\]
+The summands for different degrees are independent by their
+different lowest powers.
+
+Give $h_j$ weight $j$ and denote the part of weight $j$ of $F$
+by $[j]F$. For a rooted tree $D$, add a temporary parent adjacent
+to its root. Cut any subset of edges including possibly this new
+edge and record the orders of all pieces away from the parent.
+Let $Q_D$ be the resulting generating polynomial. If $D_i$ are
+the child trees of the root, we have
+\begin{equation}\label{Q}
+                      Q_D=U_D+\prod_i Q_{D_i}.
+\end{equation}
+The first term cuts the parent edge. It has weight $d=|D|$;
+the second has weight at most $d-1$. Thus $Q_D$ is monic linear
+in $h_d$ with constant term one at $\mathbf h=0$. It is
+irreducible over $\Q$ and over $\mathbb R$. Its linear monomials
+have nonnegative coefficients summing to $d$, because producing
+exactly one component away from the parent means cutting one
+of $d$ edges. From $Q_D$, discard its weight-$d$ part, factor
+what remains and apply induction. Consequently a product of
+such polynomials determines the entire rooted forest, including
+multiplicities. The empty product is one.
+
+\section{How much of a product suffices?}
+\label{truncation}
+
+In the real polynomial ring with variables $h_i$ of weight $i$,
+consider factors of size $d$ of the form
+\begin{equation}\label{factor}
+              1+h_d+A(h_1,\ldots,h_{d-1}),\quad
+              A(0)=0,\quad \wt A\le d .
+\end{equation}
+We require that the coefficients of the linear monomials be
+nonnegative and sum to $d$. In particular \eqref{Q} is allowed.
+For a product $F$ write $D(F)$ for the sum of the sizes of its
+\emph{distinct} factors, each counted once. Let $B(1)=0$.
+For a nonempty product take its largest size $d$, the multiplicity
+$m$ of that size, and the number $r$ of distinct factors of that
+size. Let $F_0$ be the product of the smaller factors. Set
+\begin{equation}\label{bound}
+   c=\min(m,2r),\qquad B_0=B(F_0),\qquad
+   B(F)=\max\{B_0,\,cd+\min(d,B_0)\}.
+\end{equation}
+Induction gives $B(F)\le2D(F)$ and also bounds $B(F)$ by the
+sum of sizes counted with multiplicity.
+
+\begin{theorem}\label{trunc}
+Let $F,G$ be products of factors \eqref{factor} with equal total
+size counted with multiplicity. If $[w]F=[w]G$ for $0\le w\le
+B(F)$, the two multisets of factors coincide.
+\end{theorem}
+\begin{proof}
+Induct on the largest size in $F$, with the empty product immediate.
+Since $B(F)\ge d$, the coefficients of the linear monomials up
+to $h_d$ account for the whole size of $F$ and hence of $G$.
+Nonnegativity excludes any larger factor in $G$. The coefficient
+of $h_d$ gives the same $m$ on both sides. Write the corresponding
+remainders as $A_i$ and $A'_i$ for $1\le i\le m$, repeated by
+multiplicity. The smaller products $F_0,G_0$ have equal total size.
+Put $v=h_d$ and define
+\[
+ \delta_j=\sum_i (A'_i)^j-\sum_i A_i^j,\qquad
+ L=\log G_0-\log F_0.
+\]
+All logarithms are formal at the origin. Factoring out $1+v$
+in each large factor gives
+\begin{equation}\label{log}
+ L+\sum_{j\ge1}\frac{(-1)^{j-1}\delta_j}{j(1+v)^j}
+                         =0\pmod{\mathrm{weight}>B(F)}.
+\end{equation}
+This notation means agreement in all weights up to the displayed
+bound. We prove by induction on the weight $w$ in the variables
+other than $v$, for $1\le w\le cd$, that $[w]\delta_j=0$ for
+every $j$ and $[w]L=0$. The constant terms are already zero.
+
+\paragraph{Discarding higher moments.}
+For $j>m$ Newton's identities express the $j$th power sum as a
+polynomial in the first $m$, homogeneous of degree $j$ when the
+$i$th power sum has degree $i$. Each monomial then contains at
+least two factors. Their differences vanish through weight $w-1$
+and each factor has positive weight, so $[w]\delta_j=0$.
+
+For $j>2r$ we give a second argument, independent of $m$.
+With $A^{(1)},\ldots,A^{(r)}$ the distinct original remainders,
+put $P(X)=\prod_{\nu=1}^r(X-A^{(\nu)})^2$. The sum
+$\sum_i P(A'_i)$ vanishes in weights below $w$: subtract
+$\sum_i P(A_i)=0$ and use the inductive assumption on power
+sums, including $\delta_0=0$. It is a sum of real polynomial
+squares. If a term began earlier than weight $w$, the first
+nonzero layer of the sum would be a nonzero sum of squares.
+Thus each $P(A'_i)$ vanishes in weights below $w$.
+
+Divide $X^j$ by the monic $P(X)$, temporarily treating $X$ and
+the $r$ roots as variables of degree one. The quotient has
+degree $j-2r>0$ homogeneously. Every coefficient of $X^l$ in
+the remainder has positive degree $j-l$ in the roots. Upon
+summing the two lists, the quotient terms on the primed side
+are multiplied by $P(A'_i)$ and start above $w$. The unprimed
+quotient terms vanish. The remainder terms are differences of
+lower power sums multiplied by coefficients of positive weight.
+Thus $[w]\delta_j=0$ also for $j>2r$.
+
+\paragraph{Solving the remaining equations.}
+Put $a=\lceil w/d\rceil$. If $j<a$ then $\wt\delta_j\le jd<w$.
+Only $a\le j\le c$ remain. For $w>B_0$ the previous layers
+already imply equality of $F_0,G_0$ through $B_0$, by exponentiating
+their logarithms. Induction on the largest size gives $F_0=G_0$.
+Read coefficients of $v^i$ in \eqref{log} for $0\le i\le c-a$,
+permitted because $w+id\le cd$. If $w\le B_0$, avoid $L$ by
+using $1\le i\le c-a+1$ instead. The greatest required weight is
+at most both $(c+1)d$ and $B_0+cd$, hence at most $B(F)$.
+
+After rescaling rows and columns by nonzero scalars both matrices
+have entries $\binom{i+j-1}{i}$. For the first matrix the rows
+are polynomials in $j$ of consecutive degrees starting at zero
+evaluated at distinct points. For the second, divide each column
+by $j$ to obtain the same property. Thus the remaining layer of
+each $\delta_j$ is zero. The equation at $v^0$ gives $[w]L=0$.
+
+\paragraph{Recovering the factors.}
+The first $c$ power sums now agree exactly by their weight bounds.
+If $c=m$, use Newton's identities. If $c=2r$, we have
+$\sum_i P(A'_i)=0$ exactly, so every primed remainder belongs
+to the original support. The powers $0,\ldots,r-1$ determine
+multiplicities by the Vandermonde matrix over the rational function
+field of the smaller variables. Cancel the largest factors, whose
+product has constant term one, and apply induction to the smaller
+products through weight $B_0$. This proves the theorem.
+\end{proof}
+
+\begin{proposition}\label{sharp}
+The constant two in the sufficient depth $2D(F)$ cannot be
+reduced for the abstract class \eqref{factor}.
+\end{proposition}
+\begin{proof}
+For $d\ge2$ and $r\ge1$ let
+\[
+ Q_i=1+h_d+(d-1)h_1+i h_1^d,\qquad 0\le i\le 2r.
+\]
+Use odd indices for $F$, even for $G$, with multiplicities
+$\binom{2r}{i}$. The common part $1+h_d+(d-1)h_1$ occurs the
+same number of times. After dividing it out of each factor,
+take logarithms in $Y=h_1^d/(1+h_d+(d-1)h_1)$. The first
+nonzero difference is at $Y^{2r}$, since the $2r$th finite
+difference annihilates all powers of degree below $2r$ but
+not the power of degree $2r$. The first differing weight is
+$2rd=2D(F)$. This example concerns the polynomial class; it
+does not assert optimality for factors of actual branches.
+\end{proof}
+
+\subsection{An application to a single centroid}
+
+A centroid of a tree of order $n$ is a vertex whose removal
+leaves no component larger than $n/2$. There is one centroid
+unless an edge splits the tree into equal halves, in which case
+its two ends are the centroids. Indeed one may move towards a
+side exceeding half until none exists, and across an edge only
+an equal split permits both ends to be centroids.
+
+\begin{corollary}\label{criterion}
+Suppose a nontrivial tree has a unique centroid. Let $b$ be the
+largest order of a branch there, let $m$ be the multiplicity
+of this order and $r$ the number of its rooted types. Put
+$M=n-1-mb$ and let $F$ be the product of all the $Q_D$ at the
+centroid, with $F_0$ the product for orders below $b$. The tree
+is determined by its chromatic symmetric function if
+\[
+                   (m-1)b+M\ \ge\ B(F).
+\]
+In particular any of the following suffices:
+\[
+ M\ge2b,\qquad m\ge2r+1,\qquad
+                   M\ge b\ \text{ and }\ B(F_0)\le M-b .
+\]
+\end{corollary}
+\begin{proof}
+The two-component terms in $U_T$ identify the absence of an equal
+split, and give $b$ as the greatest smaller side. All edges with
+that smaller side are incident to the centroid, by strict decrease
+away from it. Any component of order greater than $b$ contains
+the centroid. Thus marking a component of size $n-j$ gives
+\[
+          \frac{\partial U_T}{\partial h_{n-j}}=[j]F,
+                       \qquad 0\le j\le n-b-1 .
+\]
+Indeed all remaining components are recorded by the independent
+branch choices of \eqref{Q}. This holds for a competitor as well.
+Theorem~\ref{trunc} and rooted factorization prove the criterion.
+For the three stated bounds insert $B(F_0)\le M$ into
+\eqref{bound}, using respectively $c\le m$, $c\le m-1$ and
+$\min(b,B(F_0))\le M-b$.
+\end{proof}
+
+\section{Forcing the same external forest}
+\label{global}
+
+Return to the setting of Theorem~\ref{main}. Fix a presentation
+of $T$ and a tree $T'$ with $U_{T'}=U_T$. Use
+\[
+ N=|S|,\quad d=\sum_{D\in\D}|D|,\quad K=k-2,\quad
+ L=KN+2,\quad p=1+Kd,\quad n=pN+2d.
+\]
+There are $L$ copies of the forest in total. Note that $p>d$.
+An edge of $S$ cutting off $s$ vertices of $S$ cuts off $Ks+1$
+copies of the forest, by summing $k-\deg_S(v)$ on that side.
+Its total order is therefore
+\begin{equation}\label{mass}
+                          \sigma_s=ps+d .
+\end{equation}
+Every such side has at least $2d+1$ vertices. Every other edge
+has a side of size at most $d$. These data are read from the
+two-component terms.
+
+\subsection{The internal vertices of a competitor}
+
+For $N\ge2$ take in $T'$ all edges with both sides of order
+greater than $d$. They form a connected subtree $S'$: every
+edge between two of them has a large side in each direction.
+There are $N-1$ such edges, so $|S'|=N$. Each component outside
+$S'$ has order at most $d$, since the side towards $S'$ of its
+attachment edge contains a large side of an internal edge.
+Let $w_v$ be one plus the total order of the outside branches
+at $v\in S'$, and put $b_v=\deg_{S'}v$. Each internal direction
+at $v$ has order congruent to $d$ modulo $p$ by \eqref{mass}.
+Since these directions and $w_v$ partition the tree,
+\[
+                 c_v=\frac{w_v-(2-b_v)d}{p}
+\]
+is an integer. It is positive for $b_v\ge2$, and also for
+$b_v=1$ since then $w_v\ge p+d$. Summing gives
+$\sum_v c_v=(n-2d)/p=N$, so $c_v=1$ for each vertex. Thus
+\begin{equation}\label{weight}
+            w_v=1+(k-b_v)d,\qquad b_v\le k .
+\end{equation}
+In particular \eqref{mass} holds on $S'$ with the actual number
+of internal vertices on each side, by summation of \eqref{weight}.
+For $N=1$ choose a centroid of $T'$ as the single vertex of
+$S'$. Every branch there has order at most $d$ by the same
+two-component data, and $n-2d>d$.
+
+\subsection{Recovering the total multiset}
+
+Write $Q=\prod_{D\in\D}Q_D$. Let $G$ be the product for the
+actual rooted branches outside $S'$ in $T'$. For $0\le j\le2d$,
+a component of order $n-j$ must contain all internal vertices.
+Indeed it cannot lie inside an outside branch. If it meets
+only some internal vertices, at a boundary edge it misses a
+whole side of order at least $2d+1$. For $N=1$ use $n-2d>d$.
+Consequently
+\begin{equation}\label{single}
+       [j]G=\frac{\partial U_{T'}}{\partial h_{n-j}}
+         =\frac{\partial U_T}{\partial h_{n-j}}=[j]Q^L
+               \qquad(0\le j\le2d).
+\end{equation}
+The products have the same total size $n-N$. Since $D(Q^L)\le d$,
+Theorem~\ref{trunc} gives $G=Q^L$ with all rooted types and
+multiplicities identified. For $N=1$ the proof is complete.
+For $N\ge2$, equality of the total multiset alone leaves the
+locations of its components to be recovered.
+
+\section{From two marked components to every attachment}
+\label{allocation}
+
+For an oriented edge of $S'$ let $A$ be its chosen side in $S'$,
+let $\bar A$ be the other side, and write $s=|A|$, $s'=N-s$.
+Write $Q_A$ and $Q_{\bar A}$ for the products belonging to
+the outside branches attached to those two sides.
+
+\begin{lemma}\label{two}
+For $1\le s<N$ and $0\le j,l\le d$ the cut table gives
+\begin{equation}\label{double}
+ \frac{\partial^2 U_{T'}}
+      {\partial h_{\sigma_s-j}\partial h_{\sigma_{s'}-l}}
+       =\sum_{|A|=s} ([j]Q_A)([l]Q_{\bar A}) .
+\end{equation}
+The sum uses oriented edges, so equal indices also mark two
+distinct ordered components.
+\end{lemma}
+\begin{proof}
+Both marked components have order greater than $d$. Their
+intersections with $S'$ are nonempty, connected, disjoint and
+proper. Any proper connected region of $x$ internal vertices,
+even with all its branches included, has order at most $px+d$.
+Indeed if it has $q$ boundary edges, summing \eqref{weight}
+gives $px+(2-q)d$. Since $p>d$,
+\[
+                   \sigma_s-j\ge ps>p(s-1)+d .
+\]
+The first marked component must thus contain at least $s$ internal
+vertices and the other at least $s'$. Together they exhaust $S'$,
+so a single internal edge separates them and no other internal
+edge is cut. All remaining choices are independent cuts in the
+outside branches, giving \eqref{double}.
+\end{proof}
+
+Let $n_s$ count the sides of internal order $s$, known from
+\eqref{mass}. In $T$ the products on these sides are
+$Q^{Ks+1}$ and $Q^{Ks'+1}$. Define formal series at the origin
+\[
+                  H_A=Q_A/Q^{Ks+1}.
+\]
+By the global product equality, $H_{\bar A}=H_A^{-1}$.
+Compare \eqref{double} on the two trees. Record the weights of
+the two factors by two variables $x,y$, substituting $x^i h_i$
+and $y^i h_i$ respectively, while retaining the \emph{same}
+$h_i$ on the two sides. Divide the two-variable series by
+$Q(x^i h_i)^{Ks+1}Q(y^i h_i)^{Ks'+1}$, writing $Q(x^i h_i)$
+for the simultaneous substitution. Both factors have constant
+one, so division is valid throughout the rectangle of indices
+$0\le j,l\le d$. This gives
+\begin{equation}\label{rect}
+           \sum_{|A|=s}([j]H_A)([l]H_A^{-1})
+                         =n_s\ind_{\{j=l=0\}} .
+\end{equation}
+The separate bounds matter: they permit the corner $j=l=d$.
+
+Suppose the first discrepancy from one in any of these series
+at fixed $s$ has weight $r\le d$. For every side the weight-$r$
+part of the inverse is the negative of that of the series.
+Taking $j=l=r$ in \eqref{rect} gives a vanishing sum of real
+polynomial squares, a contradiction. Thus each $H_A$ equals
+one through weight $d$.
+
+In fact $H_A=1$. By \eqref{single} and factorization, it is a
+product of integer powers, possibly negative, of the distinct
+polynomials $Q_D$ occurring in $\D$. Substitute $t^i h_i$ for
+$h_i$. The logarithmic derivative $t H'_A/H_A$ has a common
+denominator using each distinct $Q_D$ once. Its numerator has
+degree in $t$ at most the sum of their orders, hence at most $d$.
+It vanishes through degree $d$, so it is zero. The constant
+term fixes $H_A=1$. We have recovered, on every internal side,
+the correct multiplicity of every rooted type. At a vertex $v$,
+subtract the multisets in the directions towards its internal
+neighbours from the global multiset. By \eqref{weight} the
+remaining branches are exactly $k-b_v$ copies of $\D$. This
+proves that the competitor has the required rule at every vertex.
+
+\section{A substitution that removes the attached forest}
+\label{remove}
+
+The remaining task is to determine $S$ knowing the common rule.
+Fix
+\[
+                     h_i=(-1)^{i-1}\quad(1\le i\le d).
+\]
+Under this substitution $U_D$ is zero on every tree of order
+between two and $d$: each term has sign $(-1)$ to the number
+of retained edges and summation cancels on any edge. A single
+vertex gives one. In a rooted branch $D$ let $X$ record the
+number of vertices remaining joined to the temporary parent,
+and let the other components give their $h$ variables as before.
+The new polynomial is $P_D=U_D+X\prod_i P_{D_i}$. A singleton
+gives $1+X$, and each nonsingleton contributes a factor $X$
+in front of the child product. Multiplying over one copy of
+the forest gives $X^a(1+X)^b$, where $b\ge1$ counts vertices
+without children across its rooted trees and $a=d-b$.
+
+Let $\I$ be the linear operation $\I(X^i)=h_i$ for $i\ge1$.
+For a fixed cut in $S$, a component containing $s$ internal
+vertices and $m$ copies of the forest therefore contributes
+\begin{equation}\label{Y}
+                Y_{s,m}=\I\big(X^{s+am}(1+X)^{bm}\big).
+\end{equation}
+In any nontrivial cut, such a component has $m=Ks+2-q\le Ks+1$
+with $q\ge1$ boundary edges in $S$. In the uncut case the
+single contribution is $Y_{N,L}$, which is computable from
+the parameters and variables.
+
+\begin{lemma}\label{triangular}
+For variables $q,t_s,Z_m$ with $Z_0=-1$ we can specialize the
+remaining $h_i$ so that for every $s\ge1$, $0\le m\le Ks+1$,
+\begin{equation}\label{special}
+ Y_{s,m}=(-1)^{s+am}q^m
+       \left(Z_m+\ind_{\{m=Ks+1\}}t_s+O(q)\right).
+\end{equation}
+Here $O(q)$ denotes a multiple of $q$ in a polynomial ring.
+\end{lemma}
+\begin{proof}
+Put $J_{w,j}=(-1)^w\I(X^w(1+X)^j)$ for $w\ge1$, and
+\[
+ B_w=b\max\{m\in\mathbb Z_{\ge0}:w-am\ge1,\
+                              m\le K(w-am)+1\},\qquad B_0=0 .
+\]
+The $B_w$ are nondecreasing. For each successive $w$ prescribe
+$J_{w,j}$ on $B_{w-1}\le j\le B_w$. The highest indices $w+j$
+cover $1,2,\ldots$ consecutively without overlap, and the
+coefficient of $h_{w+j}$ is $(-1)^w$. Thus these prescriptions
+can be solved successively for the $h_i$. Set
+\[
+ J_{w,j}=
+ \begin{cases}
+ q^m(Z_m+\ind_{\{m=K(w-am)+1\}}t_{w-am}),&j=bm,\\
+ 0,& b\nmid j .
+ \end{cases}
+\]
+For $w+j\le d$ a positive multiple $j=bm$ is impossible in
+the range, since $w+j=(w-am)+dm\ge d+1$. At $j=0$ the value
+is $-1$, and at the other initial positions it is zero, exactly
+the values from $h_i=(-1)^{i-1}$.
+
+For $j<B_{w-1}$ use
+\[
+                 J_{w,j}=J_{w-1,j}-J_{w-1,j+1}.
+\]
+Induction on $w$ gives divisibility by $q^{\lceil j/b\rceil}$
+for $0\le j\le B_w$. When $j=bm<B_{w-1}$ the second term
+has strictly higher order than $m$ in $q$, and the first has
+coefficient $Z_m$ at order $m$. Indeed the extra $t$ term can
+occur only at the greatest allowed $j$ of a row. This proves
+\eqref{special} with $w=s+am$. The construction also works
+with $a=0$. Only finitely many indices are needed for $U_T$.
+\end{proof}
+
+After this substitution form
+\[
+             V=(-1)^{N+aL}[q^L](U_T-Y_{N,L})+Z_L .
+\]
+For every cut of $S$, each component has weight $Z_m$ and a
+component with a single boundary edge may instead receive $t_s$.
+Indeed the exponents $m$ sum to $L$ and the signs multiply to
+$(-1)^{N+aL}$. The final summand restores the uncut case.
+Now substitute $Z_m=-u^m+\epsilon(1-u^m)$ and put
+$P=[\epsilon]V$. Write $\ell_v=k-\deg_S v$ and
+$\ell(R)=\sum_{v\in R}\ell_v$.
+
+\begin{proposition}\label{regions}
+The ordinary cut table determines, for the fixed presentation,
+\begin{equation}\label{P}
+ P=\sum_{\substack{\varnothing\ne R\subseteq V(S)\\S[R]\ {\rm connected}}}
+      \ \prod_{\substack{v\in R\\\deg_{S[R]}v\le1}}(1-u^{\ell_v})
+      \prod_{D\in\comp(S-R)} t_{|D|}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix the components taking $t$ terms. Each is a whole side of one
+edge. If they exhaust the tree there is no $\epsilon$ term.
+Otherwise they are exactly the branches outside a nonempty
+connected remainder $R$. Within $R$, one component $W$ supplies
+$1-u^{\ell(W)}$ and all others contribute $-u^{\ell(B)}$.
+For fixed connected $W$, any edge inside $R-W$ can be toggled
+to cancel the two signs. Thus $R-W$ must be a subset of the
+set $A$ of vertices of degree at most one in $S[R]$: a vertex
+outside $W$ then has at most one neighbour in $W$, by acyclicity.
+Conversely removing any such subset leaves a connected remainder
+when nonempty. If all vertices are removed, the formal summand
+is zero. The sum for this $R$ is therefore
+\[
+ \sum_{B\subseteq A}(-1)^{|B|}u^{\ell(B)}
+                 (1-u^{\ell(R)-\ell(B)})
+              =\prod_{v\in A}(1-u^{\ell_v}),
+\]
+since $A$ is nonempty. This gives \eqref{P}.
+\end{proof}
+
+\section{Recovering the internal tree}
+\label{centres}
+
+We now know the same $P$ for $S$ and $S'$. Set $t_s=0$ for
+$2s\ge N$. Precisely the regions containing the full centroid
+set $C$ can survive this restriction. Indeed a region missing
+a centroid lies in one direction there and leaves a complementary
+component of order at least $N/2$. Conversely all directions
+outside the centroid set have order strictly below half. A
+balanced internal edge, and hence the size of $C$, is detected
+by the two-component terms via \eqref{mass}.
+
+\subsection{An ordinary rooted polynomial in each direction}
+
+Let $p_0=k-1\ge2$, distinct from the earlier mass parameter $p$.
+Consider a rooted direction $D$ outside $C$, entered from a
+parent already in the region. If its child trees are $D_i$,
+$i=1,\ldots,r$, its contribution including the option of
+omission is
+\[
+      F_D=t_{|D|}+\prod_i F_{D_i}-u^{p_0-r}\prod_i t_{|D_i|}.
+\]
+In fact if the root is included but no child is included, it
+is terminal in the region, with $\ell_v=p_0-r$. This accounts
+for the subtraction. In the variables that remain put
+\[
+             t_s=u y^{-s},\qquad z=u-yu^{p_0},\qquad
+             R_D=y^{|D|}F_D .
+\]
+The recursion becomes
+\begin{equation}\label{R}
+                      R_D=z+y\prod_i R_{D_i}.
+\end{equation}
+This is the rooted connected-subtree recursion, with an empty
+choice of weight $z$; compare \cite{Burghart,Liu}. In
+$\Q[z][y]$, $R_D$ is monic in $y$ of degree $|D|$, has constant
+coefficient $z$, and reduces modulo $z$ to $y^{|D|}$. It is
+irreducible by Eisenstein's criterion. Subtracting $z$, dividing
+by $y$, and factoring recovers the child polynomials and then
+the rooted tree, by induction.
+
+Here $y,z$ are algebraically independent, and
+$1,u,\ldots,u^{p_0-1}$ form a basis of $\Q(y,u)$ over $\Q(y,z)$.
+Indeed for a nonzero polynomial $f$ in $z$ over $\Q(y)$,
+the degree in $u$ of $f(u-yu^{p_0})$ is $p_0\deg f$. This
+proves independence of $y,z$ and, after clearing denominators,
+linear independence of the indicated powers by their distinct
+leading degrees modulo $p_0$. The relation $u^{p_0}=(u-z)/y$
+gives the degree bound and hence spanning. We use the constant
+and linear coordinates in this basis.
+
+\subsection{One or two centroids}
+
+Let $B=y^{N-|C|}P$ after the above restrictions and substitutions.
+When $C$ consists of the ends of an edge, denote by $A,D$ the
+two halves rooted at that edge. At either end, with product
+$Q_v^*$ of outward polynomials $R$, the normalized contribution
+is $Q_v^*-u^{p_0}$, since the other endpoint is included. By
+\eqref{R} this gives
+\[
+                       y^2 B=(R_A-u)(R_D-u).
+\]
+Subtract $u^2$ before reading coordinates, also when $p_0=2$.
+The constant coordinate gives $R_AR_D$, and the linear coordinate
+gives $-(R_A+R_D)$. Factorization recovers the two rooted halves.
+Joining their roots recovers $S$.
+
+Suppose $C=\{o\}$ and let its degree in $S$ be $r$.
+In the restricted \eqref{P}, before substituting for $t_s$,
+weight $N-1$ in the $t_s$ (with $\wt(t_s)=s$) is possible only
+for $R=\{o\}$. If this term is nonzero, its number of factors
+gives $r$. Otherwise $\ell_o=0$, giving $r=k$. Write $R_i$
+for the polynomials of the $r$ outward branches and $Q_o^*=\prod_i R_i$.
+The centroid is a terminal in the region exactly when zero or
+one outward direction is entered. The all-omitted contribution
+before correction is $u^r$, and the exactly-one contribution
+is $u^{r-1}\sum_i(R_i-u)$. Subtracting $u^{k-r}$ times their
+sum gives
+\[
+          B=Q_o^*+(r-1)u^{p_0+1}-u^{p_0}\sum_i R_i .
+\]
+Thus in $B-(r-1)u^{p_0+1}$ the constant coordinate plus $z$
+times the linear coordinate equals $Q_o^*$. Factorization and
+\eqref{R} recover all outward branches and the whole of $S$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Sections~\ref{global} and \ref{allocation} force the same rooted
+forest and its local multiplicity rule in any competing tree.
+For $N=1$ this already gives isomorphism. For $N\ge2$,
+Sections~\ref{remove} and \ref{centres} recover the internal
+tree. An isomorphism of internal trees preserves internal degrees,
+so it extends over the identical forests attached at corresponding
+vertices.
+\end{proof}
+
+\section{Checks and limitations}
+
+The accompanying scripts test intermediate equalities separately.
+They are not needed in the proofs. In the enumeration of rooted
+forests with one to ten vertices there are 3,046 nonempty
+forests. In 277 of these the recursive bound is strictly below
+the total order. Each of those truncated products was distinguished
+from all competitors of the same total order. The tests of the
+two-component marking formula use 200 evaluations on 50 trees,
+including repeated indices. Other checks cover the power-sum
+matrices, the sharpness example, the one-component formula,
+the triangular substitution and the centroid formulas. The
+large-tree numerical checks are modular evaluations at selected
+parameters, not identities inferred from interpolation in all
+variables.
+
+The forest in Theorem~\ref{main} can have arbitrary internal
+shape, but it is the same forest at every instance of the rule.
+The argument forcing its distribution uses an inverse pair
+of normalized products across each cut. That comparison need
+not be available when the attached forests vary independently.
+The theorem leaves Stanley's question for general trees undecided
+by this method.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S}
+R.~P.~Stanley.
+\href{https://sites.math.washington.edu/~billey/classes/Hopf.algebra/bulletins/stanley.1995.pdf}{A symmetric function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} \textbf{111} (1995), 166--194.
+
+\bibitem{Burghart}
+F.~Burghart.
+\emph{Polynomial invariants for rooted trees related to their random destruction}.
+\href{https://arxiv.org/abs/2302.08394}{arXiv:2302.08394}, 2023,
+Definition~1 and Theorem~9.
+
+\bibitem{Liu}
+P.~Liu.
+\emph{A tree distinguishing polynomial}.
+\href{https://arxiv.org/abs/1904.03332}{arXiv:1904.03332}, 2019.
+
+\bibitem{hub}
+Solved conjectures project, curated by C.~Davis and OpenAI Codex.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/repeated-branches/}{Recognizing three or more copies of one rooted branch}.
+Research note, 2026.
+
+\bibitem{centroid}
+Solved conjectures project.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/ab20f88a53a401c50391a59cc622cd9b2882e8ef/research/stanley-tree-isomorphism/CENTROID-EDGE.md}{Reconstructing repeated branches and separating the centroid edge}.
+Research note, revision \texttt{ab20f88}, 2026.
+
+\bibitem{layers}
+Solved conjectures project.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/centroid-layers/}{Three ways to identify a tree at its centroid}.
+Research note, 2026.
+\end{thebibliography}
+\end{document}

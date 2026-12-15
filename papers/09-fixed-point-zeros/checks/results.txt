@@ -1,0 +1,30 @@
+-- actions.py
+Even flip actions checked for 27 parameter pairs.
+Affine actions checked for five primes.
+-- graph_check.py
+Vertices, edges, common degree 3654 153468 84
+Pairs checked 6674031   low-side maximum, high-side minimum 10 30
+Recovered stars, matched pairs, coordinate classes 174 87 29
+Normalized base maps, search nodes 1 56
+Stable edge counts and affine multiplicities [(0, 782), (14, 29), (406, 1)]
+Group order from recovered coordinates 55727866420284996
+-- real_roots.py
+p = 29  degree = 3654  nonzero coefficients = 41
+Order of the group = 55727866420284996
+Two exact expansions and the coefficient table agree.
+x = -1013/1000   999 < P(x)/|G| < 1000
+x = -86/85   -39 < P(x)/|G| < -38
+x = -101/100   0 < P(x)/|G| < 1
+Root in (-1012722809570/1000000000000, -1012722809569/1000000000000)
+Root in (-1010633973863/1000000000000, -1010633973862/1000000000000)
+B(y) final positive run starts at 44
+Left interval, signs by starting exponent [(0, 1), (3305, -1)]
+Right interval, signs by starting exponent [(0, -1), (4, 1)]
+Exactly two real zeros, both simple, by the analytic reduction and Descartes.
+-- full_actions.py
+Pair construction, n, r, order 3 4 8
+Pair construction, n, r, order 4 4 16
+Pair construction, n, r, order 5 5 32
+Pair construction, n, r, order 6 4 64
+Matched blocks, vertices, group order 30 12000
+Lexicographic product, vertices, group order 10 320

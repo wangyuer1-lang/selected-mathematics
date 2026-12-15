@@ -1,0 +1,1318 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{52C35, 05C60, 20C15, 20G20}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\lead}[1]{\noindent #1\par\smallskip}
+\newcommand{\callout}[1]{\par\medskip\noindent #1\par\medskip}
+\newcommand{\sr}{\mathrm{sr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ind}{\boldsymbol{1}}
+
+\newcommand{\Span}{\operatorname{span}}
+\title{Small subconfigurations of Euclidean point sets: translates, frames and rational interpolation}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Small subconfigurations of Euclidean point sets: translates, frames and rational interpolation},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X$ be a finite set in Euclidean three-space. If ratios of nonzero squared distances are rational, the multiplicities of congruence classes of subsets of at most 103 points determine $X$ up to isometry. For orientation-preserving motions, 55 suffice. For arbitrary finite sets of $n$ points in space we prove a bound of order $(\log(2+n))^\beta$ with $\beta<1$. A different estimate for the full isometry group uses the placements of a frame. If their group has a number field model with $a$ unbounded archimedean and $b$ unbounded finite places, $24+18a+6b$ suffice in dimension three for a two-point frame. The general results include dimension-dependent bounds via interpolation on rational orbits. We do not obtain an absolute bound for unrestricted sets in three dimensions.
+\end{abstract}
+\section{Introduction}
+A photograph of a small group of points records their relative positions but says nothing about the names of the points in a second photograph. Even the list of all such pictures, counted with multiplicity, gives no direct way to align them. We study how large the pictures must be before the full configuration is determined. The arithmetic of the squared distances constrains possible rotations. Without that information, a different argument bounds the overlaps that can arise along a single axis.
+
+
+\paragraph{Three ways to control the order.}
+Theorem~\ref{thm:space} uses the field of distance ratios to restrict the possible denominators of ranks. The same theorem also gives an unconditional estimate in terms of cardinality, by analyzing overlaps along axes. Theorems~\ref{t:anch} and~\ref{t:arith} control the placements of an anchor and can tolerate large field degrees. When the two explicit three-dimensional estimates apply to the same full deck we can take the smaller one. The frame estimate is below $103$ exactly when $3a+b\le13$. The estimate $55$ concerns the direct deck, which distinguishes mirror images. The frame proof begins in Section~\ref{sec:frames} with its own notation.
+
+\section{A degree bound from ranks of translates}
+
+\label{sec:spacerank}
+
+The question recorded by Scott~\cite[Problem 13]{Scott22}, jointly with Radcliffe, asks whether one absolute card size recovers every finite set in $\RR^3$ under isometries. Here and below we use exact data. A deck through $k$ counts all subsets of sizes at most $k$ by isometry type, with no labels identifying shared points in different cards. Named colors, if present, are part of a type. For $n\ge k$, the exact $k$-deck together with $n$ determines these counts by counting smaller subsets within a card. The same observations with only orientation-preserving motions are called the direct deck. Write
+\[
+ m(K)=\lcm\{j\ge 1:\ \zeta_j+\zeta_j^{-1}\in K\},
+ \qquad \zeta_j=\exp(2\pi\ii/j).
+\]
+For a finitely generated field $K\subset\RR$, its algebraic constants form a number field. Hence $m(K)$ is finite, by the degrees of cyclotomic fields. It is always divisible by 12.
+
+\begin{theorem}[Three spatial bounds]\label{thm:space}
+Let $X\subset\RR^3$ be a finite set of $n$ points.
+\begin{enumerate}
+\item Let $K$ be generated over $\QQ$ by the ratios of its squared distances to any one nonzero squared distance. The full deck through $8m(K)+7$ determines $X$. In particular, \textbf{103} suffice for all sets with rational ratios. This also holds when $K$ is a purely transcendental extension of $\QQ$. For the direct deck $4m(K)+7$ suffice, in particular 55 in these two cases.
+\item For every fixed dimension $d$ and fixed bound on the degree of the algebraic constants of $K$ over $\QQ$, there is a common bound, independent of $n$ and of the transcendence degree. The bound applies to arbitrary finite sets in $\RR^d$.
+\item With no field condition there are absolute $C<\infty$ and $0<\beta<1$ such that the full deck through $\lceil C(\log(2+n))^\beta\rceil$ suffices in $\RR^3$.
+\end{enumerate}
+All assertions allow finitely many named colors. A competing set need not be promised to lie in any particular field.
+\end{theorem}
+The constants in part 1 are sufficient bounds. We give the proof of parts 1 and 2 first, followed by the independent proof of part 3. The order in part 3 is $o(\log n)$, improving the logarithmic scale recalled in~\cite{Scott22}. None of the three statements gives a uniform constant on unrestricted real inputs in dimension three.
+
+\subsection{Centering, coordinates and the group}
+The empty set and a singleton cause no ambiguity. The choice of distance for normalizing scale is immaterial. Both candidates have the same distance list. Rescale both by the reciprocal of a common positive distance. This operation preserves equality of decks and reduces all squared distances to elements of $K$.
+
+We recall the centering argument to keep the proofs independent. The smallest enclosing ball has a unique center. Two distinct centers would give a smaller radius at their midpoint, by expanding squared distances. The center is a convex combination of boundary points, since otherwise a strict separating direction decreases the radius. Choose at most $d+1$ points in such a combination by removing affine dependences. Their weighted mean squared distance to any other proposed center is the old squared radius plus the squared change of center. Thus the largest radius attained on cards of size at most $d+1$ is the full radius. Every card attaining it has the full center. Count pairs consisting of such a certificate and a test card, using all sizes of their union, so overlap is allowed. Compute the test card relative to the center in this common union. Division by the number of certificates recovers the centered deck at an extra cost of at most $d+1$. All such joint counts are obtained by enumerating the choices within a representative of a card, with union required to be that card. The affine dimension $r$ is seen from cards of size at most $d+1$. One may use $r+1$ for centering when $r$ is known.
+
+The Gram matrix of centered points has entries in $K$. Indeed, take differences from one site, use polarization to obtain their Gram entries, and find the center as the circumcenter in the affine span of an affinely independent certificate. The center coordinates in that affine basis are found by solving linear equations over $K$. Fix an ordered basis of $r$ centered points. Write $B$ for its positive definite Gram matrix. Every point has coordinates in $K^r$ in this basis. By matching that basis in the other cloud, put both in the same coordinates. For ambient direct motions with $r<d$ any isometry of the span extends to a direct isometry of the ambient space. If $r=d$ and the deck is direct, match the ordered basis using the recorded orientation.
+
+For full motions take $G=O(B,K)$, the group of matrices over $K$ preserving $B$. For direct motions on the full span take $G=SO(B,K)$. An isometry carrying an ordered independent list of $r-1$ vectors over $K$ to another such list belongs to $G$ when its determinant is allowed. For example, complete each list $U$ by the vector $w_U$ defined by $v^t B w_U=\det[U,v]$. The completion vectors are normal, of the same nonzero length for equal Gram data, since their squared lengths are $\det(U^t B U)/\det B$. Their relative sign is the only remaining choice. This also proves the assertion for longer lists containing such a frame.
+
+\subsection{A general rank principle}
+A countable group $G$ acts by right translations on the two copies of $\ell^2(G)$ in $\mathcal H=\ell^2(G)^2$. For a closed right-invariant subspace $V$, let
+\[
+ \rho(V)=\sum_{i=1}^2\langle P_V e_i,e_i\rangle,
+\]
+where $P_V$ is orthogonal projection and $e_i$ is the unit vector at the identity in copy $i$. This is the von Neumann dimension in this representation. It lies between zero and two. If $V\subsetneq W$ then $\rho(W)>\rho(V)$. Indeed $P_W-P_V$ is a nonzero invariant projection, and the translates of the two vectors form an orthonormal basis.
+
+\begin{lemma}[Stopping the growth of the tests]\label{lem:spacestop}
+Suppose $\rho(V)$ is always a multiple of $1/b$ for spaces generated by translates of finitely many finitely supported integral vectors. Suppose every pattern containing a frame of size $a$ has finitely many placements in each candidate, and the deck gives their counts. Assume the patterns are finite conjunctions of individual binary membership tests, with all translates of each pattern allowed. If the two original candidates contain frames, the counts through $2b+2a-1$ determine the orbit. Here one uses counts of patterns containing a frame, allowing arbitrary further tests on the same placement.
+\end{lemma}
+\begin{proof}
+For each pattern $P$ containing a frame, its column is
+\[
+ u_P(g,i)=\one_{\{gP\ \mathrm{occurs\ in}\ X_i\}},\qquad (X_1,X_2)=(X,Y).
+\]
+Let $W_j$ be the closed span of the columns for $|P|\le j$. Each translate of a column is another such column. The rank hypothesis extends to the closed span of any collection of these translates. In fact the individual spans of finite lists have a largest possible rank, and adding any vector outside a maximizing span would strictly increase it.
+
+Now $\rho(W_a)\ge 1/b$. Some $j\le a+2b-1$ has $W_j=W_{j+1}$, since otherwise the rank would exceed two. Multiplication by any one membership indicator is a bounded operator, taking the generators of $W_j$ into $W_{j+1}$. At equality it preserves $W_j$. All later columns therefore belong to $W_j$.
+
+Fix an occurring frame $A$ in $X$. The linear functional
+\[
+ v\longmapsto
+ \sum_{g}u_A(g,1)v(g,1)-\sum_{g}u_A(g,2)v(g,2)
+\]
+is continuous by finite support. It vanishes on the indicated generators of $W_j$ by the joint counts through $a+j$, and hence on all later columns. Taking $P=X$ now gives a contradiction unless $Y$ is a translate of $X$, because their sizes agree. In the general binary version one can isolate a single complete view on these finitely many placements by products of tests and their complements. The asserted cost follows.
+\end{proof}
+
+For a centered configuration take $a=r-1$ and use independent ordered frames. An ordered pattern with a frame has at most $2n^{r-1}$ placements. Its counts are known by enumeration in centered cards, retaining the two normal choices when both are possible. The coordinates argument shows that these are exactly the placements in $G$. The rank estimate below will give $b=4m(K)$ in dimension three, or half of this for direct motions. The cost with centering is $2b+2r-3+(r+1)=2b+3r-2$. Lower-dimensional spans in $\RR^3$ also obey both stated bounds. For dimension two we can use $|O(2,\FF_p)|=2(p\pm1)$ at good odd primes, a divisor of $p(p^2-1)$, so the smaller $b$ works even with reflections. Dimension one follows directly by considering the two directions at the center. With an axis coordinate, counts of individual views and pairs averaged over the two directions give the mean and outer square of the difference of those two vectors, determining the unordered pair.
+
+\section{The denominator of the rank}
+
+\label{sec:spaceden}
+\lead{It is essential to compute the same real rank at many primes. Using a single reduction would give a bound depending on denominators in the input.}
+
+\subsection{Passing from translates to finite matrices}
+For finitely many columns in the rank hypothesis of Lemma~\ref{lem:spacestop}, use the subgroup generated by all their support elements. Right translates in different right cosets of this subgroup have disjoint supports. The diagonal entries at the identity are unchanged on passing to the subgroup. Thus only finitely generated matrix groups $\Gamma\le G$ have to be considered.
+
+\begin{lemma}[One prime]\label{lem:spaceprime}
+Suppose $\Gamma$ embeds in $\mathrm{GL}_r(\ZZ_p)$ for an odd prime $p$, and write $h$ for the order of its reduction modulo $p$. For any finite integral list as above, $h\rho(V)$ is an integer.
+\end{lemma}
+\begin{proof}
+Let $A$ be the two-row matrix over $\ZZ[\Gamma]$ whose columns are the given finitely supported vectors. Interpret it by left convolution, so its closed image is the desired translated span. Let $A_l$ act on the regular spaces of the finite images $\Gamma_l$ modulo $p^l$. We first verify the equality
+\[
+ \rho(V)=\lim_{l\to\infty}\frac{\rank_{\QQ} A_l}{|\Gamma_l|}.
+ \tag{*}
+\]
+For $A_l A_l^*$ with trace divided by $|\Gamma_l|$, every fixed moment eventually agrees with that of $AA^*$ evaluated on the two identity vectors. Only finitely many words occur, and nonidentity elements eventually stay nonidentity. There is a common bound $M>1$ for the norms, by summing the absolute values of the entries of the finitely supported coefficients. Thus the positive spectral measures converge weakly by polynomial approximation on $[0,M]$. Their masses are two. The product of the nonzero eigenvalues of each integral matrix $A_l A_l^*$ is a positive integer, from its characteristic polynomial, using the empty product for zero rank. Consequently the normalized mass on $(0,\eta)$ is at most $2\log M/\log(1/\eta)$ for $0<\eta<1$. By continuous cutoffs at zero this gives convergence of the atoms at zero. The complementary mass of the limiting measure is the trace of the projection onto the closed image, proving (*).
+
+For clarity we specify the arithmetic approximation used next. Set $U=1+pM_r(\ZZ_p)$ and $U_l=1+p^l M_r(\ZZ_p)$. This $U$ is uniform pro-$p$ for odd $p$. One can see powerfulness and the successive power subgroups from $p$-adic logarithm and exponential on $pM_r(\ZZ_p)$, and the commutator containment $[U,U]\subset U_2$. These coordinates also give torsion-freeness and finite topological generation. We use Harris's theorem in the form of Bergeron, Linnell, L\"uck and Sauer~\cite[Definition 1.2 and Theorem 2.1]{BLLS}. For a fixed matrix over $\ZZ_p[[U]]$, its reductions acting on the regular spaces of $U/U_l$ have $\QQ_p$-ranks, divided by $[U:U_l]$, converging to an integer. Indeed apply their theorem to the cokernel, subtract its normalized rank from the target rank, and use the integrality of the Iwasawa rank for a uniform group. One may use right modules by group inversion. The tensor product giving coinvariants is right exact here, or directly take the reduced finite presentation. The cited estimate has an error tending to zero after this normalization.
+
+Let $\Gamma^0=\Gamma\cap U$. Express the matrix in right $\Gamma^0$-module coordinates by partitioning $\Gamma$ into $h$ cosets $a_i\Gamma^0$. Each coefficient now acts by an $h$-by-$h$ matrix over $\ZZ[\Gamma^0]$, independently of $l$. View the resulting block matrix over $\ZZ_p[[U]]$. Modulo $U_l$ it acts in identical blocks on the right cosets of the image of $\Gamma^0$ in $U/U_l$. On one such block it is exactly $A_l$ after the coset identification. Its normalized rank is therefore
+\[
+ \frac{\rank_{\QQ_p} A_l}{|\Gamma_l|/h}.
+\]
+Rational ranks are unchanged over $\QQ_p$. By (*) the limit is $h\rho(V)$, proving the assertion. The use of the full $U$ avoids any assumption that $\Gamma^0$ is dense in it.
+\end{proof}
+
+\subsection{Which primes can be used simultaneously?}
+Write $K_0=K\cap\overline{\QQ}$ for the field of algebraic constants. To see its finiteness, take a transcendence basis for $K/\QQ$ and compare degrees after adjoining it to finite subextensions of $K_0/\QQ$. These degrees are bounded by the finite degree of $K$ over the rational function field on the basis.
+
+\begin{lemma}[Choice of embedding]\label{lem:spaceplaces}
+Fix a finite list of nonzero elements of $K$. For all sufficiently large rational primes $p$ having a residue-degree-one prime in $K_0$, there is an embedding of $K$ in $\QQ_p$ sending that list to units.
+\end{lemma}
+\begin{proof}
+Exclude ramified primes and the finite list of bad primes introduced below. The degree-one completion gives the desired embedding of $K_0$. If $K=K_0$, only the primes of numerators and denominators must be excluded. Otherwise choose a transcendence basis $T$ and a primitive element $z$ over $K_0(T)$. After clearing denominators take its primitive irreducible polynomial $F(T,Z)$ over $K_0$. This polynomial is absolutely irreducible, since characteristic is zero and $K_0$ is algebraically closed in $K$. More explicitly, any finite Galois extension of $K_0$ is linearly disjoint from $K$ over $K_0$ by the trivial intersection, so the generic degree does not drop upon extending constants.
+
+Restrict to a nonempty open set of the hypersurface on which the derivative $F_Z$ and all the numerators and denominators specifying the list are nonzero. The reduction remains a nonempty geometrically integral open set of the same dimension away from finitely many primes. For the polynomial assertion, homogenize and note that the locus of reducible forms of a fixed degree is the finite union of the closed images of product maps on projective coefficient spaces. The nonvanishing conditions persist by polynomial division. By the uniform Lang--Weil estimate~\cite[Theorem 7.7.1]{PoonenLW} the open set has a residue-field point for all sufficiently large such $p$. Lift the entries of $T$ within these residue classes, choosing them algebraically independent over the embedded $K_0$. Each residue ball is uncountable and each successive algebraic closure of a countable subfield is countable. Hensel lifting gives $z$ at the simple root. The generic field embeds because $T$ stays algebraically independent and its irreducible polynomial extension has a root in $\QQ_p$. All listed elements are units by construction.
+\end{proof}
+
+Apply Lemma~\ref{lem:spaceplaces} to the nonzero entries of the generators of $\Gamma$, their inverses, $B$ and $\det B$. For each of these primes, reduction is a subgroup of the appropriate finite orthogonal group. In dimension three its full order is $2p(p^2-1)$ and its special order $p(p^2-1)$, independent of the nondegenerate form~\cite[Chapter 6]{CameronOrth}. In particular the denominator of the \emph{same} rank divides this order for every such prime, by Lemma~\ref{lem:spaceprime}.
+
+\begin{lemma}[Common divisor]\label{lem:spacegcd}
+The greatest common divisor of $p(p^2-1)$ over all sufficiently large degree-one primes as above is $2m(K)$. Deleting any additional finite set of primes has no effect.
+\end{lemma}
+\begin{proof}
+Fix a prime $\ell$ and a power $\ell^a$. Ignore $p=\ell$ when testing divisibility. For odd $\ell$, the condition $\ell^a\mid p^2-1$ is $p\equiv\pm1\bmod\ell^a$. At two, for $a\ge2$ the condition $2^{a+1}\mid p^2-1$ is $p\equiv\pm1\bmod 2^a$. Indeed one of $p-1,p+1$ is exactly twice an odd integer.
+
+The condition $p\equiv\pm1\bmod\ell^a$ at every sufficiently large degree-one prime holds precisely if $\zeta_{\ell^a}+\zeta_{\ell^a}^{-1}$ belongs to $K_0$. Here is a verification including the case of nongalois $K_0$. In a finite Galois field containing the normal closure of $K_0$ and $\zeta_{\ell^a}$, consider the subgroup fixing $K_0$. Its elements fix the displayed trace exactly when they act by $\pm1$ on the root. Every such group element occurs as Frobenius for a choice of prime above infinitely many rational primes by Chebotarev~\cite[Theorem 8.31]{MilneANT}. Its restriction gives a degree-one prime in $K_0$. Conversely, at any unramified degree-one prime choose a prime above it. Its Frobenius fixes $K_0$ pointwise by the local degree, and acts by $p$ on the root. Thus the simultaneous condition is exactly membership in the fixed field. The exponent of $\ell$ in $m(K)$ is the largest $a$ with this trace in $K_0$, since powers of a root have traces polynomial in the original trace. Also $4\mid m(K)$. This proves the formula at every prime.
+\end{proof}
+
+For each tested power the exceptional rational prime $p=\ell$ may be discarded for the upper divisibility bound. For the stated equality of the greatest common divisor take the lower cutoff beyond the prime factors of $2m(K)$. Lemmas~\ref{lem:spaceprime}--\ref{lem:spacegcd} give $b=4m(K)$ for full motions and $b=2m(K)$ for direct motions in dimension three. The end of Section~\ref{sec:spacerank} proves Theorem~\ref{thm:space}(1). For rational constants, traces that are rational are integers of absolute value at most two. This gives the orders $1,2,3,4,6$ and $m(\QQ)=12$.
+
+\subsection{Any fixed dimension}
+For general $r$, put $s=[K_0:\QQ]$ and $L=s!$. An explicit sufficient denominator in Lemma~\ref{lem:spacestop} is
+\[
+ b(r,s)=\prod_{j=1}^r\left(
+ 2^{2+v_2(Lj)}
+ \prod_{\substack{\ell\ {\rm odd\ prime}\\ \ell-1\mid Lj}}
+ \ell^{1+v_\ell(Lj)}\right),
+\]
+where $v_\ell$ is the exponent of $\ell$. Indeed the order of $\mathrm{GL}_r(\FF_p)$ is $p^{r(r-1)/2}\prod_{j=1}^r(p^j-1)$ by counting ordered bases. For any fixed $\ell^a$, the units obtained by restricting the subgroup fixing $K_0$ to the cyclotomic field have index at most $s$. Thus they contain every $L$-th power. As in Lemma~\ref{lem:spacegcd} choose arbitrarily large $p$ of degree one with $p\equiv u^L\bmod\ell^a$. For odd $\ell$ take a primitive root modulo $\ell^a$, and for $\ell=2$ take $u=5$. With $a$ large, $v_\ell(p^j-1)$ is zero unless $\ell-1\mid Lj$ for odd $\ell$, and in the divisible case it is $1+v_\ell(Lj)$ by the order of a primitive root. For $\ell=2$ it is $2+v_2(Lj)$ by repeated squaring of 5. This proves the divisibility, testing one prime at a time. The rank lemma now proves Theorem~\ref{thm:space}(2).
+
+\paragraph{Scope.}
+For example the class in dimension three includes every finite subset of any rational lattice with rational Gram matrix, arbitrary subsets of integer spheres at arbitrary radii, and any rescalings and rigid motions of those examples. The class also allows coordinates given by rational functions of any number of algebraically independent real parameters with rational coefficients. There is no upper bound here on the number of primes dividing denominators in those coordinates. Regular polygons show that $m(K)$ can be unbounded. No lower bound on the necessary order follows from a large value of $m(K)$.
+
+\section{An unconditional sublogarithmic bound in space}
+
+\label{sec:subspace}
+\lead{We first cover the rotations that move many frames to other frames. We then use a small pattern to reduce the cover either to a few individual placements or to one common axial group.}
+
+We work on $G=SO(3)$ with the discrete topology. A \emph{line} in this section is a coset $aH$, where $H$ is the circle of rotations around an axis through the origin. Call $H$ its direction. Any two distinct rotations determine exactly one such line, since a nonidentity rotation has a unique unoriented axis. Two distinct lines therefore intersect in at most one point. Left or right multiplication and inversion send lines to lines. The normalizer $N(H)$ preserves the unoriented axis, and is the union of two cosets of $H$.
+
+\subsection{A bound on large overlaps}
+For a finitely supported probability $\mu$ let $q(\mu)$ be its greatest mass on a line and $s(\mu)=\|\mu\|_2$. Both quantities are nonincreasing under convolution on either side by a probability. Write $\check\mu(g)=\mu(g^{-1})$.
+
+\begin{lemma}[Two estimates for powers]\label{lem:soflat}
+There exist absolute constants $C_0>0$ and $0<\tau\le 1$ such that
+\begin{align}
+ s(\mu^{*2})&\le C_0\,s(\mu)\,q(\mu)^\tau,\label{eq:sochang}\\
+ q(\mu^{*4})&\le 2\sqrt{s(\mu)}+4q(\mu)^2.\label{eq:soline}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the first inequality lift $\mu$ equally onto both preimages under $SU(2)\to SO(3)$. This is the double cover given by conjugation of imaginary quaternions by unit quaternions. The equal lift $f$ commutes with convolution in the sense that $f*f$ is the equal lift of $\mu*\mu$. Its $\ell^2$ norm is scaled by $1/\sqrt{2}$. An abelian subgroup of $SL_2(\CC)$ intersected with $SU(2)$ consists of commuting unitary matrices. They diagonalize together and project into a rotation circle. Thus the lift on $SL_2(\CC)$ gives mass at most $q(\mu)$ to each coset of an abelian subgroup, by taking any member of the intersection as its representative.
+
+Apply Chang's convolution theorem~\cite[Theorem 2]{ChangConv} on the discrete $SL_2(\CC)$ with exponents $4/3$ and $2$. Its bound for $\|f*f\|_2^{1/2}$ is a constant times
+\[
+ \|f\|_{4/3}^{1-\tau}\left(\sup_L\|\one_L f\|_{4/3}\right)^\tau,
+\]
+with $L$ ranging over the abelian cosets. Interpolation between 1 and 2 bounds the two norms by $\|f\|_2^{1/2}$ and $q(\mu)^{1/2}\|f\|_2^{1/2}$, respectively. Squaring gives \eqref{eq:sochang}.
+
+Put $s=s(\mu)$ and $q=q(\mu)$. Call a line large for this paragraph if it has mass at least $2\sqrt{s}$. There are only finitely many such lines because the largest atom is at most $s$. If $D$ lines are large and their masses sum to $w$, Cauchy--Schwarz applied to the sum of their indicators gives
+\[
+ w^2\le w+D^2s\le w+w^2/4
+\]
+by the intersection property. In particular $w\le2$.
+
+For a fixed line $gH$, take independent $x,z$ with law $\mu$. Then
+$\mu^{*3}(gH)=\E\,\mu(x^{-1}gH z^{-1})$.
+The probability that the random line is a specified $bK$ is at most $2q^2$. Its direction is $zHz^{-1}$, so the admissible $z$ lie in a coset of $N(H)$, of mass at most $2q$. For each one, membership of $b$ in the line forces $x\in gH z^{-1} b^{-1}$, of mass at most $q$. Lines below the cutoff contribute at most $2\sqrt{s}$ in expectation, and the large ones contribute at most $2q^2w$. This proves \eqref{eq:soline} already at the third power.
+\end{proof}
+
+\begin{lemma}[Covering large overlaps]\label{lem:socover}
+There are absolute constants $A>0$ and $C_1$ with the following property. For $M$ sufficiently large and $N\ge M$ one can take an integer
+\[
+ 1\le t\le C_1(\log N/\log M)^A
+\]
+such that for any two $N$-element sets $S,S'\subset G$ the rotations satisfying
+\[
+                   |gS\cap S'|\ge N^{1-1/(4t)}
+\]
+are covered by at most $M$ lines. The same $t$ works simultaneously for all such pairs.
+\end{lemma}
+\begin{proof}
+If the cover fails, choose $\lfloor\sqrt M\rfloor$ such rotations with no three on a line. At each stage the lines through pairs already chosen and one extra line through each chosen point use at most $M$ lines. Let $\mu$ be the uniform probability on the choices and $\nu=\check\mu*\mu$. Then $q(\nu)\le q(\mu)\le 2/\lfloor\sqrt M\rfloor$.
+
+Set $u(\sigma)=\max(q(\sigma),s(\sigma)^{1/4})$. Since $s(\nu)^2\le q(\nu)$, we have $u(\nu)\le C M^{-1/16}$. The two estimates in Lemma~\ref{lem:soflat} imply
+\[
+ u(\sigma^{*4})\le C_2 u(\sigma)^{1+\tau/4}.
+\]
+For the second norm use $s(\sigma^{*4})\le s(\sigma^{*2})$ and take fourth roots. Taking logarithms and summing the geometric progression gives, for some $c>0$ and all sufficiently large $M$,
+\[
+ u(\nu^{*4^j})\le \exp(-c(1+\tau/4)^j\log M),\qquad j\ge0.
+\]
+Take $j$ least with $c(1+\tau/4)^j\log M\ge2\log N$ and put $t=4^j$. This gives the asserted bound with $A=\log 4/\log(1+\tau/4)$ and $s(\nu^{*t})\le N^{-2}$.
+
+Let $P$ be left convolution by $\mu$, and let $v=\one_S/\sqrt N$, $v'=\one_{S'}/\sqrt N$. The chosen overlaps give $\langle Pv,v'\rangle\ge N^{-1/(4t)}$. The spectral theorem and convexity for the positive operator $P^*P$ give
+\[
+ N^{-1/2}\ \le\ \|Pv\|_2^{2t}
+       \le \langle(P^*P)^t v,v\rangle
+       \le \|\nu^{*t}\|_2\|v\|_1\|v\|_2
+       \le N^{-3/2}.
+\]
+The penultimate inequality follows by writing convolution as a sum of translates. This contradiction proves the cover.
+\end{proof}
+
+\subsection{Two elementary separation tests}
+We include the tests used to handle the two possible shapes of the remaining placements.
+
+\paragraph{Few placements.}
+A nonzero real signed measure on a finite set of binary vectors annihilating every square-free monomial through degree $b$, including the constant, has support at least $2^{b+1}$. For $b=0$ this is cancellation of total mass. For the induction, split on a varying coordinate and multiply test monomials by that coordinate or its complement. Each nonempty slice kills all tests through $b-1$. In particular we may work with all binary membership coordinates on a finite union of possible views, even if the ambient collection of coordinates is infinite.
+
+\paragraph{One axial group.}
+For two finite colored clouds in $\RR^3$, the orbit under $N(H)$ is separated by invariant statistics of degree at most 18 in the individual binary site memberships. One needs polynomial expressions only on a given finite collection of views. We give the details because the weights on different occurrences of a view will not be an invariant probability.
+
+First allow only $H$. Use height, radius and color as tags, with axial sites fixed. The angles of finitely many sites generate a group $C_m\oplus\ZZ^b$ in the circle. Map this into a finite cyclic group preserving equality and inequality of all differences in the list. Keep the torsion and on the free part choose a linear functional modulo a sufficiently large prime not dividing $m$. Avoid the finitely many hyperplanes corresponding to nonzero differences of differences with zero torsion component. Thus angular pattern counts correspond exactly to translated pattern counts on finite cyclic channels. Such a statistic is polynomial on the finite collection of views, by summing products of membership indicators over the matching tuples. A tuple requires its specified heights, radii and colors as well as all its relative angles.
+
+Here is a short bound of nine for the cyclic step. Average products of channel entries over translations and take the Fourier transform in the requested offsets. This gives every product of at most nine Fourier entries whose frequencies sum to zero, up to the known group-size normalization. At each frequency the two-entry products give the outer product of the vector of channel coefficients and its conjugate. Consequently for equal data the vectors differ by a common phase at each occupied frequency. The zero-frequency vector is fixed. A rational channel that is nonzero at one generator of a cyclic subgroup is nonzero at every generator by cyclotomic conjugation. Thus the occupied frequencies are a union of such generator classes. The phase at a negative frequency is the inverse, and its products on zero sums through length nine equal one.
+
+Every element in a cyclic group is a sum of at most three generators. For odd order choose two units summing to the target by avoiding two forbidden residues at each prime. For even order do this for even targets, and first subtract one unit for odd targets. The Chinese remainder theorem combines the choices. On each represented subgroup, assign to an element the phase product of a word of length at most three representing it. Six entries give independence of the word and nine give multiplicativity. Six entries likewise ensure consistency on intersections. The resulting local characters extend to one character of the full cyclic group by the Chinese remainder theorem for possibly noncoprime moduli. This character gives a common translation. Axial sites are checked separately. The use of nine here keeps the argument short and requires no optimal cyclic bound.
+
+Finally choose $w$ in the other coset of $H$ in $N(H)$. Use the vector of these $H$-statistics on a view and on its transform by $w$. The sum of the two vectors and the sum of their outer squares determine the unordered pair, by taking the outer square of their difference. They are invariant under $N(H)$ and have degree at most 18. On any specified finite list include the $w$-transformed views in the angle list before making the finite encoding. This proves the separation assertion.
+
+\subsection{Removing the lines}
+Let $X,Y$ be centered candidates with matching direct decks. In the collinear case the two directions suffice as above. Otherwise fix a nonparallel ordered pair $F$ from $X$. For $Z=X,Y$ put
+\[
+ S_Z=\{g\in G:gF\subset Z\}.
+\]
+A pair placement determines a unique rotation. Thus the sizes agree, say $N\le n^2$. For small bounded $N$ we can directly use the few-placement test on $F$ with $\lceil\log_2(2N)\rceil$ extra sites. In general, if $U$ is any fixed pattern containing a nonparallel pair, the deck through $|U|+b$ gives every moment through degree $b$ of the binary views
+\[
+               g^{-1}Z,\qquad gU\subset Z,
+ \tag{**}
+\]
+by the ordered counts for $U$ with the extra sites. A repeated site is charged only once. These statements may use coordinates chosen with knowledge of the two candidates, since we are proving separation.
+
+Take $M=\lceil\exp((\log N)^\beta)\rceil$ for $\beta=A/(1+A)$ and $N$ sufficiently large. Then $t=O((\log N)^\beta)$ in Lemma~\ref{lem:socover}. Choose $16t$ independent uniform samples from $S_X$. There is a nonempty set $D$ of at most $16t$ sampled rotations such that
+\[
+ T_Z=\{g:gD\subset S_Z\},\qquad Z=X,Y,
+\]
+are each covered by at most $M$ lines. Indeed a rotation with overlap below the lemma's threshold passes the sample with probability at most $N^{-4}$. At most $2N^2$ rotations have nonzero overlap in the two comparisons together. Fix a successful sample. Then $1\in T_X$ and $T_Z$ is exactly the placement set of $U=\bigcup_{d\in D} dF$, of cost $c_0\le32t$. Choose covers without repetitions.
+
+If every line of the $X$ cover contains at most $10M^2$ members of $T_X$, then $|T_X|\le10M^3$. The same cardinality holds for $T_Y$ by the deck. The few-placement test on (**) with $\lceil\log_2(20M^3)\rceil$ additional sites forces a common view, which proves congruence.
+
+Otherwise take a line $aH$ meeting $T_X$ in more than $10M^2$ points, with $a\in T_X$. Choose $\rho\in H$ with $a\rho\in T_X$, avoiding all identities
+\[
+                  L_i\rho=L_j
+\]
+between two lines of the same cover, except where $L_i=L_j$ has direction $H$. Indeed two solutions imply their quotient is a nonidentity member of $H$ stabilizing $L_i$ on the right. Its direction must then be $H$, giving the excluded identity. There are at most $2M^2$ forbidden values, and we can also avoid the identity rotation.
+
+Mark the larger pattern $U\cup\rho U$. Its placement sets
+\[
+            P_Z=\{g\in T_Z:g\rho\in T_Z\}
+\]
+are supported on the cover lines of direction $H$, together with at most $M^2$ exceptional points in each cloud. This follows by intersecting $L_i$ with $L_j\rho^{-1}$. Call a line $bH$ active for $Z$ if it meets $P_Z$ and contains more than $4M$ members of $T_Z$. Such a line must belong to the cover since every other line meets it in at most one point. $P_Z$ has at most $5M^2$ points off the active lines.
+
+Suppose first that some $Z$ has active lines $bH,cH$ with $b^{-1}c\notin N(H)$. Choose $b\in P_Z$ on the first and $c\in T_Z$ on the second so that, for $z=b^{-1}c$, the direction $z^{-1}Hz$ occurs in neither cover. This is possible even with $b$ fixed. As $c$ varies on the second line, any given direction occurs at most twice. Indeed the stabilizer in $H$ of a different unoriented axis has at most two elements. There are at most $2M$ directions to avoid. Add $zU$ to the pattern. For either cloud each line of direction $H$ contributes at most $M$ placements, since its right translate by $z$ meets each cover line at most once. Including the exceptional points gives at most $2M^2$ placements per cloud. One exists by the choice of $b,c$. The few-placement test again applies.
+
+In the remaining case all active lines for each $Z$ lie in a single coset $b_Z N(H)$, hence there are at most two per cloud. On the views indexed by $g\in P_Z$ consider the statistic
+\[
+                       l(g,Z)=|gH\cap T_Z|.
+\]
+This has degree at most $c_0$ in site indicators. Sum the test for $hU$ in the view $g^{-1}Z$ over $h\in H$. Only finitely many $h$ can ever contribute across the finite list of views. The values exceeding $4M$ belong to a set $E$ of at most four numbers, one per active line across both clouds. Multiply the moment comparison for $P_X,P_Y$ by
+\[
+                             \prod_{e\in E}(l-e).
+\]
+This kills every active placement at a cost of at most $4c_0$ and is nonzero at every other placement. If any such placement remains and there is no common view, the resulting signed measure is nonzero. Equal views in one cloud have identical weights, and the other cloud has none of them. Its support has size at most $10M^2$, so the few-placement test yields a contradiction with $\lceil\log_2(10M^2)\rceil$ more sites.
+
+Thus we may assume all placements are active. The two nonempty lists have equal size. On each list every $N(H)$-invariant statistic is constant, since $g^{-1}Z$ runs in the orbit of $b_Z^{-1}Z$. Applying the axial separation test with 18 additional sites now forces congruence. At no step did we require that the occurrences were uniformly distributed in the axial group.
+
+\paragraph{Cost and full motions.}
+In all branches at most $6c_0+18+\lceil\log_2(20M^3)\rceil$ sites suffice. The cost of marking a second or third copy of $U$ is additive, and testing individual remaining sites does not replicate $U$. This gives the asserted exponent since $N\le n^2$. To pass to full centered motions, double the direct cost. Indeed full centered cards give the sum and the sum of outer squares of the direct deck vectors of a cloud and its mirror image. To obtain a product, enumerate pairs of subcards with the specified union in each representative and add the product for its mirror image. The unordered pair of direct decks is determined as before. Adding at most four sites for centering proves Theorem~\ref{thm:space}(3).
+\section{A different parameter: placements of a frame}\label{sec:frames}
+
+For a finite set $X$ in Euclidean space let its deck through $k$ count
+every subset of size at most $k$ by congruence class. Reflections are
+allowed. We write $k(X)$ for the least such $k$ determining $X$ up to
+congruence against every competitor in the same ambient space. We may
+give the points any finite number of named colors, provided the cards
+record these colors. All counts are exact. Empty sets and singletons
+are immediate, so assume affine dimension $d\ge 1$ and work in the
+affine span. Center at the smallest enclosing ball. A centered
+configuration $U\subset X$ has placements
+\[
+       T_X(U)=\{g\in O(d):gU\subset X\},
+\]
+with colors preserved. A frame here is an ordered list of at least
+$\max(1,d-1)$ linearly independent centered sites. A configuration
+containing a frame has only finitely many placements. In particular
+the hypothesis below is a condition on a finite list of matrices,
+although the group generated by that list may be infinite.
+
+\begin{theorem}[Restricted placements]\label{t:anch}
+There is an absolute $C$ with the following property. If $U$ contains
+a frame and $T_X(U)$ is contained in a virtually abelian subgroup of
+$O(d)$, then
+\[
+                 k(X)\le |U|+C^d.
+\]
+In particular the conclusion holds if these placements generate any
+finite group. There is no arithmetic hypothesis on the site coordinates.
+\end{theorem}
+
+A group is virtually abelian if it has an abelian subgroup of finite
+index. Finite sets of matrices need not generate such a group.
+The hypothesis holds, for example, if each placement permutes a
+common system of orthogonal lines, or permutes a common decomposition
+into orthogonal planes and lines. It also holds when all placements
+belong to a single finite orthogonal group of any order. It would
+give no information to require it only for $U=X$.
+
+For the next result take a frame $F$ of $f$ sites and form
+\[
+             S=T_X(F),\qquad \Gamma=\langle S\rangle .
+\]
+In particular $1\in S$. Assume that in a fixed basis $\Gamma$ consists
+of matrices over a number field $K$. More generally one can use a faithful matrix model over $K$ of dimension $d$ taking
+every generator to a matrix of determinant $\pm1$. A place is
+exceptional if the entries of the whole group are unbounded there.
+At a complex place one member of the conjugate pair of embeddings
+suffices. Finite places are counted individually, including different
+places over the same rational prime. Only finitely many are exceptional.
+
+\begin{theorem}[A bound by the number of exceptional places]\label{t:arith}
+Let $a$ be the number of exceptional archimedean places and $b$ the
+number of exceptional nonarchimedean places. Then
+\[
+        k(X)\le f(1+ad^2+bd)+C^d .
+\]
+If $d=3$ and $F$ consists of two nonparallel vectors, then
+\[
+                 k(X)\le 24+18a+6b .
+\]
+Neither a number field nor a bound on the number of exceptional places
+is required of the competitor.
+\end{theorem}
+
+Thus the proposed exponential bound in D01-C holds, for example, on
+the union over all number fields of the classes with $a+b\le 2^d$.
+The leading $C$ is absolute and is not optimized. Section~\ref{s:example}
+gives an example with unbounded cyclotomic degree, two incompatible
+rotation axes and just one exceptional place. The term for exceptional
+places reflects a cost of our proof, with no corresponding necessity
+asserted.
+
+\paragraph{A separate interpolation result.}
+For a finite group $Q$, let $\ell(Q)$ be the largest number of strict
+inclusions in a subgroup chain. For a finite nonempty subset $W$ of a
+vector space over $\Q$, write $i(W)$ for the least total degree such
+that polynomials restrict onto all functions $W\to\Q$. Only the
+finite-dimensional span is needed. Put
+\[
+ D(Q)=\min\{|Q|-1,\ 2^{\ell(Q)}\lfloor\log_2 |Q|\rfloor\}.
+\]
+\begin{theorem}[Rational interpolation]\label{t:interp}
+Every rational representation of $Q$ and every rational vector $v$
+satisfy $i(Qv)\le D(Q)$. More precisely, if the orbit has $N>1$
+points, one may replace the two terms by $N-1$ and
+$2^{\ell(Q)-1}\lfloor\log_2 N\rfloor$. If $Q\le S_m$, the degree
+is at most $2^{3m/2}\log_2(m!)$.
+\end{theorem}
+The rationality condition matters. On a complex line, scalar
+multiplication by a primitive $p$th root gives a $p$-point orbit of a
+group of chain length one. Its interpolation degree is $p-1$.
+Theorem~\ref{t:interp} does not bound the Noether number for complex
+polynomial generators.
+
+\paragraph{Context.}
+Scott's formulation of the problem with Radcliffe asks in particular
+for an absolute order in dimension three~\cite{Scott22}. The planar
+theorem of Pebody, Radcliffe and Scott~\cite{PRS} uses cyclic
+reconstruction. See also Pebody's abelian results~\cite{Pebody}.
+Theorem~\ref{thm:space} gives an order of 103 in dimension
+three for rational squared-distance ratios, a field-dependent result
+and an unconditional sublogarithmic estimate in space. Its rank method
+can handle many denominators in a fixed field. The frame method
+uses a bounded number of witnesses at each exceptional place. In
+particular the estimates address different classes of inputs.
+The full question asks for a bound independent of both parameters.
+In the remaining sections we first prove the interpolation theorem, then explain why the
+nonabelian quotient arising in geometry has short chains.
+
+\section{Interpolation on rational orbits}\label{s:interp}
+
+\subsection{Binary points and jets}
+Let $B\subset\F_2^m$ have $q\ge1$ points and put
+$h=\lfloor\log_2q\rfloor$. Polynomials of degree at most $h$ over
+$\F_2$ interpolate all functions on $B$. Indeed a nonzero weight
+vector annihilating constant functions has support at least two.
+For degree $j\ge1$, split its support at a varying coordinate. Both
+sides annihilate degree $j-1$, by multiplying a test by that coordinate
+or its complement. Induction gives support at least $2^{j+1}$.
+This proof works over every field on binary points.
+
+Write $\mathfrak m_b=(x_1-b_1,\ldots,x_m-b_m)$ in $\F_2[x]$.
+A jet of order $t$ at $b$ specifies the coefficients of all monomials
+of total degree at most $t$ in the expansion at $b$. Ordinary iterated
+derivatives would lose information in characteristic two.
+\begin{lemma}[Simultaneous jets]\label{l:jets}
+Every element of
+$\prod_{b\in B}\F_2[x]/\mathfrak m_b^{t+1}$
+has a common polynomial representative of degree at most $2t+h$.
+\end{lemma}
+\begin{proof}
+First match the constants by the binary interpolation just proved.
+Suppose orders less than $j$ already agree. For each $|\alpha|=j$
+interpolate the remaining coefficient as a function of $b$ by
+$p_\alpha$ of degree at most $h$. Add
+\[
+         \sum_{|\alpha|=j}p_\alpha(x)
+                 \prod_{i=1}^m (x_i^2-x_i)^{\alpha_i}.
+\]
+At every binary point $b$, the factor $x_i^2-x_i$ has leading term
+$x_i-b_i$ in the expansion there, in characteristic two. The addition
+therefore corrects exactly the order currently under consideration
+and preserves all lower orders. Iterate through $t$.
+\end{proof}
+In particular, lifting the interpolation through a split into $q$
+parts costs an additive $h$ and a factor two on the order inside
+the parts. Multiplying the inner order by $q$ at each stage would be
+too expensive for symmetric groups.
+
+\subsection{The integral evaluation algebra}
+Use the ring $\Z_2$ of $2$-adic integers. For a nonempty finite
+$W\subset\Z_2^m$, define
+\[
+ R(W)=\operatorname{im}\big(\Z_2[x]\longrightarrow\Z_2^W\big),\quad
+ c(W)=\min\{j:\text{degree through $j$ spans $R(W)$ over $\Z_2$}\}.
+\]
+This is a finitely generated free module, as a submodule of a finite
+free module over a principal ideal domain. Its rank is $|W|$ by
+ordinary interpolation over the fraction field. Finitely many
+polynomials yield a module generating set, so $c(W)$ is finite.
+The reduction $R(W)/2R(W)$ has dimension $|W|$ even if many points
+of $W$ have the same residue. Reduction of the \emph{coordinates of
+the evaluation vectors} in $\Z_2^W$ need not have this dimension.
+
+\begin{lemma}[One split]\label{l:split}
+Partition $W$ by its distinct residues $b\in B$. For a lift
+$a_b\in\Z_2^m$ put $W_b=a_b+2V_b$, with $V_b\subset\Z_2^m$.
+If $c(V_b)\le t$ for all $b$, then
+\[
+                 c(W)\le 2t+\lfloor\log_2 |B|\rfloor .
+\]
+Also $c(a+2^j V)\le c(V)$ for every $j\ge0$.
+\end{lemma}
+\begin{proof}
+For the scaling assertion, use the translated variables. With
+$c(V)=u$, every evaluation of a monomial $y^\alpha$ on $V$ of degree
+$|\alpha|>u$ is a $\Z_2$-linear combination of those of degree
+$|\beta|\le u$. Multiplying by $2^{j|\alpha|}$ expresses the
+corresponding evaluation at $2^j y$ with coefficients divisible by
+$2^{j(|\alpha|-|\beta|)}$. This proves the assertion. If $j=1$ it
+also gives, in the component $R(W_b)/2R(W_b)$,
+\[
+              \mathfrak m_b^{t+1}=0
+\]
+in the sense that all of this ideal maps to zero.
+
+The natural map $R(W)\to\prod_b R(W_b)$ is an isomorphism. To see
+surjectivity, for each pair of residues choose a coordinate on which
+they differ. The two monic polynomials in that coordinate obtained
+by taking the product of $x_i-w_i$ over each of the respective
+clusters have unit resultant, since all cross differences are units.
+They vanish on their respective clusters, so the evaluation kernels
+are comaximal. Apply the Chinese remainder theorem.
+
+Reduction now shows that $R(W)/2R(W)$ is a quotient of the product
+in Lemma~\ref{l:jets}. Hence the stated degree spans modulo $2R(W)$.
+It spans over $\Z_2$ as well. For example, select a basis modulo two
+from the indicated evaluations. Its determinant in a module basis is
+a unit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:interp}]
+Choose a $Q$-stable lattice containing the orbit in its rational
+span, for example the integer span of the orbit. In lattice coordinates
+$Q$ acts by invertible integral matrices. Regard the orbit as a
+subset of $\Z_2^m$. The same recursion applies to an orbit under
+integral affine transformations over $\Z_2$ whose linear parts are
+invertible.
+
+For a nonsingleton orbit remove all common low binary digits by
+translation and exact division by a power of two until there are
+at least two residues. By the scaling assertion this gives an upper
+bound for the original degree. The conjugated affine action is
+integral, since the common residue class modulo the power removed
+was stable. The acting group is transitive on the residue classes
+which occur, and the stabilizer of a class acts transitively on its
+members. Subtracting the residue lift in this class and dividing by
+two gives another integral affine action of the stabilizer.
+
+Following a path in this recursion gives a chain of proper subgroups
+and branching indices $q_1,\ldots,q_s$. The product of the indices
+is $N$. The degree at a singleton is zero. Lemma~\ref{l:split},
+following a child attaining the largest inner degree at each split,
+gives
+\[
+       c(W)\le\sum_{j=1}^s2^{j-1}\lfloor\log_2 q_j\rfloor
+             \le 2^{\ell(Q)-1}\lfloor\log_2 N\rfloor .
+\]
+Full rank of the original rational evaluation matrix over $\Q_2$
+implies the same rank over $\Q$, by its minors. A separating linear
+functional and univariate interpolation also give $N-1$. Finally
+$\ell(S_m)\le 3m/2$ by Cameron, Solomon and Turull~\cite{CST}.
+\end{proof}
+
+\begin{corollary}[Detecting a point off the orbit]\label{c:outside}
+If $i(W)\le D$ and $z\notin W$, some rational polynomial of degree
+at most $D+1$ vanishes on $W$ and is nonzero at $z$.
+\end{corollary}
+\begin{proof}
+Choose interpolants $l_w$ for the singleton indicators on $W$.
+Use $1-\sum l_w$ if nonzero at $z$. Otherwise some $l_w(z)\ne0$.
+Multiply this $l_w$ by a linear polynomial zero at $w$ and nonzero
+at $z$.
+\end{proof}
+
+\section{Removing a normal abelian subgroup}
+
+The elementary bound $\ell(Q)\le\log_2|Q|$ would lose a factor of
+order $\log d$ in an exponent when applied just with Jordan's
+factorial order bound. We use a structural consequence of Green's
+inverse theorem.
+
+\begin{lemma}\label{l:short}
+There is an absolute $c$ such that every virtually abelian subgroup
+$H\le U(d)$ has a normal abelian subgroup $A$ with finite quotient
+$Q$ satisfying
+\[
+              \ell(Q)\le c d,\qquad \log_2 |Q|\le c d\log_2(2d).
+\]
+\end{lemma}
+\begin{proof}
+We recall the chain estimates. Passing to subgroups cannot increase
+length. For $N$ normal in a finite group $G$,
+$\ell(G)\le\ell(G/N)+\ell(N)$, since a strict step must change the
+image or the intersection, by the order formula. Thus direct product
+lengths are at most the sum of the lengths.
+
+First consider a finite primitive unitary group $G$ in dimension $r$.
+Here primitive means irreducible with no nontrivial system of
+orthogonal blocks permuted by the group. Write $\bar G$ for the
+quotient by its scalar subgroup. We prove
+\[
+       \ell(\bar G)\le c_0r,\qquad
+       \log_2|\bar G|\le c_0 r\log_2(2r).
+       \tag{1}
+\]
+For bounded dimensions the projective order is bounded by Jordan's
+theorem. Indeed a normal abelian subgroup acts by scalars, since
+otherwise its simultaneous eigenspaces would be permuted nontrivially.
+We can therefore start induction above any fixed absolute threshold.
+If $|\bar G|\le\exp(r/\log r)$ the two assertions follow at once for
+large $r$.
+
+Otherwise Green's Proposition 4.2~\cite{Green} gives a normal
+alternating group $A_n$ in $G$ with $n\gg r/(\log r)^4$. In particular
+$n>15$ and $r<n(n-3)/2$ for all sufficiently large $r$. The
+isotypic subspaces for this normal subgroup are permuted by $G$.
+Primitivity forces just one, necessarily nontrivial. By
+\cite[Proposition A.6]{Green} it is a sum of copies of the standard
+$(n-1)$-dimensional representation of $A_n$, and every automorphism
+of $A_n$ is induced by a unique element of $S_n$. We may thus write
+the space as $V_{\rm std}\otimes\C^s$ with $r=(n-1)s$. In these
+coordinates each $g$ acts as
+\[
+                \rho_{\rm std}(\sigma_g)\otimes B_g ,
+             \qquad \sigma_g\in S_n,\quad B_g\in U(s).
+\]
+Indeed, remove the standard action of the permutation inducing its
+conjugation. What remains commutes with $A_n$, so Schur's lemma gives
+the asserted form. Both assignments are homomorphisms.
+
+The image $P$ of the second homomorphism is primitive, since invariant
+subspaces and systems of blocks would lift by tensoring. We have
+$\bar G\hookrightarrow S_n\times\bar P$. Use $\ell(S_n)\le 3n/2$
+and $\log_2(n!)\le n\log_2 n$. Since $s=r/(n-1)$ and $n\le r+1$,
+the inequalities
+\[
+       \tfrac32 n+c_0s\le c_0r,\qquad
+       n\log_2 n+c_0s\log_2(2s)\le c_0r\log_2(2r)
+\]
+hold for $c_0$ sufficiently large and $n>15$. This proves (1).
+The use of Green's structural theorem entails a dependence on the
+classification of finite simple groups.
+
+A primitive virtually abelian subgroup also has finite projective
+image. Take the normal core of an abelian subgroup of finite index
+and use its simultaneous eigenspaces as above. For a finite projective
+image in dimension $r$, the full inverse image in $\SU(r)$ is finite
+with kernel the scalar $r$th roots of unity. It has the same invariant
+subspaces and systems of blocks. Thus (1) applies to this image.
+
+Finally choose an orthogonal decomposition into nonzero blocks
+permuted by $H$, with the maximal possible number $m$ of blocks.
+For each block its stabilizer has primitive image on that block.
+Otherwise a proper invariant subspace and its orthogonal complement,
+or a permuted system of blocks, could be transported around the orbit
+of that block to refine the decomposition. These stabilizer images
+are virtually abelian. Let $A$ consist of elements preserving each
+block and acting on it by scalars. This is normal and abelian. Modulo
+$A$, the kernel of the block permutation action embeds in the product
+of the finite projective images just considered. The remaining
+permutation group is a subgroup of $S_m$. Add the estimates (1) and
+the bounds for $S_m$, using $m\le d$ and the sum of the block dimensions
+$d$.
+\end{proof}
+
+\section{Rational coordinates for translation classes}
+
+\subsection{Free abelian actions with tags}
+We give the Fourier details to specify what rational data reach
+Theorem~\ref{t:interp}. A tagged list on an abelian group $A$ is a
+finite family of finitely supported rational functions $f_i$ on $A$.
+We may take further identically zero tags. Its correlations of
+order $s\ge1$ are
+\[
+       \sum_{t\in A} f_{i_1}(t+a_1)\cdots f_{i_s}(t+a_s).
+       \tag{2}
+\]
+Offsets and tags can repeat. In the application each entry is zero
+or one. Products at a repeated site are then ordinary membership
+tests at that site.
+
+\begin{lemma}\label{l:abel}
+Suppose $A$ embeds in the group of diagonal unitary matrices in
+dimension $r\ge1$. Then (2) through $3(r+1)$ determines a tagged
+list up to one translation common to all tags.
+\end{lemma}
+\begin{proof}
+First let $B$ be a finite abelian group whose primary parts require
+at most $r$ generators each. Write characters additively in $\widehat B$.
+Use the Fourier transform $\widehat f_i(\chi)=\sum_t f_i(t)
+\overline{\chi(t)}$. Fourier transformation in the offsets gives
+the products of the tagged Fourier entries on every zero sum of the
+tested lengths, with the known factor $|B|$. The second-order
+products at $\chi,-\chi$ give the outer product of the Fourier vector
+with its conjugate transpose. Hence two matching lists have the same
+occupied set $S$ and their Fourier vectors at $\chi\in S$ differ by
+one phase $z_\chi$, independent of the tag. We have
+$z_{-\chi}=z_\chi^{-1}$. Each tested zero sum supported on $S$ has
+phase product one, by choosing a nonzero tag at each frequency.
+
+For $\chi\in S$, all generators of $C=\langle\chi\rangle$ belong
+to $S$ by rationality and cyclotomic conjugation. Every element of
+$2C$ is a sum of two generators. In cyclic coordinates modulo $m$,
+choose the first unit avoiding zero and the target modulo every odd
+prime dividing $m$, and odd at two if $m$ is even. Apply the Chinese
+remainder theorem. Thus on $2C$ the product of the two phases defines
+a function independent of the pair by length four, and multiplicative
+by length six. If $m$ is odd this character agrees with the given
+phases by length three. If $m$ is even, extend it by assigning to
+one generator $u$ its phase. Its square is the prescribed value at
+$2u$, and the ratio at any other generator is fixed by their
+difference. This also covers order two. The trivial group causes
+only the first-order test. In all cases each value of the resulting
+character on $C$ is a product of at most three occupied phases.
+
+For a prime $p$ let $L_p$ be the primary part of $\langle S\rangle$.
+It is generated by the projections of elements of $S$. Choose at
+most $r$ of these projections generating $L_p$ by taking a basis
+modulo $pL_p$ and lifting. The bound on their number follows from
+the bound on the dimension of the $p$-torsion in $\widehat B$.
+The projected elements are multiples of the original frequencies.
+Every relation among the chosen generators can be tested by grouping
+multiples on each cyclic subgroup, using at most $3r$ phases. Thus
+their prescribed values define a character on $L_p$. Adding any
+other projected generator to such a comparison costs at most three
+more phases and proves agreement there too. Combine primary parts
+and extend from $\langle S\rangle$ to $\widehat B$. Extension follows,
+for example, by adjoining one element at a time and taking the
+required root in the unit circle. Duality now gives the common
+translation. Empty support is immediate.
+
+For the possibly infinite $A$ it suffices to compare two finite
+lists. The subgroup generated by the union of their supports is
+a product of a finite torsion subgroup and a free abelian group of
+finite rank. Each torsion primary part has rank at most $r$, by
+diagonalization. Map the free part to a cyclic group of sufficiently
+large prime order coprime to this torsion. We can preserve all
+equalities and inequalities between differences of sites in the
+union, including zero, by choosing a linear functional outside
+finitely many proper hyperplanes after reduction. Retain the torsion
+part unchanged. The finite image has primary ranks at most $r$.
+
+No two distinct differences in the list are identified. Hence the
+correlations on the finite image are determined by the original ones,
+by subtracting the first offset in each test. If the images agree
+under translation, any matched pair of occupied sites fixes a
+difference and all matched pairs have this same difference already
+in $A$. This gives the claimed translation in $A$.
+\end{proof}
+
+\subsection{An equivariant vector}
+For a spanning centered cloud $Z$, use the binary list of all
+ordered $d$-tuples of independent sites occurring in $Z$, carrying
+their colors along. The ambient index set consists of all such tuples
+in the space. It is a free $O(d)$-set, since a basis determines a
+linear map. Also record membership and color at the origin. Every
+nonzero site occurs in some basis by extension, so this list and the
+origin data specify $Z$.
+
+For $H\le O(d)$ and $A$ as in Lemma~\ref{l:short}, restrict the action
+on the index set to $A$. Each orbit is a free copy of $A$. Use these
+orbits as the tags in (2). Equivalently each coordinate counts
+the ordered $s$-tuples of present bases in one specified diagonal
+$A$-orbit. Let $\Phi_A(Z)$ consist of these counts through $3(d+1)$
+and the origin data. The matrices in $A$ are simultaneously unitarily
+diagonalizable, so Lemma~\ref{l:abel} gives
+\[
+       \Phi_A(Z)=\Phi_A(Z')\quad\Longleftrightarrow\quad
+       Z'=aZ\text{ for some }a\in A.
+       \tag{3}
+\]
+The group $H$ permutes the coordinates by normality of $A$.
+The action factors through $Q=H/A$. On any finite collection of clouds
+there are only finitely many nonzero coordinates, and we can close
+them under this finite permutation action. All coordinates on the
+collection are polynomials of degree at most $3d(d+1)$ in the
+individual site indicators. Indeed, simply enumerate the possible
+basis tuples in the union of these clouds and sum the corresponding
+products. This step avoids assuming that a single-site action is free,
+and also avoids integrating binary indicators against a nonatomic
+measure.
+
+\section{Conditional decks}
+
+\begin{lemma}[Centering and conditioning]\label{l:center}
+The ordinary deck through $d+1+u+j$ gives the following numbers for
+every centered configuration $U$ with $u$ sites and containing a frame:
+\[
+       \sum_{g\in T_X(U)} P(g^{-1}X),
+       \tag{4}
+\]
+where $P$ is any polynomial of degree at most $j$ in a finite list of
+colored site indicators. This includes $P=1$.
+\end{lemma}
+\begin{proof}
+For completeness, the affine dimension is seen by testing affine
+independence. If the competitor might have larger dimension, tests
+through $d+2$ rule this out. This many are available here. The
+smallest enclosing ball exists and has unique center, since the
+midpoint of distinct centers would reduce the squared radius by one
+quarter of their squared distance. The center lies in the convex hull
+of boundary sites, or it could be moved slightly toward all of them.
+At most $d+1$ boundary sites certify this, by removing affine
+dependences in a convex combination. The weighted mean of their
+squared distances from any point is the squared radius plus the
+squared distance of the point to the center.
+
+Consequently the largest radius among subcards of size at most $d+1$
+is the full radius, and every such subcard attaining it has the full
+center. Count ordered pairs consisting of one of these certificates
+and a test subset of size at most $u+j$, using the card of their
+union. Enumerate all choices with this exact union, allowing overlap.
+The center read on the certificate gives centered Gram data for the
+test subset. Divide by the positive number of certificates to obtain
+the centered deck through $u+j$.
+
+For a monomial in (4), take the union of $U$ with the prescribed
+sites, ignoring repetitions and returning zero for a color conflict.
+Use the centered deck to count all injections preserving colors and
+the Gram matrix. The linear isometry on the span of this pattern
+extends in one way in full dimension and in two ways in codimension
+one. These are precisely the multiplicities in (4). Ordering the
+pattern in advance avoids any loss from its own symmetries. Linearity
+finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:anch}]
+Let $H$ contain $T_X(U)$ as in the theorem. Choose $A,Q$ as above and
+apply (4) through degree
+\[
+                 j=6d(d+1)(D(Q)+1).
+                 \tag{5}
+\]
+If $Y$ has the same relevant cards, $T_Y(U)$ is nonempty. Choose
+$g_0$ in it. For contradiction assume $Y$ is incongruent to $X$.
+The vector $z=\Phi_A(g_0^{-1}Y)$ is then outside the finite rational
+orbit $W=Q\Phi_A(X)$ by (3). In this comparison take the coordinates
+nonzero anywhere on the two finite lists of views in (4), including
+$X$, and close them under $Q$. This retains every needed distinction.
+
+By Theorem~\ref{t:interp} and Corollary~\ref{c:outside}, a polynomial
+of degree at most $D(Q)+1$ vanishes on $W$ and is nonzero at $z$.
+Substitute $\Phi_A$ and square. On the lists in (4) this is a
+polynomial of degree at most (5), by the finite enumeration above.
+Every summand on the $X$ side is zero, whereas on the $Y$ side all
+are nonnegative and one is positive. This contradicts deck equality.
+By Lemma~\ref{l:short}, (5) plus $d+1$ is at most $C^d$ for an
+absolute $C$. This proof places no restriction on the frequencies
+with which the different views occur in (4).
+\end{proof}
+
+\section{Witnesses at exceptional places}\label{s:places}
+
+In the field model of Theorem~\ref{t:arith} denote the matrix of $s$
+by $M_s$. For $D\subset S$ let $U_D=\bigcup_{s\in D}sF$. When
+$1\in D$, the full placement set is
+\[
+              T_X(U_D)=\{g\in S:gD\subset S\}.
+              \tag{6}
+\]
+The right side can be made to lie in a finite group by choosing very
+few elements at each exceptional place.
+
+\begin{lemma}\label{l:witness}
+There is $D\subset S$ containing $1$, with
+$|D|\le 1+ad^2+bd$, and a finite subgroup $H\le\Gamma$ containing
+$T_X(U_D)$. If the centered decks agree through $f\max(2,1+ad^2+bd)$
+and $Y$ is aligned to contain $U_D$, then $T_Y(U_D)\subset H$ too.
+\end{lemma}
+\begin{proof}
+At each exceptional infinite place, use the matrices in that embedding.
+In the convex hull of the positive definite Hermitian matrices
+$M_s M_s^*$, $s\in S$, choose $P$ maximizing $\log\det$. This maximum
+is unique. Indeed along a nonconstant line at $P$ in Hermitian
+direction $V$, the second derivative is
+$-\operatorname{tr}((P^{-1/2}VP^{-1/2})^2)<0$.
+The supporting equation
+\[
+              \operatorname{tr}(P^{-1}B)=d
+\]
+holds for all vertices occurring with positive weight in an expression
+for $P$. The one-sided first derivative gives $\le d$ on the hull and
+equality holds at the average. The real dimension of Hermitian
+matrices is $d^2$. Thus at most $d^2$ members of $S$ suffice to
+express $P$, by affine dependence inside this hyperplane. Retain
+those members. At a real place $d(d+1)/2$ would suffice. Any $g\in S$
+carrying the retained members into $S$ sends $P$ into the hull by
+$P\mapsto M_g P M_g^*$ and preserves its determinant. Hence it fixes
+$P$, giving a compact-group condition.
+
+At an exceptional finite place let $\mathcal O$ be the valuation ring
+in the completion and put
+\[
+                L=\sum_{s\in S} M_s\mathcal O^d .
+\]
+This full lattice has a basis of $d$ columns selected from the
+displayed matrices. Indeed it is a free module of rank $d$ over a
+discrete valuation ring, and $d$ of the generating columns reduce
+to a basis modulo the maximal ideal times $L$. Their determinant in
+a lattice basis is a unit. Retain the at most $d$ corresponding members
+of $S$. If $g$ carries them into $S$, then $M_g L\subseteq L$.
+The determinant is a unit, so equality holds.
+
+Take $D$ to be the union of these choices and the identity. Let $H$
+be the subgroup of $\Gamma$ preserving the chosen $P$ and $L$ at
+all exceptional places. Equation (6) and the arguments just given
+place $T_X(U_D)$ in $H$. To see finiteness, entries of $H$ are
+bounded at all places, at the unselected places by the hypothesis
+on $\Gamma$ itself. Outside a finite set every generating matrix and
+its inverse are integral. Thus one fixed positive integer clears
+the denominators of all entries of $H$. The resulting algebraic
+integers have bounded absolute value at every embedding of the
+fixed field $K$. There are only finitely many, for example by the
+bounds on their monic minimal polynomials. The model is faithful.
+
+For the final assertion put $S'=T_Y(F)$. Then $1\in S'$ after
+alignment, and $S'\subset\Gamma$. In fact for $s\in S'$ the centered
+pattern $F\cup sF$ occurs in $X$ by the comparison through $2f$,
+giving $g,gs\in S$.
+
+For any $m$ members $s_1,\ldots,s_m$ of $S'$ with $mf$ in range,
+some rotation or reflection $g$ carries the union of the $s_iF$ into
+$X$. Then $gs_i\in S$ for each $i$, and $g\in\Gamma$. At an infinite
+place express the maximizing matrix of $S'$ using $m\le d^2$ members.
+The transfer just proved shows its determinant is at most that of
+$P$. Since $D\subset S'$, $P$ is also in the new hull and is its unique
+maximizer. At a finite place choose $m\le d$ members giving a basis
+of the new lattice $L'$. Then $M_g L'\subseteq L$ for some $g$ of
+unit determinant there, whereas $L\subseteq L'$ by $D\subset S'$.
+Comparison of indices gives $L=L'$. Hence for $g\in T_Y(U_D)$,
+which sends $D$ into $S'$, the same arguments as for $X$ imply
+$g\in H$.
+\end{proof}
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{t:arith}]
+Use the first part of Lemma~\ref{l:witness} and
+Theorem~\ref{t:anch} with $U_D$, whose cardinality is at most $f|D|$.
+\end{proof}
+
+\section{Three-dimensional constants and an example}
+
+\begin{lemma}\label{l:axis}
+A finite subgroup $H\le O(3)$ has order at most 120 or preserves
+an unoriented line. In the latter case its action on finite colored
+clouds has separating invariant statistics of degree at most 18 in
+site indicators, on any given finite family of clouds.
+\end{lemma}
+\begin{proof}
+Put $G=H\cap\SO(3)$ and $N=|G|$, and suppose $N>60$. On the unit
+sphere consider the poles fixed by nonidentity elements of $G$.
+Each such element fixes exactly two. If the stabilizer sizes in the
+distinct pole orbits are $m_1\le\cdots\le m_t$, counting nonidentity
+fixations gives
+\[
+               \sum_{i=1}^t(1-1/m_i)=2-2/N .
+\]
+As $2\le m_i\le N$, we have $t=2$ or 3. With two orbits both sizes
+are $N$ for the stabilizers, so the poles specify a line. With three,
+$\sum 1/m_i=1+2/N$ forces $m_1=2$. If $m_2\ge3$, then $m_2=3$ and
+$m_3\le5$, giving $N\le60$. Thus $m_2=2$ and $m_3=N/2$.
+The last orbit consists of two antipodal poles, since taking antipodes
+preserves stabilizers. In both cases the line is preserved by $H$,
+which normalizes $G$.
+
+Let $A$ consist of the members of $H$ acting as rotations about
+this axis. The two signs of the action on the line and of the
+determinant on its perpendicular plane give $H/A\le C_2^2$.
+On the axis use all individual memberships. Off the axis the action
+of $A$ is free and $A$ embeds in a circle. As in (2), tagged
+correlations through six, now of single sites, separate its orbits by
+Lemma~\ref{l:abel}. These counts and the axial indicators give a
+rational equivariant vector for $H/A$ on a finite list of clouds.
+
+An elementary abelian group of rank at most two acting on a real
+vector space has separating invariants of degree at most three.
+To verify this, decompose into simultaneous sign spaces. Keep the
+trivial part, the outer square on each nontrivial part, and the
+tensor product of the three distinct nontrivial parts if present.
+The squares fix each nonzero part up to sign. The signs on independent
+characters are freely adjustable by a group element. When all three
+occur, their product is forced positive for the relative signs by
+the last tensor. This gives degree $3\cdot6=18$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of the three-dimensional assertion]
+Use $f=2$ and $m=1+9a+3b$. After centering we have order $2m+18$,
+which covers the comparison in Lemma~\ref{l:witness} including the
+case $m=1$. Align $Y$ to contain $U_D$. If $|H|\le120$, each side
+has at most 120 placements of $U_D$. The difference of their view
+counts has support of size at most 240 on binary membership vectors.
+By (4) it kills every monomial through degree seven. The support
+bound in Section~\ref{s:interp} would require at least $256$ views if
+the difference were nonzero. Hence the lists agree, giving congruence.
+
+Otherwise all the views on each side lie in one $H$-orbit by
+Lemma~\ref{l:witness}. Each statistic in Lemma~\ref{l:axis} is
+constant on such an orbit. Divide (4) by the common positive number
+of placements. The statistics agree and separate the clouds up to
+$H$. Restoring the four centering sites gives $4+2m+18$.
+\end{proof}
+
+\subsection{A family with one exceptional place}\label{s:example}
+For $e\ge3$ let $\theta=2\pi/2^e$ and let $R_x,R_z$ rotate about the
+first and third coordinate axes by $\theta$. Take the positive and
+negative coordinate vectors and their images under words of length
+at most $L\ge1$ in these rotations and their inverses. Repeated sites
+are included once. Denote the resulting set by $X_{e,L}$. It is
+centrally symmetric about the origin. Choose $F=(e_1,e_2)$ in the
+standard basis. Every $s\in T_X(F)$ has its first two columns in
+the set and third column their cross product up to sign.
+
+Let $K$ be the maximal real subfield of the cyclotomic field of
+$2^e$th roots of unity. Sine and cosine here belong to
+$\mathcal O_K[1/2]$, by writing sine as a shifted cosine. The entries
+of every placement are in this ring. All embeddings are real and
+preserve orthogonality, giving boundedness. There is only one finite
+place over two. For instance in the full cyclotomic field the defining
+polynomial $x^{2^{e-1}}+1$ becomes Eisenstein at two after the
+translation $x\mapsto x+1$. It stays irreducible over $\Q_2$,
+giving one place, and the same uniqueness descends to $K$.
+
+The group contains both rotations, and powers give two rotations
+of angle $\pi/4$. The trace of their product is $1/2+\sqrt2$, whose
+norm in $\Q(\sqrt2)$ is $-7/4$. This is not an algebraic integer,
+so their product has infinite order. There must therefore be one
+exceptional place, since boundedness at all places would force
+finiteness. Furthermore the group is not virtually abelian. An
+infinite abelian normal subgroup of finite index in the group generated
+by the two rotations would have a common axis.
+Indeed an infinite abelian subgroup contains a rotation of order
+greater than two, as commuting involutions simultaneously diagonalize.
+Every member must commute with this rotation, hence rotate about that
+axis. Normality forces the line to be preserved, which is impossible
+for the two given axes. A virtually abelian ambient group would give
+such a subgroup by taking a normal core.
+
+Theorem~\ref{t:arith} gives
+\[
+                       k(X_{e,L})\le 30
+\]
+uniformly in $e,L$. Even the squared-distance ratios contain the
+cosine via the distance from $e_1$ to $R_z e_1$ and that from $e_1$
+to $-e_1$. Their field degrees are unbounded. This example shows
+the parameter range of the theorem. No lower bound near 30 is claimed.
+
+For a small illustration the supplementary script works directly
+in $\Q(\sqrt2)$, starting at the two positive coordinate sites.
+For $e=3$ it finds the following choices. Here $v$ is the determinant
+valuation of a lattice basis normalized by $v(\sqrt2)=1$. The last
+column counts the placements of the resulting anchor, including
+reflections.
+\[
+\begin{array}{crrrrrr}
+ \toprule
+  L& |X|&|S|&v&|D|&|U_D|&|T_X(U_D)|\\
+ \midrule
+ 1&14&144&-2&3&5&16\\
+ 2&30&336&-4&3&6&16\\
+ 3&66&768&-7&4&8&16\\
+ \bottomrule
+\end{array}
+\]
+In the last row even the direct support test, applied after choosing
+these eight sites, works through $4+8+5=17$. Indeed at most $32$
+signed views remain in total and a nonzero difference killing degree
+five would require at least $64$. These numbers illustrate the
+procedure on three instances only.
+
+\clearpage
+\section{Scope and verification}
+
+The order of interpolation in Theorem~\ref{t:interp} concerns
+polynomials on a single rational orbit. Passing to the count vector
+before interpolation is essential here. The physical positions can
+be irrational. The separation argument uses only a finite list of
+views chosen for the comparison, and does not require an algorithm
+for discovering the best frame from the input deck.
+
+The exceptional-place argument uses an additive number of sites
+per place. The general conjecture would follow if every cloud in
+dimension $d$ admitted a configuration of size at most $C_1^d$ whose
+placements generated a virtually abelian group, for an absolute
+$C_1$. We have no such assertion for unrestricted clouds. Nor do
+we know that a useful frame always has a bounded number of
+exceptional places. These are sufficient mechanisms only.
+
+
+\paragraph{Finite examples.}
+The first check in \texttt{checks/verify.py} compares the edge and face data of two tetrahedra, tests translation ranks for the signed permutation group and checks small denominators and finite orthogonal orders. The second tests binary jets, rational orbit ranks, short words in finite abelian groups and the three-dimensional placement example. These tests illustrate the arguments. No general theorem relies on their output.
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Scott22}
+A. D. Scott. \href{https://ems.press/content/serial-article-files/46939\#page=66}{Geometric reconstruction}.
+Problem 13 in the open problems section of \emph{Graph Theory}, Oberwolfach Report 1/2022, p.~70. The conjecture is joint with J. Radcliffe.
+
+\bibitem{BLLS}
+N. Bergeron, P. Linnell, W. L\"uck and R. Sauer.
+\href{https://arxiv.org/pdf/1204.3298}{On the growth of Betti numbers in $p$-adic analytic towers}. Definition 1.2 and Theorem 2.1, in the version of March 2013. We use the approximation theorem for modules over the Iwasawa algebra with coefficients in $\ZZ_p$.
+\bibitem{PoonenLW}
+B. Poonen.
+\href{https://math.mit.edu/~poonen/papers/Qpoints.pdf\#page=236}{Rational Points on Varieties}. Theorem 7.7.1, the uniform Lang--Weil estimate.
+\bibitem{MilneANT}
+J. S. Milne.
+\href{https://www.jmilne.org/math/CourseNotes/ANT.pdf\#page=149}{Algebraic Number Theory}. Theorem 8.31, Chebotarev density theorem.
+\bibitem{CameronOrth}
+P. J. Cameron.
+\href{https://webspace.maths.qmul.ac.uk/p.j.cameron/class_gps/cg.pdf\#page=65}{Notes on Classical Groups}. Chapter 6, orders of finite orthogonal groups.
+\bibitem{ChangConv}
+M.-C. Chang.
+\href{https://math.ucr.edu/~mcc/paper/131\%20Conv.pdf}{Convolution of discrete measures on linear groups}.
+\href{https://doi.org/10.1016/j.jfa.2007.03.017}{J. Funct. Anal. 247 (2007), 417--437}. We apply Theorem 2 to a finite probability with exponents $4/3,2$.
+\bibitem{CST}
+P. J. Cameron, R. Solomon and A. Turull.
+\href{https://doi.org/10.1016/0021-8693(89)90256-1}{Chains of subgroups
+in symmetric groups}. \emph{J. Algebra} \textbf{127} (1989), 340--352.
+\bibitem{Green}
+B. Green.
+\href{https://arxiv.org/abs/1802.01904}{On the width of transitive sets:
+bounds on matrix coefficients of finite groups}. In particular
+Propositions 4.2 and A.6 of the arXiv version.
+\bibitem{Pebody}
+L. Pebody. \href{https://doi.org/10.1017/S0963548303005807}{The
+reconstructibility of finite abelian groups}. \emph{Combin. Probab.
+Comput.} \textbf{13} (2004), 867--892.
+\bibitem{PRS}
+L. Pebody, A. J. Radcliffe and A. D. Scott.
+\href{https://people.maths.ox.ac.uk/scott/Papers/plane.pdf}{All finite
+subsets of the plane are 18-reconstructible}. \emph{SIAM J. Discrete
+Math.} \textbf{16} (2003), 262--275.
+\end{thebibliography}
+\end{document}

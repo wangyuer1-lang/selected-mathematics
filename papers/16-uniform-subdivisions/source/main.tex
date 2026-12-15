@@ -1,0 +1,858 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C15, 05C05, 05C31, 05C60}
+% End of shared layout definitions.
+\newcommand{\Sd}{\operatorname{Sd}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ep}{\varepsilon}
+\setlength{\emergencystretch}{1.6em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{Chromatic symmetric functions distinguish uniform subdivisions of trees}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Chromatic symmetric functions distinguish uniform subdivisions of trees},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Replace every edge of a finite tree by a path of the same length
+$d\ge 2$. We prove that the ordinary chromatic symmetric function
+of the resulting tree determines it among all trees. The common
+subdivision length need not be supplied. A connected-set statistic
+detects the admissible lengths. A divided difference for the
+transfer along a path then separates the boundaries of two
+connected sets in the original tree. Two sums over sides of edge
+cuts suffice to recover the tree by factorization at its centroid.
+On trees before subdivision these sums cannot in general be
+extracted linearly, even after fixing the entire one-edge cut
+profile. We give exact integer certificates for this obstruction.
+\end{abstract}
+
+\section{A subdivision of every edge}
+
+For a finite tree $G$ and a positive integer $d$, let $\Sd_d(G)$
+be the tree obtained by replacing every edge by a path of $d$
+edges, with new internal vertices distinct for different edges.
+Write $X_T$ for the chromatic symmetric function, that is, the sum
+over all proper colorings of $T$ by positive integers of the
+product of the variables indexed by the vertex colors.
+
+\begin{theorem}\label{main}
+Let $d\ge 2$ and $T=\Sd_d(G)$ for a finite tree $G$. If $T'$ is
+any finite tree with $X_{T'}=X_T$, then $T'\cong T$.
+\end{theorem}
+
+Suppress all degree-two vertices of a tree with at least two
+vertices, recording the number of edges in each suppressed path.
+Call these numbers the chain lengths. The theorem applies precisely
+when the chain lengths have a common divisor greater than one.
+For example, the arms of a subdivided three-leaf star may have
+lengths $6,9,15$. Choosing $d=3$ leaves a tree with arm lengths
+$2,3,5$ to recover. No position in the input specifies the
+vertices that were present before subdivision.
+
+Stanley~\cite{S} asked whether the chromatic symmetric function
+distinguishes all trees. A result on a different subdivision
+operation recognizes trees obtained by making one chosen edge
+sufficiently long~\cite{long}. Here any common length at least
+two suffices, with no restriction on the original branching.
+The proof will show exactly where the independent use of two
+boundary parameters becomes possible. We also explain why a
+linear step in this proof cannot be transferred directly to
+unsubdivided trees.
+
+\subsection{The data and the strategy}
+
+For a tree $T$ on $n$ vertices put
+\[
+ U_T(\mathbf h)=\sum_{F\subseteq E(T)}
+                   \prod_{W\in\pi(F)}h_{|W|},
+\]
+where $\pi(F)$ is the set of components of $(V(T),F)$.
+Inclusion and exclusion on monochromatic edges gives
+Stanley's power-sum expansion
+$X_T=\sum_F(-1)^{n-|\pi(F)|}\prod_{W\in\pi(F)}p_{|W|}$.
+The power sums indexed by partitions are a basis in degree $n$
+over $\Q$, so the two inputs are equivalent.
+
+Let $\partial_H I$ be the set of edges of a tree $H$ with exactly
+one endpoint in $I$. Set
+\[
+ C_H(y,z)=\sum_I y^{|I|}z^{|\partial_H I|},
+ \qquad S_{H,o}(y,z)=\sum_{I\ni o} y^{|I|}z^{|\partial_H I|},
+\]
+where the sums are over nonempty connected vertex sets. We write
+$S_H$ for the latter polynomial when a root is understood.
+The connected-set statistic is a specialization of the generalized
+degree sequence studied in~\cite{AMWZ}. For our use we record a
+direct linear formula. In $\partial U_T/\partial h_j$ put all
+$h_i=t$. A distinguished $j$-vertex component with boundary $b$
+contributes $t^b(1+t)^{n-j-b}$, since outside it there are $b$
+initial components and $n-j-b$ edges left free to cut. Dividing
+by $(1+t)^{n-j}$ recovers $[y^j]C_T(y,t/(1+t))$. This includes
+$j=n$.
+
+We first read the subdivision property and $C_G$ from $C_T$.
+Next we identify the two additional polynomials needed at the
+centroid of $G$. To extract them we will sum over states on $G$
+by substituting into $U_T$. We end with signed relations that
+test the scope of this linear extraction.
+
+\section{Recognition and removal of the subdivision}
+
+\begin{lemma}\label{gcd}
+For a tree $T$ on $n\ge2$ vertices, $C_T$ determines the greatest
+common divisor of the chain lengths. For each divisor $d$ of
+this number it also determines $C_G$ for $T=\Sd_d(G)$.
+\end{lemma}
+\begin{proof}
+Let $R$ be the tree after suppression and let $\ell_e$ be the
+length corresponding to $e\in E(R)$. In the case of a path $R$
+has just one edge. Write $n_2=[yz^2]C_T$ for the number of
+degree-two vertices. With $q=-1/2$ define
+\[
+ f_T(x)=x^{-1} C_T(x,q(1-x))-q^2(n_2-(n-1)x).
+\]
+We claim
+\begin{equation}\label{gcdform}
+ \gcd_e \ell_e=\gcd\{j\ge1:[x^j]f_T\ne0\}.
+\end{equation}
+Set $X_e=x^{\ell_e}$. A connected set wholly internal to this
+chain is an interval. Its contribution before the subtraction,
+summed over all such intervals, is
+\[
+ q^2(1-x)^2\sum_{j=1}^{\ell_e-1}(\ell_e-j)x^{j-1}
+       =q^2(\ell_e-1-\ell_e x+X_e).
+\]
+The first two terms sum to the amount subtracted. Every other
+connected set meets $R$ in a nonempty connected set $I$ and
+contains all internal chains of $I$. Along a boundary chain it
+extends by zero through $\ell_e-1$ steps, with sum
+$q(1-X_e)$ including the boundary weight. Hence
+\[
+ f_T=\sum_e q^2X_e+
+ \sum_I q^{|\partial_R I|}
+ \prod_{e\in E(R[I])}X_e\prod_{e\in\partial_R I}(1-X_e).
+\]
+In particular every positive exponent is a sum of chain lengths.
+Before specializing the $X_e$, the coefficient of a single variable
+$X_e$, for endpoints of degrees $a,b$ in $R$, is
+\[
+ q^2+q^{a+b-2}-q^a-q^b=(q^{a-1}-q)(q^{b-1}-q)>0.
+\]
+Indeed the contributing sets in $R$ are both endpoints together
+or either endpoint alone. Both degrees differ from two.
+The shortest length therefore occurs. If an integer divides
+all positive exponents but misses some length, take the shortest
+missed length. No sum of shorter lengths can equal it, and its
+single-variable contributions are strictly positive. This proves
+\eqref{gcdform}.
+
+Dividing all lengths by $d$ gives the unique tree $G$ for this
+choice of $d$. With $N=(n-1)/d+1$, classifying sets according as
+they meet the original vertices or lie inside one new path gives
+\[
+ C_T(x,z)=(N-1)z^2\sum_{j=1}^{d-1}(d-j)x^j+
+       x^{1-d} C_G\big(x^d,z(1+x+\cdots+x^{d-1})\big).
+\]
+The second term arises because $w$ connected old vertices use
+$w-1$ complete paths and each boundary path allows $d$ extensions.
+At each fixed power of $z$ divide out the known geometric
+polynomial to recover $C_G$.
+\end{proof}
+
+\section{Two sums at the centroid}\label{centroid}
+
+Take both orientations of each edge of $G$. Deleting the edge,
+retain the side $D$ containing its initial vertex, rooted there.
+All sums over sides count orientations with multiplicity. Put
+\[
+ L_j=\sum_{|D|=j} S_D,\qquad Q_j=\sum_{|D|=j} C_D,\qquad
+ \lambda=1-y-z,
+\]
+where $Q_0=Q_N=L_0=0$ and $N=|G|\ge2$. Define
+\begin{equation}\label{kj}
+ K_j=\lambda L_j+Q_{j+1}-Q_j,\qquad
+ J_k=\sum_{j=0}^k K_j=Q_{k+1}+\lambda\sum_{j=1}^k L_j .
+\end{equation}
+
+\begin{theorem}\label{two}
+For any tree $G$ of order $N\ge2$, $C_G$ and the two polynomials
+\[
+ J_{\lfloor(N-1)/2\rfloor},\qquad J_{\lfloor N/2\rfloor-1}
+\]
+determine $G$ up to isomorphism. For even $N$ the two indices
+coincide.
+\end{theorem}
+
+We use the elementary rooted factorization underlying the
+polynomial of Burghart~\cite{Burghart}. For a rooted tree $H$,
+summing over the branches $D$ at the root gives
+\begin{equation}\label{rooted}
+ S_H=y\prod_D(z+S_D),\qquad S_H(1-z,z)=1-z .
+\end{equation}
+The second equality follows by induction. Each $z+S_D$ is
+monic in $y$, reduces to $y^{|D|}$ modulo $z$, and has constant
+term $z$. Eisenstein's criterion over $\Q[z]$ makes it
+irreducible. Factoring and recursing recovers the rooted tree.
+
+\begin{lemma}\label{equal}
+Let $A,B$ be rooted trees of the same known order $h$, and put
+$a=S_A,b=S_B$. The polynomial
+\[
+ V=yz(a+b)-(1-y)ab
+\]
+determines the unordered rooted pair.
+\end{lemma}
+\begin{proof}
+Define
+\[
+ F_A=\frac{(1-y)a-yz}{y\lambda}.
+\]
+The numerator vanishes at $y=0$ and $y=1-z$. Thus $F_A$ is
+a polynomial, monic of degree $h-1$ in $y$, reducing to
+$y^{h-1}$ modulo $z$. We know the product from
+\[
+ y^2\lambda^2 F_AF_B=y^2z^2-(1-y)V.
+\]
+For a singleton $F_A=1$. For a root with one branch $A'$,
+\eqref{rooted} gives $F_A=yF_{A'}$. If the root has $p\ge2$
+branches, then
+\[
+ F_A(0,z)=\frac{z^p-z}{1-z},
+\]
+which is divisible by $z$ exactly once. Again Eisenstein
+applies. Hence $F_A$ is a power of $y$ times at most one
+monic irreducible factor distinct from $y$. The same holds for
+$F_B$. Allocate the non-$y$ factors of the product one per
+tree, counting multiplicities, and fill each degree to $h-1$
+with $y$ factors. This gives a unique unordered pair, including
+when one or both factors are pure powers of $y$. Recover $a,b$
+by the defining formula and apply~\eqref{rooted}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+Write $C=C_G$, $h=\lfloor N/2\rfloor$. The number of sides of
+order $j$ is $[y^jz]C$, since one boundary edge cuts off exactly
+one such side. Call an edge splitting $G$ into equal halves a
+balanced edge. Without one, orient each edge toward the larger
+side. Every vertex has at most one outgoing edge, so there is a
+unique sink $o$, the centroid. For every connected set avoiding
+$o$, take its nearest vertex to $o$. The set is counted by the
+rooted statistic for the side below that vertex, with one extra
+boundary edge in $G$. Consequently
+\begin{equation}\label{cent}
+ S_{G,o}=C-z\sum_{j<N/2}L_j .
+\end{equation}
+
+\paragraph{No side of order $k+1$, where $k=\lfloor(N-1)/2\rfloor$.}
+There is no balanced edge and $Q_{k+1}=0$. Equations
+\eqref{kj} and~\eqref{cent} give $S_{G,o}=C-zJ_k/\lambda$.
+This finishes the case by~\eqref{rooted}.
+
+\paragraph{A balanced edge.}
+Here $N=2h$. Its sides $A,B$ are rooted at the two endpoints.
+Put $W=a+b$, $R=ab$ as in Lemma~\ref{equal}. A connected set
+is either in one side or meets both. Counting also the sets
+avoiding the two endpoints yields
+\[
+ C=Q_h+(z-1)W+R,\qquad
+ z\sum_{j<h}L_j=Q_h-W .
+\]
+For the second equality use the nearest vertex to the balanced
+edge, just as in~\eqref{cent}. Equation~\eqref{kj} now yields
+\[
+ zJ_{h-1}-(1-y)C=yzW-(1-y)R.
+\]
+Apply Lemma~\ref{equal} and join the two roots. This includes
+$N=2$.
+
+\paragraph{Odd order, two sides of order $h$.}
+For $N=2h+1$ the cases still to consider have at least one
+$h$-vertex side, by taking complements. Each such side is a whole
+branch at $o$, since otherwise the next branch toward $o$ would
+give a strictly larger side below the centroid. There are at most
+two. If there are two, $A,B$, the only remaining vertex is $o$.
+With $W,R$ as before we have
+\[
+ P=S_{G,o}=y(z+a)(z+b),\qquad C=Q_h+(z-1)W+P.
+\]
+The two sides of order $h+1$ add one vertex at the root of $A$
+or $B$, respectively. Thus $Q_{h+1}=Q_h+2yz-\lambda W$.
+By~\eqref{kj} and~\eqref{cent},
+\[
+ zJ_h-(1-y)C-2yz^2+yz^2(1-y)=y\big(yzW-(1-y)R\big).
+\]
+Use Lemma~\ref{equal} and attach both roots to a new vertex.
+
+\paragraph{Odd order, one side of order $h$.}
+Write $A,B$ for the two sides of this cut, of orders $h,h+1$,
+rooted at the cut. The root of $B$ is $o$ and has degree at
+least two in $B$, since a single remaining branch would give
+another side of order $h$. Write $a=S_A$, $b=S_B$.
+Now $Q_h=C_A$, $Q_{h+1}=C_B$, and
+\begin{align*}
+ C&=Q_h+Q_{h+1}+(z-1)(a+b)+ab,\\
+ K_h&=J_h-J_{h-1}=\lambda a+Q_{h+1}-Q_h,\\
+ zJ_h&=zQ_{h+1}+\lambda\big(C-b(z+a)\big).
+\end{align*}
+Set $e=2\lambda+z$, $u=1-z-2y$. Eliminating the two $Q$ terms
+gives the known polynomial
+\[
+ W_0=zC-2(zJ_h-\lambda C)+zK_h=eab-yza+zub .
+\]
+It satisfies
+\[
+ eW_0-yz^2u=(ea+zu)(eb-yz).
+\]
+By~\eqref{rooted}, the following quotients are polynomials:
+\[
+ M_A=\frac{ea+zu}{2\lambda},\qquad
+ M_B=\frac{eb-yz}{2y\lambda}.
+\]
+Their product is known. Both are monic of degree $h$ in $y$
+and reduce to $y^h$ modulo $z$. If $p\ge2$ is the root degree
+in $B$, their constant terms are
+\[
+ M_A(0,z)=z/2,\qquad
+ M_B(0,z)=\frac{(2-z)z^p-z}{2(1-z)}.
+\]
+Each is divisible by $z$ exactly once, with opposite signs of
+the linear coefficients. Eisenstein gives irreducibility and
+the signs assign the factors to the correct sides. Recover $a,b$
+and the two rooted trees, then join the roots.
+\end{proof}
+
+\section{A path transfer with two independent parameters}
+
+We return to $T=\Sd_d(G)$ with $N=|G|\ge2$ and $d\ge2$.
+Our goal is to read \emph{all} of~\eqref{kj} linearly from $U_T$
+for fixed $N,d$. The two-sum theorem will then complete the proof.
+
+For any finite set of states $i$ with weights $b_i,t_i$ substitute
+\[
+ h_m=\sum_i b_i t_i^{m-1}.
+\]
+Equivalently, give a vertex in state $i$ weight $b_i$ and an
+edge in states $i,j$ weight $1+\mathbf 1_{i=j}t_i/b_i$.
+Expanding the edge product, a connected component of $m$
+vertices in the chosen edges has a single state and contributes
+$b_i t_i^{m-1}$. This proves the equivalence. All computations
+with denominators take place in rational function fields.
+
+Let $B=\diag(b_i)$, $D=\diag(t_i)$ and
+$M=D+\one b^{\mathsf T}$, so a step includes its right endpoint
+weight. Summing over the $d-1$ internal states of a replacement
+path, leaving both endpoint weights out, gives the effective
+edge matrix $E=M^dB^{-1}$ on $G$.
+
+Choose independent indeterminates $r_1,\ldots,r_d,R,S$. Put
+\[
+ P(X)=\prod_{i=1}^d(X-r_i),\quad Q(X)=P(X)-X^d+1,\quad
+ D_i(X)=P(X)/(X-r_i),
+\]
+\[
+ \ell_i(X)=D_i(X)/P'(r_i),\qquad a_i=(1-r_i^d)/P'(r_i).
+\]
+The symbol $Q$ without a subscript is an auxiliary polynomial.
+Use $d$ background states with
+\[
+ t_i=r_i,\qquad b_i=a_i-\ep\ell_i(R)-\eta\ell_i(S),
+\]
+and two additional states $(t,b)=(R,\ep),(S,\eta)$.
+For the divided difference write $P[u,v]=(P(u)-P(v))/(u-v)$,
+with $P[u,u]=P'(u)$.
+
+\begin{lemma}\label{transfer}
+With these weights the effective matrix for all $d+2$ states is
+\[
+                  E_{ij}=\mathbf 1_{i=j}t_i^d/b_i+P[t_i,t_j].
+\]
+\end{lemma}
+\begin{proof}
+Taking $[Z^{-1}]$ at infinity in $Z^d(ZI-M)^{-1}B^{-1}$
+gives $E$. Inverting the diagonal matrix minus the rank-one
+term, or multiplying the proposed inverse back, gives
+\[
+ E_{ij}=\mathbf 1_{i=j}t_i^d/b_i+
+ [Z^{-1}]\frac{Z^d}{(Z-t_i)(Z-t_j)}
+       \left(1-\sum_k\frac{b_k}{Z-t_k}\right)^{-1}.
+\]
+The coefficient in the second term needs only the moments
+$\sum_k b_k t_k^j$ through $j=d-2$. Lagrange interpolation
+$\sum_i\ell_i(R)r_i^j=R^j$ for $j<d$, and likewise at $S$,
+cancels all changes to these moments. Hence use the background
+weights $a_i$ alone in the parenthesis.
+Since $\sum_i a_i D_i(Z)=Q(Z)$ by evaluation at the $d$ roots,
+the inverse parenthesis is $P(Z)/(Z^d-1)$. The terms of negative
+degree in $Z^d/(Z^d-1)=1+O(Z^{-d})$ cannot contribute. The
+remaining coefficient of $Z^{-1}$ in $P(Z)/((Z-t_i)(Z-t_j))$
+is precisely $P[t_i,t_j]$, including the diagonal.
+\end{proof}
+
+Define four variables
+\[
+                   x=R^d,\qquad y=S^d,\qquad p=Q(R),\qquad z=Q(S).
+\]
+The coefficients of $Q$ in degrees $0$ through $d-1$ are
+algebraically independent, being elementary symmetric functions
+of the $r_i$ up to signs and a constant. For $d\ge2$ the
+constant and linear coefficients can be varied independently.
+Their contributions to $(p,z)$ have determinant $S-R$.
+Thus $p,z$ are algebraically independent over $\Q(R,S)$,
+and $x,y,p,z$ are algebraically independent over $\Q$.
+
+Different background states have zero edge weight. For a
+background state $i$ we have
+\[
+ b_iE_{ii}=1-\ep D_i(R)-\eta D_i(S),\qquad
+ E_{i,R}=D_i(R),\quad E_{i,S}=D_i(S).
+\]
+A monochromatic region of order $w$ has internal weight
+$b_i(b_i E_{ii})^{w-1}$. In particular, a region of state
+$R$ contributes at least one factor $\ep$, with coefficient
+$x^{w-1}$ at degree one, and similarly for $S$ and $\eta$.
+All expressions for whole regions are polynomial in $\ep,\eta$.
+
+A background component touching just the $R$ region contributes
+$p$ at order zero, since $\sum_i a_iD_i(R)=Q(R)$.
+For the $S$ region this value is $z$. The two ways of joining
+the regions have the weights
+\begin{align}
+ A&=P[R,S]=\frac{x-y+p-z}{R-S},\notag\\
+ B_0&=\sum_i a_iD_i(R)D_i(S)
+     =\frac{p(1-y)-z(1-x)}{R-S}. \label{weights}
+\end{align}
+The first weight is for a direct edge and the second for an
+intervening background component at order zero. For the second
+identity use partial fractions to write its numerator as
+$P(R)Q(S)-P(S)Q(R)$. We will also need
+$\sum_i\ell_i(S)D_i(R)=A=\sum_i\ell_i(R)D_i(S)$, by
+interpolating $P[R,Z]$ and $P[Z,S]$.
+
+\section{Extracting the sums}\label{extract}
+
+In $G$ let $\cA$ and $\cB$ sum the monomial
+\[
+ x^{|I|-1}y^{|J|-1}p^{|\partial I|-1}z^{|\partial J|-1}
+\]
+over ordered pairs of disjoint nonempty connected sets $I,J$
+with a direct edge between them and without such an edge,
+respectively. All boundaries in this expression are taken in
+$G$. Define
+\begin{equation}\label{H}
+ \cH=(x-y+p-z)\cA+\big(p(1-y)-z(1-x)\big)\cB.
+\end{equation}
+
+\begin{proposition}\label{readout}
+For fixed $N$ and $d\ge2$, $U_{\Sd_d(G)}$ determines $\cH$ and
+all $K_j$ by linear operations.
+\end{proposition}
+\begin{proof}
+Take $[\ep\eta]$ of the substituted $U_T$ and subtract the
+contributions missing at least one of the two marked states.
+
+\paragraph{Both marked states absent.}
+All of $G$ has one background state. Expanding
+$\sum_i b_i(1-\ep D_i(R)-\eta D_i(S))^{N-1}$ gives
+\[
+                    2(N-1)A+(N-1)(N-2)B_0 .
+\]
+
+\paragraph{Just one marked state present.}
+It occupies one connected set, since a second region would cost
+a second power of the same parameter. For a set of size $w$ and
+boundary $m>0$ in state $R$, each complementary component meets
+it along one edge. A component of size $k$ contributes $p$ at
+order zero. The coefficient of $\eta$ in its contribution is
+\[
+ -\sum_i\big(\ell_i(S)+(k-1)a_iD_i(S)\big)D_i(R)
+                  =-A-(k-1)B_0 .
+\]
+The sum of the $k-1$ over all such components is $N-w-m$.
+Including also the case of state $S$, the amount to subtract per
+set is therefore
+\[
+ -\big(mA+(N-w-m)B_0\big)
+                  (x^{w-1}p^{m-1}+y^{w-1}z^{m-1}).
+\]
+The multiplicities are the coefficients of $C_G$, known by
+Lemma~\ref{gcd}. The case $m=0$ gives no mixed term.
+
+\paragraph{Both marked states present.}
+Write $D_*$ for the coefficient left after these subtractions.
+Each of the marked states occupies one nonempty connected set.
+A tree has just one route between these sets. If they are
+adjacent, the connecting edge contributes $A$. Otherwise a
+unique background component meets both sets and contributes
+$B_0$. Every other background component touches exactly one
+of the sets. Equations~\eqref{weights} and~\eqref{H} give
+\[
+                         (R-S)D_*=\cH(x,y,p,z).
+\]
+Algebraic independence makes this a determination of the
+polynomial in four variables. Explicitly, the exponents are
+bounded by $N$ in each variable. The images of the monomials
+under substitution are linearly independent. Clearing common
+denominators and solving for their coefficients is a fixed
+linear operation. The constant subtraction for the unmarked
+case is also linear on the input, by using $[h_n]U_T=1$.
+
+\paragraph{A boundary of size one.}
+Set $p=0$. The surviving first set $I$ is one whole side of
+an edge cut. Its complement $D$ of size $j$ is rooted at the
+endpoint of the cut. For the second set $J$, meeting this
+root is exactly adjacency to $I$. In the adjacent case the
+sum of $y^{|J|-1}z^{|\partial J|-1}$ in $D$ is $S_D/y$,
+since the boundary includes the cut. Otherwise it is
+$(C_D-S_D)/(yz)$. Consequently
+\begin{align*}
+ y\cH(x,y,0,z)
+ &=\sum_{j=1}^{N-1}x^{N-j-1}
+      \big((x-y-z)L_j-(1-x)(Q_j-L_j)\big)\\
+ &=\sum_{j=0}^{N-1}x^{N-j-1}
+            \big((1-y-z)L_j+Q_{j+1}-Q_j\big).
+\end{align*}
+The coefficients on the last line are precisely~\eqref{kj}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The one-vertex case is immediate. In every other case,
+Lemma~\ref{gcd} recognizes the same allowable $d$ in both trees
+and gives the same $C_G$ after division of the lengths.
+Proposition~\ref{readout} supplies the polynomials of
+Theorem~\ref{two}. Thus both trees have the same original tree
+up to isomorphism. Replacing its edges by paths of length $d$
+gives the required isomorphism.
+\end{proof}
+
+If $d=1$, $Q$ is constant and $p=z$. The right side
+of~\eqref{H} reduces to $(x-y)(\cA+z\cB)$. We lose the option
+of setting $p$ to zero while varying $z$ freely. The next
+section shows an intrinsic limitation of linear extraction.
+
+\section{Linear obstructions before subdivision}
+
+A linear readout at order $N$ is a fixed linear combination of
+the coefficients of $U_G$, possibly with polynomial coefficients
+in $y,z$. Adding constants makes no difference because
+$[h_N]U_G=1$. A split profile lists, with multiplicity, the
+smaller side size obtained by deleting each edge.
+
+\begin{proposition}\label{no}
+Already at order eight $J_3$ has no linear readout. At order
+seventeen, even on a single split profile, the evaluations
+$J_7(2,3)$, $J_8(2,3)$ and $S_{G,o}(2,3)$ at the unique centroid
+are linearly independent modulo the linear readouts. For every
+$m\ge2$ there is a split profile of order $17m$ on which neither
+polynomial in Theorem~\ref{two} has a linear readout.
+\end{proposition}
+
+\begin{proof}
+On vertices $0,\ldots,7$ use the following trees, writing $ij$
+for an edge.
+\begin{center}
+\begin{tabular}{@{}clr@{}}
+\toprule
+Tree & Edges & $J_3(2,3)$\\
+\midrule
+$A$ & 01 12 14 05 07 23 56 & 232\\
+$B$ & 01 12 04 07 23 45 56 & $-312$\\
+$C$ & 01 12 14 05 23 56 67 & 136\\
+$D$ & 01 12 13 04 06 45 67 & $-312$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Expansion over the $128$ edge subsets in each case gives
+$U_A+U_B=U_C+U_D$. The corresponding difference of $J_3(2,3)$
+is $96$.
+
+For the stronger assertion the file \texttt{checks/relations.txt}
+gives three integer relations on 127 trees. Each row is a word
+followed by three signed coefficients. A pair of matching
+parentheses is one vertex, its immediately enclosed words being
+its children. The first vertex is the root. Each word has 17
+vertices, with largest branch of order eight, so its root is the
+unique centroid. All split profiles are
+\[
+                         1^8,2^2,3,4,5,6,7,8 ,
+\]
+where exponents indicate multiplicities. For each of the three
+coefficient columns the signed sum of $U_G$ is zero. For the
+three statistics in the stated order, the signed sums form the
+matrix
+\[
+ \begin{pmatrix}
+ -11520&-864&-6048\\
+ 44640&80352&133056\\
+ 3240&42768&-4536
+ \end{pmatrix},
+ \qquad \det=59\,234\,278\,440\,960 .
+\]
+These integer calculations can be checked as follows. Keep a
+table of the size of the root component and the sorted list of
+other sizes. Start a singleton with $(1,())$ of weight one.
+For an accumulated entry $(a,I)$ and a child entry $(b,J)$
+add the product of their weights once each to
+\[
+         (a+b,I\cup J),\qquad (a,I\cup J\cup\{b\}),
+\]
+with multiset union. Insert the root size at the end to recover
+the unrooted table. For each oriented edge use~\eqref{rooted}
+on its side and the recursion
+$C_H=S_H+\sum_D(C_D+(z-1)S_D)$ over root branches.
+This gives~\eqref{kj} directly. The file
+\texttt{checks/obstruction.py} verifies every partition, each
+split profile and the displayed matrix by these operations.
+No enumeration of all trees with that profile is needed.
+
+To extend the obstruction take any one of these columns with
+nonzero last entry. Replace every vertex by the same rooted tree
+$R$ on $m$ vertices and reconnect old edges between the roots.
+This preserves the linear relation among the $U$ polynomials.
+Indeed, let $f_{a,I}$ be the rooted table of $R$ above. For an
+old component on $j$ vertices substitute for $h_j$ the polynomial
+\[
+ \sum_{(a_i,I_i)_{i=1}^j}\!
+   \left(\prod_{i=1}^j f_{a_i,I_i}\right)
+              h_{\sum_i a_i}\prod_{i=1}^j\prod_{b\in I_i}h_b .
+\]
+Choices in different old components are independent. The new
+split profile is common to the whole family. Old sides are scaled
+by $m$ and all internal edges of a copy cut off fewer than $m$
+vertices on the side away from its root.
+
+The old centroid remains the unique centroid, since its largest
+branch has size at most $8m$. Its rooted polynomial becomes
+$S_{G,o}(S_R(y,z),z)$ by summing over the copies whose roots
+are selected. Substituting the monic degree-$m$ polynomial $S_R$
+in $y$ preserves a nonzero difference. For either index $k$ of
+Theorem~\ref{two} at order $17m$, we have
+$8m<k+1<9m$. There is no such side. All smaller sides have
+size at most $k$, so~\eqref{cent} gives
+\[
+                     J_k=\frac{\lambda}{z}(C-S_{G,o})
+\]
+on the enlarged trees. The signed sum of $C$ vanishes by
+linearity and that of the rooted polynomial does not.
+\end{proof}
+
+In particular there is no universal linear transformation at
+order eight taking $U_G$ to $U_{\Sd_d(G)}$ for any fixed $d\ge2$.
+Composing such a transformation with Proposition~\ref{readout}
+would give a linear readout of $J_3$. A signed relation on several
+trees gives no equality between the polynomials of two individual
+trees. The general question of Stanley is left open by this
+argument.
+
+\section{Verification files}
+
+Run \texttt{python -B verify.py} in \texttt{checks/}. The
+obstruction certificate uses only the Python standard library.
+Three additional tests use NetworkX to generate trees.
+The file \texttt{chains.py} checks~\eqref{gcdform} on all
+$13\,187$ unlabelled trees of orders two through fifteen,
+using integer scaling. The file \texttt{transfer.py} compares the
+mixed coefficient at $p=0$ with direct side counts on trees of
+orders two through nine, with $2\le d\le8$ and two parameter
+choices, for $1\,316$ evaluations. The file \texttt{centroid.py}
+checks the four cases of Theorem~\ref{two} twice each on $5\,446$
+trees of orders two through fourteen. These last two tests use
+arithmetic modulo $1\,000\,003$. They illustrate the general
+proof, which takes place in characteristic zero.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{S}
+R.~P.~Stanley.
+\href{https://sites.math.washington.edu/~billey/classes/Hopf.algebra/bulletins/stanley.1995.pdf}{A symmetric function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} \textbf{111} (1995), 166--194.
+
+\bibitem{Burghart}
+F.~Burghart.
+\emph{Polynomial invariants for rooted trees related to their random destruction}.
+\href{https://arxiv.org/abs/2302.08394}{arXiv:2302.08394}, 2023,
+Definition~1 and Theorem~9.
+
+
+\bibitem{AMWZ}
+J.~Aliste-Prieto, J.~L.~Martin, J.~D.~Wagner and J.~Zamora.
+\href{https://doi.org/10.1112/blms.13144}{Chromatic symmetric functions and polynomial invariants of trees}.
+\emph{Bulletin of the London Mathematical Society} \textbf{56} (2024), 3452--3476.
+
+\bibitem{long}
+Solved conjectures project, curated by C.~Davis and OpenAI Codex.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/proof/}{Recognizing a tree after a long subdivision of any chosen edge}.
+Research note, 2026.
+\end{thebibliography}
+\end{document}

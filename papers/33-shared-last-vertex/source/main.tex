@@ -1,0 +1,827 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C78, 05E18, 62H30}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\FF}{\mathbb F_3}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\wt}{\widehat}
+\newcommand{\supp}{\operatorname{supp}}
+\title{An unbounded hierarchy for anonymous graph readings with a shared last vertex}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={An unbounded hierarchy for anonymous graph readings with a shared last vertex},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Expose the vertices of a graph in random order, reporting at each
+step only the number of earlier neighbours. In one group of \(k\)
+experiments let the last vertex be common and uniformly random,
+and let all other orders be independent. We construct, for each
+\(h\ge2\), two connected simple graphs of equal order whose
+joint laws agree for all \(k\le h\) and differ at \(k=h+1\).
+In particular no fixed group size determines the multiset of
+conditional word laws. The first new pair has 183 vertices and
+4,993 edges per graph. Three explicit suffixes of length eleven
+distinguish the graphs although the full two-word laws agree.
+The proof combines the first-two-terminals switch with a family
+of ternary linear equations. At low orders a common orthogonal
+direction permits cancellation. At the next order one extra
+equation tests a sign parity. Joining both graphs to an arbitrary
+clique preserves the first separation order. This gives a lower
+bound growing as a double logarithm at every large graph order.
+\end{abstract}
+\section{The shared-last-vertex experiment}
+For a finite simple graph \(G\) of order \(n\) and an ordering
+\(v_1,\ldots,v_n\), its exposure word is
+\[
+                 w_i=|N_G(v_i)\cap\{v_1,\ldots,v_{i-1}\}|
+                         \quad(1\le i\le n).
+\]
+Let \(q_v\) be the probability vector of the word of a uniformly
+random ordering conditional on last vertex \(v\).
+Equivalently it is the normalized exposure-word count of \(G-v\)
+with \(d_G(v)\) appended to every word. Define
+\[
+        L_k(G)=\frac1n\sum_{v\in V(G)}q_v^{\otimes k},\qquad
+        \cD_E(G)=\{\!\{q_v:v\in V(G)\}\!\}.
+\]
+The same unknown last vertex is used in all \(k\) readings.
+No other vertex identities are linked between the orders.
+
+Write \(\ell(G,H)\) for the first positive \(k\) with
+\(L_k(G)\ne L_k(H)\), or infinity if no such \(k\) exists.
+Marginalizing recovers all smaller orders. In particular
+\(L_1(G)\) is the ordinary normalized exposure-word count.
+Equality of the decks \(\cD_E\) implies equality of all the
+laws. Conversely, for two graphs of order \(n\), apply a
+real linear functional separating all distinct vectors in
+the two decks. Such a functional exists by avoiding finitely
+many hyperplanes. The laws through order \(n\) give the first
+\(n\) power sums of the functional values and hence the
+multisets by Newton's identities. Thus finite separation is
+equivalent to different decks.
+
+\begin{theorem}\label{th:main}
+For every integer \(h\ge2\) there are connected simple graphs
+\(G_+,G_-\) of the same order with
+\[
+                   \ell(G_+,G_-)=h+1.
+\]
+The separating event can be specified by one suffix of each
+word. When \(h=2\) one can take graphs on 183 vertices with
+4,993 edges each. In this pair an explicit three-suffix event
+has probabilities
+\[
+                     \frac{1536}{183\,((182)_{10})^3}
+                     \qquad\text{and}\qquad 0,
+\]
+where \((b)_u=b(b-1)\cdots(b-u+1)\).
+\end{theorem}
+
+For a general finite mixture the number of
+grouped observations needed for identification can grow with
+the number of components, as in Vandermeulen and
+Scott~\cite{mixtures}. Here all mixture components must arise
+from deletions in one graph, and the latent weights are the
+uniform vertex weights.
+
+The construction uses the ordering switch of~\cite{switch}.
+A switch preserving one word need not pair repeated readings
+with the same hidden vertex. We keep track of how the hidden
+vertex changes. Each switch preserves one linear projection
+of its label, and a group of at most \(h\) readings always
+admits a common choice of switch for each Fourier term. The
+witness at order \(h+1\) uses only the reported integers.
+
+\section{A pair of graphs}
+All linear calculations in the construction use the field
+\(\FF\), written with residues \(0,1,2\) or \(0,1,-1\).
+Ordinary signs \(\pm1\) are also viewed as elements of this
+field. Parity of a sign vector means the product of its signs.
+
+\subsection{Directions and columns}
+Fix \(h\ge2\). List one vector \(H_i\) from each one-dimensional
+subspace of \(\FF^h\), normalized so its first nonzero entry
+is one. If the list has odd length repeat one column. Thus the
+number \(m\) of columns is even and equals \((3^h-1)/2\)
+or one more. Set
+\[
+ \cA=\{e_1,\ldots,e_h,-(e_1+\cdots+e_h)\},\quad
+ c_{ai}=a\cdot H_i,\quad
+ S_a=\{i:c_{ai}\ne0\},\quad s_a=|S_a|.
+\]
+Here \(e_j\) denotes the \(j\)-th coordinate vector.
+Each \(S_a\) is proper and nonempty. Before a possible repetition
+it has size \(3^{h-1}\), since there are \(2\cdot3^{h-1}\)
+vectors with nonzero scalar product and two representatives
+per line. Every proper subspace of \(\FF^h\) is orthogonal
+to some column \(H_i\).
+
+\subsection{Core vertices}
+For \(\eps\in\{+1,-1\}\) use the following four types of
+vertices. Only the last type involves the sign parameter.
+\begin{enumerate}
+\item For each \(i\le m\) place four terminals \(T_{i,u}\),
+\(u=0,1,2,3\), with the three edges of the path
+\(0,1,2,3\) in that order.
+\item For each unordered pair \(p\) of terminals in block \(i\)
+place \(P_{i,p}\) adjacent to its two terminals. Give the six
+pairs colours according to the three perfect matchings
+\begin{equation}\label{eq:colors}
+            0:\{01,23\},\qquad
+            1:\{02,13\},\qquad
+            2:\{03,12\}.
+\end{equation}
+Here \(01\), for example, denotes the unordered pair
+\(\{0,1\}\).
+\item For each \(a\in\cA\) and \(y\in\FF^{S_a}\) add
+\(Q_{a,y}\). For every \(i\in S_a\) join it to the two
+vertices \(P_{i,p}\) of colour \(y_i\).
+\item For every sign vector \(x\in\{\pm1\}^m\) of parity
+\(\eps\) and \(r\in\FF^h\), put one root \(R_{[x,r]}\)
+per class under
+\[
+                       (x,r)\sim(-x,-r).
+\]
+The parity is unchanged since \(m\) is even. Join this root
+to \(Q_{a,y}\) precisely when
+\begin{equation}\label{eq:inc}
+                   \sum_{i\in S_a} c_{ai}x_i y_i=a\cdot r .
+\end{equation}
+This equation is unchanged on negating both sides.
+\end{enumerate}
+There are no other edges in the core. Its order is
+\[
+           N_0=10m+\sum_{a\in\cA}3^{s_a}+2^{m-2}3^h .
+\]
+All roots have degree \(\sum_a3^{s_a-1}\) there. For each
+\(a\), a vertex \(Q_{a,y}\) has degree
+\(2s_a+2^{m-2}3^{h-1}\), by counting the \(r\)'s satisfying
+one nonzero linear equation and dividing by two.
+For each \(i\), the vertices \(P_{i,p}\) have common degree
+\(2+\sum_{a:i\in S_a}3^{s_a-1}\). Terminals have three
+neighbours outside the path in the core. These degrees are
+independent of \(\eps\).
+
+\subsection{Making the vertex types readable}\label{sec:degrees}
+Use separate classes for each terminal block \(T_i\), each
+pair block \(P_i\), each \(Q_a\), and one class for all roots.
+We may add auxiliary vertices fixed by all the permutations
+used below, with each adjacent to whole classes.
+Here is a general choice. Put \(b=4m+2\) and number the
+classes \(g=1,\ldots,2m+h+2\). Prescribe minimum degree
+\[
+                    D_g=N_0+g(2b+10)
+\]
+in class \(g\). The required increase \(u_g\) from the core
+minimum is positive. Add \(\max_g u_g\) independent auxiliary
+vertices indexed from one, and join every vertex of class
+\(g\) to the first \(u_g\) of them. This gives connected
+simple graphs, since the first auxiliary vertex meets the
+whole core and all auxiliary vertices have a neighbour.
+The construction adds \(O(N_0+m^2+hm)\) vertices.
+
+Each auxiliary vertex has degree at most \(N_0\). A core
+vertex in class \(g\) has degree \(D_g\), except for inner
+terminals on a path, which have degree \(D_g+1\).
+In a suffix of at most \(b\) vertices the reading of any
+vertex is its degree minus the number of its later neighbours.
+Thus core classes are known from their readings in such a
+suffix. This applies also to the last vertex.
+Write \(B_i\) for the number of neighbours of a terminal
+in block \(i\) outside its path, \(D_{P_i}\) and \(D_{Q_a}\)
+for the respective degrees, and \(D_R\) for the root degree.
+Section~\ref{sec:small} will use fewer auxiliary vertices
+when \(h=2\).
+
+\section{Why the lower orders agree}
+We first describe the change of labels between the two graphs.
+For a sign vector \(x\), write \(x^{(i)}\) for the vector
+obtained by reversing its \(i\)-th sign. Let \(\tau\) be a
+transposition of two terminals of block \(i\). It acts on
+the three colours in~\eqref{eq:colors} by fixing the colour
+of the exchanged pair and interchanging the other two.
+In \(\FF\) the colour action is
+\[
+                    u\longmapsto -u+\beta_\tau,
+        \qquad \beta_\tau=2\,\mathrm{colour}(\text{exchanged pair}).
+\]
+
+\begin{lemma}[Order pairing]\label{lem:switch}
+The following bijection \(f_{i,\tau}:G_\eps\to G_{-\eps}\)
+of vertex sets preserves all adjacencies outside the three
+path edges under consideration, in the sense that it is an
+isomorphism after those path edges in block \(i\) are removed
+in both graphs.
+\begin{itemize}
+\item Act by \(\tau\) on the four terminals, and by its
+induced permutation on the six pairs of block \(i\).
+Other terminal and pair blocks are fixed.
+\item On \(Q_{a,y}\) change \(y_i\) to \(-y_i+\beta_\tau\)
+if \(i\in S_a\), and leave the other entries fixed.
+\item On roots use
+\begin{equation}\label{eq:shift}
+            [x,r]\longmapsto
+                  [x^{(i)},r-x_i\beta_\tau H_i].
+\end{equation}
+Fix all auxiliary vertices.
+\end{itemize}
+On the set of orders in which the earliest two terminals
+of block \(i\) form the unordered pair transposed by \(\tau\),
+this is a word-preserving bijection to the corresponding set
+of orders in the other graph.
+\end{lemma}
+\begin{proof}
+The map descends to root classes and is reversed by the same
+rule. In~\eqref{eq:inc}, changing \(x_i\) and \(y_i\) changes
+the left side by \(-c_{ai}x_i\beta_\tau\), exactly the
+change on the right side under~\eqref{eq:shift}.
+All other asserted adjacencies follow from the pair action and
+the use of whole classes for auxiliary adjacencies.
+
+Now consider any prefix of an order in the stated set.
+It contains fewer than two terminals of block \(i\), in which
+case it has no edge on that path, or it contains both of
+the exchanged terminals and the set of terminal labels there
+is unchanged. Thus even the number of path edges in the prefix
+is preserved. The total number of edges in each prefix is
+preserved and successive differences give the word. The earliest
+pair is still the same unordered pair in the image order,
+so the map is a bijection on the specified sets.
+\end{proof}
+
+A nonroot vertex \(v\) can be held fixed in this correspondence
+for a suitable \(i\) and all six transpositions in its block.
+For a terminal or a pair vertex choose a different block, and
+for \(Q_{a,y}\) take \(i\notin S_a\). All auxiliary vertices
+are fixed. Partitioning the orders by their earliest pair
+then gives equality of \(q_v\) at the corresponding vertex
+of the other graph. Their contributions to every order of
+the experiment agree.
+
+\subsection{The effect on the latent root}
+Write \(q_{x,r}\) for the conditional probability vector at
+\(R_{[x,r]}\) in the graph of parity \(\prod_i x_i\).
+Use representatives freely, so \(q_{x,r}=q_{-x,-r}\).
+With \(\omega=\exp(2\pi\mathrm i/3)\), put
+\[
+           \wt q_x(z)=3^{-h}\sum_{r\in\FF^h}
+                              \omega^{-z\cdot r}q_{x,r}.
+\]
+\begin{lemma}\label{lem:frequency}
+If \(z\cdot H_i=0\), then
+\(\wt q_x(z)=\wt q_{x^{(i)}}(z)\).
+\end{lemma}
+\begin{proof}
+In the definition of \(q_{x,r}\) split the orders ending at
+the given root into the six parts indexed by the earliest
+pair in block \(i\). Use the original denominator \((n-1)!\)
+for each part. For a fixed part, Lemma~\ref{lem:switch}
+identifies its word counts with the corresponding part at
+the image root in~\eqref{eq:shift}. Change the summation
+variable from \(r\) to \(r-x_i\beta_\tau H_i\) in that part.
+This is a translation, leaving the Fourier weight unchanged
+by orthogonality. Sum the six identities. The translation is
+allowed to depend on the part, a feature essential to the proof.
+\end{proof}
+
+For \(1\le k\le h\) the root contribution to \(nL_k\) in
+the graph of parity \(\eps\) is
+\begin{align}
+ \frac12\sum_{x:\prod x_i=\eps}\sum_{r\in\FF^h}q_{x,r}^{\otimes k}
+    =\frac{3^h}2\sum_{\substack{z_1,\ldots,z_k\\z_1+\cdots+z_k=0}}
+           \ \sum_{x:\prod x_i=\eps}
+                  \bigotimes_{j=1}^k\wt q_x(z_j).
+                               \label{eq:fourier}
+\end{align}
+Indeed use Fourier inversion in each tensor slot and sum the
+characters over \(r\). The factor \(1/2\) accounts for the
+two representatives per root. The \(k\) frequencies in
+any summand span dimension at most \(k-1<h\). Take a column
+\(H_i\) orthogonal to that span. Lemma~\ref{lem:frequency}
+applies to every factor, and \(x\mapsto x^{(i)}\) bijects
+the two sign classes. Thus the two sides of the parity
+comparison agree term by term after the inner summation.
+This proves
+\begin{equation}\label{eq:low}
+                     L_k(G_+)=L_k(G_-)\qquad(1\le k\le h).
+\end{equation}
+
+\section{Why one more reading suffices}
+We give a single joint event measurable from the anonymous
+words. In particular, the test never inspects any vertex
+identity. In a word of an ordering with final root, choose a
+direction \(a\in\cA\). For each \(i\in S_a\) in increasing
+order prescribe a three-entry block of readings, followed
+after all these blocks by two final readings. The intended
+vertex types, in order from earlier to later, are
+\[
+       \big(T_i,T_i,P_i\big)_{i\in S_a}\,,\ Q_a,\ R.
+\]
+The last two readings are \(D_{Q_a}-1,D_R\), and the third
+in each block is \(D_{P_i}-1\). By Section~\ref{sec:degrees}
+the types are forced. The \(Q_a\) vertex must be adjacent to
+the root and the \(P_i\) vertex must be adjacent to \(Q_a\),
+because each has just this one possible later neighbour.
+
+\begin{lemma}[Reading a pair colour]\label{lem:tails}
+For the first two readings of the \(i\)-th block subtract
+\(B_i\) from each. For a fixed \(Q_{a,y}\) the numbers of
+ways to choose two ordered distinct terminals and an adjacent
+\(P_i\) vertex are
+\[
+\begin{array}{c|rrr}
+    \text{residual readings} &y_i=0&y_i=1&y_i=2\\\hline
+                (-1,1)&2&0&0\\
+                ( 2,1)&0&2&0\\
+                ( 0,0)&2&0&2 .
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Let \(p\) be one of the two pairs of colour \(y_i\), and
+let \(u,v\) be the ordered terminal indices. Write \(d(u)\)
+for the degree of \(u\) within the path. The two residuals
+are
+\[
+     d(u)-\one_{\{u\in p\}}-\one_{\{|u-v|=1\}},\qquad
+     d(v)-\one_{\{v\in p\}}.
+\]
+For \((-1,1)\), \(u\) is an endpoint and \(v\) its path
+neighbour, both in \(p\). For \((2,1)\), \(u\) is an inner
+vertex outside \(p\), and \(v\) is the nonadjacent endpoint
+outside \(p\). These give the first two rows by
+\eqref{eq:colors}. For \((0,0)\), \(v\) is an endpoint in
+\(p\) and \(u\) is either the other endpoint in \(p\) or
+the adjacent inner vertex in \(p\). This gives the third row.
+\end{proof}
+
+For each column \(H_i\) let \(f(i)\) be the index of its
+first nonzero entry. Among all directions \(a\) with \(i\in S_a\)
+prescribe the target colour \(y^a_i=1\) when \(a=e_{f(i)}\)
+and zero otherwise. To request colour zero use the first row
+of Lemma~\ref{lem:tails}, and to request one use the second.
+Call the resulting suffix event \(E_a\). Its length
+\(3s_a+2\) is at most \(4m+2\).
+
+For a fixed root the exact probability of this event is
+\begin{equation}\label{eq:one}
+       q_{x,r}(E_a)=
+       \frac{2^{s_a}}{(n-1)_{3s_a+1}}\,
+       \one_{\{\sum_{i\in S_a}c_{ai}x_i y^a_i=a\cdot r\}}.
+\end{equation}
+Indeed only one \(Q_{a,y}\) can have all the requested colours.
+For that vertex the remaining choices factor over blocks.
+All earlier positions have arbitrary order, since the suffix
+readings are computed from degrees and later neighbours only.
+At a nonroot the event has probability zero by the last degree.
+
+Take one word for each of the \(h+1\) directions.
+For a given \(x\) the first \(h\) equations in~\eqref{eq:one}
+uniquely prescribe \(r\). The last equation has left side
+zero. Adding all the equations, the coefficient of \(x_i\)
+is its first nonzero column entry, equal to one. Hence the
+last equation holds exactly when
+\begin{equation}\label{eq:sum}
+                          \sum_{i=1}^m x_i=0\quad\text{in }\FF.
+\end{equation}
+The difference in the numbers of roots satisfying all equations
+in the two graphs is
+\begin{align*}
+ \frac12\sum_{\substack{x\in\{\pm1\}^m\\\sum_i x_i=0\ {\rm in}\ \FF}}
+                 \prod_i x_i
+       &=\frac16\sum_{j=0}^2(\omega^j-\omega^{-j})^m\\
+       &=\frac{(-3)^{m/2}}3\ne0 .
+\end{align*}
+The factor \(1/2\) again divides out simultaneous negation.
+Thus the probability difference of the ordered events
+\((E_a)_{a\in\cA}\) is
+\begin{equation}\label{eq:diff}
+          \frac{(-3)^{m/2}}{3n}
+             \prod_{a\in\cA}\frac{2^{s_a}}{(n-1)_{3s_a+1}}.
+\end{equation}
+Together with~\eqref{eq:low} this proves first separation
+at \(h+1\) and, in particular, different decks and
+nonisomorphic graphs.
+
+\subsection{Conditional laws also separate the individual roots}
+A stronger check on the construction follows from the third
+row of Lemma~\ref{lem:tails}. The displayed matrix is invertible.
+For fixed \(a\), use the three choices of residuals at each
+block. After multiplying the probabilities by
+\((n-1)_{3s_a+1}\), their vector is the tensor power of the
+displayed matrix applied to the vector of incidence indicators
+in~\eqref{eq:inc}, indexed by \(y\). This recovers the full
+affine hyperplane of admissible \(y\)'s from the conditional
+law at a root.
+
+If two roots have identical conditional laws, then for each
+\(a\) these hyperplanes coincide. Their nonzero coefficient
+vectors and right sides differ by a common scalar
+\(\delta_a=\pm1\), by equality of their translation spaces.
+In particular the ratios \(x'_i/x_i\) are all \(\delta_a\)
+on \(S_a\). Every two sets \(S_a,S_{a'}\) intersect: the union
+of two proper hyperplanes in \(\FF^h\) has size at most
+\(2\cdot3^{h-1}<3^h\), and a line outside gives a column.
+The sets together cover all columns. It follows that all
+\(\delta_a\) coincide and \(r'=\delta_a r\) by the coordinate
+directions. The roots coincide as classes. In particular the
+two graphs have disjoint sets of root laws even though
+\eqref{eq:low} holds.
+
+\section{The 183-vertex pair}\label{sec:small}
+Use \(h=2\) and the ordered columns and directions
+\[
+    H=\begin{pmatrix}1&0&1&1\\0&1&-1&1\end{pmatrix},\qquad
+    \cA=\big((1,0),(0,1),(-1,-1)\big).
+\]
+The three supports are \(134,234,124\) in one-based block
+numbering. Each has size three. The core contains 16 terminals,
+24 pair vertices, 81 vertices of type \(Q\) and 36 roots.
+We now replace only the auxiliary vertices of
+Section~\ref{sec:degrees}. Add a clique of 26 auxiliary vertices
+\(W_1,\ldots,W_{26}\). For each core class join every member to
+the initial segment of this clique of length equal to the desired
+degree increase in the following table. Terminals use the same
+increase for both degrees within a block.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Class&Size&Core degree&Final degree\\
+\midrule
+\(T_i,\ 1\le i\le4\) &4 each&\(4,5\)&\(4,5\) plus \(5(i-1)\)\\
+\(P_1,P_2,P_3\)&6 each&20&24, 27, 30\\
+\(P_4\)&6&29&33\\
+\(Q_1,Q_2,Q_3\)&27 each&18&40, 42, 44\\
+Roots&36&27&53\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(Q_1,Q_2,Q_3\) denote the three direction classes in the
+displayed order. All roots meet the clique. Every \(Q\) vertex
+has a root neighbour, every pair vertex has a \(Q\) neighbour,
+and every terminal has a pair neighbour. Thus both graphs are
+connected. The degree sum in the core before the addition is
+\[
+      16\cdot(9/2)+18\cdot20+6\cdot29
+                    +81\cdot18+36\cdot27=3036.
+\]
+The terminal, pair, direction and root classes contribute
+\(120,\ 6(4+7+10+4)=150,\ 81\cdot24=1944,\ 36\cdot26=936\)
+edges to the clique, respectively. The total number of edges is
+\[
+        3036/2+120+150+1944+936+\binom{26}2=4993.
+\]
+
+\subsection{Checking the degree separation}
+The following three suffixes in the order of the directions
+are the target events from Section 4:
+\begin{equation}\label{eq:sample}
+ \begin{array}{rrrrrrrrrrr}
+  5&4&23&15&14&29&20&19&32&39&53\\
+  10&9&26&12&14&29&17&19&32&41&53\\
+  2&4&23&7&9&26&17&19&32&43&53 .
+ \end{array}
+\end{equation}
+To verify the interpretation with the smaller degree gaps,
+read each suffix backwards. Each auxiliary vertex has degree at
+least \(25+36=61\), so the final 53 identifies a root.
+The previous entry, one of 39, 41 and 43, forces its indicated
+\(Q\) class and adjacency to that root.
+
+In the remaining positions an auxiliary vertex reads at least
+\(61-10=51\), a root at least \(53-1=52\), and a \(Q\)
+vertex at least \(40-7=33\). Indeed there is at most one
+later root and a \(Q\) vertex has only six pair neighbours.
+A pair vertex of block \(i\) reads between \(D_{P_i}-3\)
+and \(D_{P_i}\), since at most two terminals and one \(Q\)
+neighbour are later. This interval is above all terminal
+degrees. The target \(D_{P_i}-1\) belongs only to the intended
+pair block, because the pair degrees are spaced by three.
+At that point no later terminal is in that same block, so
+the pair must meet the chosen \(Q\) vertex.
+
+A terminal of block \(i\) can have at most two path neighbours
+and one pair neighbour later in these suffixes. Thus it reads
+between \(B_i-2\) and \(B_i+2\), with \(B_i=3+5(i-1)\).
+These intervals are disjoint for distinct blocks. All bounds
+refer to the already verified later slots as one proceeds
+backwards. Consequently Lemma~\ref{lem:tails} and
+\eqref{eq:one} hold for the smaller construction.
+
+Among four signs,~\eqref{eq:sum} requires two of each sign.
+There are six sign vectors, all positive in parity, giving
+three satisfying roots after the quotient. Each root allows
+\(2^3=8\) ways to fill the ten slots before it for each
+of the three prescribed suffixes. The numerators are therefore
+\(3\cdot8^3=1536\) and zero, proving the numerical assertion of
+Theorem~\ref{th:main}.
+
+
+\section{Passing to every larger graph order}\label{sec:padding}
+
+The equal-weight assumption gives a useful refinement of the
+power-sum bound. Delete from both decks all common entries with
+multiplicity. If \(d>0\) entries remain on either side, then
+\(\ell(G,H)\le d\). Indeed the deleted entries contribute the
+same tensor in each order. The separating functional from
+Section~1 and Newton's identities now apply to \(d\) values.
+In contrast, adding many common vertices to the two graphs
+might change every conditional distribution. For the following
+operation one can control these changes exactly.
+
+\begin{proposition}\label{prop:padding}
+Suppose \(G\) and \(H\) have the same positive order \(n\) and
+\(L_1(G)=L_1(H)\). For every \(t\ge1\), adjoining \(t\) isolated
+vertices to both graphs preserves \(\ell(G,H)\), including the
+value infinity. Joining each graph to a clique on \(t\) vertices
+also preserves it.
+\end{proposition}
+\begin{proof}
+First add isolated vertices, denoting the results by \(G',H'\).
+For an old last vertex the new conditional law is \(A_t q_v\).
+On a word basis vector \(A_t\) inserts \(t\) zeroes uniformly
+among the first \(n+t-1\) positions, preserving the order of the
+old prefix and leaving the last letter last. Every choice of
+positions has the same number of orders of the labelled isolates.
+
+This linear transformation is injective. In a nonzero linear
+combination choose a word whose prefix has a maximal number \(j\)
+of initial zeroes among terms of nonzero coefficient. Inspect
+the output word obtained by prepending \(t\) zeroes to it. To
+produce \(j+t\) initial zeroes in the new prefix, every inserted
+zero must occur there. The old word is then forced, and the
+coefficient is multiplied by
+\[
+                     \frac{\binom{j+t}{t}}{\binom{n+t-1}{t}}>0.
+\]
+This argument includes an all-zero prefix.
+
+For any new last vertex, the conditional law is obtained by
+shuffling \(t-1\) zeroes into an entire word of law \(L_1\) and
+appending a final zero. This law is common to both graphs.
+Consequently
+\[
+ L_k(G')-L_k(H')=\frac{n}{n+t}\,
+        A_t^{\otimes k}\bigl(L_k(G)-L_k(H)\bigr).
+\]
+A left inverse for \(A_t\) yields a tensor left inverse, proving
+the first assertion. Complementation permutes the word alphabet
+at position \(i\) by \(w_i\mapsto i-1-w_i\), independently of
+the last vertex. Complementing before and after the operation
+proves the assertion about joins.
+\end{proof}
+
+Let \(T(n)\) be the largest finite separation order for pairs
+of connected simple graphs of order \(n\), with value zero if
+there is no such pair.
+
+\begin{corollary}
+For each \(n\ge183\) there are connected graphs of order \(n\)
+with first separation at three. Moreover,
+\[
+             \log_3\log_3 n+1-o(1)\ \le\ T(n)\ \le\ n
+                       \qquad(n\longrightarrow\infty).
+\]
+\end{corollary}
+\begin{proof}
+Apply the proposition to the small example, using a join to
+keep both graphs connected. The upper bound follows from
+Section~1. Write \(N_h\) for the order of the general construction
+of Section~2, including its auxiliary vertices. The \(Q\)-classes
+contribute between \((h+1)3^{3^{h-1}}\) and three times this
+number. The logarithm to base three of the root count is
+\[
+              (m-2)\log_3 2+h
+                 =\tfrac12(\log_3 2)3^h+O(h).
+\]
+Since \((\log_3 2)/2<1/3\), this count is negligible compared
+with the \(Q\)-classes. The bound on the auxiliary vertices gives
+\(\log_3 N_h=3^{h-1}+\log_3(h+1)+O(1)\).
+For large \(n\) take the largest \(h\) with \(N_h\le n\).
+Then \(n<N_{h+1}\), so \(\log_3\log_3 n\le h+o(1)\).
+By joining to a clique if necessary, \(T(n)\ge h+1\).
+\end{proof}
+
+\section{Reproducibility and interpretation}
+The accompanying files contain both edge lists and tables of
+vertex roles. The program checks all 24 choices of active
+block and exchanged pair, verifies the bijections outside the
+active path, and checks the Fourier condition for each of the
+nine possible frequencies at order two. It also reads the
+suffixes in~\eqref{eq:sample} directly from the edge sets by
+recursively selecting earlier vertices whose degrees minus
+their later neighbours give the desired readings. This search
+uses no vertex roles in choosing the next vertex.
+
+A separate check uses the invertible response matrix to recover
+all 2,916 possible root-to-\(Q\) incidence indicators per graph.
+The search and the inversion check different steps of the proof.
+No enumeration of the full \(183!\) orders is needed.
+The distinction at order three concerns exact laws. The event
+in~\eqref{eq:sample} is rare, and the theorem does not give a
+small sample guarantee for detecting it. We do not claim the
+183-vertex pair is smallest.
+
+
+A second program enumerates every labelled simple graph through
+order four. For one and two added vertices it compares direct
+enumeration of the new conditional laws with the shuffle rule
+for both operations in Proposition~\ref{prop:padding}. These
+small checks require no assumptions about the switch construction.
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{switch} Y.~Wang.
+\emph{Counterexamples to anonymous vertex-exposure reconstruction}.
+Selected Papers, no.~2, 2026.
+\bibitem{mixtures} R.~A.~Vandermeulen and C.~D.~Scott.
+\href{https://arxiv.org/abs/1502.06644}{On the identifiability
+of mixture models from grouped samples}. arXiv:1502.06644, 2015, revised 2022.
+\end{thebibliography}
+\end{document}

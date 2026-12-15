@@ -1,0 +1,3 @@
+PASS: 32 private-factor examples and the order-ten construction on C_30030
+PASS: ten binary groups with one long axis, exact cyclotomic products
+PASS: C_15, 3893 lists through first difference (0, 0, 0, 0, 1, 2) 2496 2520

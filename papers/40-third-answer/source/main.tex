@@ -1,0 +1,1170 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05B30, 20B25, 43A25, 05C60}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Om}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\TV}{\mathbb T}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{c_k}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cvalue}{2^{k\bmod 2}6^{\lfloor k/2\rfloor}}
+\title{The cost of a third answer in anonymous reconstruction}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={The cost of a third answer in anonymous reconstruction},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the action of a known finite group, observe a binary
+word through the distributions of its placements on all sets
+of at most $k$ positions. How many distinct placements are
+needed to hide three inequivalent words? For abelian actions
+the minimum cap on orbit size is
+$2^{k\bmod 2}6^{\lfloor k/2\rfloor}$ for every $k$.
+For arbitrary finite actions we prove the formula through order
+five. At these thresholds there are lists that cannot be
+distinguished by a single further pattern count, even of
+unrestricted order. The abelian lower bound uses a finite
+extension of the frequency group. The general bound at orders
+four and five uses a reduction to small sections of three
+disjoint tables, including unequal sizes and repeated rows.
+We give the finite certificate and two enumeration procedures.
+\end{abstract}
+
+\section{One question about anonymity}
+Let a finite group $G$ act on a finite set $\Om$ of named positions.
+A binary object $x\in\bits^\Om$ is identified up to the action
+$(gx)_i=x_{g^{-1}i}$. For $I\subseteq\Om$ and $w\in\bits^I$, put
+\[
+ C_x(I,w)=\#\{g\in G:(gx)|_I=w\}, \qquad m(x)=|Gx|.
+\]
+The experiment reports the array $D_k(x)$ of all these integers for
+$|I|\le k$. Each entry retains its index $(I,w)$. The group element
+behind a contribution is hidden. Uniform sampling of a group element
+induces the uniform law on the distinct placements, so the normalized
+entries $C_x(I,w)/|G|$ give the same experiment. Repetition due to a
+stabilizer never increases $m(x)$.
+
+Fix $k\ge1$ and a cap $M$ on the number of distinct placements of an
+admissible object. For a possible report $D$, let
+\[
+ \F_M(D)=\{Gx:D_k(x)=D,\ m(x)\le M\}.
+\]
+The experimenter can choose an additional $I,w$ after seeing $D$ and
+receive the \emph{one integer} $C_x(I,w)$. This choice can use the full
+candidate list. It may involve every position. Taking a weighted sum of
+different counts or asking for a named placement is outside this rule.
+
+\begin{definition}
+Over all finite actions and possible reports, let $T_k$ be the smallest
+cap admitting a list with at least three orbits. Let $Q_k$ be the smallest
+cap admitting a list on which no single additional count is injective.
+Add a superscript $\mathrm{ab}$ for the same minima over abelian actions.
+\end{definition}
+A pair of orbits is always separated by one full-word count. Hence
+$T_k\le Q_k$. A list of three may already be separated by one count.
+On the vertices of a regular hexagon, allow rotations and reflections.
+With three black positions the three orbits have representatives
+$101010,110100,111000$. They have the same one-position data.
+For a fixed consecutive pair the count for $11$ is $0,2,4$, respectively,
+among the twelve motions.
+
+\begin{conjecture}[Third-answer threshold]\label{conj}
+For every integer $k\ge1$,
+\[
+ \boxed{T_k=Q_k=c_k,\qquad c_k=2^{\,k\bmod 2}6^{\lfloor k/2\rfloor}.}
+\]
+\end{conjecture}
+In view of the construction below, the entire conjecture reduces to
+one lower bound. Given three different orbits with the same $D_k$, at
+least one must have size at least $c_k$. There is no assertion that all
+lists of three defeat a single count, nor that every action with many
+placements has an ambiguous list.
+
+\begin{theorem}[Abelian actions and low orders]\label{main}
+For every $k\ge1$,
+\[
+ T_k^{\mathrm{ab}}=Q_k^{\mathrm{ab}}=c_k,\qquad
+ T_k\le Q_k\le c_k.
+\]
+For arbitrary finite actions the conjecture holds for $k=1,2,3$.
+For $k\ge2$ every individual orbit in a triple as above has at least
+$6\cdot 2^{k-2}$ elements.
+\end{theorem}
+
+For general actions we will prove $T_4=Q_4=36$ and
+$T_5=Q_5=72$ using one finite certificate. The stronger statement
+for arbitrary disjoint tables is Theorem~\ref{th:table}.
+The first order left undecided by these arguments is six.
+
+\paragraph{Relation to other models.}
+The action formulation is part of classical reconstruction
+\cite{RS}. All-one counts give all other binary counts by
+inclusion-exclusion. Two disjoint sets of equal size with identical
+low-order margins are related to $[t]$-trades \cite{trades}.
+Multiple disjoint collections with common incidences have been studied
+as multiway trades \cite{multi,minmulti}. The present constraint is that
+all candidates are orbits of \emph{one known action}. Their orbit sizes
+can differ. We also optimize the failure of an individual extra count.
+For the abelian argument we use a finite-phase approach
+related to~\cite{bab}. We give the frequency lift and the
+word-length estimates in full.
+
+\section{A construction that defeats every one-count strategy}\label{build}
+
+Write $s=\ceil{k/2}$ and $e=1-(k\bmod 2)$, so $2s+e=k+1$.
+Use $s$ blocks of six binary positions each. A block is indexed by
+$(j,u)\in\Z/3\times\Z/2$. With digit $a\in\Z/3$ and flip
+$\sigma\in\Z/2$ its bit at $(j,u)$ is
+\[
+       \sigma+u+\one_{\{j=a\}}\pmod 2.
+\]
+The first row has one exceptional bit at $a$. The other row is its
+complement. If $e=1$, append a block of three positions with a single
+one at its digit. Take the group of independent row swaps and rotations
+of the blocks by amounts whose sum is zero modulo three. It is abelian.
+
+\begin{proposition}\label{examples}
+For each $t\in\Z/3$, the words with digit sum $t$ form one orbit $W_t$
+of size $c_k$. All three have the same $D_k$. Every individual count,
+of any order, takes at most two values on them. Two counts of order
+$k+1$ distinguish them.
+\end{proposition}
+\begin{proof}
+Each word uniquely specifies the digits and flips. The group acts
+freely and transitively for a fixed sum. Its order is
+$2^s3^{s+e-1}=c_k$. A test using at most $k$ positions must use at most
+one position in some six-position block or miss the three-position
+block. In the former case its number of local completions is independent
+of that digit, since the flip is free or determined. In the latter
+case the missing digit is unrestricted. After the other digits and
+flips are chosen, the sum condition sets this digit uniquely for any $t$.
+
+For a test of any order, tabulate the three local numbers of completions
+as a function of the digit in each block. In a six-position block an
+empty test gives the constant two. A nonempty test fixes the flip for
+each possible digit, so the table is the indicator of a subset of
+$\Z/3$. In the final block it is also a subset indicator.
+Each local table therefore has the form $a\mathbf{1}+b\delta_j$,
+where $\mathbf{1}$ is constant and $\delta_j$ is a point mass.
+The three global counts are the convolution of these tables on $\Z/3$.
+A term involving a constant factor is constant, and the remaining
+term is a multiple of one point mass. There are at most two values.
+
+In each large block demand zeros in two distinct positions of the
+first row. This forces the omitted index to be the digit and the flip
+to be zero. In the small block, if present, demand a one at a specified
+position. Choosing digits with sum zero and then sum one gives count
+vectors $(1,0,0)$ and $(0,1,0)$.
+\end{proof}
+
+For $k\ge2$ these are the entire unfiltered lists in this example.
+The pair counts force the two rows of each large block to be complementary.
+The frequency of inequality between the first two positions of the first
+row is $2/3$, ruling out a constant first row. A nonconstant binary
+triple has the required exceptional position. The singleton counts in
+the small block force its weight to be one. For $k=1$ the fourth orbit
+has a constant first row. To distinguish all four, test $11$ on the first and
+second coordinates and on the first and third coordinates of the first
+row. Each count is one exactly when the two bits coincide. The pair of
+answers determines the row up to complementation.
+
+\section{Three supports and the first three orders}\label{geometry}
+
+A bound for two answers provides a useful comparison. If two probability
+laws on binary rows have disjoint supports and agree on all $k$-position
+margins, each support has size at least $2^k$. Start at $k=0$ and split
+on a nonconstant position. The two conditional problems have strength
+$k-1$ and disjoint supports on each branch. Even and odd parity on
+$k+1$ bits attain this bound. To implement coordinatewise bit flips
+by permutations, store each bit with its complement and swap an even
+number of pairs. Thus the cost of a second answer is exactly $2^k$.
+In particular, once a list with cap $M$ has only two orbits, a
+distinguishing count exists on at most $\floor{\log_2 M}+1$
+positions. If every count up to that order agreed, the same bound
+would force each orbit to have more than $M$ points.
+
+
+Three disjoint supports require more. We call agreement of
+all marginal laws on at most $k$ columns \emph{strength $k$}.
+For binary columns it is equivalent to agreement of expectations
+of all real polynomials of degree at most $k$, by expanding the
+indicators and using squarefree monomials.
+
+\begin{lemma}\label{le:rank}
+Let \(r\) be the real affine dimension of the union of the three
+supports. At strength \(k\),
+\[
+               r\ge \lceil 3(k+1)/2\rceil .
+\]
+For \(k\ge2\) each support has at least \(r+1\) points. At strength
+\(k\ge2\) each support also has at least \(6\cdot 2^{k-2}\) points.
+\end{lemma}
+\begin{proof}
+Select \(r\) coordinate functions independent modulo constants on
+the union. All other coordinates are affine functions of them there.
+Projection to these coordinates is injective on the entire union.
+On the resulting cube let \(p_i\) be the probability mass functions,
+\(\omega=\exp(2\pi\mathrm i/3)\) and \(f=p_0+\omega p_1+\omega^2p_2\).
+In the Walsh basis \(\chi_A(x)=(-1)^{\sum_{j\in A} x_j}\) all
+coefficients through degree \(k\) vanish. Since the supports are
+disjoint,
+\[
+      \sum_{x} f(x)^3=\sum_{i,x}p_i(x)^3>0.
+\]
+Three Walsh indices of size at least \(k+1\) therefore have empty
+symmetric difference. Their total size is at most \(2r\).
+At strength two or higher, the Gram matrix of 1 and the \(r\)
+coordinates is common to all three laws. Any vector in its kernel
+would give an affine relation on the whole union. Thus the matrix
+has rank \(r+1\). At strength two this already gives six.
+At each subsequent strength split on a nonconstant bit. Both positive
+sections have disjoint supports and one order less of agreement.
+Adding the bounds gives the last assertion.
+\end{proof}
+
+At order two the bound is six, and at order three it is twelve.
+For order one, a support of one would fix all coordinates in
+every candidate, which is impossible. Together with
+Proposition~\ref{examples} this proves the low-order statements
+of Theorem~\ref{main}.
+
+\section{The finite abelian lower bound}\label{abelian}
+
+Suppose now that $G$ is abelian and $k\ge4$. Take three distinct
+orbits with the same report. We first encode the missing alignment
+as a kernel in a finite abelian group. A short expression for a
+nonzero element of this kernel would distinguish the objects. The
+proof bounds lengths in two ways, according to the prime divisors
+of a small quotient of the kernel.
+
+\subsection{Lifting the frequencies}
+Use additive notation for finite abelian groups. For representatives
+$x_j$, $j=0,1,2$, define channels on $G$ by
+$f_{j,i}(g)=(gx_j)_i$ for $i\in\Om$.
+The common data give, for $l\le k$, all the averages
+\[
+      \E_{g\in G}\prod_{v=1}^l f_{j,i_v}(g+h_v).
+\]
+Indeed the factor at $g+h_v$ reads the position $(-h_v)i_v$ at
+placement $g$. Repeated positions count only once because the values
+are binary. Take the Fourier transform independently in the shifts
+$h_v$, with normalized Fourier coefficients and characters written
+multiplicatively on evaluation. The transformed expression is
+\[
+ \one_{\{a_1+\cdots+a_l=0\}}
+                 \prod_{v=1}^l\widehat f_{j,i_v}(a_v).
+\]
+The two-factor identities determine the outer product of the channel
+vector at each frequency with its conjugate transpose. There is a
+common support $S\subseteq\widehat G$, taken over all channels, and
+unit phases $u_j(a)$ with $u_0=1$ such that
+\[
+ \widehat f_{j,i}(a)=u_j(a)\widehat f_{0,i}(a),\quad
+ u_j(-a)=\overline{u_j(a)},\quad
+ \prod_{v=1}^l u_j(a_v)=1
+ \quad\text{if }a_v\in S,\ \sum_v a_v=0,\ l\le k.
+\]
+For the product identity choose a nonzero channel separately at
+each letter. If zero is present its phase is one.
+Put $A=\gen{S}$. The common stabilizer is the annihilator of $A$,
+so the three orbit sizes all equal $|A|$.
+
+All $u_j(a)$ are roots of unity. For a fixed $j$, replacing the
+phases by any positive integer power preserves reality and the
+identities through order four. For each resulting channel $h$ we get
+$\E h^2(h-1)^2=0$, since the reference channel is binary.
+Every resulting channel is binary on a fixed finite domain. Two
+different positive powers give identical channel arrays, proving
+the claim on $S$.
+
+Let $B_0$ be generated by the lifts
+$(a,u_1(a),u_2(a))$ in $A\times\TV^2$, where $\TV$ is the unit circle.
+It is finite. Write $K_0$ for the kernel of the projection onto $A$.
+The trivial character and the last two coordinate characters of $B_0$
+restrict to three distinct characters of $K_0$. Otherwise a ratio of
+two of them would factor through $A$. Every character of $A$ is
+evaluation at an element of $G$, by finite duality. The corresponding
+channel arrays would then be translates and the original objects
+equivalent. Hence $|K_0|\ge3$.
+
+If $|K_0|$ has an odd prime divisor $p$, take a subgroup of $K_0$
+of index $p$. Otherwise take one of index four. Such subgroups exist
+by the structure theorem for finite abelian groups. Divide $B_0$
+by the chosen subgroup. Write $B$ for the quotient and $K$ for the
+remaining kernel onto $A$. Let $L$ be the image of the lifted alphabet.
+The projection $L\to S$ is bijective, $L=-L$, and
+\begin{equation}\label{dist}
+  B/K=A,\qquad |K|\in\{4,\text{an odd prime}\},\qquad
+  \ell_L(v)\ge d:=k+1\quad(0\ne v\in K),
+\end{equation}
+where $\ell_L$ is the least number of letters summing to its argument.
+The last inequality follows from the product identities before
+taking the quotient.
+
+Two further properties of $L$ are important. On the dual group
+$\widehat B$ form the channels with Fourier coefficients
+$\widehat f_{0,i}(a)$ at the unique lift of $a\in S$ and zero elsewhere.
+Their moments through degree four are unchanged. A word of length at
+most four sums to zero in $B$ exactly when its projection does in $A$,
+by \eqref{dist}. The channels are real, hence again binary by the
+nonnegative polynomial above. In particular,
+\begin{enumerate}[label=(\roman*)]
+\item $L$ is the union of the Fourier supports of binary channels
+on $\widehat B$.
+\item With each $z\in L$ it contains every generator of $\gen{z}$.
+Indeed, the Galois automorphism raising the $\ord(z)$-th roots of
+unity to the $u$-th power sends a nonzero coefficient at $z$ to the
+coefficient at $uz$ when $\gcd(u,\ord(z))=1$.
+\end{enumerate}
+
+\subsection{Two elementary length estimates}
+Write $B=P\oplus O$ for its two-primary and odd parts. Set
+$b=\log_2|P|$ and let $a$ be the number of prime factors of $|O|$
+counted with multiplicity, zero when $O=0$. For a letter $(x,z)$,
+property (ii) permits independent replacement of the two components
+by generators of their respective cyclic subgroups, by the Chinese
+remainder theorem. In an odd cyclic group every element is the sum
+of two generators. Modulo each prime divisor choose the first
+coefficient different from zero and from the prescribed coefficient,
+then lift. In a cyclic two-group any even multiple of a generator is
+the sum of two odd multiples. A zero component causes no restriction.
+
+\begin{lemma}[Odd targets]\label{odd}
+For $v\in O$,
+\[
+                 \ell_L(0,v)\le\min(2a,a+b).
+\]
+\end{lemma}
+\begin{proof}
+Select projected odd components $z_i$ of letters $(x_i,z_i)$,
+successively increasing the subgroup generated until it is $O$.
+Let $n_i>1$ be the successive indices. There are at most $a$ steps.
+Express $v$ in these generators from the last step backwards, choosing
+the required residue modulo $n_i$ at step $i$. A zero residue costs
+nothing. A unit residue can be lifted to a unit modulo $\ord(z_i)$
+by avoiding the additional prime divisors. It costs one letter.
+A nonzero nonunit costs at most two letters, and in this case $n_i$
+has at least two prime factors with multiplicity. The total is at
+most $a$ letters on the odd side.
+
+A contribution using two letters can have its two-primary components
+chosen opposite. Expanding every single contribution to two gives
+the bound $2a$. For the other bound consider only the single
+contributions. Their $x_i$ generate a subgroup $J\le P$. Select
+among them a generating subfamily of size at most $b$ by retaining
+only strict increases. Leave $x_i$ unchanged for the others. Assign
+integer multiples of the selected generators so the total is zero in
+$J$. An odd multiple still costs one letter. An even multiple costs
+at most two, since both its two-primary component and the prescribed
+odd component can be written with two generators in parallel.
+This uses at most $b$ extra letters.
+\end{proof}
+
+\begin{lemma}[Pairs over one odd component]\label{diff}
+For every proper subgroup $J<P$ there are letters
+$(x,z),(y,z)\in L$ with $x\notin J$ and $y\in J$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. For each fixed $z$, either all first components
+over $z$ belong to $J$ or none do.
+
+Take any of the lifted binary channels. Project onto frequencies
+whose first component belongs to $J$. This averages the channel on
+cosets of the annihilator of $J$ in $\widehat P$, so each resulting
+value lies in $[0,1]$ and has denominator a power of two. On the
+channel support the same projection simply keeps a set of odd
+frequencies, independently of the first component. In the odd
+variable its matrix has entries that are algebraic integers divided
+by $|O|$, by Fourier inversion. Thus each value multiplied by $|O|$
+is a rational algebraic integer, hence an integer. The two denominators
+are coprime. Each average is zero or one and therefore all the binary
+values in that average coincide. The channel equals its projection.
+This applies to every channel. Since $L$ generates $B$, this implies
+$J=P$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Three distances]\label{three}
+For any three distinct elements $v_0,v_1,v_2$ of $P$,
+\[
+ \sum_{i<j}\ell_L(v_i-v_j,0)\ \le\ \min(4b,\ 2b+4a).
+\]
+\end{lemma}
+\begin{proof}
+Build a chain $0=P_0<P_1<\cdots<P_h=P$. At step $i$ take
+$(x_i,z_i),(y_i,z_i)$ as in Lemma~\ref{diff} for $J=P_{i-1}$ and put
+$P_i=P_{i-1}+\gen{x_i}$. Write $[P_i:P_{i-1}]=2^{l_i}$, so
+$\sum_i l_i=b$. Both $x_i$ and $x_i-y_i$ generate this cyclic
+quotient. Work from the last step backwards. The three current
+remainders in $P_i$ have three digits $c_j$ in the range
+$0\le c_j<2^{l_i}$, giving their residues in $P_i/P_{i-1}$.
+
+Charge a digit difference zero for equality, one for odd difference
+and two for nonzero even difference. The three charges sum to at most
+$2l_i$. Indeed each digit can be encoded by a distinct binary string
+of length $l_i$ with the same parity of weight as the digit.
+The charges are bounded by Hamming distances, and each bit contributes
+at most two to the sum. This bound applies afresh whenever the
+remainders are changed inside $P_{i-1}$.
+
+For the first estimate, subtract $c_j(x_i-y_i)$ from each remainder.
+An odd multiple $u(x_i-y_i)$ with zero odd component uses the two
+letters $(ux_i,z_i)$ and $(-uy_i,-z_i)$. An even multiple uses at most
+four. Summing twice the charges over the chain gives $4b$.
+
+For the second estimate start again, maintaining an odd subgroup
+$U\le O$, initially zero. At step $i$ mark the step exactly when the
+digits have two different parities and $z_i\notin U$. At a marked step
+enlarge $U$ by $z_i$. There are at most $a$ marks by strict increase.
+
+At an unmarked step subtract $c_jx_i$ from remainder $j$.
+For each pair an even nonzero digit difference is realized with two
+letters whose odd components cancel. An odd difference uses one letter
+with odd component $z_i\in U$. Equal digits need no letter. Thus the
+cost is bounded by the charges. The odd components will be corrected
+at the end.
+
+At a marked step a single digit has the parity different from the
+other two. Put $\epsilon_j=1$ for that point and zero for the other
+two. Subtract
+\[
+                         c_j x_i+\epsilon_j y_i
+\]
+from each remainder. This still takes all remainders into $P_{i-1}$
+because $y_i\in P_{i-1}$. For each of the two pairs of opposite
+parities the contribution is an odd multiple of $x_i$ plus or minus
+$y_i$. It uses two letters, one more than its charge. Their odd
+components can be chosen to sum to \emph{any} element of
+$\gen{z_i}$. Indeed each is independently an arbitrary generator
+of that cyclic group. For the remaining pair use the usual even
+difference rule and reserve two additional letters with opposite
+first components $x_i,-x_i$. Their odd sum can again be any
+element of $\gen{z_i}$.
+
+At the end the unmarked odd contributions for each pair belong
+to the final $U$. The marked $z_i$ generate $U$. Use the reserved
+choices at the marks to cancel these contributions separately for
+each pair. The words for distinct pairs need not have the same odd
+components. Their required first components telescope because the
+three remainders were updated together. The excess cost per mark
+over the three charges was $1+1+2=4$. This proves the bound
+$2b+4a$.
+\end{proof}
+
+\subsection{Finishing the proof}
+Put $r=\floor{d/2}$ and $s=\ceil{d/2}$, with $d=k+1\ge5$.
+In this notation $c_k=2^r3^{s-1}$.
+
+If $|K|=p$ is an odd prime, $K$ lies in $O$. Lemma~\ref{odd} and
+\eqref{dist} give $a\ge s$ and $a+b\ge d$. Removing the prime $p$
+from $|O|$ leaves $a-1$ odd prime factors. Hence
+\[
+ |A|=|B|/p\ \ge\ 2^b3^{a-1}
+      =2^r3^{s-1}\,2^{a+b-d}(3/2)^{a-s}\ \ge\ c_k .
+\]
+
+If $|K|=4$, it lies in $P$. Choose any three of its elements.
+Lemma~\ref{three} gives
+\[
+       3d\le 4b,\qquad 3d\le 2b+4a .
+\]
+The first gives $b\ge\ceil{3d/4}\ge r+2$ for $d\ge5$.
+The second gives $b+2a\ge\ceil{3d/2}=r+2s$.
+If $a\ge s-1$ then $2^{b-2}3^a\ge c_k$ already.
+If $a<s-1$, put $h=s-1-a$. Then $b-2\ge r+2h$, so in this case
+\[
+ |A|=|B|/4\ \ge\ 2^{b-2}3^a\ \ge\ c_k(4/3)^h .
+\]
+In both cases $|A|\ge c_k$. Together with Proposition~\ref{examples}
+and the low orders this proves Theorem~\ref{main}.
+
+\paragraph{Finite alphabets.}
+For a finite set of colors, replace a position by its indicator for
+each color and let the action preserve color names. A joint pattern
+on at most $k$ indicators is a disjoint union of color patterns on
+at most $k$ original positions. Distinct orbits and their sizes are
+preserved, so the same lower bounds hold. The binary examples attain
+the upper bounds in any alphabet with at least two symbols.
+
+
+\section{Disjoint tables without a group action}
+
+A binary table on a finite set of columns \(I\) is a nonempty multiset
+of elements of \(\bits^I\). Its size counts rows with multiplicity.
+The law of a table is obtained by drawing a row uniformly with
+multiplicity. Tables are disjoint if no row occurs in two of them.
+Say that a triple has \emph{strength \(k\)} if its three laws agree
+on the marginal on every subset of at most \(k\) columns.
+This is equivalent to agreement on expectations of every real
+polynomial of degree at most \(k\). Products of bit indicators and
+their complements give one direction, and squarefree monomials give
+the other.
+
+\begin{theorem}[Table bound, computer-assisted]\label{th:table}
+For three pairwise disjoint tables of strength \(k\ge4\),
+\[
+       \max_{i=0,1,2}\size(T_i)\ \ge\ 36\cdot 2^{k-4}.
+\]
+Equality is attainable for \(k=4,5\). If equality holds, all three
+sizes coincide. For \(k\ge5\) in the equality case, every nonconstant
+column is balanced. More generally, every pattern on at most
+\(k-4\) columns has probability zero or a power of \(1/2\).
+\end{theorem}
+
+Return to the placement caps $T_k,Q_k$ defined at the start.
+The upper construction of Section~\ref{build} and the table
+bound will give the following result.
+
+\begin{theorem}[General finite actions]\label{th:group}
+For arbitrary finite permutation groups,
+\[
+ \boxed{T_5=Q_5=72.}
+\]
+Also \(T_4=Q_4=36\), and for all \(k\ge4\),
+\[
+       36\cdot 2^{k-4}\le T_k\le Q_k\le \cvalue .
+\]
+The lower bound applies to finite alphabets as well.
+\end{theorem}
+
+We allow arbitrary tables in the lower bound because taking
+a section of an orbit can destroy the orbit condition.
+
+The finite step is entirely at strength two, on at most seven
+columns and at most eight rows per table. Its role is different
+from checking the final conclusion for bounded numbers of columns.
+The passage from arbitrary tables to this small calculation is in
+Sections~\ref{sec:small} and~\ref{sec:lift}. The finite certificate
+and its replay are in Sections~\ref{sec:cards} and~\ref{sec:verify}.
+
+\section{Forcing a small section}\label{sec:small}
+
+We will repeatedly use Lemma~\ref{le:rank} after conditioning.
+Conditioning on a common positive event whose indicator is a
+polynomial of degree \(a\) on the union of the supports leaves
+agreement through degree \(k-a\). Indeed, multiply a test by the
+indicator and divide the resulting common expectation by the
+event probability. The column variables
+may all be retained. In a conditioning that fixes columns one can
+also delete those columns, since projection then preserves disjointness.
+
+
+\begin{lemma}\label{le:gcd}
+The greatest common divisor of the three table sizes is at least
+\(2^k\). For \(k\ge4\), if their maximum is at most
+\(36\cdot 2^{k-4}\) they are equal.
+\end{lemma}
+\begin{proof}
+Some set of \(k\) columns realizes all \(2^k\) words on the union.
+Otherwise the indicator of a missing pattern on each \(k\)-set
+would express the degree-\(k\) monomial on that set in terms of
+lower degrees. Multiplying by remaining factors, reducing squares,
+and iterating would express all monomials on the union by degree
+less than \(k\). If there are fewer than \(k\) columns this conclusion
+holds directly. Full word probabilities would then agree, contrary
+to disjointness.
+
+Each observed probability has denominator dividing all three sizes.
+The \(2^k\) positive entries in this marginal give the claimed bound.
+By Lemma~\ref{le:rank}, the size interval in the second assertion
+has length at most \((9/4-3/2)2^k<2^k\), which is too short for two
+distinct multiples of the common divisor.
+\end{proof}
+
+\begin{lemma}\label{le:cell}
+Suppose a disjoint triple has strength four and every size is
+less than 36. The common size is \(m\). There are two columns and
+a joint pattern cutting out three disjoint tables of strength two
+and of the same size \(s\), where \(6\le s\le8\).
+\end{lemma}
+\begin{proof}
+Equality of sizes follows from Lemma~\ref{le:gcd}. Choose two
+columns that are independent modulo constants. The pair realizes
+at least three different words. With only three, the indicator of
+each word is affine on these three noncollinear points. Each section
+would have strength at least three and hence at least 12 rows in
+each table. That would give \(m\ge36\).
+So all four patterns are present, and one occurs at most eight times.
+Conditioning gives strength two and hence at least six rows.
+\end{proof}
+
+\section{Extending a pair of colorings}\label{sec:lift}
+
+It is not enough to classify the small sections. One needs an
+obstruction to fitting them into the larger tables. Here a pair of
+colorings produces a polynomial for each of the three tables.
+
+\begin{lemma}[Two-column extension]\label{le:extension}
+Let \(T_0,T_1,T_2\) have equal size \(m\) and strength \(t+2\).
+Let \(a,b\) be indicators for two specified column values and
+\(R_i\) the rows of \(T_i\) with \(a=b=1\).
+On some other columns take polynomials \(U_i,V_i\) such that
+\[
+   U_i,V_i\ge0,\qquad \sum_i U_i=\sum_i V_i=1,\qquad
+   \deg U_i\le t+2,\quad \deg(V_i-U_i)\le t+1 .
+\]
+Degrees and inequalities can be taken on the Boolean cube.
+Then
+\begin{equation}\label{eq:score}
+     m\ \ge\ \sum_{i=0}^2\sum_{x\in R_i}
+                     \big(2V_i(x)-U_i(x)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \(P_i=U_i+(a+b)(V_i-U_i)\). This polynomial has degree at most
+\(t+2\) and \(\sum_i P_i=1\). On either of the other levels
+\(a+b=0,1\), its value is nonnegative. Its sum over \(T_i\)
+equals its sum over \(T_0\) by the common margins. Consequently
+\[
+  m=\sum_i\sum_{x\in T_0}P_i(x)
+   =\sum_i\sum_{x\in T_i}P_i(x)
+   \ge \sum_i\sum_{x\in R_i}P_i(x),
+\]
+which gives the assertion.
+\end{proof}
+
+In our application \(t=2\). Use two maps \(u,v\) from the
+five-dimensional binary cube to \(\{0,1,2\}\), and set
+\(U_i=\ind_{\{u=i\}}, V_i=\ind_{\{v=i\}}\).
+A row in table \(i\) scores two for a match to \(v\) and loses one
+for a match to \(u\). If a common row is inserted in all three
+projected tables the score increases by one. We need the following
+finite statement.
+
+\begin{lemma}[Small-section certificate]\label{le:cards}
+Let three disjoint binary row multisets of strength two have equal
+size \(s\in\{6,7,8\}\). There is no such triple for \(s=7\).
+For \(s=6,8\) one can choose five columns, permute and complement
+them as needed and order the tables so that a coloring pair from
+Section~\ref{sec:cards} satisfies the degree conditions of
+Lemma~\ref{le:extension} with \(t=2\) and gives score at least 36.
+\end{lemma}
+
+The calculation establishing this lemma follows below. We first
+finish the deduction from it.
+
+\begin{proof}[Proof of Theorem~\ref{th:table}, lower bound and equality conditions]
+For strength four, assume all sizes are below 36. Lemma~\ref{le:cell}
+gives a section to which Lemma~\ref{le:cards} applies.
+Use the selected five coordinates on the entire original tables,
+with precisely the same complements, independently of the two
+section columns. The degree requirements hold on the entire
+five-cube, including points absent from the section.
+Equation~\eqref{eq:score} forces \(m\ge36\), a contradiction.
+
+For higher strength condition on the less frequent value of a
+nonconstant column. The three section sizes are at most half the
+corresponding original sizes. Induction gives the stated lower
+bound. At equality Lemma~\ref{le:gcd} forces equal sizes. Each
+nonconstant column must split exactly in half for \(k\ge5\), or
+the less frequent value contradicts the bound just proved.
+Each resulting section again attains equality. When a further
+chosen column is constant in a section, a compatible pattern keeps
+that entire section. Otherwise, until strength four, the probability
+is halved. This proves the last assertion.
+\end{proof}
+
+\section{The printed certificate}\label{sec:cards}
+
+Write a five-bit input as the integer \(\sum_{j=0}^4 2^jx_j\).
+The strings in the following table give \(u\) and \(v\) in order
+from 0 to 31. The leading index is the pair number.
+\begin{center}\small
+\begin{tabular}{c@{\quad}c@{\quad}c}
+\toprule
+pair & \(u\)&\(v\)\\
+\midrule
+% 0   01201120021220010110021221201002   20010212212001101002212002110210
+0&\texttt{01201120021220010110021221201002}&\texttt{20010212212001101002212002110210}\\
+% 1   00111100201221010121121021000011   11000012012112101012210200111100
+1&\texttt{00111100201221010121121021000011}&\texttt{11000012012112101012210200111100}\\
+% 2   01010220222012022102211010102002   20020101011022122001222202201010
+2&\texttt{01010220222012022102211010102002}&\texttt{20020101011022122001222202201010}\\
+% 3   00021121120120012111020001200112   21100210002011121002102112112000
+3&\texttt{00021121120120012111020001200112}&\texttt{21100210002011121002102112112000}\\
+% 4   00011221211220001221020001002112   21120010002012210002211212211000
+4&\texttt{00011221211220001221020001002112}&\texttt{21120010002012210002211212211000}\\
+% 5   10212100020022120202011211200022   22020011211020202102202000121201
+5&\texttt{10212100020022120202011211200022}&\texttt{22020011211020202102202000121201}\\
+% 6   00121220210122012112010112100021   12000020102011120002201202212100
+6&\texttt{00121220210122012112010112100021}&\texttt{12000020102011120002201202212100}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a small check of the degrees.
+For each color \(i\), sum \((-1)^{|x\cap A|}\) over inputs of color
+\(i\), identifying inputs with subsets of five coordinates.
+For \(u\) the sum at the full set must vanish. At every subset of
+size four or five the two sums for \(u\) and \(v\) must be equal.
+These are precisely the high-degree Walsh coefficients that must
+vanish. The script also verifies the degrees by ordinary multilinear
+interpolation.
+
+Each of the next 27 lines gives a pair number, three sorted
+multisets of inputs and the score in~\eqref{eq:score}.
+One character denotes one row, with \(0,\dots,9,\mathtt a,\dots,
+\mathtt v\) denoting the integers 0 through 31. Repetitions in one
+column of the display are allowed. A row common to all three
+multisets has already been removed with the same multiplicity
+from each. We call a line of this display a card.
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\begin{verbatim}
+# R0       R1       R2       S      # R0       R1       R2       S
+3 348ilu   12cknq   05ajms   36     3 478bhitu 12deknor 05afjmps 48
+0 124bfhno 0379eglr 017afjkp 40     3 478bhitu 16adgnrs 05afjmps 44
+0 124bhino 0369gjlq 017aijkp 40     4 349eilov 12cflmor 03deknpq 38
+0 124filno 036dglnq 057agjmt 40     4 458bhiuv 01cflmqr 01deknqr 40
+0 14abhiov 039eglqr 01afjkpq 37     4 4788ggtu 00cflmoo 00deknoo 40
+0 24bhimno 269gjknq 07aijkmp 36     4 478bhitu 03cflmpq 03deknpq 38
+1 22448fhm 0066bcil 0066adjk 40     4 478bhitu 12cflmor 03deknpq 48
+1 23458fhm 0167bcil 0167adjk 40     4 479agjtu 12cflmor 03deknpq 44
+1 23458fhm 0167bcil 0347adhm 36     4 579bghuv 11fflmor 11ffknpq 40
+2 1248hort 005ajpps 003clppq 36     5 124fnopu 0679hqsv 017emort 38
+3 07bcilpu 16adgnrs 05afjmps 37     6 2479houv 017emort 016fnpqs 36
+3 3489ehiv 129cegnr 01acfjmp 38     5 2dlopruu 69hqqstv 1emoqrtt 38
+3 3489iluv 128dknru 059ajmsv 36     0 4abfhhms 39eegklr 1aefjkkp 36
+3 348biltu 12adknrs 05abjmst 40     
+\end{verbatim}
+\end{minipage}
+\end{center}
+Each half of the display gives the pair number, three lists and
+the score. On the top left every one of
+the 18 occurrences
+has the correct \(v\)-color and a different \(u\)-color. Thus the
+score is \(2\cdot18\). Different rows may coalesce after projection.
+All score computations use the projected multiplicities.
+
+\section{Why the enumeration is exhaustive}\label{sec:verify}
+
+\begin{proof}[Proof of Lemma~\ref{le:cards}, computer-assisted]
+By Lemma~\ref{le:rank} select \(h\) original coordinates,
+\(5\le h\le s-1\), giving an injective projection on the distinct
+rows of the union. The constant and these \(h\) column vectors
+are linearly independent in each table. For a nonconstant
+column each letter occurs at least twice. Indeed, conditioning on
+it gives strength one, and a law on one point is determined by
+its singleton marginals. Complement so that every weight is
+between 2 and \(\lfloor s/2\rfloor\). A column weight means the
+number of ones. The column weights and pair intersections are
+the same in the three tables. They also determine all the
+margins in question.
+
+\paragraph{Ordering and generation.}
+The first procedure, \texttt{Sections.java}, orders columns greedily.
+After \(j\) columns have been fixed, use the lexicographically least
+key among unused columns and their complements, with key
+\[
+          \big(w,\ |C\cap C_1|,\ldots,|C\cap C_j|\big).
+\]
+Here \(C\) is the set of rows with a one in the candidate column
+in one table. Only sizes and intersections are used, so the same
+choices may be made on all three tables. Ties may be broken in
+any order common to all three. This proves that every triple has
+at least one ordering in the search.
+
+At depth \(j\) keep families of all row multisets with a common
+sequence of keys. The initial family consists of \(s\) empty rows.
+For each table append a column of the allowed weight. In each run
+of identical prefixes put the zeros before the ones. This visits
+all sorted extensions exactly once. Reject a column if its key
+is greater than the key for its complement, or if the truncation
+of its key at any earlier step is smaller than the key then chosen.
+Both rejections preserve the greedy representative just described.
+Group extensions by key. An extension keeps or loses affine
+independence simultaneously in all tables of the group, since
+the Gram matrix of the constant and columns is the same.
+Keep it precisely when the determinant is positive. The program
+uses fraction-free integer elimination. Leading pivots before
+the last one are positive because the preceding columns have
+already passed this test. Subtracting means shows that a nonzero
+Gram determinant is at most
+\(s(s/4)^j\le 1024\) for \(j\) columns in this calculation,
+by Hadamard's inequality.
+
+\paragraph{Disjointness and coverage.}
+At each admissible depth, test every unordered triple of distinct
+tables within each family. Discard triples sharing a row between
+any two tables. For each remaining triple:
+\begin{enumerate}[label=\arabic*.]
+\item Select each subset of five columns in turn and form the three
+projected row multisets.
+\item At each projected word remove the minimum of its three
+multiplicities from all three tables.
+\item Stop with success for this triple as soon as the result is
+one of the cards up to a common signed permutation of the five
+columns and a permutation of the tables. Abort the proof check
+if no selection succeeds.
+\end{enumerate}
+There are \(5!\,2^5=3840\) signed permutations per card.
+The checker stores sorted triples of sorted lists. The union
+of their images has 31,300 distinct keys, including length.
+A list is stored starting from the integer 1 and shifting left
+five bits per entry, so it is recovered uniquely and fits in 41
+bits. Hashing only accelerates exact equality tests. The support
+test before projection ignores repetitions within a table.
+The card lookup after projection keeps them.
+Every deleted common occurrence adds one back to the score,
+so successful lookup implies the required inequality.
+
+\paragraph{Counts.}
+The first search gives the following totals. A family is counted
+even when it contains too few tables to give a triple. The last
+column counts successful disjoint triples. These counts refer to
+the search order, not to isomorphism classes.
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\toprule
+\(s\)&\(h\)&families&tables&largest family&triples\\
+\midrule
+6&5&273&343&6&2\\
+7&5&2,882&3,970&15&0\\
+7&6&19,867&25,074&30&0\\
+8&5&16,524&25,486&60&420\\
+8&6&271,787&391,871&240&185,932\\
+8&7&3,667,178&4,607,313&480&6,498,432\\
+\bottomrule
+\end{tabular}
+\end{center}
+There were no uncovered triples. The code and output accompanying
+the manuscript are part of this finite proof.
+\end{proof}
+
+\paragraph{Alternative generation check.}
+The second procedure, \texttt{Distance.java}, uses keys consisting
+of weight followed by Hamming distances to the preceding columns.
+With weights fixed, minimizing distance favors larger intersections,
+so this is a different greedy ordering. Sorted row multisets are
+extended by splitting their runs and choosing the number of ones
+in each run. Disjointness is checked by merging sorted row lists.
+Column independence is checked on row differences modulo 37.
+Indeed a full rank minor with the initial column of ones has order
+\(a\le8\). Doubling each other column and subtracting the first
+turns it into a sign matrix. The original determinant has absolute
+value at most \(a^{a/2}/2^{a-1}\le32\). A nonzero minor therefore
+survives modulo 37. The two procedures share the card lookup
+implementation. The separate Python check verifies all scores and
+degrees again. The second procedure gives
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\toprule
+\(s\)&\(h\)&families&tables&largest family&triples\\
+\midrule
+6&5&292&364&6&2\\
+7&5&2,906&3,971&15&0\\
+7&6&20,124&25,109&30&0\\
+8&5&16,545&25,484&60&420\\
+8&6&272,645&391,711&240&185,932\\
+8&7&3,674,091&4,598,720&480&6,498,288\\
+\bottomrule
+\end{tabular}
+\end{center}
+Again every disjoint triple is covered. Greedy ties explain why
+the two procedures need not count the same number of representatives.
+
+\paragraph{Finding the cards.}
+A useful search for the certificate is to maximize~\eqref{eq:score}
+on a projected triple subject to the linear degree constraints
+and the condition that \(u,v\) each assign one color per input.
+The equivalent indicator variables are binary. One can first try
+a relaxation with nonnegative variables, then solve the binary
+problem on a short list of projections. Applying signed permutations
+and choosing a covering subcollection reduces the list.
+No optimization result, floating-point comparison or minimality
+of the printed certificate is needed for the verification.
+
+\section{Attainment and the extra count}\label{sec:attain}
+
+Recall the three orbits of Proposition~\ref{examples}.
+Each six-position block has row weight three, and the optional
+three-position block adds one. Thus the constructions at
+strengths four and five have lengths $15$ and $18$ and constant
+weights $7$ and $9$, respectively.
+
+\begin{proof}[Completion of Theorems~\ref{th:table} and~\ref{th:group}]
+The construction gives disjoint tables of sizes 36 and 72 at the
+respective strengths four and five. For the lower bounds on orbit
+lists choose one copy of every distinct placement of each candidate
+as a table. Their laws are the normalized observations. Three
+inequivalent candidates give disjoint tables. Use
+Theorem~\ref{th:table} and \(T_k\le Q_k\). For a finite alphabet,
+replace each coordinate by its list of color indicators. A marginal
+on \(j\) indicators uses at most \(j\) original positions. This
+preserves sizes and disjointness.
+\end{proof}
+
+\begin{corollary}[How large must the extra pattern be?]\label{co:extra}
+Let \(k\ge4\) and \(2^k\le M<36\cdot2^{k-4}\).
+The smallest order always sufficient for a single extra pattern
+count after observing the report is exactly
+\(\lfloor\log_2 M\rfloor+1\). At order five this gives six
+for \(32\le M\le63\) and seven for \(64\le M\le71\).
+\end{corollary}
+\begin{proof}
+There are at most two candidates. Two disjoint laws with identical
+margins through order \(j\) have at least \(2^j\) support points
+each. Split on a nonconstant bit and induct, starting at order zero.
+This proves sufficiency. For necessity put
+\(j=\lfloor\log_2 M\rfloor\). On \(j+1\) bits the even and odd
+parity classes, of size \(2^j\) each, agree through order \(j\).
+Store each bit next to its complement and allow swaps in any even
+number of pairs. This implements the two classes as separate orbits
+of the same group. Any test of order at most \(j\) reads at most
+\(j\) of the underlying bits.
+\end{proof}
+
+\section{Three-way trades and scope}
+
+In design terminology \cite{multi,minmulti}, a three-way
+\((v,b,k)\) trade consists of three pairwise disjoint collections
+of \(b\)-subsets of a common \(v\)-set, with the same number of
+occurrences through every \(k\)-subset. We take \(b\ge k\);
+volume is size per collection. Our lower bound allows repetitions
+inside one collection. It does not require the Steiner property.
+
+\begin{corollary}\label{co:design}
+Every such trade has volume at least \(36\cdot2^{k-4}\) for
+\(k\ge4\). The bound is attained at strength four for
+\(b\ge7,\ v\ge b+8\), and at strength five for
+\(b\ge9,\ v\ge b+9\).
+\end{corollary}
+\begin{proof}
+For \(j<k\) sum the incidences through all \(k\)-sets containing
+a fixed \(j\)-set. Each contributing block is counted
+\(\binom{b-j}{k-j}\) times. This determines the lower incidences
+including volume. The binary incidence tables have strength \(k\)
+by inclusion-exclusion. Apply Theorem~\ref{th:table}.
+For attainment the two constructions in Section~\ref{sec:attain}
+have respectively 15 and 18 positions and row weights 7 and 9.
+Adjoin common ones and then common zeros as necessary.
+\end{proof}
+
+For order six the present bounds give \(144\le T_6\le Q_6\le216\).
+The argument establishes no sixfold recursion at arbitrary orders.
+The finite certificate concerns sections of strength two.
+The extension lemma has no order restriction, but using it
+at the next even order would require controlling sections of
+strength four. No classification of equality at strength four
+or five is assumed.
+
+
+\paragraph{Reproducing the finite step.}
+Run \texttt{python -B checks/verify.py} from the paper directory
+with assertions enabled and a JDK providing both \texttt{javac}
+and \texttt{java}. The first program checks the construction
+on small instances. The second reads the certificate and checks
+its agreement with the printed entries in the source. It compiles
+the two enumeration procedures in a temporary directory and
+compares their separate counts to their respective tables.
+The abelian theorem does not depend on this computation.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{RS} A. J. Radcliffe and A. D. Scott.
+\href{https://people.maths.ox.ac.uk/scott/Papers/actions.pdf}
+{Reconstructing under group actions}. Author manuscript.
+\bibitem{trades} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and
+D. S. Krotov. \href{https://doi.org/10.37236/8367}
+{On the volumes and affine types of trades}.
+\emph{Electronic Journal of Combinatorics} 27(1), P1.29, 2020.
+\bibitem{multi} S. Rashidi and N. Soltankhah.
+On the possible volume of $\mu$-$(v,k,t)$ trades.
+Preprint, 2013. \href{https://arxiv.org/abs/1310.7759}{arXiv:1310.7759}.
+\bibitem{minmulti} S. Golalizadeh and N. Soltankhah.
+\href{https://arxiv.org/abs/1908.01340}{The minimum possible volume
+size of $\mu$-way $(v,k,t)$ trades}. arXiv:1908.01340.
+\bibitem{bab} O. Babanskyy.
+\href{https://hexagonmath.org/2610.00616v1}{Binary reconstruction
+from the fourth deck. Torsion phases, local gluing, and sign extinction}.
+Hexagon 2610.00616v1, 2026. Candidate proof.
+\end{thebibliography}
+\end{document}

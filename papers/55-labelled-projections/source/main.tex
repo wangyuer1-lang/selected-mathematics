@@ -1,0 +1,1587 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C65, 05C80, 05B15, 60C05, 94A17}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Rall}{R_{\rm all}}
+\newcommand{\Rrnd}{R_{\rm rnd}}
+\newcommand{\Rbest}{R_{\rm best}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\whp}{with high probability}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ez}{\mathrm e}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\scr}{\mathcal S}
+\newcommand{\pos}[1]{[ #1 ]_+}
+\title{Random tables from labelled projections: three ways of withholding rows}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Random tables from labelled projections: three ways of withholding rows},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Observe a uniform simple table of $M=\lfloor n^\gamma\rfloor$ rows in $[n]^r$ through all labelled $k$-column projections with multiplicities. For fixed $3\le k<r$ there is a recovery transition at $g=(bk-r)/(b-1)$ with $b=\binom rk$. We obtain logarithmic list sizes and compare random, optimal and adversarial choices of which true rows to withhold. When $k=r-1$ and $g<\gamma<r-1$, the three exponents for the number withheld are $g$, $g+(\gamma-g)/r$ and $(r-2)(r-\gamma)$, respectively. The adversarial estimate holds within constant factors. Its proof counts triangular maps and controls returns between slices of a proposed substitution. We also give bounds at critical density without asserting a single limiting critical constant.
+\end{abstract}
+\section{Problem and results}
+A table \(X\) is a set of \(M\) distinct points of \([n]^r\).
+Rows are unordered. The columns and their values are labelled.
+For \(I\subseteq[r]\) with \(|I|=k\), record the entire array
+\[
+            N_I(u)=\#\{x\in X:x_I=u\}\quad (u\in[n]^I).
+\]
+Write \(\D_k(X)\) for the family of arrays and \(L_k(X)\) for the
+number of simple tables with that record. There is no correspondence
+given between entries of different projections. Throughout, \(r,k\)
+are fixed and \(3\le k<r\). Put
+\[
+ b=\binom rk,\qquad g=\frac{bk-r}{b-1}
+ =k-\frac{r-k}{b-1},\qquad h(\gamma)=[r-\gamma-b(k-\gamma)_+]_+ ,
+\]
+where \(x_+=\max(x,0)\). We use natural logarithms.
+
+\begin{theorem}[Recovery and lists]\label{th:table}
+Let \(X\) be uniform among the \(M=\lfloor n^\gamma\rfloor\)
+element subsets of \([n]^r\), \(0<\gamma<r\). Then
+\[
+ \pr(L_k(X)=1)\longrightarrow
+ \begin{cases}
+  1 & \gamma<g,\\
+  0 & \gamma>g ,
+ \end{cases}
+ \qquad
+ \frac{\log L_k(X)}{M\log n}\ \xrightarrow{\pr}\ h(\gamma).
+\]
+The list statement includes \(\gamma=g\). At
+\(M=\lfloor a n^g\rfloor\), uniqueness holds with high probability
+for all sufficiently small fixed \(a>0\). For \(a>e\) and every
+fixed \(\eps>0\), with high probability
+\[
+       \log L_k(X)\ge\big((b-1)(\log a-1)-\eps\big)M.
+\]
+\end{theorem}
+
+Now reveal the true rows outside \(U\subseteq X\), using only the
+information that the disclosed rows are present. Let \(L(U)\) count
+the simple tables having the same record and containing \(X\setminus U\).
+Call \(U\) recoverable when \(L(U)=1\). This property is inherited
+by subsets. We consider three maxima of \(|U|\).
+\begin{itemize}[nosep]
+ \item \(\Rall\) requires every subset of that size to be recoverable.
+ \item \(\Rrnd\) takes the longest recoverable prefix of an independent
+ uniform ordering of the rows.
+ \item \(\Rbest\) requires at least one recoverable subset of that size.
+\end{itemize}
+There is no information about the selection procedure available to
+the decoder. In particular recoverability of a selected \(U\) is
+tested against every possible completion disjoint from the revealed rows.
+
+\begin{theorem}[The effect of choice]\label{th:reveal}
+Under the preceding uniform model, if \(g<\gamma<r\), then
+\[
+ \frac{\log\Rrnd}{\log n}\xrightarrow{\pr}g,\qquad
+ \frac{\log\Rbest}{\log n}\xrightarrow{\pr}
+                    g+\frac{\gamma-g}{b}.
+\]
+For every fixed \(\eps>0\), with high probability
+\begin{equation}\label{eq:allupper}
+            \Rall\le n^{\,g(r-\gamma)/(r-g)+\eps}.
+\end{equation}
+For \(k=r-1\) and \(g<\gamma<r-1\) one also has, with high probability,
+\begin{equation}\label{eq:alllower}
+ \Rall\ge n^{\,((r-\gamma)-r/2^{r-2})/(r-2)-\eps}.
+\end{equation}
+\end{theorem}
+
+For codimension one we have \(b=r\) and \(g=r(r-2)/(r-1)\).
+The proof for arbitrary projection order gives a preliminary estimate for adversarial withholding. Section~\ref{sec:worst} and the following sections refine it in codimension one by bounding the least volume of a change. Theorem~\ref{th:main} and Corollary~\ref{cor:main} there complete the three-way comparison for \(g<\gamma<r-1\). The estimates at critical density do not identify a single critical constant.
+
+\paragraph{Example.}
+For four columns, all three-column projections and \(\gamma=14/5\),
+the list exponent is \(2/5\). The random and optimal withholding
+exponents are \(8/3\) and \(27/10\). Their difference of \(1/30\)
+is small but gives an unbounded polynomial advantage. By contrast, requiring uniqueness for every selection gives exponent \(12/5\) by Corollary~\ref{cor:main}.
+
+\paragraph{Related work.}
+Graph projections of ordinary random uniform hypergraphs are studied
+by Bresler, Guo and Polyanskiy~\cite{bgp} and by Bresler, Guo,
+Polyanskiy and Yao~\cite{bgpy}. Our model has separate value sets
+for the labelled columns, fixed size and higher-order projections
+with multiplicities. We count all compatible tuples before studying
+the connected components on which a change can occur. The optimal
+withholding proof uses an elementary form of the sphere construction
+of progression-free sets, for which see Elkin~\cite{elkin}.
+
+\section{Counting information and compatible tuples}\label{sec:count}
+We start with a fact for any uniform finite input. For a map from
+a uniform set of size \(V\) into at most \(T\) records, the probability
+of landing in a fibre of size at most \(z\) is at most \(zT/V\).
+Indeed the small fibres together contain at most that many inputs.
+Here the number of possible records of \(m\) rows is bounded by
+\begin{equation}\label{eq:records}
+        T(n,m)=\binom{n^k+m-1}{m}^{b}
+\end{equation}
+by weak compositions. This counts many incompatible collections of
+marginals and still suffices.
+
+For \(m=n^{\beta+o(1)}\) and \(0<\beta<r\), the estimates
+\[
+ \log\binom{(1-o(1))n^r}{m}
+     =(r-\beta+o(1))m\log n,\quad
+ \log T(n,m)\le (b(k-\beta)_++o(1))m\log n
+\]
+follow from the elementary binomial bounds or Stirling's formula.
+In the first expression any integer sequence asymptotic to \(n^r\)
+may be used. Thus when \(h(\beta)>0\) the logarithm of the fibre
+is at least \((h(\beta)-\eps)m\log n\) with high probability, even
+when a fixed set of \(o(n^r)\) rows is forbidden before taking a
+uniform sample. At \(m=\lfloor a n^g\rfloor\), using \(g<k\) gives
+\[
+ \log\binom{n^r}{m}-\log T(n,m)
+       =(b-1)(\log a-1)m+o(m).
+\]
+This proves the lower list bounds and the dense nonuniqueness claim.
+
+\subsection{The cost of a covering}
+Call a tuple compatible if every one of its \(k\)-projections occurs
+at least once in the record. A compatible tuple outside \(X\) is
+called a false tuple. For each of its \(b\) projections choose
+one witnessing row in \(X\). Several projections may use the
+same row. A chosen row agrees with the false tuple in a proper
+coordinate set \(J\) of size \(j\ge k\). The resulting sets \(J\)
+cover all \(k\)-subsets of \([r]\), and there are only a bounded
+number of patterns for these sets and assignments of projections.
+We use
+\begin{equation}\label{eq:convex}
+    j-g\ \ge\ \binom jk(k-g)\qquad(k\le j\le r).
+\end{equation}
+This follows by convexity of \(\binom jk\) in the integer argument
+and equality at \(k,r\). Its successive differences are
+\(\binom j{k-1}\), so the inequality is strict for \(k<j<r\).
+
+For a given tuple and pattern with \(l\) distinct witnesses and
+agreement sizes \(j_i\), the expected number of realizations is at most
+\[
+ n^{\sum_{i=1}^l(r-j_i)}\left(\frac{M}{n^r}\right)^l .
+\]
+Here and below a product of the \(n\)-powers is multiplied by a
+single joint inclusion bound, namely \((M/n^r)^l\) for \(l\)
+distinct rows. This bound holds without replacement by the
+successive ratios of falling factorials.
+For \(\gamma\in[g,k)\), \eqref{eq:convex} gives
+\(j-\gamma\ge\binom jk(k-\gamma)\).
+Since \(\sum_i\binom{j_i}k\ge b\), the expected number of false
+tuples is \(O(n^{r-b(k-\gamma)})\). For \(\gamma<g\) the sum
+\(\sum_i(j_i-\gamma)\) is at least \(r-g+2(g-\gamma)\), since
+at least two witnesses are needed. There are then \(o(M)\)
+false tuples in expectation.
+
+Let \(Z\) count all compatible tuples, including \(X\). Markov's
+inequality gives \(Z\le n^{\gamma+h(\gamma)+o_{\pr}(1)}\) for
+\(\gamma<k\). For \(\gamma\ge k\) the deterministic bound
+\(Z\le n^r\) suffices. Every alternative is a subset of these
+tuples. Consequently
+\[
+            \log L_k(X)\le M\log(e Z/M).
+\]
+This proves the list limit in Theorem~\ref{th:table}. A vanishing
+list exponent still allows distinct tables, which we treat next.
+
+\section{Small components below the threshold}\label{sec:components}
+Make a hypergraph on the true rows. For every false tuple include
+as hyperedges all sets of distinct witnesses obtained by choosing
+one row for each of its projections. There are no singleton edges.
+For an alternative table \(Y\), write \(A=X\setminus Y\) and
+\(B=Y\setminus X\). These disjoint sets have the same projections
+with multiplicity. We call such a nonempty pair a trade and
+\(|A|=|B|\) its volume.
+
+For each projected value, match its occurrences in \(A\) bijectively
+to those in \(B\), independently for each column set. The witnesses
+matched to any row of \(B\) form a hyperedge and lie in one component.
+Assign that row to this component. In every component meeting
+\(A\), the rows of \(A\) there and the assigned rows of \(B\) form
+a trade, by the bijections. This reduction uses the recorded
+multiplicities even when a projected value occurs many times.
+
+\begin{lemma}\label{lem:components}
+There is a constant \(C=C(r,k)>1\) such that, for \(M\le n^g\),
+\(a_n=M/n^g\), and \(2\le L\le(\log n)^2\), the probability of
+a component of size at least \(L\) is at most
+\[
+              M\sum_{v=L}^{L+b} C^v a_n^{v-1}
+\]
+for all sufficiently large \(n\).
+\end{lemma}
+\begin{proof}
+Start from a root row. Explore discovered rows in their order
+of discovery. While processing a row, use any incident hyperedge
+with at least one new row, adding all its new rows in an order
+specified by the pattern. When there is no such edge move to the
+next row. Stop when at least \(L\) rows have been found. A component
+of size at least \(L\) admits such a description with \(L\le v\le L+b\).
+
+We count descriptions, without requiring that the generating tuple
+of an edge be absent when taking upper bounds. Root choice costs
+at most \(n^r\) times the inclusion factor \(M/n^r\). Suppose an
+edge adds \(z\ge1\) new rows. The used old witnesses include the
+processed row. Their agreement sets with the generating tuple
+have union of size \(u\ge k\). Once their identities and the
+pattern are specified, at most \(n^{r-u}\) tuples are possible.
+If the new witnesses have agreement sizes \(j_1,\ldots,j_z\),
+the choices and their inclusion factors cost at most
+\begin{equation}\label{eq:grow}
+       a_n^z\, n^{\,r-u-\sum_i(j_i-g)} .
+\end{equation}
+All discovered rows must be distinct, so multiplying these
+inclusion factors over the whole description is valid. This is
+a first-moment count and makes no assertion about independence
+after executing an adaptive exploration.
+
+The new witnesses cover at least \(b-\binom uk\) projections not
+contained in the old union. By~\eqref{eq:convex},
+\[
+ \sum_i(j_i-g)\ \ge\
+ \left(b-\binom uk\right)(k-g)\ \ge\ r-u .
+\]
+If \(k<u<r\) the last inequality is strict. At \(u=r\) the sum
+on the left is positive since \(z\ge1\). Thus for \(u>k\) the
+power of \(n\) in~\eqref{eq:grow} is at most \(-\delta\) for
+some fixed \(\delta>0\). The at most \((L+b)^b\) ways to point
+to other old witnesses are absorbed in this factor. If \(u=k\)
+there is only a single old witness, the processed row itself,
+because the old union contains only one \(k\)-subset and each
+projection was assigned once. No old index is needed in that case.
+
+Finally the pattern of a step has a bounded number of possibilities,
+including the assignments to old and new witnesses. The sequence
+of steps and instructions to advance to the next processed row
+has length at most \(2v\), with a bounded alphabet apart from
+the old indices already charged. Thus its count contributes at most
+\(C^v\). In particular no factorial ordering cost is charged for
+the choices of processed rows. Summing the weights proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+With \(M\le n^g\), with high probability \(X\) contains no positive
+side of a trade of volume at most \((\log n)^2+b\).
+\end{lemma}
+\begin{proof}
+A trade with equal \(j\)-column counts has volume at least \(2^j\)
+for \(0\le j<r\). For \(j=0\) this is nonemptiness and equal size.
+For \(j\ge1\) some column takes at least two values, since the two
+tables are disjoint. Slicing at each of these values gives disjoint
+trades with equal \((j-1)\)-column counts on the other columns,
+proving the claim by induction. The same argument shows that
+in \emph{every} column each used value occurs at least \(2^{k-1}\)
+times on the positive side of a \(k\)-trade.
+
+Thus a side of volume \(t\) uses at most \(t/2^{k-1}\) values per
+column. Encode the equality partitions of the \(t\) rows in each
+column in at most \(t^{rt}\) ways, then assign the distinct names.
+The expected number of positive sides is at most
+\[
+             t^{rt} n^{-(r-g-r/2^{k-1})t}.
+\]
+The gap \(r-g-r/2^{k-1}\) is strictly positive. In fact
+\(r-g>r-k\), and \(r-k\ge r/2^{k-1}\) follows from
+\(r\ge k+1\) and \(2^{k-1}\ge k+1\) for \(k\ge3\).
+Summation up to the stated limit proves the assertion.
+\end{proof}
+
+For fixed \(\gamma<g\), take \(L\) a sufficiently large constant
+in Lemma~\ref{lem:components}. For \(M\le a n^g\) with \(Ca<1\),
+take \(L=\lfloor(\log n)^2\rfloor\). In both cases all components
+are smaller than \(L\) with high probability. Lemma~\ref{lem:small}
+and the component reduction finish Theorem~\ref{th:table}.
+The argument is uniform over \(M\le n^{g-\eps}\) for each fixed
+\(\eps>0\). It also holds if the side lengths in different columns
+are \(n+O(1)\), since the changes in the counting bounds are absorbed
+by fixed constants per discovered row.
+
+\section{Upper bounds with true rows revealed}\label{sec:upper}
+Take \(t=\lfloor n^\beta\rfloor\), \(0<\beta<\gamma\), and first
+choose a uniform \(t\)-subset \(U\) of \(X\). Given
+\(V=X\setminus U\), the residual set \(U\) is uniform among the
+\(t\)-subsets of \([n]^r\setminus V\). Exactly \(M-t\) rows are
+forbidden. Subtract the projections of \(V\) from the public arrays.
+For this conditional problem,
+\begin{equation}\label{eq:conditional}
+ \pr(L(U)=1\mid V)
+ \le \frac{T(n,t)}{\binom{n^r-M+t}{t}}
+ \le \exp\!\left(-(h(\beta)-o(1))t\log n\right)
+ \quad(\beta>g).
+\end{equation}
+This holds uniformly in \(V\), since \(M=o(n^r)\). In fact
+\(\log L(U)/(t\log n)\to h(\beta)\) in probability at every
+\(\beta\in(0,\gamma)\). The lower bound is the same conditional
+count, and the upper bound follows by forgetting the forbidden
+set and applying Theorem~\ref{th:table} to the unconditionally
+uniform \(U\).
+
+For \(\beta<g\), \(U\) alone is uniquely recoverable with high
+probability. For \(\beta>g\), \eqref{eq:conditional} gives the
+other side. Monotonicity under inclusion proves the limit for
+\(\Rrnd\).
+
+The expected number of recoverable \(t\)-subsets of \(X\) is
+\(\binom Mt\pr(L(U)=1)\) by uniform selection given \(X\).
+For \(g<\beta<k\) this is at most
+\[
+ \exp\!\left(\big[\gamma-\beta-(b-1)(\beta-g)+o(1)\big]t\log n\right).
+\]
+It tends to zero for \(\beta>g+(\gamma-g)/b\). This transition
+is strictly below \(k\) since \(\gamma<r\) and \(r-g=b(k-g)\).
+Taking \(\beta\) arbitrarily close from above and using monotonicity
+proves the upper bound on \(\Rbest\).
+
+For \(\Rall\), take a predetermined box with each side
+\(L=\lfloor n^\theta\rfloor\), where \((r-\gamma)/(r-g)<\theta<1\).
+The number \(T\) of true rows in it is hypergeometric with mean
+\(n^{r\theta-(r-\gamma)+o(1)}\) and variance at most that mean.
+Thus \(T=L^{\beta'+o_{\pr}(1)}\) with
+\(\beta'=r-(r-\gamma)/\theta>g\). Conditional on its size the
+intersection is uniform in the box. The counting bound of
+Section~\ref{sec:count} applies uniformly for exponents in a small
+closed interval about \(\beta'\) contained in \((g,r)\), giving
+an alternative inside the box with high probability. It is disjoint
+from the revealed rows outside. Hence \(\Rall<T\). Letting
+\(\theta\) approach its lower endpoint gives~\eqref{eq:allupper}.
+
+\section{A large recoverable selection}\label{sec:selection}
+We next construct a family of coarse rows that can be recognized
+using only the support of their projections. Its size loses only
+a subpower from the obvious \(q^k\) bound for injective projections.
+
+\begin{lemma}[Separating the boxes]\label{lem:code}
+For \(q\to\infty\) with \(\gcd(q,r!)=1\), there is a set
+\(C\subseteq(\Z/q\Z)^r\) of size \(q^{k-o(1)}\) such that
+\begin{enumerate}[nosep]
+ \item every \(k\)-coordinate projection is injective on \(C\),
+ \item every tuple whose \(k\)-projections all occur in \(C\)
+ belongs to \(C\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+There is a subset \(D\subseteq\Z/q\Z\) of size \(q^{1-o(1)}\)
+with no nonconstant three-term arithmetic progression. For clarity,
+let \(d=\lfloor\sqrt{\log q}\rfloor\) and
+\(m=\lfloor(q/4)^{1/d}/2\rfloor\). Use \(d\) digits from
+\(\{0,\ldots,m-1\}\) in base \(2m\), keeping a most frequent
+value of their sum of squares. At least \(m^d/(dm^2+1)\)
+vectors remain, giving the stated size. All numbers are below
+\(q/4\). There is no wraparound in a midpoint equation and no
+carry, so any such equation is a vector midpoint on a Euclidean
+sphere, forcing all three vectors equal.
+
+Take \(C\) to consist of the evaluations at \(1,\ldots,r\) of
+polynomials of degree at most \(k-1\) over \(\Z/q\Z\) whose
+coefficient of \(x^{k-1}\) belongs to \(D\). Every Vandermonde
+determinant on at most \(r\) distinct evaluation points is a unit.
+This proves injectivity and gives size \(q^{k-1}|D|\).
+
+For a tuple passing all projection tests, take any consecutive
+\(k+1\) positions \(J\) and interpolate there by
+\(F(x)=c x^k+a x^{k-1}+\cdots\). On deleting position \(i\in J\)
+the interpolant is \(F(x)-c\prod_{j\in J\setminus\{i\}}(x-j)\),
+so its coefficient of \(x^{k-1}\) is
+\[
+                      a+c\left(\sum_{j\in J}j-i\right)\in D.
+\]
+Three successive choices of \(i\) give a progression with step
+\(-c\). Hence \(c=0\). Consecutive windows agree on \(k\)
+positions, so one polynomial works on the whole tuple, with the
+required coefficient. This proves the second assertion.
+\end{proof}
+
+\begin{lemma}[Independent boxes]\label{lem:boxes}
+Partition the labels in each column into \(q\) groups indexed by
+\(\Z/q\Z\). Retain rows in boxes whose coarse labels lie in a subset
+of \(C\) from Lemma~\ref{lem:code}. If the table inside each retained
+box is uniquely determined by its own \(k\)-projections, their union
+is uniquely determined by its \(k\)-projections.
+\end{lemma}
+\begin{proof}
+Every row of a competitor must have all its coarse projections in
+those of the selected union, so its coarse label belongs to \(C\).
+By injectivity, even one of these coarse projections identifies
+its particular box, which must occur in the union. Furthermore
+every fine projected entry can be assigned to its unique box.
+The competitor thus has the same projections separately in each
+box, proving uniqueness. This argument holds also for a subset
+of retained boxes chosen after inspecting their contents.
+\end{proof}
+
+\begin{proof}[Optimal withholding, lower bound]
+Choose
+\[
+ \theta>\theta_0=\frac{\gamma-g}{r-g}
+\]
+sufficiently close to \(\theta_0\) that \(\theta<1\) and
+\(\gamma-r\theta>0\). Use \(q=1+r!\lfloor n^\theta/r!\rfloor\)
+and partition each column into groups of sizes
+\(N=\lfloor n/q\rfloor\) and \(N+1\). For each box of \(C\)
+let \(T_c\) count its true rows. Its mean is
+\(\mu_c=(1+o(1))M/q^r=n^{\gamma-r\theta+o(1)}\), uniformly in
+the box. Since
+\[
+ \frac{\gamma-r\theta}{1-\theta}<g ,
+\]
+a table with at most \(2\mu_c\) rows in the box is in the sparse
+range of Theorem~\ref{th:table} by a fixed exponent gap.
+
+Call a box bad if its count exceeds \(2\mu_c\) or if its own
+projections do not determine it. The probability of being bad
+is uniformly \(o(1)\). Indeed its variance is at most \(\mu_c\)
+and, conditional on its count, its table is uniform in the box.
+Also \(\E T_c^2\le\mu_c^2+\mu_c\). By Cauchy--Schwarz,
+\(\E[T_c\ind_{\{c\ {\rm bad}\}}]=o(\mu_c)\) uniformly.
+Here \(\ind\) denotes the indicator function. The total count
+in the union of the boxes in \(C\) is hypergeometric with mean
+\[
+       \mu=\sum_{c\in C}\mu_c=n^{\gamma-(r-k)\theta+o(1)}
+\]
+and variance at most \(\mu\). With high probability it is
+\((1+o(1))\mu\), while the number of rows discarded with bad
+boxes is \(o_{\pr}(\mu)\) by Markov's inequality. No independence
+between boxes is needed.
+
+Keep all true rows in the good boxes of \(C\) undisclosed.
+Lemma~\ref{lem:boxes} gives uniqueness even without the further
+forbidden-row restriction. The achieved exponent approaches
+\[
+       \gamma-(r-k)\theta_0=g+\frac{\gamma-g}{b}
+\]
+as \(\theta\) decreases to \(\theta_0\). Together with
+Section~\ref{sec:upper} this proves the claimed limit for
+\(\Rbest\).
+\end{proof}
+
+\section{A lower bound against arbitrary withholding}\label{sec:lower}
+We finish the general estimates in codimension one. Assume \(k=r-1\).
+For a trade \((A,B)\) of volume \(t\), order each side arbitrarily
+and record the \(r\) bijections of matched projections, one for each
+omitted column. They specify \(r\) perfect matchings on two copies
+of \([t]\). For each \(i\), erase matching \(i\). The \(i\)th
+coordinate is constant on each remaining connected component.
+Such a component contains equally many vertices on each side.
+After deleting column \(i\) from its rows it gives a trade with
+equal \((r-2)\)-projections, since the other matchings stay within
+the component. Deletion preserves distinctness and disjointness
+because the erased coordinate is constant there. The minimum-volume
+argument in Lemma~\ref{lem:small} therefore gives at most
+\(t/2^{r-2}\) components for each \(i\).
+
+There are at most \((t!)^r\) matching lists and then at most
+\(n^{rt/2^{r-2}}\) choices of coordinate values on the components.
+Each trade gives at least \((t!)^2\) distinct labelled descriptions
+by ordering the two sides. Indeed a description specifies both
+ordered sides, even if the matchings are not unique. Thus the
+expected number of trades with \(A\subseteq X\) is bounded by
+\begin{equation}\label{eq:trade}
+ (t!)^{r-2} n^{rt/2^{r-2}}\left(\frac{M}{n^r}\right)^t .
+\end{equation}
+Discarding the restriction \(B\cap X=\varnothing\) only increases
+the bound. If
+\[
+ t\le n^{\,((r-\gamma)-r/2^{r-2})/(r-2)-\eps},
+\]
+then~\eqref{eq:trade} is at most \(n^{-(r-2)\eps t}\).
+The sum tends to zero. A failure of withholding \(t\) rows would
+give a trade of volume at most \(t\). Adjusting the fixed slack
+to absorb rounding proves~\eqref{eq:alllower}.
+
+\section{Scope and checks of the projection argument}
+The companion code checks the covering inequalities, the interpolation
+construction over composite moduli, and the three withholding
+definitions by finite enumeration. The proof does not rely on these
+tests. The transition statements are for simple, fixed-size tables
+with all projections retained at one specified order. Missing
+projections, unlabelled columns and sampling the same row with
+replacement are different experiments.
+
+\section{Minimum changes and withholding}\label{sec:worst}
+We now specialize to the projections that forget just one coordinate. Throughout the remaining sections the dimension is at least four. We start afresh with the volume of a change, so that the lower bound can also be applied to input laws specified only by inclusion probabilities.
+Write \([n]=\{1,\ldots,n\}\). For \(D\subset[n]^r\), let
+\(\partial D\) denote the ordered list of all \(r\) multisets
+obtained by deleting a single column. Values and columns retain
+their names. Rows have no names. For a table \(X\) put
+\[
+ d(X)=\min\{|X\setminus Y|:Y\subset[n]^r,\ Y\ne X,\ 
+      \partial Y=\partial X\},
+ \qquad \min\varnothing=\infty .
+\]
+A \emph{trade} \((A,B)\) consists of two nonempty disjoint
+sets with \(\partial A=\partial B\). Its volume is
+\(|A|=|B|\). We call \(A\) positive and \(B\) negative.
+For a lower bound we require only \(A\subseteq X\).
+Write \(d_*(X)\) for the least volume with this property,
+again allowing infinity. In particular \(d_*(X)\le d(X)\).
+For an actual replacement we also need \(B\cap X=\varnothing\).
+
+\begin{theorem}\label{th:main}
+Fix \(r\ge4\) and \(\sigma>0\). Suppose
+\(n^{-r}\le p\le n^{-1-\sigma}\).
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:lower}
+Suppose a random subset \(X\) of \([n]^r\) satisfies
+\begin{equation}\label{eq:inclusion}
+  \pr(D\subseteq X)\le p^{|D|}
+  \qquad(D\subseteq[n]^r).
+\end{equation}
+There is \(c=c(r,\sigma)>0\) such that \whp,
+\[
+                      d_*(X)\ge c p^{-(r-2)}.
+\]
+\item\label{it:upper}
+Let \(X\) have independent cells of probability \(p\), or be a
+uniform subset of size \(M=p n^r\) with \(M\) integral.
+If \(p n^{r/(r-1)}\to\infty\), there are constants
+\(C,c'>0\) depending only on \(r\) such that \whp\ at least
+\(\exp(c' p^{-(r-2)})\) different tables \(Y\ne X\)
+have the same reports and satisfy
+\(|X\setminus Y|\le C p^{-(r-2)}\).
+\end{enumerate}
+\end{theorem}
+
+Here and below \whp\ means with probability tending to one as
+\(n\to\infty\). The uniform model satisfies~\eqref{eq:inclusion}
+by sampling without replacement. The lower bound makes no use of
+a conditional independence assertion about the unknown cells.
+
+\begin{corollary}[Adversarial withholding]\label{cor:main}
+Put \(g=r(r-2)/(r-1)\), let \(g<\gamma<r-1\), and take
+\(M=\lfloor n^\gamma\rfloor\) in the uniform model. Let
+\(R_{\rm all}\) be the largest \(t\) for which disclosing
+\(X\setminus U\) in addition to the reports suffices for unique
+reconstruction for every \(U\subseteq X\) of size \(t\).
+For constants \(c_1,c_2>0\), \whp
+\[
+ c_1 n^{(r-2)(r-\gamma)}
+ \le R_{\rm all}\le
+ c_2 n^{(r-2)(r-\gamma)}.
+\]
+\end{corollary}
+\begin{proof}
+A different explanation is allowed precisely when
+\(X\setminus Y\subseteq U\). Thus
+\(R_{\rm all}=\min(M,d(X)-1)\). Here
+\(p n^{r/(r-1)}\to\infty\), and
+\(p^{-(r-2)}=o(M)\). Apply Theorem~\ref{th:main}.
+\end{proof}
+
+For instance at \(r=4,\ \gamma=14/5\) the order is \(n^{12/5}\).
+Together with the random and optimal exponents in Theorem~\ref{th:reveal} this completes the comparison.
+The upper bound comes from a single box. The lower bound must
+exclude every shape, including a change dispersed across a large
+number of coordinate values. It does not classify the shapes of
+minimizers.
+
+The association of three-column trades with triangulations
+has precedents in the theory of Latin bitrades, for example
+\cite{cw}. Surface counting is also used to study the girth of
+simplicial complexes~\cite{dgk}. Our projection counts can
+have multiplicities, and only one sign of a trade is required to
+be present at random. The enumeration needed here is proved below.
+For a different experiment with pair-presence observations see
+\cite{bgp}. Section~\ref{sec:upper} gave the box
+exponent and a weaker estimate against small trades. We give
+both sides of Theorem~\ref{th:main} independently.
+
+\subsection*{How the proof accounts for a missing column}
+Split a trade into layers by the first coordinate. In each layer
+there is a trade on one fewer coordinate, possibly with several
+irreducible parts. A negative row of one part needs a matching
+positive row in another layer. If that positive belongs to a
+large part, we can use the distribution of the sizes of the
+parts to estimate the cost of this match. There are few large
+parts, so describing the distribution is cheap.
+We sample some of the parts to keep the positive rows used as
+witnesses distinct from those being counted.
+
+Small parts cause a further difficulty. They can carry matches
+from a large part straight back to itself. In four columns these
+returns are dealt with by cancelling them and counting the
+remaining three-column pieces from a single root. In higher
+dimensions a bounded cluster of small parts is itself sufficiently
+unlikely once a point of attachment is known.
+
+\section{Three-column pieces and the size gap}
+Set
+\[
+ h=\ln n,\qquad L=\ln(1/p),\qquad S=L-h.
+\]
+Thus \(S\ge\sigma h\) and \(L\le rh\). Throughout, a
+\(d\)-layer fixes \(r-d\) coordinates and has \(d\) free
+coordinates. We order the free coordinates by their original
+indices. Trades in a layer use all the one-column deletions of
+the free coordinates. We identify their rows with the
+corresponding full rows when testing membership in \(X\).
+
+A pair of equal-report multisets with positive volume will be
+called a \emph{formal trade}. A trade, ordinary or formal, is
+irreducible if there is no proper nonempty equal-report pair of
+submultisets. Every formal trade splits into irreducible ones by
+successive subtraction. The two copies of a shared row by
+themselves constitute a formal trade of volume one.
+Ordinary trades are simple and disjoint.
+
+\begin{lemma}[Three-column enumeration]\label{lem:surface}
+In a fixed three-dimensional layer the number of irreducible
+formal trades of volume \(j\) is at most
+\begin{equation}\label{eq:surface}
+             C^j n^2\max(n,j)^j
+\end{equation}
+for an absolute constant \(C\). If one occurrence of a specified
+sign is marked and must have a specified triple, the bound can
+be multiplied by \(n^{-3}\), increasing \(C\) if necessary.
+A bounded number of flags per occurrence, each from a fixed
+finite set, only changes the exponential constant.
+\end{lemma}
+\begin{proof}
+Represent a row by a triangle whose corners have three different
+coordinate colours. Orient positive triangles in colour order and
+negative ones in reverse order. For each pair of colours, pair
+the corresponding sides of the two signs by their two labels,
+using an arbitrary bijection at each value. Glue partners
+colour to colour. The dual graph on the \(2j\) triangles is
+connected, since each connected component would itself give
+an equal-report pair.
+
+First glue along a spanning tree of this dual graph, treating
+all other identifications as pending. This gives a triangulated
+polygon with \(2(j+1)\) boundary sides. It has at most
+\(C_0^j\) rooted combinatorial descriptions by the Catalan bound,
+even if we record the colours and signs. The remaining gluing
+pairs boundary sides with opposite orientations. Keep formal
+vertices distinct unless the gluing identifies them, even if
+their numerical values happen to agree.
+
+For clarity, count the closing pairings with \(v\) formal
+vertices. They give connected oriented maps with one face and
+\(e=j+1\) edges. Indeed at an identified vertex the cyclic
+order is obtained by following a polygon corner across its
+paired side and then around the next corner. Its orbit is
+exactly that vertex. Conversely the face walk in a rooted
+one-face map specifies the pairing, with a choice of orientation
+and first side. Choose a spanning tree in the map and retain
+the induced cyclic orders. Encode the rooted plane tree, then
+place the \(2a\) remaining half-edges in order in its corners,
+where \(a=e-v+1=j+2-v\). For the one-vertex tree take a single
+corner. Trees and the weak compositions giving the numbers of
+insertions have altogether at most \(C_1^j\) possibilities.
+Pair the inserted half-edges in \((2a-1)!!\le C_2^j j^a\)
+ways, taking the empty count to be one. Root choices cost
+at most another exponential factor. The cyclic orders and
+pairing reconstruct the map, including loops and parallel edges.
+Only some encodings have one face, which suffices for an upper
+bound.
+
+There are at most \(n^v\) value assignments. Summing
+\(C_3^j j^{j+2-v}n^v\) over \(v\le j+2\) gives
+\eqref{eq:surface}, absorbing polynomial factors in \(C^j\).
+The three vertices of a marked triangle have distinct colours.
+A prescribed triple fixes all three values. The marking and
+flags cost at most another exponential factor.
+\end{proof}
+
+\begin{lemma}\label{lem:trivial}
+In a fixed \(d\)-layer with \(d\ge4\), the number of
+ordinary trades of volume \(j\) is at most
+\[
+                (2j)^{2dj} n^{dj/2^{d-2}}
+                \le (2j)^{2dj} n^j .
+\]
+For one marked occurrence with prescribed values the first
+bound acquires a factor at most \(2j n^{-d}\).
+\end{lemma}
+\begin{proof}
+An ordinary trade in dimension \(a\ge1\) has volume at least
+\(2^{a-1}\). In dimension one this is immediate. For the
+induction, some coordinate takes two or more values, and each
+nonempty slice in that coordinate is a trade on \(a-1\)
+coordinates. Indeed its reports are read by keeping the slicing
+coordinate. Thus in dimension \(d\) each used value in any
+one coordinate occurs at least \(2^{d-2}\) times on the
+positive side, and the two sides use the same values.
+Order the \(2j\) occurrences and record the equality partition
+of their labels in each coordinate using at most
+\((2j)^{2j}\) choices per coordinate. Assigning values and
+fixing a possible marked row give the stated estimates.
+\end{proof}
+
+\subsection{The graph of a split}
+Consider an irreducible ordinary trade of volume \(k\) in a
+\(d\)-layer, \(d\ge4\). Call it the parent. Slice on its first
+free coordinate and split each nonempty slice into irreducible
+ordinary trades on \(d-1\) coordinates. These are the
+\emph{nodes}. Their first-coordinate values will be called
+their labels. Match the negative and positive rows using the
+report that omits the slicing coordinate. Direct an edge from
+each negative row to its positive partner, remembering their
+nodes. Thus the two ends have the same \((d-1)\)-tuple.
+Each node of volume \(m\) has \(m\) incoming and \(m\) outgoing
+edges. No edge stays at the same label, by disjointness.
+The underlying undirected graph is connected, since a
+component would give a subtrade of the parent. All of this
+holds for every choice of decompositions and matchings.
+
+Call nodes of volume less than a fixed \(K\) small. A cluster
+is a connected component of the graph induced on small nodes,
+ignoring directions. A cluster of volume \(c\), the sum of
+its node volumes, has the same number of edges entering from
+outside as leaving. These numbers concern edges crossing the
+boundary, and can be smaller than \(c\).
+
+\begin{lemma}[Counting bounded clusters]\label{lem:cluster}
+Fix bounds on \(K\) and \(c\). In a fixed parent layer,
+clusters of volume \(c\) on \(e\ge1\) nodes admit at most
+the following numbers of descriptions, up to a constant factor.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& free & one specified boundary tuple\\
+\midrule
+\(d=4\)& \(n^{c+3}\)& \(n^c\)\\
+\(d\ge5\)& \(n^{c+(d-1)-(d-2)e}\)& \(n^{c-(d-2)e}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a specified boundary tuple gives the \((d-1)\) free
+entries other than the slicing coordinate, at an occurrence of
+either sign. The count includes the node labels, internal
+matches and any fixed finite flags on the occurrences.
+It holds for any connected collection of small nodes.
+\end{lemma}
+\begin{proof}
+Traverse a spanning tree, starting at the boundary occurrence
+when specified. Each node of volume \(j\) costs \(n\) for its
+label. Before this factor the counts for a free node are
+\(O(n^{j+2})\) in dimension \(d-1=3\) and \(O(n^j)\) for
+\(d-1\ge4\), by Lemmas~\ref{lem:surface} and~\ref{lem:trivial}.
+Each nonroot node has an occurrence fixed on \(d-1\)
+coordinates by the connecting edge. This saves \(n^{d-1}\),
+also at a specified root. All combinatorial choices are bounded
+in terms of the fixed size bounds.
+\end{proof}
+
+\begin{lemma}[Common high-probability event]\label{lem:gap}
+For suitable constants \(K,H\) and \(\eta>0\) depending only
+on \(r,\sigma\), the following statements hold simultaneously
+\whp. Denote this event by \(\cE\).
+\begin{enumerate}[label=(\roman*)]
+\item\label{it:gap}
+In every \(d\)-layer, \(3\le d\le r\), every irreducible
+ordinary trade with positives in \(X\) is small or has volume
+at least \(n^\eta\). Call the latter trades large.
+\item\label{it:bound}
+In every split of such a trade, \(d\ge4\), each cluster has
+volume at most \(H\).
+\item\label{it:zero}
+There are no small ordinary trades with positives in \(X\)
+in dimension \(r\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose \(0<\eta<\min(1,\sigma/(8r))\).
+For \(K\le j<n^\eta\), in a fixed layer the expected number
+in (i) is at most \(C^j n^{2-\sigma j}\) for \(d=3\),
+and at most \(n^{-\sigma j/2}\) for \(d\ge4\) and all large
+\(n\), by~\eqref{eq:inclusion} and the two enumeration lemmas.
+There are at most \(2^r n^r\) layers. A sufficiently large fixed
+\(K\) proves (i) by summation. For \(1\le j<K\) in the single
+top layer, Lemma~\ref{lem:trivial} gives (iii).
+
+A cluster of volume greater than \(H\) contains a connected
+collection with volume between \(H\) and \(H+K\), by taking
+a connected order. In a fixed layer Lemma~\ref{lem:cluster}
+gives at most \(O_{K,H,r}(n^{c+3})\) descriptions at such a
+volume \(c\). Its \(c\) positives are distinct. Choose
+\(\sigma H>r+4\) and sum using~\eqref{eq:inclusion}.
+\end{proof}
+
+On \(\cE\), a large parent has at least one large node once
+\(n^\eta>H\). Every cluster must have an incoming edge from
+a large node. If \(\cL\) is the list of large nodes of that
+parent, then
+\begin{equation}\label{eq:mass}
+                    \sum_{i\in\cL}m_i\ge \frac{k}{1+H}.
+\end{equation}
+
+\section{A weighted counting statement}
+At the next step of the induction a trade can require other true
+rows in addition to its own positives. We describe these
+requirements so as to use~\eqref{eq:inclusion} only on sets
+of distinct rows.
+
+\begin{definition}\label{def:packet}
+Fix a catalogue. Each trade may carry a tag from a set of size
+at most \(n^{A_0}\) for fixed \(A_0\). For each tag and each
+negative row \(b\), the catalogue gives finitely many options.
+An option consists of a packet \(U\subseteq[n]^r\) of at
+most \(D\) rows and a nonnegative weight \(\lambda\). Assume
+the uniform bound
+\begin{equation}\label{eq:kraft}
+          \sum_{\text{options at } b} \exp(\lambda)p^{|U|}
+                    \le B_0
+\end{equation}
+for constants \(D,B_0\). Options can be indexed with
+multiplicities. The empty packet of weight zero is allowed.
+A realization of a family of trades chooses one option at each
+negative row. All positives and all packet rows must belong
+to \(X\) and be pairwise distinct across the whole family.
+Let \(W\) be the sum of option weights.
+\end{definition}
+
+The catalogue is fixed before testing membership in \(X\).
+It may depend on \(n,p\). Later we use union bounds over
+short lists of possible catalogues. For any fixed description
+of \(a\) distinct positives with \(b_0\) option positions,
+\eqref{eq:inclusion} and~\eqref{eq:kraft} bound the expected
+sum of \(\exp(W)\) over its realizations by
+\begin{equation}\label{eq:prod}
+                         p^a B_0^{b_0}.
+\end{equation}
+Indeed first restrict to disjoint choices, apply the inclusion
+bound to each, and then enlarge the resulting nonnegative
+sum to the full product. Two option lists at one row can be
+combined by taking disjoint unions of their packets and adding
+weights. The new bound is the product of their bounds.
+This disjointness rule will also apply to the extra rows
+obtained by following edges.
+
+Define
+\[
+ F_d(k)=\pos{\ln k-(d-2)L},\qquad
+ G_d(k)=\max\{-S,\ln k-(d-2)L\}.
+\]
+Consider families of large irreducible ordinary trades in
+\(d\)-layers. Write \(k_P\) for the volume of parent \(P\)
+and \(t=\sum_P k_P\). For \(d\ge4\) choose a split of
+each parent, and let \(\cL\) now include all large nodes
+over the family. Write \(P(i)\) for the parent of node \(i\).
+\begin{proposition}\label{prop:main}
+For any fixed catalogue as above there is a constant \(C_d\)
+depending only on \(r,\sigma,d,A_0,D,B_0\) such that the
+following holds for all large \(n\) and every \(z\ge0\).
+The probability that \(\cE\) holds and some realized family
+violates
+\begin{equation}\label{eq:ind}
+              W\le \sum_P k_P F_d(k_P)+C_d t+z
+\end{equation}
+is at most \(\exp(-z/h^{2d})\).
+For \(d\ge4\) we prove the same assertion with the stronger
+inequality
+\begin{equation}\label{eq:strong}
+ W\le\sum_{i\in\cL}m_i G_d(k_{P(i)})+C_d t+z
+\end{equation}
+simultaneously for all splits.
+\end{proposition}
+
+The stronger bound implies~\eqref{eq:ind} since \(G_d\le F_d\)
+and \(F_d\ge0\). We first record how the top dimension finishes
+the lower bound.
+\begin{proof}[Proof of Theorem~\ref{th:main}\ref{it:lower}
+assuming Proposition~\ref{prop:main}]
+Use the catalogue with only the empty option and put
+\(z=n^{\eta/2}\). The probability in the proposition tends to
+zero. On the resulting event, any trade has an irreducible
+subtrade, of volume \(k\ge n^\eta\) by Lemma~\ref{lem:gap}.
+Apply~\eqref{eq:strong} to that trade alone, with \(W=0\).
+By~\eqref{eq:mass} we have
+\(G_r(k)\ge-(1+H)(C_r+1)\).
+As \(S\to\infty\), this gives
+\(\ln k\ge(r-2)L-(1+H)(C_r+1)\), as required.
+\end{proof}
+
+\subsection{The base and the cost of recording sizes}
+For \(d=3\) enumerate the parents by Lemma~\ref{lem:surface}.
+For total \(t\) there are at most \(t/n^\eta\) parents.
+Recording an ordered list of their layers, tags and sizes
+takes \(\exp(O(th/n^\eta))\) possibilities, as each entry
+has only polynomially many choices. Throughout we need only
+\(n^\eta\le t\le n^r\), since the positives are distinct.
+By~\eqref{eq:prod} the weighted count includes a factor
+\(p^k\) per parent. Its logarithm together with the main
+enumeration term satisfies
+\[
+           k\ln\max(n,k)-kL\le k F_3(k).
+\]
+The \(n^2\) factors are included in the size overhead.
+Thus the expected sum of
+\(\exp(W-\sum_P k_P F_3(k_P))\) is at most
+\(\exp(Ct)\) for each \(t\).
+With \(C_3>C+1\), summing the resulting bound
+\(\exp(-t-z)\) proves the proposition in dimension three.
+
+In all higher dimensions we record a \emph{list} consisting
+of the parent layers, sizes and tags, and for each parent
+the sizes and labels of all large nodes in some order.
+We can also specify a subset of large nodes. The number
+of possible lists at total \(t\) is still at most
+\begin{equation}\label{eq:short}
+                        \exp(O(th/n^\eta)).
+\end{equation}
+Node and parent identifiers can be encoded by polynomially
+many tags. A layer and the identity of its slicing coordinate
+are included whenever needed. No full arrangement of the
+edges is recorded in these lists.
+
+\section{The cost of a match and selection of nodes}\label{sec:selection2}
+Fix a parent of volume \(k\). For each potential label \(a\)
+define, from the list alone,
+\begin{equation}\label{eq:pi}
+ \pi_a=\frac{1/n+\sum_{i\in\cL:\ P(i)=P,\ a_i=a}m_i/k}
+ {1+\sum_{i\in\cL:\ P(i)=P}m_i/k},
+ \qquad w(a)=L+\ln\pi_a .
+\end{equation}
+Here \(a_i\) is the label of \(i\). We suppress the parent
+in \(w\). We have \(S-\ln2\le w(a)\le L\), in particular
+all weights are nonnegative for large \(n\). If the projected
+tuple of a negative row is known, a positive partner with
+specified label \(a\) is just one possible full row.
+The options of taking that one row, weighted by \(w(a)\),
+satisfy
+\begin{equation}\label{eq:single}
+                        \sum_{a=1}^n p\exp(w(a))=1.
+\end{equation}
+Using a probability distribution here instead of specifying
+a separate size class at each edge keeps the final error
+linear in the volume.
+
+For every edge whose target is a large node \(i\), assign
+the weight \(w_i=w(a_i)\). Write \(J\) for the sum of these
+weights, so \(J=\sum_{i\in\cL}m_i w_i\le Lt\).
+Since \(\pi_{a_i}\ge m_i/(2k)\), we have
+\begin{equation}\label{eq:subtract}
+          F_{d-1}(m_i)-w_i\le G_d(k)+\ln 2 .
+\end{equation}
+If the positive part in \(F_{d-1}\) vanishes, use the lower
+bound \(S-\ln 2\) on \(w_i\). Otherwise subtract
+\(L+\ln(m_i/(2k))\) from \(\ln m_i-(d-3)L\).
+
+It therefore suffices to prove, with the claimed exceptional
+probability,
+\begin{equation}\label{eq:aim}
+        W+J\le\sum_{i\in\cL}m_i F_{d-1}(m_i)+C t+z .
+\end{equation}
+Here and in the sequel \(C\) may increase by a fixed amount.
+We will establish simultaneous inequalities for subsets
+\(I\subseteq\cL\), of selected volume \(u=\sum_{i\in I}m_i\).
+Only after the inequalities hold simultaneously do we average,
+selecting each large node independently with probability
+\(\rho=1/h\). This auxiliary randomness applies to a fixed
+realization, with no conditioning of the sampling law of \(X\).
+
+A direct edge from one large node to another pays
+its weight via~\eqref{eq:single} whenever the source is selected
+and the target is not. This has probability \(\rho(1-\rho)\),
+because the nodes are different. Its target row is then outside
+the selected positives. Each such edge has its own distinct
+target occurrence. For reference, the slack used at selection is
+\begin{equation}\label{eq:slack}
+                            \Delta=\frac{t+z}{4h}.
+\end{equation}
+Dividing expected inequalities by \(\rho\) costs
+\(\Delta/\rho=(t+z)/4\) in slack and loses at most
+\(\rho J\le rt\) from direct-edge weights.
+
+\section{Four columns and returns to the same node}
+For a cluster \(D\), let its sources be the large nodes sending
+edges into \(D\). There is at least one source. For a subset
+\(I\) as above call a cluster touched if one of its sources
+is selected. There are at most \(u\) touched clusters, of
+total volume at most \(Hu\). Count the positives of selected
+nodes and touched clusters, and keep the original packet
+options on all their negatives.
+
+If a touched cluster has at least two sources, we can describe
+it from one known incoming occurrence using
+Lemma~\ref{lem:cluster}. We will charge each of its exits
+to an unselected large node. For a cluster with a unique source
+\(i\), this rule alone would never charge an exit back to \(i\).
+The next lemma accounts for exactly these returns.
+
+\begin{lemma}[Cancelling returns]\label{lem:cancel}
+Let \(i\) be a large node of volume \(m\) in a four-dimensional
+parent. Take all clusters whose unique source is \(i\).
+Let their total volume be \(v\) and let \(a\) be their total
+number of exits back to \(i\). The signed rows of \(i\)
+and of these clusters can be recorded, with the boundary
+occurrences needed below marked, in at most
+\begin{equation}\label{eq:cancel}
+                 n^3 C^{m+v} \max(n,m)^{m-a}n^v
+\end{equation}
+ways in a fixed parent layer. The constant may depend on \(K,H\).
+No identities of the other large nodes are required.
+\end{lemma}
+\begin{proof}
+Work with triples by dropping the slicing coordinate.
+In a cluster \(D\) with \(q\) inputs, mark its
+\(q\) output occurrences. Write \(a_D\) for the number
+returning to \(i\), and \(b_D=q-a_D\).
+In fact \(b_D\ge1\). If all outputs return, cancel the
+internal pairs of \(D\). Its remaining triples give a
+formal trade with the signs reversed from the matched
+subsets in \(i\). Those subsets would be a subtrade of
+volume \(q\le H<m\), contrary to irreducibility of \(i\).
+
+Add the formal trades of \(i\) and all these \(D\).
+Cancel every internal edge of each \(D\), every input
+from \(i\), and every return to \(i\). Each cancellation
+removes two identical triples of opposite signs.
+The residual formal trade has volume \(m-a\).
+Its positives belong to \(i\). Its negatives are the
+unconsumed negatives of \(i\) and the \(b_D\) other
+outputs of every \(D\). It is nonempty, since if there
+is a cluster then \(b_D>0\), and otherwise it equals \(i\).
+Coincident triples are kept as separate occurrences.
+
+Split the residual trade into irreducible formal pieces.
+Form a bipartite graph between these pieces and the clusters,
+connecting \(D\) to the piece holding each of its \(b_D\)
+output occurrences. This graph is connected. Indeed, in any
+component take the residual pieces and subtract the projected
+cluster trades, with their internal pairs cancelled.
+The \(b_D\) negatives cancel exactly. This restores the
+negatives of \(i\) used on the inputs and the positives of
+\(i\) used on the returns. What remains is an equal-report
+subpair of \(i\), with at least one positive since every
+component contains a piece. The components partition the
+occurrences of \(i\), so there can be only one.
+
+Root a spanning tree at a residual piece. By
+Lemma~\ref{lem:surface} the root of volume \(j\) costs at
+most \(C^j n^2\max(n,m)^j\). Each new cluster of volume
+\(c\) starts from a known negative triple of a piece, and
+costs at most \(C^c n^c\) by Lemma~\ref{lem:cluster}.
+Each nonroot piece starts from a known negative output of a
+cluster and costs at most \(C^j n^{-1}\max(n,m)^j\).
+Allow \(n\) choices for the label of \(i\).
+
+We detail why this traversal does not require a permutation
+of all boundary occurrences. The descriptions of the pieces
+supply an order of their occurrences, for example by the
+rooted polygon traversal. On each negative mark whether it
+is an original negative of \(i\) or a cluster output, and
+flag where to visit a child of the spanning tree. On entering
+a cluster, mark internal pairs, inputs, returns and other
+outputs, and which outputs start child pieces. These are
+bounded records per cluster. A child description marks the
+occurrence used on entry. Children are read at their parent
+occurrences in the induced order. The sequence of sizes and
+types of the visited objects costs at most \(C^{m+v}\),
+by compositions and finite flags. The positives of \(i\)
+are exactly the residual positives together with the return
+triples. Its negatives are the negatives marked as original
+together with the input triples. The cluster descriptions
+already give all their own rows. Thus even without encoding
+nontree adjacencies we recover all signed rows and the
+required classes of boundary occurrences. Descriptions
+inconsistent with the claimed sizes or distinctness may be
+discarded. Multiplication gives~\eqref{eq:cancel}.
+\end{proof}
+
+\subsection{Weighted count for a selection}
+Define \(W_I\) as the sum of the original packet weights on
+selected nodes and touched clusters. Define \(J_I\) to count
+the following edge weights, each once.
+\begin{enumerate}[label=(\roman*)]
+\item Direct edges from selected to unselected large nodes.
+\item Exits of touched clusters to unselected large nodes.
+\item Returns of touched unique-source clusters to their source.
+\end{enumerate}
+The third class is paid by the reduction of the exponent
+in~\eqref{eq:cancel}. Indeed, writing \(b=\ln\max(n,m)\),
+the logarithm from the main terms of that bound and the
+required \(m+v\) positives is
+\begin{align}
+ (m-a)b+vh-(m+v)L
+  &=(m-a)(b-L)-aL-vS \notag\\
+  &\le m F_3(m)-a w_i .\label{eq:return}
+\end{align}
+This uses \(w_i\le L\), including when \(m<n\).
+
+For each fixed list, the expected sum over the descriptions
+needed for this selection, weighted by
+\(\exp(W_I+J_I-\sum_{i\in I}m_iF_3(m_i))\), is at most
+\begin{equation}\label{eq:expected}
+                        \exp(Cu+O(th/n^\eta)).
+\end{equation}
+To see this, first record the selected nodes with their
+unique-source clusters as in Lemma~\ref{lem:cancel}.
+The \(n^3\) factors are absorbed in the last term of
+\eqref{eq:expected}. The parameters \(v,a\) at each node
+can be recorded there too. At one chosen incoming edge
+per touched cluster with several sources, record it
+from the known negative row of a selected node. Its
+\(O(n^c)\) cost times \(p^c\) is bounded. Use finite
+flags at selected negative rows to specify these starts.
+There is no need to record its other incoming neighbours.
+For classes (i) and (ii), mark the paying positions and
+choose the extra true row by~\eqref{eq:single}. These rows
+are distinct, lie in unselected large nodes, and are
+disjoint from the original packet rows. The edge weight
+is determined by the target label alone. The same label
+may occur at several nodes, with no need to specify the
+target node. Use~\eqref{eq:prod} for the original options
+and these extra requests together. All flags and bounded
+factors take at most \(\exp(O(u))\) choices since the
+total touched volume is at most \(Hu\). Combining with
+\eqref{eq:return} proves~\eqref{eq:expected}.
+We count partial descriptions sufficient for the stated
+inequality. The flags and the target labels determine the
+weights being tested, including the number of returns at each
+selected node. Many completions of a description need not be
+counted separately.
+
+Consequently, except on an event of probability at most
+\[
+ \sum_{n^\eta\le t\le n^r}
+       \exp\bigl(O(th/n^\eta)-(t+z)/(4h)\bigr)
+                    \le \exp(-z/h^8)
+\]
+for large \(n\), on \(\cE\) all selections satisfy
+\begin{equation}\label{eq:four}
+ W_I+J_I\le\sum_{i\in I}m_i F_3(m_i)+C u+\Delta .
+\end{equation}
+Here we used~\eqref{eq:short}, increasing \(C\) to absorb
+the term linear in \(u\).
+
+Every original weight is counted with probability at least
+\(\rho\). Every weight contributing to \(J\) is counted
+with probability at least \(\rho(1-\rho)\).
+For a cluster with several sources and a specified target,
+choose a source different from the target and ask that
+it be selected and the target unselected. For a unique
+source the same reasoning works unless the target is the
+source, and those returns are counted with probability
+\(\rho\) by (iii). Average~\eqref{eq:four} and divide
+by \(\rho\). Since \(\EE u\le\rho t\), the estimates
+following~\eqref{eq:slack} prove~\eqref{eq:aim}. This
+completes dimension four.
+
+\section{Higher dimensions}
+Suppose \(d\ge5\) and the proposition holds for \(d-1\).
+Keep the notation of Section~\ref{sec:selection2}. For each cluster \(D\), let
+\(Q_D\) be its original packet weight plus the weights of
+all its exits to large nodes. Call it expensive if \(Q_D>2h\).
+We first bound the sum of \(Q_D\) over expensive clusters.
+
+\begin{lemma}\label{lem:bad}
+Except on an event of probability at most
+\(\exp(-z/h^{2d})/3\), on \(\cE\) every realization under
+consideration satisfies
+\begin{equation}\label{eq:bad}
+                  \sum_{D:\ Q_D>2h} Q_D\le (t+z)/4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a list. Enumerate just these clusters, grouped by
+their parents in list order. In the layer of their parent,
+the count per cluster of volume \(c\) is at most
+\(C n^{c+1}\) by Lemma~\ref{lem:cluster}.
+Use its \(c\) positive rows, its packets, and all its
+exit rows at large targets. These are all distinct in
+the required sense, even across clusters. The exits
+use~\eqref{eq:single}. For \(Q_D>2h\),
+\(\exp(Q_D/2)\le n^{-1}\exp(Q_D)\).
+Thus the contribution to the moment weighted by
+\(\exp(Q_D/2)\) is bounded per cluster by
+\[
+                    C' n^{c+1}p^c n^{-1}
+                            \le C'\exp(-S c).
+\]
+The product bound is valid by the same disjointness argument
+as~\eqref{eq:prod}, without independence. For fixed numbers
+of clusters per parent, the sum over sizes and descriptions
+is at most one for all large \(n\), by \(1\le c\le H\)
+and \(S\to\infty\). The numbers of clusters per parent
+cost \(\exp(O(th/n^\eta))\). This grouping charges a
+layer and tag once per parent, even when it has many
+small nodes. Including~\eqref{eq:short}, the exceptional
+probability is at most
+\[
+       \sum_{n^\eta\le t\le n^r}
+          \exp\bigl(O(th/n^\eta)-(t+z)/8\bigr)
+             \le \tfrac13\exp(-z/h^{2d})
+\]
+for all large \(n\).
+\end{proof}
+
+For each remaining cluster designate a single incoming edge
+from a large node. On the source negative row we may request
+a packet of weight \(2h\) consisting of all positive rows
+of the cluster. The projected tuple of that row fixes one
+boundary tuple of the cluster, so this option, over all
+clusters it could describe, satisfies a uniform bound in
+\eqref{eq:kraft}. Indeed it contributes at most
+\begin{equation}\label{eq:art}
+          \sum_{c=1}^{H} C n^{c-(d-2)} p^c n^2=O(1)
+\end{equation}
+by the specified-boundary estimate in
+Lemma~\ref{lem:cluster}. The payment covers the entire
+\(Q_D\). It uses no exit rows or original packet rows
+of that cluster.
+
+Fixing the list gives a catalogue for the large
+\((d-1)\)-dimensional nodes. A tag identifies the parent
+and its original tag, layer and slicing coordinate.
+At each negative row, keep the original options and
+allow one supplementary request from the following list.
+\begin{enumerate}[label=(\roman*)]
+\item No additional row and weight zero.
+\item A direct partner row with weight given by~\eqref{eq:single}.
+\item A cluster packet of weight \(2h\) as in~\eqref{eq:art}.
+\end{enumerate}
+Take disjoint unions with the original packet.
+The packet size bound increases by at most \(\max(1,H)\). The number of tags is polynomial
+and~\eqref{eq:kraft} holds with a new constant. The
+catalogue depends on the recorded list, not on the
+unrecorded graph or the identity of the designated sources.
+
+For a selection \(I\), request (ii) on direct edges to
+unselected large nodes, and (iii) on designated edges
+of nonexpensive clusters whose designated source is selected.
+All required sets of rows are disjoint. Indeed the chosen
+positives are in selected large nodes, direct requests go to
+distinct positives of unselected large nodes, and cluster
+requests use distinct small nodes, once per cluster.
+The retained original packets are disjoint from the
+entire original family of positives.
+
+Write \(V_I\) for the weight obtained. By the induction
+hypothesis~\eqref{eq:ind}, on \(\cE\) simultaneously for
+all these choices,
+\begin{equation}\label{eq:higher}
+       V_I\le \sum_{i\in I}m_i F_{d-1}(m_i)+C u+\Delta
+\end{equation}
+except with probability at most
+\[
+ \sum_{n^\eta\le t\le n^r}
+   \exp\bigl(O(th/n^\eta)-(t+z)/(4h^{2d-1})\bigr).
+\]
+Here the displayed exponent uses \(h^{2d-2}\) from the
+induction hypothesis and \(4h\) from~\eqref{eq:slack}.
+For large \(n\) the sum is at most
+\(\exp(-z/h^{2d})/3\), since \(t\ge n^\eta\) and \(h=\ln n\).
+An empty selection satisfies~\eqref{eq:higher} directly.
+
+Averaging, the original weights on large nodes are counted
+with probability \(\rho\), and a nonexpensive cluster
+contributes in expectation \(2h\rho\ge\rho Q_D\).
+A direct edge is used with probability \(\rho(1-\rho)\).
+Hence
+\[
+ \EE V_I\ \ge\ \rho\Big(W+J-\sum_{D:\ Q_D>2h} Q_D\Big)
+                         -\rho^2 J.
+\]
+Apply~\eqref{eq:bad} and~\eqref{eq:higher}, divide by
+\(\rho\), and use \(\rho J\le rt\).
+The slack from the two inequalities is at most
+\((t+z)/2\). This gives~\eqref{eq:aim} with the claimed
+exceptional probability. By~\eqref{eq:subtract} the induction
+is complete, proving Proposition~\ref{prop:main} and hence
+the lower bound in Theorem~\ref{th:main}.
+
+\section{The upper bound inside a box}
+\begin{proof}[Proof of Theorem~\ref{th:main}\ref{it:upper}]
+Choose \(D_0\) large enough that
+\(a=D_0^{\,r/(r-1)}>\ez\). Put
+\[
+ b=\lceil D_0 p^{-(r-1)/r}\rceil,\qquad
+ g=\frac{r(r-2)}{r-1}.
+\]
+Then \(b=o(n)\) under the stated density assumption.
+In \(B=[b]^r\) the number \(m=|X\cap B|\) has mean
+\(\mu=p b^r\sim D_0^r p^{-(r-2)}\) and variance at most
+\(\mu\) for both sampling laws. With high probability
+\(m/\mu=1+o(1)\), so \(m/b^g=a+o(1)\).
+Given \(m\), the rows in \(B\) form a uniform \(m\)-subset.
+For example we can restrict to \(|m-\mu|\le\mu^{2/3}\)
+in all estimates.
+
+There are \(\binom{b^r}{m}\) such tables and at most
+\(\binom{b^{r-1}+m-1}{m}^{r}\) ordered records.
+Using \(m=o(b^{r-1})\) and Stirling's formula, the logarithm
+of the ratio of the first count to the second, divided by
+\(m\), is
+\[
+ \ln(b^r/m)+1-r\bigl(\ln(b^{r-1}/m)+1\bigr)+o(1)
+       =(r-1)(\ln a-1)+o(1)>0 .
+\]
+Thus the fraction of tables in fibres smaller than
+\(\exp(c_0 m)\) is exponentially small for a sufficiently
+small fixed \(c_0>0\), by summing their sizes over the records.
+Every alternative in that box can be combined with the
+unchanged rows of \(X\setminus B\). This preserves simplicity
+and every full report, and removes at most \(m\) original
+rows. The claimed bounds follow after adjusting constants.
+\end{proof}
+
+\begin{corollary}[Packing]\label{cor:packing}
+In the two models of Theorem~\ref{th:main}\ref{it:upper}
+and under its assumptions, the maximum number of replacements
+that can be made independently on disjoint sets of cells is
+\[
+                     \Theta(n^r p^{r-1})
+\]
+\whp. Here a replacement has \(A\subseteq X\) and
+\(B\cap X=\varnothing\), and the sets \(A\cup B\) are
+required to be pairwise disjoint.
+\end{corollary}
+\begin{proof}
+The lower bound on volume gives the upper bound on the
+number since \(|X|\le 2pn^r\) \whp. Partition off
+\(\lfloor n/b\rfloor^r\) disjoint boxes of the size used
+above. The expected fraction having no replacement tends to
+zero by the one-box result. Markov's inequality gives a
+vanishing fraction in probability, with no independence
+assumption between boxes. Replacements in different boxes
+are compatible in every combination by additivity of the
+reports. Finally \(b^r\sim D_0^r p^{-(r-1)}\).
+\end{proof}
+
+\section{A return example and checks}
+For triples, an elementary cube trade consists of the two
+parity classes on a product of three two-element sets.
+Take one such trade \(T\) of volume four. At \(b\) distinct
+positive triples of \(T\), \(1\le b\le4\), attach trades
+\(R_1,\ldots,R_b\) of volume seven, each with a negative
+at its attachment point. Each \(R_j\) consists of two cube
+trades joined at a single triple of opposite signs, with the
+shared triple removed. Use fresh coordinate values away
+from each attachment. In the sum \(T+\sum_j R_j\) cancel
+the attachment triples. Call the resulting trade \(U\),
+of volume \(4+6b\). In different first-coordinate layers
+place \(U,-T,-R_1,\ldots,-R_b\), where a minus swaps signs.
+Their projected sum vanishes. Each trade separately
+preserves the other three projections.
+
+Treat \(-T\) as the small node and the others as large in
+this finite illustration. All four inputs of \(-T\) come from
+\(U\). Exactly \(4-b\) outputs return to \(U\). The reduction
+of Lemma~\ref{lem:cancel} leaves \(b\) separate residual pieces,
+the \(R_j\), with total volume \(7b\). Thus a proof assuming
+a connected residual trade would already have a gap when \(b=2\).
+
+The accompanying program checks the reports, connectivity,
+returns and residual pieces, including attachments with the
+other sign. It tests the weighted selection inequalities on
+the resulting graphs by exact enumeration, and counts polygon
+pairings by their number of formal vertices. In all, 255
+nonempty choices of attachment vertices give 13,120 selections
+of large nodes. Of the 15 examples with just one source for
+the small node, the numbers giving one, two, three and four
+residual components are respectively \(4,6,4,1\). These finite
+checks illustrate the proof and are not assumptions of it.
+The bounds above do not specify a limiting constant for the
+minimum volume, nor a single limiting constant at critical density.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bgp} G.~Bresler, C.~Guo and Y.~Polyanskiy.
+\href{https://proceedings.mlr.press/v247/bresler24a.html}{Thresholds for reconstruction of random hypergraphs from graph projections}.
+\emph{Proceedings of Machine Learning Research} 247 (2024), 632--647.
+\bibitem{bgpy} G.~Bresler, C.~Guo, Y.~Polyanskiy and A.~Yao.
+\href{https://proceedings.mlr.press/v291/bresler25a.html}{Partial and exact recovery of a random hypergraph from its graph projection}.
+\emph{Proceedings of Machine Learning Research} 291 (2025), 534--593.
+\bibitem{elkin} M.~Elkin.
+\href{https://arxiv.org/abs/0801.4310}{An improved construction of
+progression-free sets}. arXiv:0801.4310.
+\bibitem{cw} N.~J.~Cavenagh and I.~M.~Wanless.
+\href{https://arxiv.org/abs/0807.2707}{Latin trades in groups
+defined on planar triangulations}. arXiv:0807.2707.
+\bibitem{dgk} D.~Dotterrer, L.~Guth and M.~Kahle.
+\href{https://arxiv.org/abs/1509.03871}{2-complexes with
+large 2-girth}. arXiv:1509.03871.
+\end{thebibliography}
+\end{document}

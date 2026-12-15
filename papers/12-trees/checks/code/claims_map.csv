@@ -1,0 +1,51 @@
+﻿Manuscript location,Claim,Script,Expected,Observed,Match
+eq:linear-obstruction,Five-graph linear obstruction,code/audit_certificates.py,"[45, 0, -2]","[45, 0, -2]",YES
+p3:thm:unitriangular,Exact critical pairing dimensions,code/independent_p3_checks.py,"[1, 1, 2, 5, 14, 42, 132]","[1, 1, 2, 5, 14, 42, 132]",YES
+app:computations,Scalar pruning count and maximum depth,code/independent_p3_checks.py,"[14, 5]","[14, 5]",YES
+p3:thm:S-complete; app:computations,Weighted rooted inputs and classes,code/additional_p3_checks.py,"[30639, 11220]","[30639, 11220]",YES
+p3:thm:weighted-rigidity; app:computations,Weight assignments and fixed-tree orbits,code/additional_p3_checks.py,"[5304, 2217]","[5304, 2217]",YES
+p3:thm:weighted-lowering; supplementary legacy leaf-tower check,Lowering inputs and legacy leaf layers,code/additional_p3_checks.py,"[142, 50]","[142, 50]",YES
+p3:thm:pruning-polynomial,Full tensor pruning cases,code/additional_p3_checks.py,12,12,YES
+app:computations,Distinct E for all small graph classes,code/general_graph_checks.py,"[1, 2, 4, 11, 34, 156]","[1, 2, 4, 11, 34, 156]",YES
+p1:prop:sharpness,Antiderivative sharpness pairs,code/general_graph_checks.py,2,2,YES
+app:computations,Rooted classes through order ten,code/upstream/rooted_cut_law_scan.py,1205,1205,YES
+app:computations,rooted_recursion,code/upstream/rooted_cut_recursion_check.py,486,486,YES
+app:computations,bounded_products,code/upstream/validate_bounded_root_product.py,2136,2136,YES
+app:computations,unique_maximum,code/upstream/unique_max_cut_factorization_check.py,288,288,YES
+supplementary cross-check; finite-rank theorem omitted,cut_jet_witness,code/upstream/cut_jet_relation_witness.py,1,1,YES
+app:computations; section 7,two_marked_first_cut,code/unicyclic_checks.py,136,136,YES
+app:computations; section 7,root_branch_product,code/unicyclic_checks.py,114,114,YES
+app:computations; section 7,unique_maximum,code/unicyclic_checks.py,11,11,YES
+app:computations; section 7,cycle_mark_extraction,code/unicyclic_checks.py,54,54,YES
+app:computations; section 7,classified_forests_and_U,code/unicyclic_checks.py,54,54,YES
+app:computations; section 7,complete_original_cycle_erasure,code/unicyclic_checks.py,54,54,YES
+app:computations; section 7,all_intermediate_marked_deletion_layers,code/unicyclic_checks.py,21,21,YES
+app:computations,Unicyclic catalogue counts,code/unicyclic_checks.py,"[1, 2, 5, 13, 33]","[1, 2, 5, 13, 33]",YES
+u:strictness; u:certificate,Equal U and forest witness,code/unicyclic_examples.py,"[4096, 115, 1, 0]","[4096, 115, 1, 0]",YES
+u:three-marks,Middle-layer witness,code/unicyclic_examples.py,"[0, 6]","[0, 6]",YES
+u:strictness-section,Cyclically ordered attachment sizes,code/unicyclic_examples.py,"[[6, 2, 3, 1], [5, 4, 2, 1]]","[[6, 2, 3, 1], [5, 4, 2, 1]]",YES
+rem:hypergraph-collision,Number of hypergraph isomorphisms,code/hypergraph_collision.py,0,0,YES
+rem:hypergraph-collision,Common exposure word coefficients,code/hypergraph_collision.py,"[36, 36, 12, 36]","[36, 36, 12, 36]",YES
+app:falsification; Theorem A,All free-tree separation classes,code/falsification_checks.py,987,987,YES
+app:falsification; Theorem B,Rooted-tree and rooted-unicyclic classes,code/falsification_checks.py,"[200, 754]","[200, 754]",YES
+app:falsification; Theorem C,All same-order same-size comparison graphs,code/falsification_checks.py,"[1, 2, 6, 21, 65, 221]","[1, 2, 6, 21, 65, 221]",YES
+app:falsification; Theorem C,Eligible unicyclic graph classes,code/falsification_checks.py,"[1, 1, 4, 10, 26, 67]","[1, 1, 4, 10, 26, 67]",YES
+app:falsification; Theorem C,Remaining unicyclic classes,code/falsification_checks.py,"[0, 1, 1, 3, 7, 22]","[0, 1, 1, 3, 7, 22]",YES
+app:falsification; Theorem C,Eligible and boundary collisions,code/falsification_checks.py,"[0, 0]","[0, 0]",YES
+app:falsification; Theorem D,Graph/Lie/shuffle/cograph/derivative counts,code/falsification_checks.py,"[1252, 996, 256, 287, 1212]","[1252, 996, 256, 287, 1212]",YES
+app:falsification; Theorem D,First three-edge sharpness order,code/falsification_checks.py,4,4,YES
+app:falsification; Proposition E,Independent U equality and E inequality,code/falsification_checks.py,"[true, true, 115, 4096]","[true, true, 115, 4096]",YES
+app:falsification; Proposition E,Direct exposure residues at first point,code/falsification_checks.py,"[614634878, 324332922]","[614634878, 324332922]",YES
+app:all-graphs; problem:all-graphs,Distinct exposure evaluations for every graph through order nine,code/all_graph_separation.py,"[1, 2, 4, 11, 34, 156, 1044, 12346, 274668]","[1, 2, 4, 11, 34, 156, 1044, 12346, 274668]",YES
+eq:small-exposure-examples,Full P3 word coefficients,code/all_graph_separation.py,"[{""word"": [0, 0, 2], ""coefficient"": 2}, {""word"": [0, 1, 1], ""coefficient"": 4}]","[{""word"": [0, 0, 2], ""coefficient"": 2}, {""word"": [0, 1, 1], ""coefficient"": 4}]",YES
+eq:small-exposure-examples,"P4 and star coefficients of [0,0,0,3]",code/all_graph_separation.py,"[0, 6]","[0, 6]",YES
+p3:thm:bridge; p3:sec:assembly,Direct word-to-connected-set extraction,code/direct_tree_extraction_checks.py,30,30,YES
+u:krasikov; u:boundary-rigidity,"Branch-interchange pairs, isomorphic cases, singleton cases",code/direct_tree_extraction_checks.py,"[276, 96, 48]","[276, 96, 48]",YES
+u:certificate; Supplementary Material S1,Complete common U coefficient table,code/export_strictness_table.py,"[115, 4096, 75]","[115, 4096, 75]",YES
+p3:lem:signature-decoding; p3:thm:Lukasiewicz-basis,Preorder decoding and ordered pairing entries,code/proof_detail_checks.py,"[197, 19415]","[197, 19415]",YES
+p3:ex:pruning-path,Two star orders and complete P5 connected-set polynomial,code/proof_detail_checks.py,"[2, 15, 9]","[2, 15, 9]",YES
+u:infinitesimal-exponential,Infinitesimal and exponential identities on binary word pairs,code/proof_detail_checks.py,769,769,YES
+p3:lem:history-expansion,Full quotient tensors before erasure: cases and signed terms,code/formal_history_checks.py,"[74, 6168]","[74, 6168]",YES
+u:singleton-interchange,"Singleton gluing, swap identities, and isomorphic cases",code/formal_history_checks.py,"[377, 598, 208]","[377, 598, 208]",YES
+p3:lem:cobracket-well-defined,Complete reduced shuffle expansion,code/formal_history_checks.py,196,196,YES
+sec:introduction,Coverage ranks recover every adjacency,code/formal_history_checks.py,"[1099, 10650]","[1099, 10650]",YES

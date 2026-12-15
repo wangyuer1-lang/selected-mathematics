@@ -1,0 +1,3 @@
+All orders 3-6 {'graphs': 205, 'connected': 141, 'derivative tests': 28097, 'scalar recursions': 22321, 'empty-layer inversions': 334}
+Seven-cycle {'graphs': 1, 'connected': 1, 'derivative tests': 553, 'scalar recursions': 553, 'empty-layer inversions': 18}
+Vandermonde 2-8, pair estimate and seven-cycle profile passed.

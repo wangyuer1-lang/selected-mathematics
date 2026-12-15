@@ -1,0 +1,789 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{11T06, 11T24, 11Y16}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Primitive elements on lines in quartic extensions}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Primitive elements on lines in quartic extensions},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted classification of the prime powers $q$ for which every line $b(\theta+\FF_q)$, with $b\ne 0$ and $\theta$ of degree four, contains a primitive element of $\FF_{q^4}$. We also treat translates, where $b=1$. The 21 and 13 known exceptional orders in the two problems exhaust the possibilities. A character sieve, a fibre estimate using Gaussian integers and a simultaneous test on projective lines reduce the search. A separate calculation in a quartic polynomial basis checks every field through order $199$ and counts the failing lines in all exceptional cases. At the largest exception, $q=73$, all 192 failures lie in a single orbit under primitive-set-preserving scalars and Frobenius.
+\end{abstract}
+\section{Primitive points on quartic lines}
+
+\label{sec:qlmain}
+Let $q$ be a prime power, $F=\FF_q$, $E=\FF_{q^2}$ and $K=\FF_{q^4}$. An element is primitive in $K$ if it generates $K^\times$. Call a line admissible if it is of the form
+\[
+                   b(\theta+F),\qquad b\in K^\times,\quad \theta\notin E.
+\]
+The degree condition is on $\theta$, and is equivalent to $F(\theta)=K$. It does not require every point of the scaled line to have degree four. Write $q\in L_4$ if every admissible line contains a primitive element. For $q\in T_4$ require this only for $b=1$. We call these sets translates of $F$.
+
+\begin{theorem}[Computer-assisted]\label{thm:qlmain}
+The exceptional orders are given by
+\begin{align*}
+ q\notin L_4\quad&\Longleftrightarrow\quad q\in G_L,\\
+ q\notin T_4\quad&\Longleftrightarrow\quad q\in G_T,
+\end{align*}
+where
+\begin{align*}
+ G_L={}&\{2,3,4,5,7,8,9,11,13,17,19,23,25,27,29,31,37,41,43,47,73\},\\
+ G_T={}&\{3,5,7,11,13,17,19,23,25,29,31,41,43\}.
+\end{align*}
+\end{theorem}
+
+Bailey, Cohen, Sutherland and Trudgian~\cite[Theorems 3--6]{QlBCST} identified the members of $G_L$ and $G_T$ as genuine exceptions. Their two lists of remaining possibilities have sizes $1448$ and $124$. Theorem~\ref{thm:qlmain} rules out every order on both residual lists. Our proof computes a new finite reduction without assuming the contents of their tables. We also enumerate the lines that fail in every exceptional field.
+
+The main device is to work on $q+1$ points of a projective line before deleting one of them. Many of the prime-order characters are insensitive to the choice of deleted point. A single calculation can then certify all $q+1$ affine problems at once.
+
+The proof has three steps. First, a sieve reduces the problem to $621$ fields. Its sharper form combines a fibre bound with cancellation among repeated character sums. Second, the projective calculation tests the surviving fields without listing every multiplier on every affine line. Finally, for the small fields a direct computation keeps the multiplicity of each failure. This last step is necessary for the census, since the projective test may stop as soon as one bad translate is found.
+
+\subsection{A census of the exceptions}
+
+\label{sec:qlresult}
+Put $M=q^4-1$, $r=\operatorname{rad}(M)=\prod_{\ell\mid M,\ \ell\ {\rm prime}}\ell$ and $H=(K^\times)^r$. A bad line is an admissible line with no primitive element. A bad translate is a bad line parallel to $F$. Count geometric lines once, ignoring starting points and parametrisations.
+
+\begin{theorem}[Computer-assisted]\label{thm:qlcensus}
+Summed over the exceptional fields there are $3\,736\,514$ bad lines, including $508$ bad translates. Under multiplication by elements of $H$ and prime-field Frobenius, the bad lines form $49\,165$ orbits, of which $59$ contain translates. On translates alone the allowed scalar group is $H\cap F^\times$.
+
+For $q=73$ there are exactly $192$ bad lines and they form one orbit. In the presentation
+\[
+ K=\FF_{73}[\tau],\qquad
+             \tau^4=20+53\tau+23\tau^2+24\tau^3 ,
+\]
+one representative is
+\[
+                 \tau^{451424}\,(14\tau+20\tau^2+\tau^3+F).
+\]
+\end{theorem}
+For a cyclic group with generator $g$, an element $g^x$ is primitive if and only if no prime divisor of $M$ divides $x$. This proves invariance under $H$ and under Frobenius. In fact $H$ is the entire scalar group preserving the primitive set. If a shift of exponents is nonzero modulo some $\ell\mid M$, choose a unit exponent cancelling that shift modulo $\ell$ and equal to one modulo the other primes. The shifted exponent is no longer a unit.
+
+To pass from one translate to another via a Frobenius and a scalar, the scalar must belong to $F^\times$, by comparing directions. The two orbit counts for translates therefore agree. Our order-$73$ example and the full census are checked in an independent polynomial representation, after the main line computation.
+
+\section{Reducing the problem to finitely many fields}
+
+\label{sec:qlchar}
+Throughout, a prime in a divisor list occurs just once. Divide the primes of $M$ into
+\[
+ \begin{split}
+ \mathcal A&=\{\ell:\ell\mid(q+1)(q^2+1)\},\\
+ \mathcal B&=\{\ell:\ell\mid q-1,\ \ell\ne2\}.
+ \end{split}
+\]
+Primes in $\mathcal A$ have their characters of order $\ell$ trivial on $F^\times$. This follows by writing a generator of $F^\times$ as $g^{(q+1)(q^2+1)}$ for a generator $g$ of $K^\times$. A squarefree-order character involving any prime in $\mathcal B$ restricts nontrivially.
+
+\begin{lemma}\label{lem:qlweil}
+For $b\ne0$, $\theta\notin E$ and a nonprincipal multiplicative character $\chi$ of $K^\times$,
+\[
+ \left|\sum_{x\in F}\chi\big(b(\theta+x)\big)\right|\le U=3\sqrt q .
+\]
+For a nonprincipal character trivial on $F^\times$ the right side can be replaced by $V=2\sqrt q+1$.
+\end{lemma}
+\begin{proof}
+Drop the factor of modulus one. Evaluation at $\theta$ gives a Dirichlet character modulo the irreducible quartic minimal polynomial. This is a primitive Dirichlet character since the modulus is irreducible. The resulting sum is the degree-one coefficient of its $L$-function. For nontrivial restriction this is minus the sum of three inverse roots of modulus $\sqrt q$. For trivial restriction one inverse root equals one and the other two have modulus $\sqrt q$. We use the function-field Riemann hypothesis in the formulation of~\cite[eqs.~(3.30)--(3.37)]{QlKR}.
+\end{proof}
+
+For each prime $\ell\mid M$ choose one forbidden exponent class $a_\ell\bmod\ell$. A multiplicative shift by $g^{-a}$, with $a$ taking all these residues, makes the rows outside every forbidden class primitive. Conversely every simultaneous shift is obtained in this fashion. The Chinese remainder theorem makes the class choices independent. We sometimes take all the forbidden classes to be zero, with the multiplier $b$ already in the line.
+
+\subsection{The ordinary prime sieve}
+
+\label{sec:qlstd}
+For a set of primes $C$ let $P_C$ indicate avoidance of their forbidden classes and let $\theta_C=\prod_{\ell\in C}(1-1/\ell)$. Write $D_\ell$ for the indicator of the forbidden class at $\ell$. The expansion of $P_C$ is the product of the single-prime expansions
+\[
+              1-D_\ell=(1-1/\ell)\left(1-
+       \frac1{\ell-1}\sum_{j=1}^{\ell-1}\zeta_\ell^{j(x-a_\ell)}\right),
+\]
+on a point with exponent $x$. Here $\zeta_\ell=e^{2\pi\ii/\ell}$. After division by $\theta_C$, the absolute coefficient sum is $2^{|C|}$. In particular on an admissible line
+\[
+                     \sum P_C\ge\theta_C(q-(2^{|C|}-1)U).
+\]
+
+Take the first $k$ of the $s$ prime divisors as core $C$, and let $J$ be the rest. If $\delta=1-\sum_{\ell\in J}1/\ell>0$, then
+\[
+ P_{C\cup J}\ge \delta P_C-
+                  \sum_{\ell\in J}P_C(D_\ell-1/\ell).
+\]
+Every character in the last products is nonprincipal and the corresponding coefficient costs are $\theta_C 2^k(1-1/\ell)$. Since $\sum_{\ell\in J}(1-1/\ell)=|J|-1+\delta$, a sufficient condition is
+\begin{equation}\label{eq:qlstd}
+         \sqrt q>3\left(2^k\left(2+\frac{s-k-1}{\delta}\right)-1\right).
+\end{equation}
+At $k=s$ the parenthesis is $2^s-1$.
+
+Minimise the parenthesis over valid $k$. This test remains sufficient with lower bounds for the increasing primes and even with extra entries appended. For $k\le s$ and a nonempty tail the right side can only increase. If the true tail is empty any nonempty artificial tail costs more than the full core. For $k>s$ the true full core is cheaper still. The code rounds each reciprocal up in units of $10^{-6}$ when computing $\delta$ and keeps the full-core bound separately.
+
+\subsection{An explicit cutoff}
+
+\label{sec:qlcut}
+For each $s$ from 1 through 155, apply~\eqref{eq:qlstd} to the first $s$ primes of the integers. If $a/b$ is the best parenthesis obtained with the indicated rounding, put
+\[
+                      Q_s=\lfloor 9a^2/b^2\rfloor .
+\]
+Any exception with $s$ prime factors has $q\le Q_s$. The small integer loops in \pkg{cutoff()} verify
+\[
+ \begin{array}{ll}
+    Q_s\le1\,210\,000 & (1\le s\le18),\\
+    Q_s^4\le p_1\cdots p_s &(19\le s\le155),
+ \end{array}
+\]
+where $p_i$ is the $i$-th prime. The second range is impossible since $p_1\cdots p_s\le q^4-1$. At $s=156$ we have $p_1\cdots p_s>(3\cdot2^s)^8$, and every additional prime exceeds $2^8$. The full-core bound therefore handles all larger $s$. These comparisons use integer powers only.
+
+Generate the primes up to $1\,210\,000$ by the sieve of Eratosthenes and take all positive powers within the bound. For each $q$, remove all factors at most 97 from $q^4-1$, recording the distinct divisors. Append the smallest possible further primes, beginning at 101, until their cumulative product would exceed the original residual. This is a lower list of the kind just justified. On failure of the test, factor $q-1,q+1,q^2+1$ separately by trial division and repeat it on the exact list.
+
+The two passes dispose of $90\,440$ and $1\,680$ of the $93\,869$ prime powers, respectively. A further sieve below disposes of $1\,128$ more. The independent rational calculation in \pkg{quartic_audit.py} uses a weaker preliminary list with repeated 101 and exact reciprocals. It passes $90\,301$ and $1\,819$ in the first two stages and validates the same overall reduction. These stages do not presuppose any previous quartic search.
+
+\section{A geometric improvement to the sieve}
+
+\label{sec:qlgeometry}
+Set $\bar x=x^{q^2}$ on $K$. For $\theta\notin E$ and $c\ne0$ use the $q+1$ rows
+\[
+                 \beta_t=c(\theta+t)\ (t\in F),\qquad
+                 \beta_\infty=c .
+\]
+A label at $\ell$ is an exponent modulo $\ell$, with respect to some generator. An invertible change of scale on the label does not affect equality.
+
+\begin{lemma}\label{lem:qlgeom}
+On the projective rows an individual label occurs at most $2(q+1)/\ell$ times for $\ell\mid q+1$ and at most $\lfloor\sqrt{2(q^2+1)/\ell}\rfloor$ times for odd $\ell\mid q^2+1$. On the $q$ points of any admissible affine line the bound for odd $\ell\mid q-1$ is $4(q-1)/\ell$.
+\end{lemma}
+\begin{proof}[Proof of Lemma~\ref{lem:qlgeom}]
+For $\ell\mid q+1$ take the norm to $E$, then the quotient $E^\times/F^\times$ of order $q+1$. The norm of a generator generates $E^\times$. Thus a label allows $(q+1)/\ell$ directions. Apart from a fixed scalar the map to these directions is the homogeneous quadratic
+\[
+                 (T+\theta U_0)(T+\bar\theta U_0)
+\]
+evaluated at $[T:U_0]\in\mathbb P^1(F)$. The coefficients span $E$ over $F$. Otherwise they would all lie in $F$ by the leading one, making $\theta$ a root of a quadratic over $F$. Each direction is therefore cut out by a nonzero homogeneous quadratic over $F$, giving at most two preimages including infinity.
+
+For odd $\ell\mid q-1$ use the norm to $F$. A label allows $(q-1)/\ell$ values. On the affine line the norm is a quartic with nonzero leading coefficient, giving the last assertion.
+
+It remains to handle odd divisors of $q^2+1$. This estimate uses a short relation between the two Frobenius coordinates.
+
+Map a row to its $(q^2-1)$-st power. This surjects from $K^\times$ to the norm-one subgroup of order $q^2+1$. Apart from a constant the parameter becomes
+\[
+                  y=\frac{t+\bar\theta}{t+\theta},\qquad y(\infty)=1.
+\]
+It is injective. On the projective points over $F$ one also has $y^q=\mu(y)$, where $\mu$ is a fractional linear map. Indeed replace the two coefficients in this formula by their $q$-th powers and eliminate $t$. The zero and pole of $\mu$ are distinct and neither is zero or infinity. This uses the four distinct conjugates of $\theta$.
+
+Put $k=(q^2+1)/\ell$. An individual label restricts $y$ to a coset of the subgroup of order $k$. Since $q^2\equiv-1\bmod k$, there are integers $a,b$ with
+\[
+                    a+bq\equiv0\pmod k,\qquad a^2+b^2=k.
+\]
+In fact the kernel of $\ZZ[\ii]\to\ZZ/k\ZZ$ sending $\ii$ to $q$ is an ideal of index $k$. The Gaussian integers are Euclidean by rounding both coordinates in division. A generator $a+b\ii$ of this ideal has index $a^2+b^2$, by the determinant of multiplication. For $k=1$ simply take $(a,b)=(1,0)$.
+
+Consequently $y^a\mu(y)^b$ is constant on the selected parameter set. As a rational function of $y$ it is nonconstant since the divisors of $y$ and of $\mu(y)$ have disjoint support and $(a,b)\ne(0,0)$. Its degree is at most $|a|+|b|\le\sqrt{2k}$. The relevant inputs are neither zeros nor poles. A fibre has at most that many distinct points, in every characteristic.
+\end{proof}
+
+We denote the three bounds of Lemma~\ref{lem:qlgeom} by $\Gamma_\ell$, always using the affine version for primes in $\mathcal B$.
+
+\subsection{A choice of subcore for each prime}
+
+\label{sec:qlrefined}
+For a core $C$ put $w_C=2^{|C|}$, $g_C=2^{|C\cap\mathcal A|}$ and
+\[
+       B_C=(w_C-g_C)U+(g_C-1)V,\qquad H_C=\theta_C(q-B_C).
+\]
+The letter $H_C$ here denotes a numerical lower bound. As in Section~\ref{sec:qlstd}, group the character expansion into even characters, trivial on $F^\times$, and the rest. The absolute costs of the nonconstant terms after dividing by $\theta_C$ are $g_C-1$ and $w_C-g_C$, respectively. Hence $\sum P_C\ge H_C$.
+
+For $\ell\notin C$ choose either the geometric cost $\Gamma_\ell$ or a smaller core $S\subseteq C$ with cost $Z(S,\ell)$ defined by
+\begin{align}
+ M(S,\ell)&=\begin{cases}
+           B_S+V & \ell\in\mathcal A,\\
+           w_SU & \ell\in\mathcal B,
+           \end{cases}\notag\\
+ Z(S,\ell)&= H_S/\ell+
+           (1-1/\ell)\theta_S M(S,\ell).\label{eq:qlprice}
+\end{align}
+The option $S=C$ is allowed. The definition of $H_S$ contains the term $-\theta_S B_S$. It is essential to justify the choice of sign after combining the expansions.
+
+\begin{proposition}\label{prop:qlrefined}
+Assume $B_C<q$. If $H_C$ exceeds the sum of the chosen costs for all remaining primes, there is a primitive point on every admissible line. In fact the positive difference is a lower bound for the number of primitive points. The same test is valid on replacing $U,V$ throughout by common upper bounds, one for each type.
+\end{proposition}
+
+In the computation take $C$ to consist of the first $i$ primes of $\mathcal A$ and the first $j$ of $\mathcal B$ with $i+j\le4$. For each $\ell$ minimise over the geometric option and all such prefix pairs inside $C$. The verifier may use additional subsets $S$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:qlrefined}]
+Let $J$ be the primes charged via~\eqref{eq:qlprice}, with subcores $S_\ell$, and let $I$ be the geometric choices. Pointwise the desired indicator is bounded below by
+\[
+        P_C-\sum_{\ell\in J}P_{S_\ell}D_\ell-\sum_{\ell\in I}D_\ell .
+\]
+Split $D_\ell=1/\ell+(D_\ell-1/\ell)$ for $\ell\in J$. In the centred product $P_{S_\ell}(D_\ell-1/\ell)$ the characters are nonprincipal. For $\ell\in\mathcal A$ the even terms have normalised coefficient sum $g_{S_\ell}$ and the others $w_{S_\ell}-g_{S_\ell}$. For $\ell\in\mathcal B$ all are of the second type. This gives exactly the second cost term in~\eqref{eq:qlprice}.
+
+For the remaining expression $P_C-\sum_{\ell\in J}P_{S_\ell}/\ell$, the constant coefficient satisfies
+\[
+             \theta_C-\sum_{\ell\in J}\theta_{S_\ell}/\ell>0.
+\]
+Indeed positivity of the proposed bound implies $H_C>\sum_{\ell\in J}H_{S_\ell}/\ell$, and $q-B_{S_\ell}\ge q-B_C>0$. For any character supported on a subset $T\subseteq C$, its coefficient is its fixed phase and normalising factor from Section~\ref{sec:qlstd} times
+\[
+            \theta_C-\sum_{\substack{\ell\in J\\T\subseteq S_\ell}}
+                                         \theta_{S_\ell}/\ell>0 .
+\]
+Thus the absolute coefficient sums for the two types subtract exactly. Applying Lemma~\ref{lem:qlweil} after this subtraction gives the lower bound $H_C-\sum_{\ell\in J}H_{S_\ell}/\ell$. Charging the centred terms and the geometric bounds completes the proof.
+\end{proof}
+
+In the refined sieve the calculation rounds $\sqrt q$ up to a multiple of $10^{-6}$ and scales every cost by $10^6 r$, so only integers are used. All nonnegative coefficient differences above use the same rounded bounds. This avoids treating the subcore lower bound by itself as an upper bound.
+
+\section{From quartic elements to projective representatives}
+
+\label{sec:qlpgl}
+The two sieves leave 621 fields. We next generate representatives of degree-four elements up to fractional linear transformations over $F$ and Frobenius. Repetitions do not affect the proof. Our tower has
+\[
+    E=F[g],\quad g^2=u+vg,\quad R=-u=g^{q+1},\quad
+    K=E[Z],\quad Z^2=\begin{cases}g & q\text{ odd},\\ Z+g & q\text{ even}.\end{cases}
+\]
+Here $g$ is primitive in $E$ and $R$ generates $F^\times$. In even characteristic the seed also requires absolute trace one for $v$, which is the relative trace of $g$ from $E$ to $F$. This gives irreducibility of $X^2+X+g$ since the image of $x^2+x$ is the trace-zero hyperplane. For odd $q$, $g$ is a nonsquare.
+
+\begin{lemma}\label{lem:qlinv}
+For every $\theta$ of degree four there is a nonidentity involution in $\operatorname{PGL}_2(F)$ taking each conjugate of $\theta$ to its $q^2$-th power.
+\end{lemma}
+\begin{proof}
+On the four distinct conjugates this permutation is a double transposition. It preserves their ordered cross-ratio, as follows immediately by interchanging the first with the third and the second with the fourth in the formula. The unique fractional linear map taking three of the points to their prescribed images thus takes the fourth there as well. Its square fixes three points. Its coefficients are defined projectively over $F$ since $q$-Frobenius commutes with the permutation and gives the same map by uniqueness. Normalising one nonzero coefficient to one proves descent.
+\end{proof}
+
+In odd characteristic the involution has either two rational fixed points or a pair of quadratic conjugate fixed points. In the first case move them to $0,\infty$ to obtain $x\mapsto-x$. In the second case a trace-zero representing matrix has square a nonsquare scalar. Rescale it to square $R$ and use a basis consisting of a vector and its image. This gives $x\mapsto R/x$. In even characteristic there is a unique rational fixed point by the repeated eigenvalue over the perfect field. Move it to infinity and scale the translation to $x\mapsto x+1$.
+
+\subsection{Three families of representatives}
+
+\label{sec:qlreps}
+Use the normal forms of Section~\ref{sec:qlpgl}. The involution gives the relation between $\theta$ and $\bar\theta$. For odd $q$ write $h=(q-1)/2$.
+
+\paragraph{Split case.}
+From $\bar\theta=-\theta$ one obtains $\theta=Zg^i$ since $\bar Z=-Z$ and the trace-zero space is one-dimensional over $E$. Scaling by $F^\times$ reduces $i$ modulo $q+1$. Inversion acts by $i\mapsto-1-i$ and $q$-Frobenius by $i\mapsto h-i$ since $Z^q=Zg^h$. These generate translation by $h+1$ and the reflection $i\mapsto-1-i$. Thus
+\[
+                           0\le i\le\lfloor h/2\rfloor
+\]
+suffices, by first reducing modulo $h+1$ and then reflecting.
+
+\paragraph{Nonsplit case.}
+Set $\kappa=g^{(q+1)/2}$, so $\kappa^2=R$ and $\kappa^q=-\kappa$. For $\bar\theta=R/\theta$, put
+\[
+ z=(\theta-\kappa)/(\theta+\kappa),\qquad
+ z=Zg^i,\qquad \theta=\kappa(1+z)/(1-z).
+\]
+Indeed $\bar z=-z$. Multiplication of $z$ by any $\lambda\in E^\times$ with $\lambda^{q+1}=1$ induces a fractional linear transformation of $\theta$ over $F$. Conjugating its coefficients by $q$-Frobenius inverts the change-of-coordinate map in the sense $z\mapsto1/z$, and replaces $\lambda$ by $\lambda^{-1}$, so the resulting map is unchanged. This reduces $i$ modulo $q-1$. Inversion of $z$ negates $\theta$ and acts by $i\mapsto-1-i$. Taking $z^q$ gives $-\theta^q$ in the inverse coordinate and acts by $i\mapsto i+h$. Reducing modulo $h$ and reflecting gives $0\le i\le\lfloor(h-1)/2\rfloor$.
+
+\paragraph{Even case.}
+Here $\bar\theta=\theta+1$ and $\bar Z=Z+1$. Hence $\theta-Z\in E$. Subtract its constant coefficient over $F$ to obtain $\theta=Z+ig$, $i\in F$. There are $q$ representatives in this case and $(q+1)/2$ across the two odd families.
+
+\subsection{Affine lines by deletion of a projective point}
+
+\label{sec:qlpuncture}
+For each representative in Section~\ref{sec:qlreps} form
+\[
+      \theta_\infty=\theta,\qquad
+                      \theta_s=1/(\theta+s)\quad(s\in F).
+\]
+Every fractional linear transform of $\theta$ over $F$ is $a\theta_s+b$ for some $s\in\mathbb P^1(F)$, $a\in F^\times$, $b\in F$. This follows by dividing the numerator by the denominator. Thus the line problem uses all multipliers in $K^\times$ on these lists, and the translate problem uses all multipliers in $F^\times$. Frobenius preserves both problems.
+
+Use the rows $\beta_t$ of Section~\ref{sec:qlgeometry} with $c=1-z$ in the nonsplit case and $c=1$ otherwise. After deleting $s$, the rows of $\theta_s+F$ can be written as
+\begin{equation}\label{eq:qlrow}
+        \frac{\beta_t}{\beta_s d(t,s)},\qquad t\ne s,\qquad
+ d(t,s)=\begin{cases}t-s & t,s\in F,\\1&\text{otherwise}.\end{cases}
+\end{equation}
+For finite $s,t$ this is $\theta_s+1/(t-s)$. Infinity supplies the missing zero offset. For $s=\infty$ it is $\theta+t$.
+
+Moreover, the $q^2$-power map pairs the punctures by the following involutions, extended to zero and infinity. In order these are
+\[
+       s\longmapsto -s,\quad R/s,\quad s+1
+\]
+in the split, nonsplit and even families, respectively. For example in the nonsplit case, for nonzero $s$ we have
+\[
+          \bar\theta_s=\frac{\theta}{R+s\theta}
+                         =\frac1s-\frac{R}{s^2}\theta_{R/s}.
+\]
+At $s=0,\infty$ the two points are exchanged up to ground-field scaling. The other cases follow by substitution. It suffices to test one puncture per pair and each fixed puncture, because this additional affine change has coefficients in $F$ and nonzero slope.
+
+\section{Certifying all multipliers}
+
+\label{sec:qllabel}
+For $\ell\mid q^2-1$, use as label $L_\ell(x)$ the logarithm to base $g$ of $\mathrm N_{K/E}(x)$ reduced modulo $\ell$. This is a surjective homomorphism since the norm is surjective. For an odd prime $\ell\mid q^2+1$, take a generator $\eta E^\times$ of $K^\times/E^\times$ and the logarithm in this quotient reduced modulo $\ell$. Each label has kernel $(K^\times)^\ell$. For the overlapping prime 2 we use the norm convention.
+
+For $t\ne s$, first ignore the common factor $1/\beta_s$ of~\eqref{eq:qlrow}. The label of the remaining part is
+\begin{equation}\label{eq:qllabel}
+ v_\ell(t,s)=
+ \begin{cases}
+       L_\ell(\beta_t) & \ell\in\mathcal A,\\
+       L_\ell(\beta_t)-4\log_R d(t,s)\pmod\ell & \ell\in\mathcal B .
+ \end{cases}
+\end{equation}
+Indeed the norm of a ground digit $d$ to $E$ is $d^2$ and $\log_g d=(q+1)\log_R d$. At primes in $\mathcal B$, $2(q+1)\equiv4$. The first type is unchanged by any ground-field multiplier.
+
+\begin{proposition}\label{prop:qlcover}
+A bad line at puncture $s$ exists if and only if one can choose one label per prime so that every remaining row agrees with at least one of the chosen labels. For the translate problem, prescribe the labels in $\mathcal A$ to be $L_\ell(\beta_s)$ and leave those in $\mathcal B$ free.
+\end{proposition}
+\begin{proof}
+For multiplier $b$, the forbidden label is $L_\ell(\beta_s)-L_\ell(b)$. Every tuple for the line problem is attainable since on any generator of $K^\times$ these label maps have nonzero residues at their own primes. Apply the Chinese remainder theorem to the exponent of $b$. For $b\in F^\times$, the labels in $\mathcal A$ are fixed. The others are independently attainable since $4$ is invertible at all those primes.
+\end{proof}
+
+\subsection{A certificate shared by every puncture}
+
+\label{sec:qluniv}
+For a prefix $C$ of the increasing list $\mathcal A$ and fixed forbidden labels on it, let $P(C)$ count the projective rows avoiding them. These counts do not involve the puncture. For each remaining prime in $\mathcal A$ bound its loss by $\Gamma_\ell$ or the largest frequency of one label among the $P(S)$ survivors for any prefix $S\subseteq C$, using the inherited labels.
+
+For $\ell\in\mathcal B$ we may charge $\Gamma_\ell$ or, for any such $S$, the integer part of
+\begin{equation}\label{eq:qlb}
+       \frac{P(S)+(\ell-1)\theta_S 2^{|S|} U}{\ell}.
+\end{equation}
+To prove this, remove any one point and return to the affine line by~\eqref{eq:qlrow}. The tests in $S$ change at most by translations of the labels. The number passing them is at most $P(S)$. Multiply the sieve indicator $P_S$ of Section~\ref{sec:qlstd} by the forbidden-class indicator at $\ell$. The principal term of this last factor costs at most $P(S)/\ell$. Its nonconstant terms produce only nonprincipal characters as $\ell\notin S$. Their absolute coefficient sum after multiplication is $(1-1/\ell)\theta_S2^{|S|}$. This proves~\eqref{eq:qlb} by Lemma~\ref{lem:qlweil}.
+
+Consequently for every puncture and multiplier the number of primitive points is at least
+\[
+           P(C)-1-\sum_{\ell\notin C}\operatorname{cost}_\ell
+\]
+for the corresponding prefix labels. Take the minimum over all those labels. A positive result certifies this entire representative, including both line and translate problems. Different prefixes may be attempted until one works.
+
+The program takes core products at most $300$ with at most four primes. To compute all $P(C)$ at once, tabulate the tuples of observed labels. Along each coordinate replace each entry by the sum in that fibre minus the entry itself. Successive replacements sum exactly over tuples disagreeing with the specified label at every tested coordinate. The same calculation keeping an extra coordinate fixed gives the conditional frequencies. If a table is too large, one drops prefix conditions or uses the geometric bound. For the integer bound in~\eqref{eq:qlb} the program replaces $\sqrt q$ by $\lceil 10^3\sqrt q\rceil/10^3$ and rounds $10^3\theta_S 2^{|S|} U$ upward before the final division. These operations can only increase the charged loss.
+
+\subsection{Sampling and exact covers}
+
+\label{sec:qllocal}
+When the previous test is inconclusive, visit each required puncture. For odd $q$, the prime 2 can remove precisely one of the two parity classes of labels. For a sufficient test of the line property, keep up to 128 rows from each class, taking them in field encoding order before removing the puncture. Check that neither sampled class can be covered using the other primes. Whatever the parity choice, the opposite class then has a survivor. For even $q$ use one sample without the parity test.
+
+Each label class is stored as a mask of at most 128 bits. On the current rows, add the largest hit counts in the unused columns. If this is strictly less than the number of rows, coverage is impossible. Otherwise one may branch on the next prime, removing one observed label class on each branch. If all branches leave a certified survivor then so does skipping the column, since skipping removes fewer rows. The program stops such branching once the next prime exceeds 13. Returning an inconclusive result at any stage is harmless.
+
+An inconclusive sample triggers a full search on all $q$ rows. In the translate problem first remove the rows hit by the prescribed labels from Proposition~\ref{prop:qlcover}. For a nonempty current row set the exact recursion is as follows.
+\begin{enumerate}
+ \item If at least as many free primes as rows remain, assign a separate prime to each row. If no free primes remain, coverage is impossible.
+ \item If the sum of the individual maxima is too small, coverage is again impossible.
+ \item Fix the first remaining row. Branch over the prime used to cover it. Its label is forced. Delete the rows covered by this choice and recurse with that prime removed.
+\end{enumerate}
+The empty row set is covered. Correctness follows by induction since every cover must cover the first row. A positive witness is tested once more against the original rows.
+
+Once a bad line is found in a field, the remaining undecided cases there need only be tested for bad translates. After one bad translate the entire field can stop, since both negative assertions are then proved. This early stopping is used only for the yes-or-no search. The census is separate.
+
+\section{Arithmetic and the finite search}
+
+\label{sec:qllogs}
+Write $q=p^d$. A ground-field element is encoded by the integer whose base-$p$ digits, least significant first, are its coefficients in a polynomial basis. For $d>1$ the seed $F_0$ encodes the lower coefficients of a monic degree-$d$ relation. Use an indeterminate of order $q-1$ in the quotient. For $d=1$ use the ordinary prime residues. The quadratic seed gives $u,v$ and the order of $g$ as in Section~\ref{sec:qlpgl}. To verify order $n$ one verifies the $n$-th power and the powers $n/\ell$ for every prime divisor. A quotient with $n+1$ elements and a unit of order $n$ is a field since all its nonzero elements are units. The last seed gives $\eta=1+cZ$ generating the quotient by $E^\times$, tested by checking that $\eta^{(q^2+1)/\ell}$ is outside $E$ at each prime divisor. The seed file allows $c\in E$, but the verified seeds all have $c\in F^\times$.
+
+For $x=A+BZ$ with $A,B\in E$ compute
+\[
+ \mathrm N_{K/E}(x)=
+ \begin{cases} A^2-gB^2& q\text{ odd},\\
+ A^2+AB+gB^2& q\text{ even}.\end{cases}
+\]
+Instead of a logarithm table of size $q^2-1$ in $E$, tabulate only $g^s$ for $0\le s\le q$. Their directions are distinct modulo $F^\times$. A direction identifies $s$, then one nonzero coordinate determines $k$ in $g^s R^k$ by ground-field logarithms.
+
+In the odd split family, finite nonzero $t$ can be written $R^{-j}$, so $\beta_t=t(1+Zg^{i+(q+1)j})$. For the nonsplit family, use $w=g^{(q-1)j}$, ranging through the norm-one group of $E/F$, and
+\[
+        t=\kappa(1-w)/(1+w),\qquad
+        \beta_t=(\kappa+t)(1+Zg^i w).
+\]
+At $w=-1$ use $\beta_\infty=1-Zg^i$. Replacing $w$ by $-w$ pairs $t$ with $R/t$. The split case pairs $t,-t$. The code also checks the normalised rows by direct multiplication on every representative through $400$, and selected representatives thereafter.
+
+\subsection{The second quotient}
+
+\label{sec:qlangles}
+For even $q$ enumerate all powers of $\eta$ in the quotient of order $q^2+1$, indexing $A+BZ$ by the slope $B/A$, with zero and infinity reserved separately. The largest even $q$ here is 1024.
+
+For odd $q$ only the odd part $m=(q^2+1)/2$ is needed from this quotient. Both slopes zero and infinity give logarithm zero modulo $m$, since $Z^2=g$. For a nonzero finite slope $x=g^e$ write $J(x)$ for the logarithm of $1+xZ$ modulo $m$. Then
+\[
+ J(-x)=-J(x),\quad J(1/(gx))=J(x),\quad
+                      J(g^h x^q)=q J(x)\pmod m .
+\]
+These are $q^2$-Frobenius, multiplication by $Z$ modulo $E^\times$, and $q$-Frobenius, respectively.
+
+Write $e=s+(q+1)k$ with $0\le s\le q$, $k\bmod(q-1)$. The reciprocal rule sends $(s,k)$ to $(q-s,-1-k)$, so reduce to $s\le h$. For $2s>h$ the last rule gives $(h-s,k+s)$, with inverse multiplier $-q$ on the log because $q^2\equiv-1\bmod m$. Negation then reduces $k$ modulo $h$. This leaves $(\lfloor h/2\rfloor+1)h$ table cells.
+
+To populate them, enumerate $\eta^j$ for $1\le j\le(m-1)/2$. Each nonzero signed pair of logs modulo $m$ represents four slopes, exchanged by negation and the reciprocal rule. No nonzero finite slope belongs to log zero. Reducing by the reciprocal rule and then by sign selects each position with $s\le h$, $0\le k<h$ exactly once. Keep those with $2s\le h$. The program checks that every retained position is written exactly once and compares with direct powering along the first $\min(q^2+1,12000)$ quotient powers.
+
+The largest $q$ is $53\,087$. Products involving $q^2$ use 64-bit arithmetic, and the odd angular logs fit in positive signed 32-bit integers. No array of order $q^4$ is needed.
+
+\subsection{The projective calculation}
+
+\label{sec:qltotal}
+For each field the inputs record the prime, ground degree, two defining relations, quotient generator and factorizations by distinct primes. All 621 rows are reproducible from the integer sieve. The projective log in \pkg{quartic_lines.csv} contains the counts below.
+\[
+\begin{array}{lrr}
+ \toprule
+ &\text{all fields in scan}&q>199\\
+ \midrule
+ \text{representatives certified before puncturing}&1\,169\,450&1\,168\,742\\
+ \text{representatives requiring punctures}&190\,830&188\,949\\
+ \text{puncture cases visited}&464\,382\,708&464\,264\,016\\
+ \text{full line searches after sampling}&22&0\\
+ \bottomrule
+\end{array}
+\]
+There are $1\,360\,387$ scheduled representatives. Of these $107$ in fields with bad translates are not needed. In $370$ entire fields the first test suffices. For instance at $q=53\,087$ all $26\,544$ representatives pass it, the smallest lower bound being $2579$. Nonpositive entries of the lower-bound column elsewhere mean only that the first test was inconclusive.
+
+Every field with $q>199$ passes all required tests. For $q\le199$ the failures found for the two properties are exactly $G_L,G_T$ in Theorem~\ref{thm:qlmain}. For each failure the log records the family, index, puncture and covering tuple in increasing prime order. To turn a tuple $u_\ell$ into a multiplier solve
+\[
+                   L_\ell(b)=L_\ell(\beta_s)-u_\ell
+\]
+on the permitted scalar group as in Proposition~\ref{prop:qlcover}. The Python check carries this out and tests every point by direct exponentiation. The resulting starting vectors and steps are in \pkg{quartic.json}, in the basis $1,g,Z,gZ$. For a translate the step is replaced by one after the starting vector is formed.
+
+Together with the uniform bound and the prime sieves, this proves Theorem~\ref{thm:qlmain}. An additional computation below tests the small fields independently and counts all exceptional lines.
+
+\section{Counting exceptional lines in a second field model}
+
+\label{sec:qldirect}
+The $60$ prime powers through $199$ are all in the scan. A second program uses $K=F[T]/(T^4-f_0-f_1T-f_2T^2-f_3T^3)$ with $T$ itself primitive, verified by powers in this quotient. Ground arithmetic is computed directly from the ground polynomial and checked by all nonzero multiplication tables. The second program uses neither of the two quadratic extensions in the first.
+
+Let $D=M/(q-1)=(q+1)(q^2+1)$. Iterate $T^j$ for $0\le j<D$. Normalise each vector by dividing out its last nonzero coefficient. If this coefficient is $(T^D)^k$ then the normalised vector has log $j-Dk\bmod M$. Every direction occurs exactly once. The table requires $D$ entries. The code verifies all insertions are distinct and the next power is $T^D$.
+
+Now use every vector $\theta$ of constant coefficient zero and last nonzero coefficient one, excluding zero. This removes just translation and scaling over $F$. Among the $q^2+q+1$ vectors exactly one lies in $E$, since $E/F$ as a quotient of additive spaces has dimension one. Equivalently its exponent is a multiple of $q^2+1$. Thus $q(q+1)$ representatives remain. The $q$ logs of $\theta+t$ form a contiguous portion of the table when the constant coefficient varies fastest.
+
+For each representative try covering these rows by prime labels with the full set of rows available at the start. This time branch by prime, allowing each label actually present in that column. For a translate, primes dividing $D$ have forced forbidden label zero, since the ground multipliers are powers of $T^D$. The other labels remain free. The elementary sum-of-maxima test and the one-prime-per-row termination apply as before.
+
+This gives $661\,214$ representatives, without quotienting by Frobenius or using any projective involution. It gives the same two exceptional sets through $199$. At each exception one explicit starting vector and step are recorded in \pkg{quartic_affine.csv}. The independent power check reads these vectors directly.
+
+\subsection{Exhaustive counts by intersections}
+
+\label{sec:qlcount}
+For a fixed representative $\theta$ of the preceding section, the map $b\mapsto b(\theta+F)$ on $K^\times$ is injective. Equality of directions gives $b'/b\in F^\times$, and equality of the two lines then forces $(b'/b-1)\theta\in F$, hence $b'=b$. Distinct representatives cannot give the same line by the same argument with two normalised vectors. These parametrisations account for all admissible geometric lines, with $b\in F^\times$ specifying exactly the translates.
+
+For $q\le73$, write $e_t=\log_T(\theta+t)$. The following test counts all bad multipliers by a direct intersection of translated sets. It is independent of the covering recursion. Let
+\[
+       C(z)=\one_{\gcd(z,r)>1},\qquad
+       B_\theta=\{z\bmod r:\prod_{t\in F} C(z+e_t)=1\}.
+\]
+A multiplier $T^j$ fails exactly when $j\bmod r$ is in $B_\theta$. Each such residue gives $M/r$ bad lines. For the translate count put $a=\gcd(D,r)$, $b_0=r/a$. Only multiples of $a$ in $B_\theta$ occur from a ground multiplier, and each occurs $(q-1)/b_0$ times because ground exponents are multiples of $D$.
+
+For reproducibility the implementation packs 64 consecutive tests. Precompute the low 64 bits of
+\[
+              W_j=\sum_{i=0}^{63}2^i C(j+i)
+\]
+for $0\le j<2r$ by a backwards shift recurrence with $C$ extended periodically. For $z=0,64,128,\ldots<r$ take the bitwise intersection of $W_{z+(e_t\bmod r)}$ over all $t$. Clear bits beyond the final partial block. Every remaining bit corresponds to one element of $B_\theta$. An empty intersection can terminate that block early.
+
+The code compares the numbers of representatives admitting a bad multiplier and a bad ground multiplier with the two recursive counts for every field through $73$. Every failing exponent pair is retained for orbit enumeration.
+
+\subsection{The action on exponent pairs}
+
+\label{sec:qlorbit}
+At fixed $\theta$, reduction modulo $r$ accounts exactly for the scalar action of $H$. Write
+\[
+              \theta^p=d_0\theta'+c_0,\qquad
+       d_0\in F^\times,\quad c_0\in F ,
+\]
+where $\theta'$ is normalised as in Section~\ref{sec:qldirect}. The new leading coefficient $d_0$ and the constant term $c_0$ are read off in the polynomial basis. Prime-field Frobenius therefore acts on the remaining pairs as
+\begin{equation}\label{eq:qlorb}
+            (\theta,z)\longmapsto(\theta',pz+\log_T d_0\bmod r).
+\end{equation}
+Indeed the new line is $T^{pz}d_0(\theta'+F)$ up to $H$. As $p$ is coprime to $M$ and $\log_T d_0$ is a multiple of $D$, this preserves eligibility for a ground multiplier. Each orbit has length dividing $4d$ where $q=p^d$.
+
+The enumeration visits every bad pair under~\eqref{eq:qlorb}. It checks return to the starting pair, absence of overlap between orbits, the divisibility of the lengths, and the constancy of the translate flag. One pair, its length and this flag are saved per orbit. In the independent Python verification, with $Y=\theta+t$, a pair is checked by the equalities
+\[
+                Y^{M/\ell}=(T^{M/\ell})^{-z}.
+\]
+For every $t$ one or more of these tests must hold. The Python verifier computes these powers directly and replays the orbit action without the large logarithm table. It checks all $49\,165$ representatives and reconstructs $200\,017$ different exponent pairs, of which $161$ permit a translate. Completeness uses the full bit intersections of Section~\ref{sec:qlcount}.
+
+The next table combines these counts with the geometric multiplicities $M/r$ and $(q-1)/b_0$. In particular a translate flag on one exponent pair does not mean all of its $M/r$ multipliers give translates.
+
+\subsection{The census by field}
+
+\label{sec:qltable}
+Columns $N$ count normalised choices of $\theta$ with at least one failure, $P$ count pairs $(\theta,z)$ modulo $r$, $B$ count geometric objects, and $O$ count orbits under the actions in Theorem~\ref{thm:qlcensus}. The subscripts $L,T$ refer to lines and translates. A translate column counts the eligible part of the corresponding line column.
+\begingroup
+\small
+\[
+\setlength{\arraycolsep}{4.5pt}
+\begin{array}{r|rr|rr|rr|rr}
+\toprule
+q & N_L& N_T &P_L &P_T &B_L & B_T &O_L &O_T\\
+\midrule
+2 & 6 & 0 & 18 & 0 & 18 & 0 & 5 & 0 \\
+3 & 12 & 2 & 20 & 2 & 160 & 4 & 6 & 1 \\
+4 & 20 & 0 & 328 & 0 & 328 & 0 & 42 & 0 \\
+5 & 30 & 7 & 366 & 7 & 2928 & 28 & 96 & 3 \\
+7 & 56 & 22 & 162 & 22 & 12960 & 44 & 44 & 7 \\
+8 & 72 & 0 & 1464 & 0 & 4392 & 0 & 129 & 0 \\
+9 & 56 & 0 & 224 & 0 & 3584 & 0 & 29 & 0 \\
+11 & 132 & 14 & 7146 & 22 & 57168 & 44 & 1800 & 9 \\
+13 & 182 & 18 & 26734 & 18 & 213872 & 72 & 6714 & 7 \\
+17 & 174 & 5 & 4798 & 5 & 460608 & 80 & 1203 & 2 \\
+19 & 138 & 6 & 8120 & 6 & 194880 & 36 & 2037 & 3 \\
+23 & 426 & 4 & 62760 & 44 & 1004160 & 88 & 15704 & 11 \\
+25 & 13 & 4 & 5329 & 4 & 85264 & 32 & 669 & 1 \\
+27 & 72 & 0 & 156 & 0 & 1248 & 0 & 13 & 0 \\
+29 & 420 & 6 & 57530 & 6 & 460240 & 24 & 14394 & 2 \\
+31 & 206 & 4 & 5668 & 6 & 362752 & 12 & 1420 & 3 \\
+37 & 31 & 0 & 56 & 0 & 1344 & 0 & 14 & 0 \\
+41 & 76 & 1 & 252 & 1 & 116928 & 8 & 67 & 1 \\
+43 & 626 & 6 & 18658 & 18 & 746320 & 36 & 4722 & 9 \\
+47 & 94 & 0 & 224 & 0 & 7168 & 0 & 56 & 0 \\
+73 & 4 & 0 & 4 & 0 & 192 & 0 & 1 & 0 \\
+\midrule
+\sum & 2846 & 99 & 200017 & 161 & 3736514 & 508 & 49165 & 59 \\
+\bottomrule
+\end{array}
+\]
+\endgroup
+The number of bad lines is largest at $q=23$. The number of normalised vectors giving at least one bad line is largest at $q=43$. At $q=41$ the eight bad translates have a single normalised vector. Nonexceptional prime powers up to $73$ are also included in the machine-readable table with zero counts. These counts prove the enumeration in Theorem~\ref{thm:qlcensus}.
+
+\subsection{One orbit at order 73}
+
+\label{sec:ql73}
+Use the relation in Theorem~\ref{thm:qlcensus} and the basis $1,\tau,\tau^2,\tau^3$. Here $M=28\,398\,240$, $r=591\,630$ and $D=394\,420$. The six distinct prime factors of $M$ are given below. In the quotient $\tau^M=1$, and the powers in the middle column verify primitivity and hence that the quotient is a field. The last column gives a direct check of one line.
+\[
+\begin{array}{rcr}
+\toprule
+\ell & \tau^{M/\ell} & \text{first hits}\\
+\midrule
+2 &(72,0,0,0)&44\\
+3 &(64,0,0,0)&16\\
+5 &(45,56,17,14)&4\\
+13&(12,19,28,33)&6\\
+37&(31,2,71,22)&2\\
+41&(1,61,8,66)&1\\
+\bottomrule
+\end{array}
+\]
+Indeed put $\theta=14\tau+20\tau^2+\tau^3$ and $b=\tau^{451424}$. Then
+\[
+ b\theta=(2,32,48,13),\qquad b=(20,48,4,28).
+\]
+For each $t=0,\ldots,72$ take the first $\ell$ in the table for which $(b\theta+tb)^{M/\ell}=1$. The counts sum to $73$, so every point fails the generator test. The degree condition is also immediate by checking $\theta^{73^2}\ne\theta$.
+
+Writing only the three nonconstant coefficients of a normalised vector, the four successive pairs under~\eqref{eq:qlorb} are
+\[
+\begin{array}{rrr|r}
+14&20&1&451424\\
+70&36&1&19882\\
+23&33&1&465336\\
+60&54&1&49408
+\end{array}
+\]
+and the next step returns to the first. The four normalised vectors are distinct. For each one the $|H|=M/r=48$ scalar choices give distinct geometric lines by injectivity of the multiplier parametrisation in Section~\ref{sec:qlcount}. The four families are disjoint by normalisation. Four iterations of Frobenius act trivially on $K$, so the example has an orbit of exactly $4\cdot48=192$ lines. This size follows without the census. The census proves that there are no further bad pairs. Since $\gcd(D,r)=197210$ does not divide $451424$, the orbit contains no translate. The direct power test establishes the failure on one line by itself. The script \pkg{example73.py} checks the displayed values and constructs the $192$ lines as sets of points using only the displayed field relation.
+
+\section{Reproducing the computation}
+\label{sec:qlrun}
+Run the following commands from the paper directory, using Python 3.11 or later with assertions enabled. The two longer checks also use a 64-bit JDK 21 or later. The driver copies the inputs into a temporary directory. No external mathematical libraries or network access are needed.
+
+\begin{itemize}
+\item \pkg{python -B checks/example73.py} verifies the representative, first-hit counts, four normalised pairs and orbit size at $q=73$ without reading any data files.
+\item \pkg{python -B checks/verify.py} also repeats the integer and rational sieves, reconstructs the tower inputs, checks the recorded witnesses by exponentiation and verifies the orbit representatives. It reads the two saved enumerations.
+\item \pkg{python -B checks/verify.py --small} adds the separate computation in a quartic polynomial basis through $199$, with all multiplier intersections through $73$.
+\item \pkg{python -B checks/verify.py --full} repeats both enumerations, including all $621$ projective searches. Allow a Java heap of $3200$ MiB for the larger pass.
+\end{itemize}
+
+The five source files in \pkg{checks/engine/checks} include the shared arithmetic routines in \pkg{cubics.py}. The comparison records in \pkg{checks/engine/results} are \pkg{quartic_seeds.csv} for field inputs, \pkg{quartic_lines.csv} for projective searches, \pkg{quartic_affine.csv} for the separate polynomial representation, \pkg{quartic_census.csv} for the counts through $73$, \pkg{quartic_orbits.csv} for representatives and \pkg{quartic.json} for summary data and tower witnesses. In field element indices the lowest coefficient is the least significant digit. The radix is $q$ for an extension over $F$.
+
+The classification for $q>199$ depends on the full projective calculation. Checking its totals alone does not establish completeness. The census likewise needs the exhaustive intersection step. Both computations are supplied for independent review.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{QlBCST}
+G. Bailey, S. D. Cohen, N. Sutherland and T. Trudgian.
+\href{https://arxiv.org/abs/1707.02404}{Existence results for primitive elements in cubic and quartic extensions of a finite field}.
+\emph{Math. Comp.} \textbf{88} (2019), 931--947.
+\href{https://doi.org/10.1090/mcom/3357}{DOI 10.1090/mcom/3357}.
+See Theorems 3--6 in arXiv version 2.
+\bibitem{QlKR}
+J. P. Keating and Z. Rudnick.
+\href{https://arxiv.org/abs/1204.0708}{The variance of the number of prime polynomials in short intervals and in residue classes}.
+See equations (3.30)--(3.37).
+\end{thebibliography}
+\end{document}

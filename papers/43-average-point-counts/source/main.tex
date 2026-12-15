@@ -1,0 +1,1041 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{11G10, 14G15, 11C08, 11N13}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\W}{\mathcal W}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\qsmall}{q^{o(1)}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\hplus}{h_+}
+\title{A square-root threshold for identifying almost all isogeny classes by point counts}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={A square-root threshold for identifying almost all isogeny classes by point counts},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many extension-field point counts identify an isogeny class
+chosen uniformly among the classes in dimension $g$ over $\F_q$?
+We take $q$ to infinity for each fixed $g$, then let $g$ grow.
+We obtain the sharp leading term $(\pi/\sqrt6)\sqrt g$ for the
+number of initial counts. The threshold lies within
+$O(\log\log\log g)$ of the threshold for the stronger experiment
+which reveals the separate polynomial values at roots of unity.
+The upper bound uses only the products. It comes with an exceptional
+proportion at most $q^{-c\log g/\log\log g+o(1)}$.
+
+For any fixed set of extension degrees, we also determine the exponent
+of $q$ in the largest possible number of answers. The proof combines
+factorization of ideals, the lattice of differences at fixed evaluations,
+and variation of the trace polynomial along two integral directions.
+The question of a square-root upper bound for \emph{every} isogeny
+class remains open.
+\end{abstract}
+
+\section{Three different recovery questions}
+
+Write $\W_g(q)$ for the set of monic integral polynomials
+\[
+       P(X)=X^g H(X+q/X),
+       \qquad H\in\Z[T]\ \text{monic of degree }g,
+       \tag{1}
+\]
+where every root of $H$ lies in $[-2\sqrt q,2\sqrt q]$ and $q$ is a
+prime power. These are the reciprocal polynomials in the
+Weil range. Write $\A_g(q)\subseteq\W_g(q)$ for those arising from
+abelian varieties and $\A_g^{\rm ord}(q)$ for the ordinary ones.
+The Frobenius polynomial determines the isogeny class over $\F_q$.
+The ordinary subclass consists exactly of the members of $\W_g(q)$
+whose middle coefficient is prime to the characteristic
+\cite[Theorem 2.1]{Orders}. We count a polynomial once, irrespective
+of how many varieties realize it. This is a distribution on isogeny
+classes. It differs from sampling individual varieties or isomorphism
+classes.
+
+For $P$ with roots $\alpha_i$ put
+\[
+      C_n(P)=\prod_i(1-\alpha_i^n)=\prod_{\zeta^n=1}P(\zeta).
+\]
+These are the observed point counts on the geometric subclass.
+All the factors in a nonreal conjugate pair have positive product,
+and $P(1),P(-1)>0$ for $q>1$.
+We study the first $m$ counts, and also arbitrary finite lists of
+extension degrees.
+
+Let $N(g)$ have the all-input meaning in Chidambaram and Keller
+\cite[Section 7]{CK}. It requires separation of every pair in
+$\A_g(q)$ for every sufficiently large $q$. Define $N_{\rm av}(g)$
+by replacing this requirement with
+\[
+ \frac{\#\{P\in\A_g(q):\exists Q\in\A_g(q)\setminus\{P\},\
+        C_j(P)=C_j(Q)\ (1\le j\le m)\}}{|\A_g(q)|}
+                          \longrightarrow 0 .
+\]
+In both cases take the least $m$. Existence follows, for example,
+from the first-$g$ theorem of~\cite{CK}. The estimates below also
+apply to $\W_g(q)$, or to $\A_g^{\rm ord}(q)$, in the definition
+of $N_{\rm av}$. Our upper estimates permit rivals in all of $\W_g(q)$
+even if the source is restricted to ordinary classes.
+
+Write
+\[
+  L(m)=\sum_{r\le m}\ph(r), \qquad
+  m_0(g)=\min\{m:2L(m)>g\}.
+\]
+The integer $m_0$ is the exact threshold for all inputs when one
+receives the separate values $P(\zeta)$ at the roots of unity involved,
+as in~\cite{Local}. We include the lattice
+argument to fix the comparison.
+
+\begin{theorem}[Almost all classes]\label{t:main}
+For all sufficiently large $g$,
+\[
+      m_0(g)\ \le\ N_{\rm av}(g)\
+           \le\ m_0(g)+\lceil\log\log\log g\rceil .
+\]
+In particular
+\[
+                 N_{\rm av}(g)\sim\frac{\pi}{\sqrt6}\sqrt g .
+\]
+At the displayed upper order, for some absolute $c>0$, the exceptional
+proportion is at most
+\[
+                 q^{-c\log g/\log\log g+o(1)} .
+\]
+Each $o(1)$ in a power of $q$ refers to $q\to\infty$ with $g$ fixed.
+All logarithms are natural.
+\end{theorem}
+
+The third question concerns the largest list for one vector of
+measurements. Fix a nonempty finite set $S$ of positive integers.
+Let $\D_S$ be its divisor closure, let $\U_S$ be the union of the
+sets of $n$th roots for $n\in S$, and put
+\[
+ L_S=|\U_S|=\sum_{r\in\D_S}\ph(r),\qquad
+ h=g-2L_S,\qquad b(h)=\frac{\max(h,0)(\max(h,0)+1)}4 .
+\]
+Let $B_{g,S}(q)$ be the largest size of a fibre of $(C_n)_{n\in S}$
+in $\A_g(q)$.
+
+\begin{theorem}[List exponent]\label{t:list}
+For fixed $g,S$,
+\[
+                        B_{g,S}(q)=q^{b(h)+o(1)}.
+\]
+This holds in each of the three classes above. When $h>0$, the list
+size for a uniform source has logarithm to base $q$ converging in
+probability to $b(h)$. When $h=0$, a positive proportion of ordinary
+classes have an ordinary rival, uniformly for all large prime powers.
+When $h<0$, the upper bound is subpolynomial and does not assert
+uniqueness.
+\end{theorem}
+
+\paragraph{Relation to the all-input question.}
+Question 7.9 of~\cite{CK} asks about the growth of $N(g)$. A proposed upper bound is $N(g)=O(\sqrt g)$. Our first theorem
+answers its analogue with a vanishing exceptional proportion, and
+our second theorem bounds every list. Neither disposes of even a
+single exceptional pair at each of infinitely many field sizes.
+In dimension seven, for instance, the all-input and pointwise
+thresholds already differ~\cite{Local}. We use counting measure on finite sets of integral polynomials
+throughout.
+
+\paragraph{Proof outline.}
+The norm of an algebraic integer allows few ideals, which gives the
+subpolynomial loss in the list estimate. To prove uniqueness for
+most inputs, we vary the source in directions which keep selected
+evaluations fixed. There are few evaluation lists for the rival at
+those same orders. Once a short matrix has full column rank, each
+such list admits only boundedly many \emph{differences} between rival
+and source on a small box of variations. Equality of another norm
+then cuts out a proper polynomial equation in the box. The last
+step constructs the requisite matrices by switching cyclotomic
+factors of equal degree.
+
+\section{How many answers can the products have?}
+
+\subsection{The coefficient box}
+Use $T_\zeta=\zeta+q/\zeta$. The trace polynomial in (1) is unique
+by leading terms. Pairing the roots gives (1) for a characteristic
+polynomial. Monic integral reciprocal polynomials in this range have
+integral trace polynomial by successive subtraction of the integral
+polynomials $X^g(X+q/X)^j$. The $T_\zeta$ are distinct for distinct
+unit complex numbers, since two different preimages of one trace
+have product $q$.
+
+Put $G=g(g+1)/4$. The coefficients of $H$ obey
+\[
+        |[T^j]H|\ll_g q^{(g-j)/2},\qquad 0\le j<g .       \tag{2}
+\]
+Thus the integer coefficient box has $O_g(q^G)$ members.
+Conversely there are $\gg_g q^G$ ordinary classes. To see this
+directly, take the integral monic $H_0$ defined by
+$X^gH_0(X+q/X)=X^{2g}+q^g$. Its scaled form
+$q^{-g/2}H_0(\sqrt q\,x)=2T_g(x/2)$, with $T_g$ the Chebyshev
+polynomial, alternates between $2$ and $-2$ at
+$x=2\cos(j\pi/g)$ for $0\le j\le g$. Vary each coefficient
+$j<g$ by any integer of absolute value at most
+$\delta_g q^{(g-j)/2}$. For $\delta_g$ small, all signs persist.
+All roots then lie in the open Weil interval. The middle coefficient
+in (1) reduces to $H(0)$ modulo the characteristic. Omitting one
+residue of the constant coefficient still leaves $\gg_g q^G$ choices.
+This elementary volume comparison suffices in place of the sharper
+asymptotics in~\cite{DH}.
+
+\subsection{Lifting a norm to an evaluation list}
+For any finite set of positive orders $\D$, not necessarily divisor
+closed, let $U(\D)$ contain all the primitive roots of these orders
+and let $l(\D)=\sum_{r\in\D}\ph(r)$. Put
+\[
+       R_r(P)=\prod_{\ord\zeta=r}P(\zeta),\qquad
+       V_{\D}(T)=\prod_{\zeta\in U(\D)}(T-T_\zeta).
+\]
+The $R_r$ are positive integers and $V_\D\in\Z[T]$ by Galois
+invariance. In particular $C_n=\prod_{r\mid n}R_r$.
+The first $m$ counts give each $R_r$ for $r\le m$ exactly by
+successive division. For general $S$, they need not give every
+$R_r$ separately.
+
+\begin{lemma}[Few possible evaluations]\label{l:ideals}
+For fixed $g,S$, the observations $(C_n)_{n\in S}$ allow at most
+$\qsmall$ lists of all the individual values $P(\zeta)$ on $\U_S$.
+The same bound holds on $U(\D)$ when the individual norms $R_r$
+are fixed for $r\in\D$.
+\end{lemma}
+\begin{proof}
+Choose one primitive $\zeta$ of order $r$ and work in the fixed
+cyclotomic field $\Q(\zeta)$. The algebraic integer $u=P(\zeta)$
+has norm $R_r(P)$. In the general observation model this norm divides
+an observed $C_n$ with $r\mid n$, of size $q^{O_{g,S}(1)}$.
+The ideal $(u)$ divides $(C_n)$, as the other conjugates provide an
+integral complementary factor. Unique ideal factorization shows that
+there are $\qsmall$ possibilities. In detail, for each rational
+prime with exponent $e$ in $C_n$ there are at most $d=[\Q(\zeta):\Q]$
+prime ideals above it, and each exponent is at most $de$. Thus the
+number is at most $\prod_{p^e\parallel C_n}(1+de)^d$, a fixed power
+of the ordinary divisor bound. For every $\eps>0$, the divisor
+function is $O_\eps(N^\eps)$, by absorbing $1+e$ into $p^{\eps e}$
+at all sufficiently large primes and allowing a fixed factor at the
+finitely many smaller ones.
+
+If two candidates give the same ideal, the ratio of the values is
+a unit. In every embedding each value is $q^g(1+O_g(q^{-1/2}))$
+by the root bound and the constant term $q^g$. The unit therefore
+differs from one by $O_g(q^{-1/2})$ in every embedding. For large
+$q$ this forces equality by the integral norm of the difference.
+All conjugate evaluations are determined by $u$. Multiply the bounds
+for the finitely many orders. The same proof uses $R_r$ itself when
+it is given.
+\end{proof}
+
+\subsection{The lattice at fixed evaluations}
+Let $L=l(\D)$ and $h=g-2L$. If two polynomials in (1) give equal
+evaluations at $U(\D)$, then
+\[
+                    H'-H=V_{\D} E,\qquad E\in\Z[T].
+\]
+The quotient is integral by monic division. Uniformly in $q$,
+\[
+                    |[T^j]E|\ll_{g,\D} q^{(h-j)/2}.
+                    \tag{3}
+\]
+Indeed $|V_\D(\sqrt q\,x)|\ge(q-1-2\sqrt q)^L$ on $[-2,2]$ for
+large $q$, whereas $|H(\sqrt q\,x)|\le(4\sqrt q)^g$ there.
+Interpolation on a fixed grid in this interval proves (3).
+In particular $E=0$ for $h<0$, and for $h\ge0$ its degree is at
+most $h$ with bounded coefficient in degree $h$.
+
+\begin{proof}[Proof of Theorem~\ref{t:list}]
+Take $\D=\D_S$. Each list in Lemma~\ref{l:ideals} allows at most
+$O(q^{b(h)})$ polynomials by (3). This proves the upper bound
+uniformly over all observed counts.
+
+Suppose $h>0$. For each realized separate evaluation list choose
+one representative $H$. All
+\[
+            H+V_{\D}\sum_{j=0}^{h-1} e_j T^j,\qquad
+                    0\le e_j\le \lfloor q^{(h-j)/2}\rfloor,       \tag{4}
+\]
+are distinct monic integral polynomials in an enlargement of (2) by
+an absolute factor for fixed $g,S$. In fact the coefficient of
+$T^i$ in $V_\D$ is $O(q^{L-i})$, so each product has the required
+bound in (2). We impose no root condition on these auxiliary
+polynomials. Different lists give disjoint sets. Hence there are
+$O(q^{G-b(h)})$ separate lists. The number of observed count vectors
+is no larger. Since each source class has size $\gg q^G$, the
+proportion lying in lists of size less than $q^{b(h)-\eps}$ is
+$O(q^{-\eps})$. This proves both the lower bound and the typical
+statement.
+
+For $h=0$ use the sign construction above, with a still smaller
+coefficient box of perturbations $J$ of $H_0$. The polynomials
+\[
+                 H_0+J-V_\D,\qquad H_0+J+V_\D
+\]
+both have all roots in the open Weil interval. Indeed
+$q^{-L}V_\D(\sqrt q\,x)$ tends uniformly to a constant of modulus
+one on $[-2,2]$, since the product of the inverse roots of unity
+is real and has modulus one. The signs of the Chebyshev polynomial
+at the indicated grid points persist. Modulo the characteristic
+$p$, $V_\D(0)\equiv\pm1$ because the corresponding cyclotomic
+product is $\pm1$. Exclude the two forbidden residues of $J(0)$,
+which coincide if $p=2$. At least a fixed positive fraction of the
+box remains, uniformly for large $q$. Each first member is ordinary,
+different for different $J$, and has an ordinary rival with the
+same separate evaluations. For $h<0$ the exponent lower bound follows
+from the existence of ordinary classes.
+\end{proof}
+
+Consequently $N_{\rm av}(g)\ge m_0(g)$, even though only a vanishing
+fraction of exceptions must be ruled out. Also
+\[
+          L(m)=\frac{3}{\pi^2}m^2+O(m\log(2m)).
+          \tag{5}
+\]
+Indeed $2L(m)-1$ counts the ordered coprime pairs in $[1,m]^2$,
+so it equals $\sum_{j\le m}\mu(j)\lfloor m/j\rfloor^2$.
+We use the usual evaluation $\sum_{j\ge1}\mu(j)/j^2=6/\pi^2$.
+
+\section{Forcing separate values from products}\label{s:force}
+
+Assume the first $m$ counts are given. We say two inputs are rivals
+when they have the same counts. They may coincide. We want a small
+upper bound on the number of sources which admit a rival differing at
+a specified root of unity.
+
+\subsection{Accuracy at the beginning of the polynomial}
+\begin{lemma}\label{l:close}
+For fixed $g,m$ and all sufficiently large $q$, rivals $P,Q$ in
+$\W_g(q)$ agree in the first $\lfloor m/2\rfloor$ power sums of
+their roots. Uniformly for $|z|\le1$,
+\[
+       |q^{-g}(P(z)-Q(z))|\ll_{g,m}q^{-\kappa},\qquad
+                \kappa=\frac{\lfloor m/2\rfloor+1}{2}.
+\]
+\end{lemma}
+\begin{proof}
+Write $d_j$ for the difference of the two power sums. It is integral
+and $|d_j|\le4g q^{j/2}$. The reciprocal pairing gives
+\[
+ \log(q^{-g}P(z))-\log(q^{-g}Q(z))
+                =-\sum_{j\ge1}\frac{d_j z^j}{j q^j}.
+\]
+Take the logarithms zero at $z=0$. Averaging over the $n$th roots
+gives zero for each $n\le m$, since conjugate terms pair to real
+values and the products agree. The tails beyond degree $m$ are
+$O(q^{-(m+1)/2})$. The matrix $(\mathbf{1}_{n\mid j})_{n,j=1}^m$,
+where $\mathbf{1}$ denotes an indicator, is triangular with unit diagonal.
+Inverting gives $d_j/(j q^j)=O(q^{-(m+1)/2})$ for $j\le m$.
+Integrality forces $d_j=0$ for $j\le\lfloor m/2\rfloor$. The power
+series and the bounded normalized polynomials give the claim.
+\end{proof}
+
+\subsection{A finite matrix}
+Choose a set $\D\subseteq[1,m]$ of orders, put $L=l(\D)$ and
+$h=g-2L$, and assume $h\ge1$. For convenience define the monic
+product
+\[
+          F_\D(Z)=\prod_{r\in\D}\Phi_r(Z)
+\]
+of cyclotomic polynomials. For $r\in[1,m]\setminus\D$ and $0\le j<h$
+put
+\[
+      B_{rj}(\D)=\sum_{\ord\zeta=r}\zeta^{g-L-j}F_\D(\zeta).
+      \tag{6}
+\]
+These are rational integers. They are the leading terms, up to one
+common sign, of the logarithmic tests on the directions $V_\D T^j$.
+In fact
+\[
+ q^{-L-j}\zeta^g V_\D(T_\zeta)T_\zeta^j
+   =\epsilon_\D\zeta^{g-L-j}F_\D(\zeta)+O_{g,m}(q^{-1}),
+ \qquad \epsilon_\D\in\{1,-1\},                              \tag{7}
+\]
+because $T_\zeta-T_\xi=q(\zeta^{-1}-\xi^{-1})+\zeta-\xi$.
+Throughout, constants may depend on the fixed orders.
+
+\begin{theorem}[Variation along fixed evaluations]\label{t:force}
+Let $m\ge4$, $h\ge2$ and assume the matrix (6) has rank $h$.
+Choose $\theta>0$ satisfying
+\[
+                \theta\le (h-1)/2,\qquad 1+\theta<\kappa .
+                \tag{8}
+\]
+For all but $O(q^{G-\theta+o(1)})$ sources in $\W_g(q)$, every
+rival agrees in its separate evaluations at all orders
+$r\in[1,m]\setminus\D$.
+
+If $h=1$ and (6) has rank one, the same assertion with
+$\theta=1/2$ holds for any of these orders $r$ for which the numbers
+$\zeta^{g-L}F_\D(\zeta)$, $\ord\zeta=r$, are pairwise distinct.
+\end{theorem}
+
+\begin{proof}
+We give the argument first when $h\ge2$. Fix an order $r$ outside
+$\D$. For each exceptional source $P$ choose a rival $Q$ differing
+there. We partition the source trace polynomials into cosets of
+\[
+                \Z V_\D+\Z T V_\D .
+\]
+Both directions have degree less than $g$ since $L+1<g$.
+Within a coset write $H=H_*+(u+vT)V_\D$ in integer coordinates.
+Partition the $(u,v)$-plane into boxes of side
+$B=\lfloor q^\theta\rfloor$ with integer corners, taken half-open.
+
+There are $O(q^G/B^2)$ occupied boxes over all cosets. Indeed, from
+one source in an occupied box, all the $B^2$ integer positions in that
+box give monic polynomials in an enlargement of (2) by a fixed factor.
+For the two increments this follows from
+$|[T^i]V_\D|\ll q^{L-i}$ and (8). These auxiliary polynomials are
+distinct across the boxes. This count does not require uniform
+occupancy of the boundary boxes.
+
+In one such box the individual source evaluations on $U(\D)$ are
+fixed. The corresponding rival norms are fixed. By
+Lemma~\ref{l:ideals} there are only $\qsmall$ possibilities for the
+rival evaluations on $U(\D)$. Split the box accordingly. Within a
+part, differences of rival trace polynomials are multiples of $V_\D$
+with quotient satisfying (3). Relative to one rival, record also
+the coefficient of degree $h$ of that quotient. There are $O(1)$
+possibilities by (3). In each resulting part the quotient for any
+two rivals has degree less than $h$.
+
+\paragraph{Constancy of the difference.}
+For two pairs $(P_1,Q_1),(P_2,Q_2)$ in this last part we can write
+\[
+ (P_1-P_2)(z)-(Q_1-Q_2)(z)
+         =z^g V_\D(T_z)\sum_{j<h}e_j T_z^j,\qquad e_j\in\Z ,
+         \quad T_z=z+q/z .
+\]
+Let $U=\max_{j<h}q^j|e_j|$. For $|z|=1$ we have the bounds
+\[
+ |P_1-P_2|\ll q^{L+1+\theta},\qquad
+ |(P_1-P_2)-(Q_1-Q_2)|\ll q^L U .
+\]
+Interpolate each of the two pairs of sources and rivals linearly
+by $P_t=(1-t)P_2+tP_1$ and $Q_t=(1-t)Q_2+tQ_1$ for $0\le t\le1$.
+After division by $q^g$ the values lie within $O(q^{-1/2})$ of
+one. Their difference after normalization is $O(q^{-\kappa})$ by
+Lemma~\ref{l:close} at the endpoints. Integrate
+\[
+ \frac{P_1-P_2}{P_t}-\frac{Q_1-Q_2}{Q_t}
+    =\frac{(P_1-P_2)-(Q_1-Q_2)}{Q_t}
+       +(P_1-P_2)\left(\frac{1}{P_t}-\frac{1}{Q_t}\right).
+\]
+Summing over primitive roots of any measured order gives zero after
+integration, by equality of the two pairs of norms. Multiplying by
+$q^{g-L}$ and using (7) gives
+\[
+       \left|\sum_{j<h} B_{sj}(\D)\,q^j e_j\right|
+             \ll q^{-1/2}U+q^{1+\theta-\kappa}
+                         \qquad(s\in[1,m]\setminus\D).
+\]
+A fixed nonsingular minor gives the same bound on $U$. Absorption
+and (8) force $U=o(1)$. The $e_j$ are integers, so all vanish.
+Thus there is just one difference $Q-P$ in this part of the box.
+
+\paragraph{A polynomial cannot vanish on the whole box.}
+Write the common trace difference as $\Delta$. On the chosen pairs,
+$Q$ differs from $P$ at order $r$. The polynomial in $(u,v)$ given
+by the difference of the products
+\[
+ \prod_{\ord\zeta=r}
+    \big(H_*(T_\zeta)+(u+vT_\zeta)V_\D(T_\zeta)\big),
+ \qquad
+ \prod_{\ord\zeta=r}
+    \big(H_*(T_\zeta)+\Delta(T_\zeta)+(u+vT_\zeta)V_\D(T_\zeta)\big)
+                                                               \tag{9}
+\]
+vanishes there. The omitted factors $\zeta^g$ are common to both.
+This polynomial is nonzero. Each $V_\D(T_\zeta)$ is nonzero, and
+the slopes $(1,T_\zeta)$ for different $\zeta$ are nonproportional.
+Unique factorization of affine linear factors over $\C$ would
+therefore force each factor to match its own index, with the same
+scalar, if the products agreed identically. This would give
+$\Delta(T_\zeta)=0$ throughout that order.
+
+A nonzero polynomial of bounded total degree vanishes at $O(B)$
+points of a $B$ by $B$ grid, by univariate root counting in each
+variable. There are $\qsmall$ parts per box and $O(q^G/B^2)$ boxes.
+This gives the claimed bound. Sum over the finitely many relevant $r$.
+
+\paragraph{One direction.}
+For $h=1$ use only $u$, with $B=\lfloor\sqrt q\rfloor$, and no $v$.
+The argument above now uses $q^{L+1/2}$ for $|P_1-P_2|$. In (9)
+the univariate factors might in principle be permuted. Choose the
+base $H_*$ at one actual source in the part. Its paired rival has
+trace polynomial $H_*+\Delta$. The zeros in $u$ of both products
+at an index $\zeta$, divided by $q^{g-L}$, tend to
+$-1/(\epsilon_\D\zeta^{g-L}F_\D(\zeta))$ by (7) and the uniform
+estimate for $P(\zeta)/q^g$. Distinct limits force individual
+matching for large $q$. The nonzero polynomial has $O(1)$ zeros,
+which proves the one-direction assertion.
+\end{proof}
+
+\section{Constructing full rank near the totient threshold}
+\label{s:large}
+
+The construction changes one row at a time. It is useful that an order
+and its double can have exactly the same cost.
+
+\begin{lemma}[A choice of test orders]\label{l:switch}
+Let $g$ be sufficiently large, $m\asymp\sqrt g$, and
+$L(m)-g/2\ge 2m$. There is an integer
+$h\asymp\log g/\log\log g$, of the same parity as $g$, with the
+following property. For any $r\le m$ there is
+$\D\subseteq[1,m]\setminus\{r\}$ with $l(\D)=(g-h)/2$ for which
+(6) has rank $h$.
+\end{lemma}
+\begin{proof}
+Choose $h$ within two of $\eta\log g/\log\log g$ of the required
+parity, with a small absolute $\eta>0$ to be fixed.
+Set $L=(g-h)/2$ and $J=2g-L$.
+
+\paragraph{Primes for the rows.}
+Choose $h$ distinct odd primes $p_1,\ldots,p_h$ between $20h$ and
+$(\log g)^2$, all different from $r$, such that
+\[
+              J\not\equiv 0,1,\ldots,2h-2\pmod{p_i}.
+              \tag{10}
+\]
+The number of distinct primes dividing $\prod_{j=0}^{2h-2}(J-j)$
+is $O(h\log g)$ by the elementary bound using the factor two.
+There are $\gg(\log g)^2/\log\log g$ primes up to $(\log g)^2$ by
+the prime number theorem. Taking $\eta$ small enough gives the
+choice, even after omitting the primes up to $20h$ and the one
+possible forbidden order.
+
+\paragraph{Switches.}
+For each $i$ take $(p_i-3)/2$ distinct odd primes $a$, all distinct
+across the rows, satisfying
+\[
+ a\equiv 2\pmod{p_i},\qquad a\equiv1\pmod{p_j}\quad(j\ne i),
+       \qquad (\log g)^6<a\le g^{1/8}.
+       \tag{11}
+\]
+Exclude the possibilities $a=r$ and $2a=r$.
+Here we use only Linnik's theorem~\cite[Theorem 7.9]{Linnik} with
+some absolute exponent $\lambda$. For details, adjoin one auxiliary
+prime between $(\log g)^4$ and $2(\log g)^4$ to the product of the
+$p_j$. For each row prescribe more than $(p_i-3)/2+2$ distinct
+nonzero residues modulo that prime. By the Chinese remainder theorem
+and Linnik's bound a prime in each class can be selected below
+\[
+        C\left(2(\log g)^4(\log g)^{2h}\right)^\lambda
+                        \le g^{1/8}
+\]
+for small enough $\eta$. The lower bound follows since $a-1$ is
+divisible by the product of the other $h-1$ test primes. The classes
+for different rows are disjoint. This proves (11).
+
+For every such $a$, exactly one of $a,2a$ will be in $\D$. The
+contribution is always $a-1$. The test primes will all be outside
+$\D$. The total cost of all switch pairs, even counting both members,
+and of the test primes is $O((\log g)^3 g^{1/8})=o(m)$.
+
+\paragraph{Filling the remaining weight.}
+Delete $r$, all test primes and all switch pairs from the available
+orders for the moment. At least $L$ total weight remains, by the
+assumed slack. All integer weights from zero through this remaining
+sum can be attained by subsets. To see this, put the remaining orders
+in increasing order. At least one of 1 and 2 remains, of weight one.
+Each next $\ph(d)$ is at most one plus the preceding sum. For
+$d\ge3$ up to $20h$, at most the prescribed order $r$ is absent.
+This gives the assertion using $\ph(3)=\ph(4)=2$ and
+$2\le\ph(j)\le j-1$ for $j\ge3$. For $20h<d\le(\log g)^6$ at most
+$h+1$ earlier orders are absent. For larger $d$ only
+$O((\log g)^3)=o(d)$ are absent. In both cases summing just two per
+preceding order at least three suffices. The asserted interval of
+sums now follows by adjoining one weight at a time. Choose from
+these orders exactly the weight $L$ minus the cost of one member of
+each switch pair. This is a nonnegative integer. Adjoin $a$ for all
+switches initially, giving a starting product $F$ of degree $L$.
+
+\paragraph{How the rows move.}
+At a primitive $p_i$th root $z$, replacing a switch $a$ assigned
+to this row by $2a$ multiplies $F(z)$ by
+\[
+       \frac{\Phi_{2a}(z)}{\Phi_a(z)}
+        =\frac{1+z^2}{(1+z)^2}
+        =\frac{z+z^{-1}}{2+z+z^{-1}} .
+        \tag{12}
+\]
+Indeed $a$ is odd prime and $\Phi_{2a}(z)=\Phi_a(-z)$.
+At every other test prime the ratio is one, by (11).
+There are $b_i=(p_i-1)/2$ conjugate pairs in row $i$.
+The $b_i$ real numbers in (12), one per pair, are distinct. Using
+$t=0,\ldots,b_i-1$ switches gives row vectors which are Vandermonde
+combinations of the $b_i$ vectors
+\[
+          \big(z^{g-L-j}F(z)+z^{-g+L+j} F(z^{-1})\big)_{0\le j<h}.
+          \tag{13}
+\]
+They span the same space.
+
+In fact (13) span $\R^h$. Since $F(z^{-1})=\epsilon z^{-L}F(z)$
+for a fixed sign $\epsilon$, and $F(z)\ne0$, a real dependence of
+the columns would give
+\[
+               \sum_{j<h} c_j(z^{g-L-j}+\epsilon z^{-g+j})=0
+\]
+at every primitive $p_i$th root, extending by conjugation.
+The $2h$ exponents are distinct modulo $p_i$ by (10).
+After reduction of exponents modulo $p_i$, the polynomial has degree
+less than $p_i$ and at least one missing coefficient. A multiple of
+$1+Z+\cdots+Z^{p_i-1}$ of this degree must therefore be zero.
+All $c_j$ vanish. Each row can now be chosen outside the span of
+the preceding ones. Formula (12) leaves those earlier choices
+unchanged. The resulting set $\D$ proves the lemma.
+\end{proof}
+
+\begin{lemma}[A short interval of weights]\label{l:short}
+With $u=\log\log\log g$, $m=m_0(g)+\lceil u\rceil$ satisfies the
+hypotheses of Lemma~\ref{l:switch} for all sufficiently large $g$.
+\end{lemma}
+\begin{proof}
+Write $t=m-m_0(g)$ and $I=\{m_0(g)+1,\ldots,m\}$. By (5),
+$m\asymp\sqrt g$. We claim
+\[
+                 \sum_{n\in I}\log(n/\ph(n))=O(t+u).
+\]
+Bound each logarithm by $2\sum_{p\mid n}1/p$. For primes up to
+$x=\log(2m)$ the sum over the interval is at most
+$2\sum_{p\le x}(t/p^2+1/p)$. Here
+$\sum_{p\le x}1/p=O(\log\log(3x))$, also seen by comparing
+with $\log\zeta(1+1/\log x)$ using the Euler product and the
+integral bound for the series. For primes above $x$, each $n$
+has at most $\log m/\log x$ such prime factors. This proves the claim.
+The geometric mean of $\ph(n)/n$ on $I$ is thus bounded below by
+a positive constant. The arithmetic mean is at least as large.
+It follows that $\sum_{n\in I}\ph(n)\gg tm$, which exceeds $2m$
+eventually. We already have $L(m_0)>g/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the $m$ of Lemma~\ref{l:short}. For each $r\le m$ choose
+$\D$ by Lemma~\ref{l:switch} and take $\theta=(h-1)/2$ in
+Theorem~\ref{t:force}. Condition (8) holds since $h=o(m)$.
+Outside a union of $m$ exceptional sets, every rival agrees at
+all the separate evaluations of all measured orders. Formula (3)
+for this full set, of weight $L(m)>g/2$, forces equality.
+Divide by the size of the source class. The number of orders is
+fixed as $q$ grows. The lower bound was proved after
+Theorem~\ref{t:list}, and (5) gives the claimed asymptotic.
+\end{proof}
+
+\section{A second way to finish the argument in fixed dimension}
+\label{s:finite}
+
+The variation argument need not recover every individual evaluation.
+A sufficient collection of recovered orders can leave a small set
+of possible integral differences. Each nonzero difference costs an
+additional polynomial equation, sometimes several.
+
+Call $R\subseteq[1,m]$ \emph{covered} if, outside $o(q^G)$ sources,
+every rival agrees in the separate evaluations at $U(R)$. Orders
+one and two, when measured, are always covered. Finite unions of
+covered sets are covered, with $g,m$ fixed. In particular
+Theorem~\ref{t:force} supplies such sets. Assume $2L(m)>g$ for the
+remainder of the section.
+
+\begin{proposition}[Closing tests]\label{p:finish}
+Suppose $R$ is covered and $\ell=l(R)$. Put $k=g-2\ell$.
+Any one of the following conditions implies almost-all recovery.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $k<0$.
+\item $k\ge0$ and $k(k+1)<2(g-1)$.
+\item The uncovered orders have total weight at most $g$. For
+$1\le b\le m-|R|$, let $w_b$ be the sum of the $b$ largest weights
+among these orders, and put $k_b=g-2(L(m)-w_b)$. For each $b$,
+either $k_b<0$ or
+\[
+                 k_b(k_b+1)< b\big(2(g-w_b)+b+1\big).
+                 \tag{14}
+\]
+\end{enumerate}
+The conclusion also holds for $g=7,m=3,R=\{1,2\}$.
+\end{proposition}
+
+\begin{proof}
+Discard the exceptional sources in the definition of coverage.
+Part (i) follows from (3). For part (ii) there are at most
+$O(q^{k(k+1)/4})$ possible integral trace differences
+$\Delta=V_R E$ by (3). Fix a nonzero difference. It cannot vanish
+at every remaining order by (3) for the full set of evaluations.
+At an order where it is nonzero, fix all coefficients of the source
+except those of $1,T$. Equality of the norms imposes a nonzero
+polynomial equation in those two coefficients. The proof is
+exactly the distinct-slope argument of (9), with the two directions
+$1,T$. The two side lengths in (2) can be taken of orders $q^{g/2}$
+and $q^{(g-1)/2}$. A nonzero polynomial of fixed degree saves the
+smaller side length in counting a rectangular grid, by the same
+univariate bound. Summing over differences proves (ii).
+
+For part (iii) fix the exact set $J$ of orders at which evaluations
+differ, of cardinality $b$ and weight $w$. We have $w\le w_b$.
+All other orders are now fixed pointwise between the two rivals, so
+with $k'=g-2(L(m)-w)$ we can discard the case $k'<0$ and otherwise
+pay at most $O(q^{k'(k'+1)/4})$ for the possible differences.
+Fix one. Freeze all coefficients except those of $T^j$ for $0\le j<w$.
+Over $\C$, passage to the $w$ source values $H(T_\zeta)$ at these
+orders is an invertible affine change of variables by Vandermonde
+interpolation. For each order in $J$ its norm equality is a nonzero
+polynomial in its own separate block of variables. Indeed in value
+coordinates $y_\zeta$ it is
+\[
+          \prod_{\ord\zeta=r}(y_\zeta+\Delta(T_\zeta))
+                    -\prod_{\ord\zeta=r} y_\zeta=0 .
+\]
+The coefficient omitting a particular $y_\zeta$ is the corresponding
+nonzero difference whenever that value differs. A nonzero constant
+equation simply has no solutions.
+
+Here is an elementary grid bound for this change of coordinates.
+In the quotient by the $b$ equations, polynomials of degree at most
+$t$ span a space of dimension $O_{g,m}((1+t)^{w-b})$. In value
+coordinates use a degree-compatible monomial order and reduce by
+the leading monomial of the equation in each block. In each block
+one exponent must be bounded in every unreduced monomial. The
+blocks are disjoint, giving the stated bound. The invertible affine
+change preserves the degree filtration.
+
+Return to the original coefficient coordinates. For each subset of
+$w-b+1$ of them, a nonzero polynomial of bounded degree in that subset
+alone belongs to the ideal of the equations. This follows by comparing
+the preceding dimension bound with the number of monomials in the
+subset at a sufficiently large fixed degree $t$. Use one common
+degree-compatible order in the coefficient variables. Add the monic
+univariate grid polynomial for each variable to the relations.
+The resulting quotient spans all functions on the solutions in the
+grid, by ordinary interpolation. Reducing by the indicated leading
+monomials shows that the number of solutions is at most a constant
+times the product of the largest $w-b$ side lengths. In detail, every
+remaining monomial has exponent less than the corresponding side
+length, and at most $w-b$ exponents can reach $t$. Otherwise the
+monomial would be divisible by a chosen leading monomial on some
+$w-b+1$ variables. This proof is uniform in the values of the
+coefficients of the equations.
+
+Thus fixing the difference saves at least the product of the $b$
+smallest side lengths in this block, up to a constant. Its exponent
+in $q$ is
+\[
+          \sum_{j=w-b}^{w-1}\frac{g-j}{2}
+                      =\frac{b(2(g-w)+b+1)}4 .
+\]
+This strictly exceeds $k'(k'+1)/4$ by (14) and monotonicity in $w$.
+There are only finitely many choices of $J$. This proves (iii).
+
+For the last assertion $k=3$, and part (ii) encounters equality.
+Only the primitive third roots can distinguish the evaluations.
+Write $z=T_\omega$ for a primitive cube root $\omega$, so $z$ is
+nonreal. The equality of norms is
+\[
+        2\Re\big(H(z)\overline{\Delta(z)}\big)+|\Delta(z)|^2=0 .
+\]
+If $\Re\Delta(z)\ne0$, the constant coefficient of $H$ is determined,
+saving $q^{7/2}$ against a difference cost $O(q^3)$.
+If $\Re\Delta(z)=0$, this is a genuine linear restriction on the
+first two coefficients of $E$ in $\Delta=V_R E$, since
+$V_R(z),zV_R(z)$ are independent over $\R$. This saves at least
+$q$ among the possible differences by (3). As $\Delta(z)\ne0$, the
+linear coefficient of $H$ is now determined, saving $q^3$ in the
+source count. Both cases give $o(q^G)$ exceptional sources.
+\end{proof}
+
+\begin{corollary}[Finite range]\label{c:table}
+For $1\le g\le1024$ we have
+$m_0(g)\le N_{\rm av}(g)\le m_0(g)+2$. In this range equality with
+$m_0$ is certified in at least 93 dimensions. In particular
+\[
+\begin{array}{c|rrrrrrrrr}
+ \toprule
+ g&1&2&3&4&5&6&7&8&9\\
+ \midrule
+ N_{\rm av}(g)&1&2&2&3&3&3&3&4&4\\
+ \bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For $g\le3$ use the individual evaluations at the first one or two
+orders. Through dimension six, the known orders $1,2$ and
+Proposition~\ref{p:finish}(ii) suffice at $m=3$. The last clause of
+the proposition handles dimension seven. At $g=8,m=4$, the two
+uncovered orders each have weight two. Condition (14) holds for
+$b=1,2$, with left sides $0,20$ and right sides $14,22$ respectively.
+At $g=9,m=4$ take $\D=\{1,2,4\}$, giving $F_\D(Z)=Z^4-1$,
+$L=4$ and $h=1$. The row at order three is $3$. Indeed
+$\zeta^5(\zeta^4-1)=1-\zeta^2$ for a primitive third root.
+The two leading values are distinct. Thus order three is covered,
+and (ii) applies.
+
+For the larger range we give finite certificates. The file
+\texttt{bounds.csv} lists a certified upper order, the covered set
+$R$ and the closing test for each $4\le g\le1024$. The file
+\texttt{minors.csv} supplies the sets $\D$, chosen rows, determinants
+and the orders added to $R$. The following steps suffice to verify
+each row, using no estimates in $q$ beyond the preceding theorems.
+\begin{enumerate}
+\item Check the inequalities defining $m_0$ and the claimed upper
+order $m$. Start with the orders $1,2$ covered.
+\item For each certificate form $F_\D=\sum_i a_i Z^i$, put
+$L=\deg F_\D$ and $h=g-2L$, and check that $m\ge4$, $h\ge1$.
+For each of the $h$ chosen rows $r\notin\D$ use the integer formula
+\[
+         B_{rj}=\sum_i a_i
+           \sum_{d\mid\gcd(r,g-L+i-j)} d\,\mu(r/d).
+\]
+It follows by separating roots of exact order by divisor inversion.
+Check that the determinant is the specified nonzero integer.
+\item When $h\ge2$ use $\theta=1/4$ in (8). For $h=1$ verify
+the extra condition of Theorem~\ref{t:force} on each claimed order
+by checking positive trace of the squared absolute difference between
+one value and every distinct Galois index. Add the indicated orders.
+\item Check the union and apply Proposition~\ref{p:finish}.
+\end{enumerate}
+The independent checker \texttt{checks/verify.py} carries out these operations
+with exact integer arithmetic. It checks 8,515 determinants, 51 of
+them for one-direction certificates. The 1,021 rows have excess
+$m-m_0$ equal to zero, one and two in 90, 616 and 315 cases.
+These are upper certificates. Failure to find a smaller one gives
+no lower bound. The large-$g$ argument in Section~\ref{s:large}
+is independent of the finite table.
+\end{proof}
+
+
+\section{What is still missing}
+
+In dimension seven three counts suffice for almost all classes, while
+the all-input threshold is five by~\cite{Local}. This is one reason
+to keep the two quantifiers separate. For each fixed dimension and
+list, the passage from products to separate evaluations costs only
+$q^{o(1)}$ possibilities. This can be much larger than one. In the
+variation argument, an exceptional pair can lie on a proper
+polynomial zero set for every $q$. A uniform theorem would have to
+exclude such pairs even when there is no density with which to vary
+the source. The all-input upper bound $N(g)=O(\sqrt g)$ remains open here.
+
+
+\paragraph{Certificates.}
+The two tables in \texttt{checks/} are sufficient to replay
+the finite verification. Only the larger finite range of
+Corollary~\ref{c:table} uses it. The search that produced
+the rows is included separately. A failed search is never a
+certificate of nonuniqueness.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CK}
+S. Chidambaram and T. Keller.
+\href{https://arxiv.org/abs/2606.28989v2}{Point counts of abelian
+varieties over finite fields determining their zeta function}.
+arXiv:2606.28989v2 (2026), especially Section 7.
+\bibitem{DH}
+S. A. DiPippo and E. W. Howe.
+\href{https://arxiv.org/abs/math/9803097}{Real polynomials with
+all roots on the unit circle and abelian varieties over finite fields}.
+arXiv:math/9803097.
+\bibitem{Linnik}
+J.-H. Evertse. \href{https://pub.math.leidenuniv.nl/~evertsejh/ant16-7.pdf\#page=7}{The prime number theorem for arithmetic progressions, Chapter 7}.
+Theorem 7.9, Linnik's theorem on the least prime in a progression.
+\bibitem{Orders}
+R. van Bommel, E. Costa, W. Li, B. Poonen and A. Smith.
+\href{https://math.mit.edu/~poonen/papers/allorders.pdf\#page=5}{Abelian
+varieties of prescribed order over finite fields}. Theorem 2.1.
+\bibitem{Local}
+Y.~Wang. \emph{Cyclic resultants on a circle and point counts of abelian varieties}.
+Selected Papers, no.~7, 2026.
+\end{thebibliography}
+\end{document}

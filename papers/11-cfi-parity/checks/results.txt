@@ -1,0 +1,8 @@
+verify_certificates.py PASS
+verify_frontier.py PASS
+check_trace.py PASS
+verify_cubic_local.py PASS
+verify_extensions.py PASS
+verify_general_degree_local.py PASS
+verify_two_spin.py PASS
+Release hashes and independent calculations agree.

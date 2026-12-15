@@ -1,0 +1,717 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{13A02, 05E40, 15A22, 05A18}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\newtheorem{example}[theorem]{Example}
+\setlength{\emergencystretch}{2.5em}
+\title{Joint kernels and exceptional parameters in the squarefree algebra}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Joint kernels and exceptional parameters in the squarefree algebra},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider multiplication by two linear forms on a Boolean lattice
+with commuting square-zero variables. We prove R3.2 and the
+positive-coefficient statement R7.2 of Y.~Yu. For two observations
+of degree three we determine the entire joint kernel in
+characteristic zero, including repeated coefficients and zeros.
+The only extra loss beyond the kernel of a linear factor is a
+triple of cube roots with odd multiplicities. For an extension by
+one site we identify the exceptional parameters with the spectrum
+of a matrix pencil on perfect matchings. Positive coefficients
+give interlacing for every odd restriction and sharp outer bounds.
+The pencil is computed explicitly for two coefficient ratios.
+\end{abstract}
+
+\section{Two questions at the middle degrees}
+A product of linear forms in commuting square-zero variables
+records sums over assignments of distinct sites. In recovering
+an unknown factor, there are two ways to ask what an additional
+observation contributes. One can repeat each of two known
+factors in turn and compare the two resulting products. Or one
+can introduce a new site and ask which choices of its two
+coefficients still permit an ambiguity in the original variables.
+The questions R3.2 and R7.2 of Yu~\cite{NRYu} address these
+operations, respectively.
+
+Both questions are controlled by the kernel of multiplication
+just at the middle level of a Boolean lattice. In the first
+case the coefficients split into classes and we show that only
+the parity of the class sizes survives in the extra kernel.
+In the second case a new site makes the number of variables
+even. We split the coefficients of a middle-level vector
+according as they use that site or omit it. This produces two
+forms on the same space, and positivity makes their generalized
+eigenvalues accessible to the min--max principle.
+
+\subsection{Two observations of the same input}
+\label{sec:rk3}
+Let $K$ have characteristic zero and put
+\[
+           A=K[x_1,\ldots,x_N]/(x_1^2,\ldots,x_N^2),\qquad
+           e=\sum_i x_i,\qquad u=\sum_i a_i x_i .
+\]
+Use $A_j$ for its degree $j$ piece and $\ker_j v$ for the kernel of multiplication by $v$ there. The two observations of an input $g$ are $u^2eg$ and $ue^2g$. On each reported set the coefficients add over all allocations of its sites, with the allocation hidden. In degree $k$ on $2k+3$ sites the two observation spaces each have the same dimension as the input space.
+
+\begin{theorem}[Yu's Conjecture R3.2]\label{thm:rk3}
+For $N=2k+3$, $k\ge1$, if the $a_i$ are pairwise distinct, then
+\[
+                    \ker_k(u^2 e)\cap\ker_k(u e^2)=0 .
+\]
+One coefficient may be zero.
+\end{theorem}
+
+This resolves R3.2 as stated in~\cite[Section R]{NRYu}. The same source gives the real full-support case as R3.1. The following classification also allows arbitrary repetitions. Write $B_c=\{i:a_i=c\}$ for a nonempty level set, $t_c=|B_c|$, and set
+\[
+       j_c=\lfloor t_c/2\rfloor,\quad
+       d(t_c)=\binom{t_c}{j_c}-\binom{t_c}{j_c-1},\quad
+       \mathcal O=\{c:t_c\text{ is odd}\}.
+\]
+Let $P_c$ be the kernel of the lowering operator on degree $j_c$ in the variables of $B_c$. This operator sends $x_I$ to $\sum_{i\in I}x_{I\setminus\{i\}}$. Put $P=\bigotimes_c P_c$, using ordinary multiplication on the disjoint sets of variables.
+
+\begin{theorem}[All coefficient patterns]\label{thm:rk3class}
+For $N=2k+3$ and $k\ge0$, the joint kernel above is $\ker_k u$ except when $\mathcal O$ consists of the three distinct roots of $T^3-\gamma$ for some $\gamma\in K^\times$. In that case it is
+\[
+                          \ker_k u\ \oplus\ P .
+\]
+The added dimension is $\prod_c d(t_c)$. In particular, if $u$ has full support the exceptional pattern is the only obstruction.
+\end{theorem}
+
+Over $\CC$ the exception consists of a common nonzero scalar times the three cube roots of unity, each of odd multiplicity, with every other value of even multiplicity. The proof also computes the common kernel of $e$ and $u$ just above the middle degree.
+
+\section{Boolean chains at the middle levels}
+
+\label{sec:rk3sl}
+Write $E$ and $U$ for multiplication by $e$ and $u$. Write $D_i x_I=x_{I\setminus\{i\}}$ if $i\in I$ and zero otherwise. These are removal operators on squarefree monomials. They are not ordinary polynomial derivations of the quotient. Put $D_b=\sum_i b_iD_i$, and $D=D_{\mathbf 1}$. Directly
+\begin{equation}\label{eq:rk3comm}
+       (D_b E-E D_b)x_I=
+                   \left(\sum_i b_i-2\sum_{i\in I}b_i\right)x_I .
+\end{equation}
+The $D_b$ commute with one another. For $a_i\ne0$ set $b_i=1/a_i$ for all $i$. Then $(U,D_b)$ obeys the same raising and lowering rules as $(E,D)$, by rescaling the variables.
+
+Here are the precise Boolean chain facts we use, cf.~\cite{FGsl}. On $t$ sites a basis can be partitioned into strings
+\[
+                     p,Ep,\ldots,E^{t-2j}p,\qquad Dp=0,\quad \deg p=j .
+\]
+Indeed $D E^s p=s(t-2j-s+1)E^{s-1}p$ by~\eqref{eq:rk3comm}. Over the reals $D$ is the transpose of $E$ in the monomial basis. The norm recurrence gives exactly this length, and taking orthogonal complements preserves both operators. Taking primitive bases over $\QQ$ and extending scalars gives the assertion in characteristic zero. There are $\binom tj-\binom t{j-1}$ strings starting at $j\le t/2$, by subtraction of adjacent level dimensions. The same injection below the middle holds for multiplication by $\sum y_c$ in a tensor product of truncated rings $K[y_c]/(y_c^{b_c+1})$, with total capacity $\sum b_c$. Embed by replacing each $y_c$ by a sum of $b_c$ disjoint squarefree variables. This is injective by disjoint monomial supports and nonzero factorials.
+
+On $N=2m+1$ sites, $E:A_m\to A_{m+1}$ is an isomorphism. If $H\in A_{m+1}$ and $EH=0$, then
+\begin{equation}\label{eq:rk3right}
+                        E D H=H,\qquad D^2 H=0 ,
+\end{equation}
+since only strings starting at $m$ can occur. On $2m$ sites, a vector killed by $E$ in degree $m$ is killed by $D$ and has zero intersection with $E A_{m-1}$ in the sense that $\ker_m e\cap E A_{m-1}=0$.
+
+For later use, in the odd case suppose $Q\in A_m$ lies in $E A_{m-1}$ and satisfies $D^2Q=0$. Then $Q$ belongs to strings starting at $m-1$ and
+\begin{equation}\label{eq:rk3three}
+                               E D Q=3Q .
+\end{equation}
+The value three in this identity comes from the length of these strings.
+
+\section{The joint kernel for arbitrary coefficients}
+\subsection{Interpolation for distinct values}
+
+\label{sec:rk3interp}
+Consider $N=2m+1$ with pairwise distinct $a_i$. At this point one $a_i$ may be zero. For $I$ a subset write $p_I(t)=\prod_{i\in I}(t-a_i)$, and let $p=p_{[N]}$.
+
+\begin{lemma}\label{lem:rk3rational}
+If $H\in A_{m+1}$ satisfies $EH=UH=0$, then for every $m$-set $I$,
+\begin{equation}\label{eq:rk3rat}
+             \sum_{j\notin I}\frac{H_{I\cup\{j\}}}{t-a_j}
+                     =(DH)_I\,\frac{p_I(t)}{p_{I^c}(t)} .
+\end{equation}
+If $H\ne0$, every $(DH)_I$ and every $H_J$ for $|J|=m+1$ is nonzero. The solution space has dimension one.
+\end{lemma}
+\begin{proof}
+Fix $i\in I$. The form $u-a_i e$ misses just $i$ and kills $H$. The coefficient $D_iH$ on the other $2m$ sites is a middle-degree vector killed by this full-support form. Thus it is killed by its associated lowering operator. At $I\setminus\{i\}$ this gives
+\[
+                     \sum_{j\notin I}\frac{H_{I\cup\{j\}}}{a_j-a_i}=0 .
+\]
+The numerator on the left of~\eqref{eq:rk3rat} over the indicated common denominator has degree at most $m$, vanishes at the $m$ distinct $a_i$ for $i\in I$, and has leading coefficient $(DH)_I$. This proves the identity, including $m=0$ by direct reading.
+
+The residues express every incident $H_{I\cup\{j\}}$ as a nonzero multiple of $(DH)_I$. The incidence graph between the two consecutive levels is connected, since one can exchange a single element through a common superset. Hence one coefficient determines all, and one zero forces the whole vector to vanish.
+
+For existence an explicit solution is
+\[
+         H_J=\frac{\displaystyle\prod_{\substack{i<j\\ i,j\in J}}
+                                   (a_i-a_j)^2}
+                         {\displaystyle\prod_{j\in J}p'(a_j)}
+                   \qquad (|J|=m+1).
+\]
+Indeed at a set $T$ of size $m+2$ divide the $EH$ or $UH$ equation by the analogous expression indexed by $T$. The resulting sums are
+$\sum_{j\in T}a_j^\nu p_{T^c}(a_j)/p_T'(a_j)$ for $\nu=0,1$. Both vanish by Lagrange interpolation since $t^\nu p_{T^c}(t)$ has degree at most $m$. When $m=0$ there is no such equation. All displayed coefficients are nonzero.
+\end{proof}
+
+This gives an interpolation proof of the relevant distinct-value case of the upper bound recorded as S3 in~\cite{NRYu}.
+
+\subsection{The proof of R3.2}
+
+\label{sec:rk3proof}
+\begin{proof}[Proof of Theorem~\ref{thm:rk3}]
+Set $m=k+1\ge2$, so $N=2m+1$. Suppose $g\in A_{m-1}$ is a nonzero common input giving zero in both channels. Since $u$ has at least $2m$ nonzero entries, $U$ is injective on $A_{m-1}$ by the chain argument, with the inactive site handled separately if necessary. The middle $E$ is an isomorphism. Thus
+\[
+                    H=EUg\ne0,\qquad EH=UH=0 .
+\]
+If $a_i=0$, the coefficient $D_iH$ is killed by $U$ and belongs to its image on the other $2m$ sites. Their middle kernel has zero intersection with the image from below. Hence $D_iH=0$, contradicting Lemma~\ref{lem:rk3rational}.
+
+Now every $a_i\ne0$. Put $b_i=1/a_i$, $Q=D_bH$, and $q=DH$. The analog of~\eqref{eq:rk3right} for $U$ gives $UQ=H$, so $Q=Eg$ by injectivity. Also $D^2Q=D_bD^2H=0$. Thus $EDQ=3Q$ by~\eqref{eq:rk3three}. Since $Eq=H$, we get
+\[
+             Q=D_b E q=E DQ+[D_b,E]q=3Q+[D_b,E]q ,
+\]
+where we used $D_b q=DQ$. It follows from~\eqref{eq:rk3comm} that
+\begin{equation}\label{eq:rk3lin}
+              \frac{Q_I}{q_I}=\sum_{i\in I}\frac1{a_i}
+                                      -\frac12\sum_{j=1}^N\frac1{a_j}
+                               \quad (|I|=m) .
+\end{equation}
+Division is justified by Lemma~\ref{lem:rk3rational}. Evaluating~\eqref{eq:rk3rat} at $t=0$ gives an independent expression
+\[
+                  \frac{Q_I}{q_I}=
+                   \frac{\prod_{i\in I}a_i^2}{\prod_{j=1}^N a_j}.
+\]
+Choose distinct $i,j$ and an $(m-1)$-set $S$ avoiding both. Subtract the formulas for $S\cup\{i\}$ and $S\cup\{j\}$:
+\[
+              (a_i^2-a_j^2)\,\frac{\prod_{s\in S}a_s^2}{\prod_{\ell=1}^N a_\ell}
+                                =\frac1{a_i}-\frac1{a_j}\ne0 .
+\]
+Consequently all squares are pairwise distinct. But with $i,j$ fixed, varying $S$ by one element forces two remaining squares to agree. Such an exchange is possible since $1\le m-1<2m-1$. This proves the contradiction.
+\end{proof}
+
+\subsection{The role of odd multiplicities}
+
+\label{sec:rk3levels}
+The coefficient groups give a useful statement valid in either parity. Continue to use $d(t)$ and the spaces $P_c$ defined above.
+\begin{theorem}\label{thm:rk3levels}
+In degree $\lceil N/2\rceil$ the common kernel of $E,U$ has dimension
+\[
+ \begin{cases}
+   \prod_c d(t_c),& N\text{ odd or every }t_c\text{ even},\\
+   0,& N\text{ even and some }t_c\text{ odd}.
+ \end{cases}
+\]
+For odd $N$ it consists of copies of the distinct-value kernel of Lemma~\ref{lem:rk3rational}, one active coordinate per odd group. For even $N$ and all $t_c$ even it equals $P$.
+\end{theorem}
+\begin{proof}
+Take a Boolean chain in each $B_c$, beginning in degree $p_c$, and work on their tensor product. Up to the starting degree shift this is the truncated ring in variables $y_c$ of capacities $b_c=t_c-2p_c$, with multipliers $\sum y_c$ and $\sum c y_c$. Put $b=\sum b_c$. A common kernel vector $H$ is now in degree $\lceil b/2\rceil$.
+
+For each $c$ the operator $U-cE$ acts only on the other variables and its nonzero coefficients there are invertible. Thus a nonzero coefficient of $y_c^j$ in $H$ is killed by a full-support raising operator on capacity $b-b_c$. Its degree must be at least $\lceil(b-b_c)/2\rceil$. This gives
+\[
+                   j\le\lceil b/2\rceil-\lceil(b-b_c)/2\rceil
+                       \le\lceil b_c/2\rceil .
+\]
+If $b_c\ge2$, the highest exponent of $y_c$ is then strictly below its capacity. Multiplication by $\sum y_c$ produces a nonzero term of one higher $y_c$-degree, a contradiction. For even $b$ the displayed bound also rules out $b_c=1$ by the same reasoning.
+
+Hence only the last possible starting degree $p_c=j_c$ is allowed in each group. In even total degree parity all groups must have capacity zero. In odd parity each odd group has capacity one and each even group has capacity zero. The common kernel on these remaining coordinates has dimension one by Lemma~\ref{lem:rk3rational}. The number of choices of the original chains is the stated product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rk3class}]
+The middle $E$ is injective, so the inputs with $EUg=0$ are exactly $\ker_k u$. Any other joint-kernel contribution must map to a nonzero $H=EUg$ in one of the chains just identified. Write $r=|\mathcal O|$. The input degree there is $(r-3)/2$. For $r=1$ it is negative. For $r\ge5$ Theorem~\ref{thm:rk3} applies to the distinct remaining values. For $r=3$ the input is a constant on the reduced ring. Writing its three coefficients as $a,b,c$, the two output scalars on input one are $2(ab+bc+ca)$ and $2(a+b+c)$. Both vanish exactly when the three distinct numbers are the roots of $T^3-abc$. Then $abc\ne0$ and $U$ is nonzero on the reduced constant. Summing the starting spaces gives exactly the claimed direct summand $P$.
+\end{proof}
+
+\subsection{A sharp obstruction and a dimension formula}
+
+\label{sec:rk3example}
+\begin{corollary}\label{cor:rk3dimension}
+Let $z$ coefficients vanish, put $s=N-z$, and use zero binomial coefficients outside their ranges. The dimension of the joint kernel of the two observations is
+\[
+ \sum_{j=0}^z\binom zj
+       \left(\binom{s}{k-j}-\binom{s}{k-j+1}\right)_+
+       +\mathbf1_{\{\mathcal O\text{ is a nonzero cube-root triple}\}}\prod_c d(t_c).
+\]
+\end{corollary}
+\begin{proof}
+Fix the subset of inactive positions used in a monomial. On the remaining $s$ positions the full-support raising operator has maximal rank between consecutive levels by the Boolean chains. Add the exceptional summand of Theorem~\ref{thm:rk3class}.
+\end{proof}
+
+\begin{example}
+For $k=1$ use the five values $1,\omega,\omega^2,2,2$ with $\omega$ a primitive cube root of unity. Then $g=x_4-x_5$ is invisible in both channels. The last pair acts by zero on $g$, and the three remaining values have vanishing first and second elementary symmetric functions. Equivalently the two distinct unit inputs $x_4,x_5$ give identical observations. Change the last value to $3$ and the joint map becomes injective.
+\end{example}
+In fact for any $k$ the same triple followed by $k$ equal pairs of arbitrary values gives an invisible product of the $k$ corresponding differences. When all these pairs share one additional nonzero value, the lost dimension is
+\[
+                \binom{2k}k-\binom{2k}{k-1}
+                  =\frac{1}{k+1}\binom{2k}k .
+\]
+The multiplicity formula counts all losses, including relations among products obtained by permuting the equal pairs.
+
+\paragraph{Tests.}
+The program \pkg{python -B checks/pencil.py} constructs the two observation matrices from disjoint allocations and computes ranks in exact arithmetic on finite lists. It includes zeros, repeated coefficients, the primitive cube-root exception, and a separate check of the rational interpolation identity. The proofs hold in characteristic zero and do not require a search.
+
+\section{A new site and its exceptional parameters}
+
+We now change the experiment. In the previous problem the
+unknown input had to vanish after both extra multiplications.
+Here the unknown may use the added variable, and we keep its
+projection to the old sites. We reset the notation for the two
+linear forms. Positivity is assumed only in results where it
+is stated or explicitly carried through the argument.
+
+\subsection{When does one slope suffice?}
+\label{sec:ag1}
+Write $A(S)=\CC[x_i:i\in S]/(x_i^2:i\in S)$, use $A_j$ for its degree $j$ component, and write $\ker_j w$ for the kernel of multiplication by $w$ there. Take two linear forms
+\[
+           u=\sum_{i=1}^n u_i x_i,\qquad v=\sum_{i=1}^n v_i x_i,\qquad n=2k+1 .
+\]
+Assume full support, so all $u_i,v_i$ are nonzero. In $A([n]\cup\{y\})$ adjoin one variable $y$. Following Yu~\cite[Section on Hodge--Riemann relations]{NRYu}, put
+\[
+          K(a,b)=\left.\ker_k((u+ay)(v+by))\right|_{y=0}.
+\]
+The notation means the image of the kernel under the projection. For this experiment $k\ge0$. A point $[a:b]\in\mathbb{CP}^1$ with $K(a,b)\ne0$ is called exceptional. When $a\ne0$ we use the sign convention $\lambda=-b/a$. Write $z_i=v_i/u_i$, $m=k+1$, and $C_j=\binom{2j}j/(j+1)$.
+
+\begin{theorem}[Yu's R7.2 and a quantitative form]\label{thm:agmain}
+For $u_i,v_i>0$, all exceptional parameters have $a\ne0$ and $\lambda>0$. List the slopes in nondecreasing order, repeated according to $\dim K(1,-\lambda)$. There are $C_m$ entries. For every $i$,
+\begin{equation}\label{eq:aginside}
+               \lambda_{C_{m-1}}\le z_i\le\lambda_{C_m-C_{m-1}+1}.
+\end{equation}
+In particular there is just one distinct exceptional point if and only if $u,v$ are proportional. For that point $bu+av=0$.
+\end{theorem}
+
+Yu records the direct-sum property and the sign in R7.1, in the setting of the mixed Hodge--Riemann relations~\cite{AGDinh}. We give an elementary matching proof of the slope bounds and rigidity. The observation $uvg$ keeps the sum of weights over disjoint allocations to two labelled roles and the unknown input $g$, forgetting the allocation itself. The theorem identifies what the exceptional choices for a new site reveal about the old coefficients.
+
+\subsection{Two positive forms on the space of matchings}
+
+\label{sec:agforms}
+Rescale the old variables to take $u_i=1$, $v_i=z_i$. When $a\ne0$ rescale $y$ as well, so the two forms on $2m$ sites are
+\[
+             e=y+\sum_{i=1}^n x_i,\qquad w=t y+\sum_{i=1}^n z_i x_i,
+                      \qquad t=b/a.
+\]
+The projection from the kernel to $K(a,b)$ is injective. An element projecting to zero would be $yq$ with $uvq=0$. Multiplication by $u$ and then by $v$ is injective from degree $k-1$ on the old sites.
+
+The injection statements used here follow from the
+Boolean chain argument in Section~\ref{sec:rk3sl} and a diagonal
+change of variables. The top-coefficient pairing gives
+surjectivity from degree $j\ge N/2$ for $N$ sites.
+
+Set $H=\ker_m e$ on all $2m$ sites. Its dimension is $\binom{2m}m-\binom{2m}{m-1}=C_m$. For a perfect matching $M$ on these sites put
+\[
+                        p_M=\prod_{(i,j)\in M,\ i<j}(x_i-x_j),
+\]
+where $x_{n+1}=y$. These products belong to $H$ because each pair sum kills the corresponding difference. Noncrossing matchings give a basis. Their leading monomials in lexicographic order are distinct since their left endpoints determine every pair by closing the most recent available opener. Their number is $C_m$ by the balanced parenthesis count, obtained by reflecting the initial segment through the first excess closer. In particular, for $f\in H$,
+\[
+                         f_{I^c}=(-1)^m f_I .
+\]
+With $z_I=\prod_{i\in I}z_i$ for old sites define two bilinear forms on $H$:
+\begin{align}
+     A_z(f,g)&=\sum_{I\subseteq[n],\,|I|=m} z_I f_I g_I,\notag\\
+     B_z(f,g)&=\sum_{J\subseteq[n],\,|J|=m-1} z_J f_{J\cup\{y\}}g_{J\cup\{y\}} .
+       \label{eq:agAB}
+\end{align}
+If $z_i>0$, both are positive definite on the real part of $H$. Indeed either half of the coefficients determines the other half by complementation.
+
+\subsection{Projection and the generalized eigenvalue problem}
+
+\label{sec:agred}
+\begin{lemma}\label{lem:agpencil}
+For arbitrary nonzero complex $z_i$ and any projective point,
+\[
+                       \dim K(a,b)=\operatorname{nullity}(aA_z+bB_z).
+\]
+\end{lemma}
+\begin{proof}
+First let $a\ne0$. Multiplication by $w$ is injective in degree $m-1$. For $t=0$ this follows by separating the two powers of $y$ and applying the odd-site injection on $2m-1$ sites. Thus the product kernel identifies via multiplication by $w$ with $H\cap w A_{m-1}$. The orthogonal complement of $w A_{m-1}$ in the bilinear top-coefficient pairing is $\ker_m w$. It has dimension $C_m$ by the injection.
+
+Scale each monomial in $H$ by the product of its labels, including $t$ at $y$. The result lies in $\ker_m w$ and this map is injective even when $t=0$, by the complement identity and nonzero old labels. It therefore fills $\ker_m w$. Pairing an unscaled vector in $H$ against a scaled one under the top pairing gives $(-1)^m(A_z+tB_z)$, proving the claim. If $a=0$, interchange the roles of $u,v$. Complementation gives $A_{1/z}=B_z/\prod_i z_i$ and $B_{1/z}=A_z/\prod_i z_i$.
+\end{proof}
+
+For positive $z_i$, the generalized eigenvalues of $A_z f=\lambda B_z f$ are positive, with a full basis of eigenvectors, by diagonalizing $B_z^{-1/2}A_zB_z^{-1/2}$ in real coordinates. Neither projective endpoint is exceptional. Lemma~\ref{lem:agpencil} identifies the multiplicities with the dimensions in the question. Only this equality of dimensions is needed for interlacing.
+
+\paragraph{Direct sum on the original sites.}
+For completeness let $P=\ker_k(uv)$ on the old sites. Its dimension is $C_m$, since $uv$ is injective in degree $k-1$ and the degree $k$ map is its transpose under top duality. Writing the input as $p+yq$ gives
+\[
+                uvp=0,\qquad (bu+av)p+uvq=0 .
+\]
+Thus $K(a,b)$ is the radical on $P$ of $(p,r)\mapsto[(bu+av)pr]_{\rm top}$, since the annihilator of $P$ in degree $k+1$ is $uv A_{k-1}$. The form for $u$ is nonsingular on $P$ by the endpoint $[0:1]$. The spaces $K(1,-\lambda)$ are eigenspaces of its inverse composed with the form for $v$, hence independent for distinct $\lambda$. Their dimensions sum to $\dim P$, proving the direct sum as well.
+
+\section{Interlacing and extremal multiplicities}
+\subsection{Odd restrictions}
+
+\label{sec:aginter}
+Take any $2r-1$ old sites $S$, $1\le r\le m$, and the remaining $2(m-r)$ sites $T$. Let $H_S$ be the middle kernel on $S$ together with $y$, and $H_T$ the middle kernel on $T$ alone. Use the one-dimensional constant space for empty $T$. Products of these vectors embed $H_S\otimes H_T$ in $H$ since the sum over either part kills its own factor. On this subspace the two forms split as
+\[
+        A_{z|S}\otimes D_{z|T},\qquad B_{z|S}\otimes D_{z|T},\qquad
+        D_{z|T}(p,q)=\sum_{\substack{I\subseteq T\\ |I|=m-r}} z_I p_Iq_I.
+\]
+For positive weights the common factor is positive definite. This gives an interlacing principle with an explicit repetition count.
+
+\begin{theorem}\label{thm:aginter}
+Let $\mu_1\le\cdots\le\mu_d$ be the slopes of the odd restriction to $S$, each entry of its eigenvalue list repeated $C_{m-r}$ times. Then $d=C_r C_{m-r}$ and
+\[
+               \lambda_j\le\mu_j\le\lambda_{j+C_m-d}\qquad (1\le j\le d).
+\]
+\end{theorem}
+\begin{proof}
+Diagonalize the common positive factor. The restricted pencil consists of $C_{m-r}$ copies of the smaller pencil. The min--max characterization of the generalized Rayleigh quotient $A_z(f,f)/B_z(f,f)$ gives the left inequality by restricting the minimizing subspaces, and the right one by restricting the maximizing subspaces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:agmain}]
+Choose $S=\{i\}$. The sole eigenvalue there is $z_i$, using the vector $x_i-y$. This proves~\eqref{eq:aginside}. If there is one distinct slope $\lambda$, every $z_i$ must equal $\lambda$. Conversely if all $z_i=p$, the complement identity gives $A_z=pB_z$.
+\end{proof}
+
+\begin{corollary}\label{cor:agmult}
+If the positive systems are nonproportional, every eigenspace has dimension at most $C_m-C_{m-1}$. If $\min_i z_i<\lambda<\max_i z_i$ the bound improves to $C_m-2C_{m-1}$.
+\end{corollary}
+\begin{proof}
+A label different from the slope supplies $C_{m-1}$ eigenvalues strictly on one side. Labels on both sides supply that many on each. The first bound is attained by a single outlier, as shown below.
+\end{proof}
+
+\subsection{Equality at an extreme and a complex variant}
+
+\label{sec:agequal}
+A single matching $M$ already gives the Rayleigh quotient $z_i$ if $y$ is paired to $i$. The common factor in numerator and denominator is $\prod_{\{j,\ell\}\in M,\,y\notin\{j,\ell\}}(z_j+z_\ell)$. The full space of such products has dimension $C_{m-1}$.
+
+\begin{proposition}\label{prop:agend}
+For positive labels, if $\lambda_1=z_i$ or $\lambda_{C_m}=z_i$, all labels other than $z_i$ agree.
+\end{proposition}
+\begin{proof}
+Every matching vector pairing $y$ to $i$ attains the extremal quotient, hence belongs to the radical of $A_z-z_i B_z$. Choose distinct $j,\ell$ other than $i$. Pair the two vectors
+\[
+        (y-x_i)(x_j-x_\ell)p,\qquad (y-x_j)(x_i-x_\ell)p
+\]
+with the same matching product $p$ on the remaining sites. Their pairing in this form equals $z_i(z_j-z_\ell)$ times a positive factor from $p$, using the two common monomials $yx_\ell$ and $x_ix_j$. Thus $z_j=z_\ell$. When there are no such $j,\ell$ the conclusion is vacuous.
+\end{proof}
+
+\begin{theorem}\label{thm:agcomplex}
+On $2m$ sites let $e$ be the sum and $w$ have arbitrary nonzero complex labels $c_i$. Then $\dim\ker_{m-1}(ew)\le C_m$, with equality precisely when the labels are $c,-c$ with both multiplicities odd.
+\end{theorem}
+\begin{proof}
+By the matching argument, equality requires the diagonal form with entries $\prod_{i\in I}c_i$ to vanish identically on $H$. Testing $p_M$ against itself gives $\prod_{\{i,j\}\in M}(c_i+c_j)=0$ for every perfect matching.
+
+Pair equal labels internally, leaving one copy of each odd class. If there are no leftovers there is a matching avoiding opposite pairs. For at least four leftovers such a matching also exists. Among distinct labels each has at most one forbidden partner. A longest matching avoiding forbidden pairs can leave at most two uncovered, and if it leaves two, they must be opposite. Split any used pair and match its two members to the two leftovers. With two leftovers initially, failure requires that they be opposite, and no other class can occur, since a pair from another class could be split as before.
+
+Conversely, with two opposite labels of odd multiplicity the products on $I$ and $I^c$ are negatives. Products $f_I g_I$ agree with $f_{I^c}g_{I^c}$ for $f,g\in H$. Pairing complementary indices makes the entire form vanish.
+\end{proof}
+Positivity in R7.2 matters. The old labels $1,-1,-1$ give $A_z=B_z$ by the theorem with new label $-1$. This form is nonsingular, as the two matching vectors pairing $y$ to the first or second site give a $B_z$ matrix with diagonal $(-2,0)$ up to ordering and off-diagonal $\pm1$. There is just one slope $1$, yet the weights are nonproportional.
+
+\section{The complete pencil for two coefficient ratios}
+
+\label{sec:agtwo}
+Let the original labels take two distinct nonzero values. For each class of size $n_i$, decompose the squarefree algebra into chains for the raising operator that multiplies by its variable sum, as in~\cite{FGsl}. A chain starting in degree $j$ has capacity $b_i=n_i-2j$ and multiplicity
+\[
+       d(n_i,b_i)=\binom{n_i}{j}-\binom{n_i}{j-1}.
+\]
+Use zero for invalid $j$ or negative capacities. This is the decomposition in Section~\ref{sec:rk3sl}
+applied in the two disjoint sets of variables.
+
+\begin{theorem}\label{thm:agtwo}
+Let the two sizes be $n_1,n_2$. For each integer $0\le s\le\min(n_1,n_2)$, denote by $p$ the label of the class whose size has parity $s+1$, and by $q$ the other label. Write $n_p,n_q$ for their sizes and put $x=q/p$. Define
+\[
+ N_s(x)=\sum_{i=0}^s(s+1-i)x^i,\qquad D_s(x)=\sum_{i=0}^s(i+1)x^i .
+\]
+The class pair contributes the exceptional point given by
+\begin{equation}\label{eq:agpair}
+            a p N_s(x)+b D_s(x)=0,\qquad
+            \text{with multiplicity }d(n_p,s+1)d(n_q,s).
+\end{equation}
+These are all contributions. Multiplicities add if points coincide. The two coefficients never vanish together, even for complex labels. In particular Yu's R6 holds with at most two distinct ratios.
+\end{theorem}
+\begin{proof}
+On a pair of chains, after subtracting their starting degrees, we work in
+\[
+ \CC[X,Y,y]/(X^{b_1+1},Y^{b_2+1},y^2)
+\]
+one degree below the middle. Both factors act by multiplication. If $a\ne0$ normalize it to one. The factor with coefficient $b/a$ is injective from this degree, even if $b=0$. This follows by embedding $X,Y$ as sums of disjoint square-zero variables and using the old-site injection separately on the two powers of $y$ in the zero case. The middle kernel of $X+Y+y$ has dimension the middle Hilbert coefficient minus its predecessor by injection and monomial duality. For $b_1+b_2=2s+1$ this difference is the coefficient of degree $s+1$ minus that of $s-1$ in $(1+\cdots+t^{b_1})(1+\cdots+t^{b_2})$. It equals one precisely for capacities $s+1,s$ in either order and zero otherwise. The parity and range in the statement are exactly those for which these capacities are available.
+
+Give $X$ the larger capacity. The middle kernel is spanned by
+\[
+                   h=\sum_{j=0}^{s+1}(-1)^j X^{s+1-j}(Y+y)^j .
+\]
+It meets the image of $pX+qY+(b/a)y$ nontrivially precisely when $h$ vanishes after setting $X=-xY-(b/(ap))y$. This substitution adds no relation in degree $s+1$, since $X^{s+2}$ is already zero by degree on $Y,y$. The coefficient of $Y^s y$ becomes $(-1)^{s+1}(N_s(x)+(b/(ap))D_s(x))$. For $a=0$ interchange the two factors and use $N_s(1/x)=x^{-s}D_s(x)$.
+
+Finally $N_s+D_s=(s+2)S_s$ and $D_s=S_s+xS_s'$ for $S_s=1+x+\cdots+x^s$. This polynomial has no multiple or zero root. Thus no chain forces every parameter, and there are only finitely many exceptional points. Constant labels give a single point by the complement identity.
+\end{proof}
+
+\section{Sharp bounds for the spectrum}
+
+\label{sec:agsharp}
+Write $f_s=N_s/D_s$. For $x>1$ the positive numbers $f_s(x)$ strictly decrease with $s$, starting at $1$. Indeed, by multiplying out and pairing reciprocal powers,
+\begin{equation}\label{eq:agmono}
+  D_{s+1}N_s-D_sN_{s+1}
+      =\sum_{j=0}^s\binom{j+2}2 (x^{2s+1-j}-x^j)>0 .
+\end{equation}
+The coefficients through degree $s$ are $-\binom{j+2}2$ by convolution, and the polynomial is anti-reciprocal. Also $f_s(1/x)=1/f_s(x)$.
+
+\begin{corollary}\label{cor:agcount}
+With two positive labels $L<U$, of multiplicities $n_L,n_U$, there are exactly $1+\min(n_L,n_U)$ distinct slopes. Each equals $L f_s(U/L)$ or $U/f_s(U/L)$ according to~\eqref{eq:agpair}. None is strictly between $L$ and $U$.
+\end{corollary}
+\begin{proof}
+For $s>0$ the former slopes lie below $L$, the latter above $U$. Within either family they are strictly ordered by~\eqref{eq:agmono}. At $s=0$ we obtain the label of the odd class.
+\end{proof}
+In particular, if one label $q$ occurs once and the other $p$ occurs $2m-2$ times, the two slopes are
+\[
+         q \quad (C_{m-1}\text{ copies}),\qquad
+         \frac{p(2p+q)}{p+2q}\quad(C_m-C_{m-1}\text{ copies}).
+\]
+This proves sharpness in Corollary~\ref{cor:agmult}. It also shows the converse of Proposition~\ref{prop:agend} in the nonconstant case.
+
+\begin{theorem}[Sharp outer bounds]\label{thm:agbox}
+Let $k\ge1$ and $0<L<U$. If every old ratio belongs to $[L,U]$, then every exceptional slope satisfies
+\[
+                    L f_k(U/L)\ \le\ \lambda\ \le\ U/f_k(U/L).
+\]
+The lower endpoint occurs precisely for $k+1$ copies of $L$ and $k$ of $U$. The upper endpoint occurs precisely for the reverse counts. In either case the endpoint is simple.
+\end{theorem}
+\begin{proof}
+At vertices of the box this follows from the two-label spectrum, since $s\le k$ and equality in the outer bound requires $s=k$ with the indicated orientation. Its multiplicity is $d(k+1,k+1)d(k,k)=1$.
+
+For the lower endpoint $c$ the matrix $A_z-c B_z$ is affine in each old ratio separately. It is a convex combination of the corresponding vertex matrices, by interpolation in one coordinate at a time. All are positive semidefinite. If a coordinate is strictly interior, two adjacent vertices occur with positive weights, and at least one has the wrong count for equality. Its matrix is positive definite. The combination is then positive definite. Use $c B_z-A_z$ at the upper endpoint.
+\end{proof}
+
+\subsection{Reading an example and checking the bounds}
+
+\label{sec:agex}
+For $k=2$ there are five old sites and $C_3=5$ slopes counted with multiplicity. In the interval $[1,2]$ the two extremizers have the following lists.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Old ratios & distinct slopes & list with multiplicity\\
+\midrule
+$1,1,1,1,1$ &1& $1,1,1,1,1$\\
+$1,1,1,1,2$ &2& $4/5,4/5,4/5,2,2$\\
+$1,1,1,2,2$ &3& $11/17,1,1,5/2,5/2$\\
+$1,1,2,2,2$ &3& $4/5,4/5,2,2,34/11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the first extreme comes from $s=2$ and $N_2(2)=3+4+4=11$, $D_2(2)=1+4+12=17$. The two outer bounds concern different lists of old coefficients. Their quotient need not be the sharp bound on the ratio of the largest to the smallest slope for a \emph{single} list.
+
+\paragraph{Interpreting repeated slopes.}
+The eigenvalue count in Theorem~\ref{thm:agmain} uses the dimension of each projected kernel. In the positive case the generalized eigenvalue problem is diagonalizable. For arbitrary complex labels a pencil can instead be singular at every parameter. In the two-label case the chain calculation avoids this possibility also at infinity. The two real systems with labels $1,1,1,1,2$ and $1,-1,-1$ illustrate why the positivity assumption and the distinction between multiplicity and number of distinct points both matter.
+
+\paragraph{Checks.}
+The program \pkg{python -B checks/gram.py} compares the formula with exact ranks of the original subset multiplication matrices. It also checks the reciprocal identity, a finite set of interlacing and endpoint inequalities by exact inertia, and the complex maximum-nullity criterion on a small alphabet. The checks are independent of any numerical generalized eigenvalue routine. The proofs use linear algebra and the matching and chain decompositions, with no need for numerical root counting.
+
+\clearpage
+\paragraph{Reproducibility.}
+Run \pkg{python -B verify.py} in \pkg{checks/} to run both
+computations and compare their outputs with the exact records in
+\pkg{expected/}. The general classifications and the sharp
+bounds follow from the arguments above.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{NRYu}
+Y. Yu.
+\href{https://doi.org/10.20944/preprints202603.0035.v1}{The Permanent Rank of a Matrix (Part Two)}.
+Preprints.org, version 1, 2 March 2026, sections on support, Hodge--Riemann relations and minimum support.
+
+\bibitem{FGsl}
+P. Feinsilver.
+\href{https://arxiv.org/abs/1102.0368}{Representations of sl(2) in the Boolean lattice, and the Hamming and Johnson schemes}.
+See the raising and lowering operators and their chains.
+
+\bibitem{AGDinh}
+T.-C. Dinh and V.-A. Nguy\^en.
+\href{https://arxiv.org/abs/math/0501449}{The mixed Hodge--Riemann bilinear relations for compact K\"ahler manifolds}.
+See Theorem A.
+\end{thebibliography}
+\end{document}

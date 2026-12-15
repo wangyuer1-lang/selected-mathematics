@@ -1,0 +1,1254 @@
+{
+  "title": "Selected Papers",
+  "author": "Yue Wang",
+  "edition": "2026-12-15",
+  "fields": {
+    "exposure": "Vertex exposure",
+    "decks": "Graph reconstruction",
+    "graphs": "Colorings and graph invariants",
+    "groups": "Group actions and representations",
+    "signals": "Signals, probability and information",
+    "algebra": "Algebra, geometry and number theory",
+    "combinatorics": "Algebraic combinatorics",
+    "discrete": "Discrete reconstruction",
+    "complexity": "Coding and complexity"
+  },
+  "papers": [
+    {
+      "id": "01",
+      "dir": "papers/01-short-cacti",
+      "title": "Vertex-exposure reconstruction of cacti with triangles and squares",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 20,
+      "msc": "05C60, 05C31, 05C05, 05C30",
+      "result": "The multiset of vertex-exposure words determines every cactus whose cycles are triangles or squares, without a bound on the number of cycles or the depth of attachment.",
+      "scope": "The restriction is on each cycle length. This leaves longer cycles in general cacti open.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "9e04c1baf71e41f6f4ed3874feeba242e9cf7734d36f72d6600f5eb48ecbe76e",
+      "requires": [],
+      "related": [
+        "12",
+        "13",
+        "02"
+      ]
+    },
+    {
+      "id": "02",
+      "dir": "papers/02-exposure-collisions",
+      "title": "Counterexamples to anonymous vertex-exposure reconstruction",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 16,
+      "msc": "05C60, 05C31, 05C75, 05C10",
+      "result": "A pair on 16 vertices and 33 edges has identical exposure words. Planar, regular and bipartite examples also preserve the chromatic symmetric function. A finite calculation separates all simple graphs through order ten.",
+      "scope": "The unrestricted minimum is between 11 and 16. The sharp lower bound of 16 is specific to a four-terminal action. The treewidth-two case is unsettled here. The five-graph obstruction rules out linear chromatic recovery even at high connectivity.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "f2d762cbc106b852cb71d8e41e0fa1be1ea9ef2aaf61f3f9575092e3f2e9362e",
+      "requires": [
+        "networkx==3.6.1"
+      ],
+      "related": [
+        "01",
+        "12",
+        "14"
+      ]
+    },
+    {
+      "id": "03",
+      "dir": "papers/03-chromatic-forests",
+      "title": "Chromatic symmetric reconstruction with repeated rooted forests",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 11,
+      "msc": "05C31, 05C05, 05C60, 05E05",
+      "result": "Choose one rooted forest. At each vertex v of a base tree, attach k − deg(v) copies. The ordinary chromatic symmetric function determines the resulting tree among all trees.",
+      "scope": "The same forest is used at every vertex. Sharpness of the truncation bound is proved in an abstract polynomial class.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "6311949206cad2e5a7965d11839ce6f569e9a5801e44d1f943c847ad8da7a3fb",
+      "requires": [
+        "networkx==3.6.1"
+      ],
+      "related": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "id": "04",
+      "dir": "papers/04-spectral-width",
+      "title": "A sharp spectral width threshold for paired polynomial decks",
+      "author": "Yue Wang",
+      "field": "decks",
+      "pages": 11,
+      "msc": "05C60, 05C50, 15A18, 05C31",
+      "result": "A graph of order at least three is recoverable from paired deletion polynomials when the non-main spectrum has width less than 2√2. Equality permits exponentially many answers along a sequence of orders.",
+      "scope": "Each card retains only two characteristic polynomials. The ordinary deletion decks distinguish the examples.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "a41d6683e351a527e51a5fb07bbe968f7b65e340b9048bda1735a23d03990bd3",
+      "requires": [
+        "sympy==1.14.0"
+      ],
+      "related": [
+        "20",
+        "02",
+        "12"
+      ]
+    },
+    {
+      "id": "05",
+      "dir": "papers/05-sums-of-curves",
+      "title": "Generic fibres of sums of curves in commutative algebraic groups",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 16,
+      "msc": "14L10, 14H45, 13P15, 05A19",
+      "result": "For curves in a connected commutative complex algebraic group, a strict tangent-span condition forces every decomposition of a generic sum to come from translations and permutations.",
+      "scope": "The inequality must hold for every nonempty subfamily. Exceptional inputs can have extra decompositions.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "82a2693f30143dfbcd59594339b59a72f355284a7cc882760708ae041c3e6aaa",
+      "requires": [
+        "sympy==1.14.0"
+      ],
+      "related": [
+        "07",
+        "08"
+      ]
+    },
+    {
+      "id": "06",
+      "dir": "papers/06-walsh-signs",
+      "title": "Exponential ambiguity from the signs of Walsh coefficients",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 12,
+      "msc": "42C10, 94A12, 60F10",
+      "result": "For a uniform binary input the signs of all Walsh coefficients typically leave exponentially many possibilities, even when zeros are identified. An explicit estimator still recovers about 90.72 percent of the coordinates asymptotically.",
+      "scope": "The accuracy is for the given estimator. Optimality of the estimator and of the exponential rate are separate questions.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "b612a659a12717aef7721eac5725494c90ede412454e110d9d6769e48c07999d",
+      "requires": [],
+      "related": [
+        "08",
+        "17"
+      ]
+    },
+    {
+      "id": "07",
+      "dir": "papers/07-cyclic-resultants",
+      "title": "Cyclic resultants on a circle and point counts of abelian varieties",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 20,
+      "msc": "11G10, 14G15, 11C08",
+      "result": "For paired roots on the circle of radius √q, the first g cyclic resultants suffice in every dimension precisely above an explicit threshold, including equality. Over sufficiently large finite fields the optimal initial point counts in dimensions five, six and seven are four, four and five.",
+      "scope": "The real threshold is separate from the finite-field size requirement. Dimension eight remains between five and six counts.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "3a4da66a059acbaebc0d950fc6e2f91ba1270abb770fd26acc15aa572fb46b01",
+      "requires": [],
+      "related": [
+        "05",
+        "17"
+      ]
+    },
+    {
+      "id": "08",
+      "dir": "papers/08-toeplitz-sensing",
+      "title": "Permutation collisions and generic rank in unlabelled Toeplitz sensing",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 9,
+      "msc": "15B05, 15A03, 94A12",
+      "result": "One permutation causes an ambiguity for every full-column-rank 46 by 23 Toeplitz matrix despite all truncated-shift tests being strict. A separate formula gives the generic rank.",
+      "scope": "The example addresses Conjecture 5 in version two of Hong and Tsakiris. The colliding inputs may depend on the matrix. Minimal size is not asserted.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "245a865de0987168fc738d98b2d51f91fb52aad743b0e5d04965a9c71cd06515",
+      "requires": [],
+      "related": [
+        "06",
+        "05"
+      ]
+    },
+    {
+      "id": "09",
+      "dir": "papers/09-fixed-point-zeros",
+      "title": "Zeros of fixed point polynomials for permutation groups and graphs",
+      "author": "Yue Wang",
+      "field": "groups",
+      "pages": 12,
+      "msc": "20B25, 05C25, 30C15, 05C31",
+      "result": "The paper describes the closures of fixed point polynomial zeros for permutation groups and several graph classes. A connected vertex-transitive bipartite graph of order 3,654 has exactly two real zeros, both simple, for its full automorphism group.",
+      "scope": "Density refers to unions over actions. The construction does not establish a minimum order.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "8768fe582496705922f81576671f2f0801340c75717264ff38fac996623230ae",
+      "requires": [],
+      "related": [
+        "17",
+        "11"
+      ]
+    },
+    {
+      "id": "10",
+      "dir": "papers/10-state-hierarchies",
+      "title": "Strict State Hierarchies for Graph Homomorphism Polynomials",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 17,
+      "msc": "05C31, 05C60, 05C15",
+      "result": "At every state count q, arbitrarily large families agree in both the q-state homomorphism polynomial and the Tutte polynomial, yet split pairwise at q+1 states.",
+      "scope": "The extra vertex-connectivity construction has separate hypotheses. Finite modular examples supplement the polynomial identities.",
+      "datestr": "2026-10-08",
+      "status": "archived",
+      "doi": "10.5281/zenodo.23235575",
+      "sha256": "bb2224c2c1ba67b81b741102cab761f83d2d601e11fab6e9267717b5e4749985",
+      "requires": [],
+      "related": [
+        "11",
+        "14"
+      ]
+    },
+    {
+      "id": "11",
+      "dir": "papers/11-cfi-parity",
+      "title": "Exact CFI Parity Formulas for Spin Models",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 29,
+      "msc": "05C31, 05C60, 05C21",
+      "result": "For uncolored CFI graphs the two-spin parity response has an exact product formula. On cubic bases the Tutte polynomial determines the Potts parity response precisely at positive integer state counts up to four.",
+      "scope": "The four-state cutoff concerns the specified parity response on cubic bases. General bases have separate degree hypotheses.",
+      "datestr": "2026-10-08",
+      "status": "archived",
+      "doi": "10.5281/zenodo.23230668",
+      "sha256": "719a3a9bb52587060b6e078368b50c0e8b5597eae39227b9c43a68899237fe2c",
+      "requires": [
+        "sympy==1.14.0",
+        "networkx==3.6.1"
+      ],
+      "related": [
+        "10",
+        "02"
+      ]
+    },
+    {
+      "id": "12",
+      "dir": "papers/12-trees",
+      "title": "Vertex-exposure words distinguish all trees",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 53,
+      "msc": "05C60, 05C05, 05C31, 16T30",
+      "result": "Vertex-exposure words distinguish each finite tree among all finite simple graphs. The proof develops weighted forest extraction, marked edge deletions and recovery of the rooted attachments on a single cycle.",
+      "scope": "This is the original archived version. The general injectivity question has counterexamples in paper 02. The five-graph obstruction rules out a universal linear specialization considered in an earlier preprint.",
+      "datestr": "2026-09-27",
+      "status": "archived",
+      "doi": "10.5281/zenodo.23002990",
+      "sha256": "ece585c320c26f2982bf35b1fa09c8964d70f63ee51b949688bb12a7e1416480",
+      "requires": [],
+      "related": [
+        "13",
+        "01",
+        "02"
+      ]
+    },
+    {
+      "id": "13",
+      "dir": "papers/13-unicyclic",
+      "title": "Vertex-exposure reconstruction of unicyclic graphs and pseudoforests",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 101,
+      "msc": "05C60, 05C05, 05E05, 43A25",
+      "result": "A computer-assisted proof recovers the cyclic order of the rooted attachments in any unicyclic graph and extends the result to pseudoforests. Ten reflection-averaged moments suffice for rational cyclic lists, and nine can fail.",
+      "scope": "Each component has at most one cycle. The tree extractions from paper 12 are cited explicitly. Sharpness at ten concerns rational lists.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "441252418e828ad3df5f646eb180bd2806a78cb2a63d9b29dc77249a7fdea7d2",
+      "requires": [
+        "numpy==2.4.2"
+      ],
+      "related": [
+        "12",
+        "14",
+        "17"
+      ]
+    },
+    {
+      "id": "14",
+      "dir": "papers/14-two-cuts",
+      "title": "What two cuts of a vertex-exposure word can distinguish",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 14,
+      "msc": "05C60, 05C31, 05C38, 05C22",
+      "result": "For each t an explicit family of 2ᵗ unicyclic graphs agrees in every two-state model. A single positive evaluation of two nested cuts separates them and admits an arithmetic decoder.",
+      "scope": "The first one-cut and two-state collisions occur at orders nine and twelve. The positive evaluation has been checked on all unicyclic graphs at each fixed order through eighteen.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "37c5974bc9e78bff83fbfec64bd1441571f3fc3a07c1107e3cf1444bffabc1ba",
+      "requires": [
+        "networkx==3.6.1"
+      ],
+      "related": [
+        "13",
+        "10",
+        "15"
+      ]
+    },
+    {
+      "id": "15",
+      "dir": "papers/15-three-positions",
+      "title": "What three positions of a vertex-exposure word determine",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 11,
+      "msc": "05C60, 05C05, 05C38, 05C80",
+      "result": "In graphs of girth at least five the exact loss of triple-neighborhood information from three positions is parametrized by alternating polynomials. Every allowed integral difference for a degree bound occurs between two trees.",
+      "scope": "The classification is local. The pair of order 597 attains the degree threshold, with no claim of minimum order.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "e71b7b09f284d55453b6333e0c863c5e6896d8c4436022d65718d93eb0da3164",
+      "requires": [],
+      "related": [
+        "12",
+        "14"
+      ]
+    },
+    {
+      "id": "16",
+      "dir": "papers/16-uniform-subdivisions",
+      "title": "Chromatic symmetric functions distinguish uniform subdivisions of trees",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 11,
+      "msc": "05C15, 05C05, 05C31, 05C60",
+      "result": "Replacing every edge of a tree by a path of the same length d ≥ 2 gives a tree determined among all trees by its ordinary chromatic symmetric function. Two explicit centroid sums suffice on the original tree.",
+      "scope": "The signed relations rule out certain linear readouts on the original trees. They do not give a pair of trees with equal chromatic symmetric functions.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "3167e477957944c310d73e1df05dccf9f2fd030818d2af04194a5a9557d302d8",
+      "requires": [
+        "networkx==3.6.1"
+      ],
+      "related": [
+        "03",
+        "12"
+      ]
+    },
+    {
+      "id": "17",
+      "dir": "papers/17-abelian-orders",
+      "title": "Reconstruction orders for rational signals under translation and inversion",
+      "author": "Yue Wang",
+      "field": "groups",
+      "pages": 16,
+      "msc": "43A75, 20K01, 05E18",
+      "result": "The worst order for recovering rational signals up to translation and one common inversion on rank-r abelian groups is 5(r+1), or 4(r+1) at odd order. Individual prime-power groups admit exact formulas.",
+      "scope": "Offsets may repeat. The translation-only multiset problem was studied by Pebody and serves as a comparison. Binary inputs constitute a different problem.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "922b5f106fa7332863f5207aad5b7333cfd197804107d6a495c2333584bc6ad4",
+      "requires": [],
+      "related": [
+        "23",
+        "22",
+        "06"
+      ]
+    },
+    {
+      "id": "18",
+      "dir": "papers/18-squarefree",
+      "title": "Permanent rank and the loss of injectivity in squarefree products",
+      "author": "Yue Wang",
+      "field": "combinatorics",
+      "pages": 21,
+      "msc": "15A15, 05E40, 13A02, 05C70",
+      "result": "Four counterexamples address L5, S4, R6 and S5 in the first version of Yu's preprint. Small witnesses extend to unbounded degree by cancellation in a commutative squarefree algebra.",
+      "scope": "The permanent-rank example uses a non-formally-real field. The support minimum is for binary weights on eight sites. Eleven sites need not be minimal for deletion.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "5076ffa109391c4772909cc7c833ce6f1bd7dd13c4d6f088562c20faaf40cc4d",
+      "requires": [],
+      "related": [
+        "19",
+        "21"
+      ]
+    },
+    {
+      "id": "19",
+      "dir": "papers/19-joint-kernels",
+      "title": "Joint kernels and exceptional parameters in the squarefree algebra",
+      "author": "Yue Wang",
+      "field": "combinatorics",
+      "pages": 14,
+      "msc": "13A02, 05E40, 15A22, 05A18",
+      "result": "The full joint kernel for two squarefree measurements resolves R3.2. A positive definite pencil on perfect matchings proves R7.2 for positive weights and yields interlacing and sharp endpoint bounds.",
+      "scope": "Joint-kernel classification assumes characteristic zero. Proportionality from one exceptional parameter uses positivity, and a signed example shows what can fail.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "3f4d41d10cea077e8a6af4619f0e0389d6248c70eb65b9bfb01a61f3c7878fc9",
+      "requires": [],
+      "related": [
+        "18",
+        "17"
+      ]
+    },
+    {
+      "id": "20",
+      "dir": "papers/20-repeated-deletions",
+      "title": "Repeated two-vertex deletions and the support of card isomorphisms",
+      "author": "Yue Wang",
+      "field": "decks",
+      "pages": 7,
+      "msc": "05C60, 05C25, 05C69",
+      "result": "Any sequence of counterexamples to ordinary graph reconstruction would have at least (1/2 − o(1)) n log n/log log n pairs whose deletion types repeat. Thirty-seven cards with at most four such positions each suffice for reconstruction.",
+      "scope": "Multiplicity counts unordered pairs. The bounds are sufficient and their optimality is open.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "542eebc8b3a11ac26238d3f2d3c785ce2d4a6d06c95cd5f175e6c971f2005a48",
+      "requires": [],
+      "related": [
+        "04",
+        "02"
+      ]
+    },
+    {
+      "id": "21",
+      "dir": "papers/21-transversals",
+      "title": "Transversals of zero products in the set algebra",
+      "author": "Yue Wang",
+      "field": "combinatorics",
+      "pages": 24,
+      "msc": "05D05, 05C69, 13A02, 05C15",
+      "result": "Zero disjoint convolution gives a transversal bound linear in one degree with the other fixed. For two pairs the characteristic-zero maximum is eight, or seven over the reals. For pairs against independent n-sets it is 3n+1.",
+      "scope": "The pair result depends on the field. Characteristics two and three are exceptional. The bounds do not settle a uniform quadratic estimate for all degrees.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "0424a4040c88ecb529f00a508e3a27eb2e1c531ced06a2ebdf8fd56c3faf74bb",
+      "requires": [],
+      "related": [
+        "18",
+        "19"
+      ]
+    },
+    {
+      "id": "22",
+      "dir": "papers/22-polynomial-multiples",
+      "title": "Low-weight polynomial multiples and the fibres of translation counts",
+      "author": "Yue Wang",
+      "field": "complexity",
+      "pages": 20,
+      "msc": "94B05, 68Q17, 05E18, 12E10",
+      "result": "A weight bound on polynomial multiples gives an NP-complete decision problem over each fixed finite field. Translation counts of sets in finite metabelian groups can realize every Boolean circuit fibre. Comparing two compact descriptions is coNP-complete.",
+      "scope": "Polynomials have explicit coefficients with a unary or polynomially bounded degree limit. Group sets have compact descriptions. The complexity statements do not apply automatically to expanded lists.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "d12a244b81a0e31216ab0a6e33b3b903e54b058c3922901889da41bb6ce35ac4",
+      "requires": [],
+      "related": [
+        "17",
+        "06"
+      ]
+    },
+    {
+      "id": "23",
+      "dir": "papers/23-nilpotent-groups",
+      "title": "Multiset reconstruction on direct powers of finite nilpotent groups",
+      "author": "Yue Wang",
+      "field": "groups",
+      "pages": 21,
+      "msc": "05E18, 20D15, 11B30, 20C15",
+      "result": "For each finite nilpotent group, the multiset reconstruction order of its nth direct power divided by n has a finite limit. The paper gives a supremum formula in terms of character degrees on rational orbits.",
+      "scope": "The uniform estimate fixes bounds on exponent and nilpotency class. The formula does not give a general finite stopping rule or settle the problem for arbitrary groups.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "e1193f2ea2f0ebc9976ae10bae23aa735e087087ede7f660d083ea20c5ee14fd",
+      "requires": [],
+      "related": [
+        "17",
+        "22"
+      ]
+    },
+    {
+      "id": "24",
+      "dir": "papers/24-free-extensions",
+      "title": "Free extensions of represented matroids over prime fields",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 15,
+      "msc": "05B35, 14F40, 52C35, 11T06",
+      "result": "If a vector in the span requires a full basis to express it over the prime field of order p, every connected component of the original list has rank at most p−1. Equality is possible for every prime.",
+      "scope": "The bound is on component ranks before adjoining the free point. Connected ranks are unbounded over other fields. The beta-invariant rank formula has an additional size condition.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "b59718882eeb402d431150fe18b715d0182cfc105679e20110f6fc6ea94605dd",
+      "requires": [],
+      "related": [
+        "05",
+        "21"
+      ]
+    },
+    {
+      "id": "25",
+      "dir": "papers/25-balanced-edges",
+      "title": "A sharp path length for reconstructing trees from one marked component",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 13,
+      "msc": "05C05, 05C31, 05C60",
+      "result": "One marked forest component determines two equal ends of order g joined by a path with at least g − 6 internal vertices. One fewer fails for every g ≥ 7.",
+      "scope": "The obstruction is specific to one mark. Two marks separate the examples.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "45c931b3aabe9ba88a7a77990fdb2128c3b3f57af0fb413816122719f7260ae8",
+      "requires": [],
+      "related": [
+        "03",
+        "16"
+      ]
+    },
+    {
+      "id": "26",
+      "dir": "papers/26-tree-mixtures",
+      "title": "Four tree exposure records are independent and the first dependence has order nine",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 18,
+      "msc": "05C60, 05C05, 16T30, 62H30",
+      "result": "Any four distinct tree word laws are independent. Mixtures of at most two tree types are identifiable, and the first linear dependence occurs at order nine.",
+      "scope": "Exact distributions are assumed. The smallest possible support of a relation over all orders is left open.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "68a91b477a566dd257037907430afbe0683e16b679c8d945bfd848c3307137ce",
+      "requires": [],
+      "related": [
+        "12",
+        "13",
+        "02"
+      ]
+    },
+    {
+      "id": "27",
+      "dir": "papers/27-branch-swaps",
+      "title": "Detecting branch swaps with a large marked component in a tree",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 14,
+      "msc": "05C05, 05C31, 05C15, 05-04",
+      "result": "For a nonisomorphic branch swap, some differing two-mark record marks a part of size at least ⌈(n + 2)/3⌉. Exact equality for the full table is classified.",
+      "scope": "The general proof concerns swaps. A separate finite census treats arbitrary trees through order 31.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "4adf2c55e6229c169462f1bf9f308843af5c7fc93ce11d9156e6bde9eebff1dd",
+      "requires": [],
+      "related": [
+        "25",
+        "16",
+        "03"
+      ]
+    },
+    {
+      "id": "28",
+      "dir": "papers/28-fourier-density",
+      "title": "Sharp Fourier density bounds and stability for reflection-averaged correlations",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 19,
+      "msc": "43A75, 11B13, 20K01, 94A12",
+      "result": "Reflection-averaged correlations through order k recover real signals above density 3/k for k ≥ 4. Ambiguities at the boundary have two orbits. For k ≥ 5 a three-coset containment persists below it.",
+      "scope": "The mean counts as a frequency. The theorem concerns exact correlations with repeated offsets, and gives structural stability of the support.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "e2588ea8d6342667565d43f38c2e6fdc6a798ace3b5f22c1dbcddfe889999214",
+      "requires": [
+        "numpy==2.4.2"
+      ],
+      "related": [
+        "17",
+        "06"
+      ]
+    },
+    {
+      "id": "29",
+      "dir": "papers/29-phase-dimension",
+      "title": "Continuous phase ambiguity in higher correlations and short relations in integer lattices",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 25,
+      "msc": "43A75, 11B13, 11H31, 94A12",
+      "result": "For one, two or three free continuous phases, the sharp density is a lattice minimum. Rational inputs attain this real-fibre bound only at order five in dimensions one and two.",
+      "scope": "The fibre is real even when the input is rational. The eventual index formula invokes uniqueness of the critical lattice.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "6048cdf9088c00fd715d1c715416d05845b408d6da0f99e24152fb00155679bb",
+      "requires": [],
+      "related": [
+        "28",
+        "30"
+      ]
+    },
+    {
+      "id": "30",
+      "dir": "papers/30-phase-orders",
+      "title": "From continuous ambiguity to unique recovery in reflection-averaged correlations",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 29,
+      "msc": "43A75, 11H06, 20K01, 94A12",
+      "result": "Four recovery orders can be distinct. The explicit 128-point support gives 4, 6, 8 and 10. A graph computes all residual orbit counts for independent cyclic axes above the finite threshold.",
+      "scope": "The Fourier support is prescribed. Generic identifiability can still leave exceptional phases ambiguous.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "30426d1501b6e9e3de97f031c6d6686081b815b6e2db36d4281285051e6299ff",
+      "requires": [],
+      "related": [
+        "29",
+        "28"
+      ]
+    },
+    {
+      "id": "31",
+      "dir": "papers/31-cosine-measurements",
+      "title": "How many cosine sums determine a phase vector up to reversal?",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 22,
+      "msc": "05B40, 05C65, 94B05, 43A75",
+      "result": "With individual cosines given, width three needs ⌊n²/3⌋ additional entries at distance one. An excess formula is exact for all distances h ≥ n − 2.",
+      "scope": "Costs exclude baseline entries. The distance counts coordinates of disagreement. Intermediate distances are not classified in full.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "fd8d1d8d5479b61facc084c96e91f24b8de815961b94c2df2cbd77ddde0b4ab9",
+      "requires": [],
+      "related": [
+        "30",
+        "28"
+      ]
+    },
+    {
+      "id": "32",
+      "dir": "papers/32-small-patterns",
+      "title": "What vertex-exposure words determine on six and seven vertices",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 23,
+      "msc": "05C60, 05C30, 05C85, 05E18",
+      "result": "Eleven steps recover every induced pattern through order six, with a sharp obstruction at ten. Some seven-vertex counts fail even with full words.",
+      "scope": "Finite ranks use exact certificates. Of 1,044 individual seven-vertex counts, 200 are still undecided.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "bdbf7e76b36557c7e3af7124a1392da42c6d88f04a42232a47b528cd48a58e8f",
+      "requires": [
+        "networkx==3.6.1",
+        "numpy==2.4.2"
+      ],
+      "related": [
+        "02",
+        "12",
+        "26"
+      ]
+    },
+    {
+      "id": "33",
+      "dir": "papers/33-shared-last-vertex",
+      "title": "An unbounded hierarchy for anonymous graph readings with a shared last vertex",
+      "author": "Yue Wang",
+      "field": "exposure",
+      "pages": 11,
+      "msc": "05C60, 05C78, 05E18, 62H30",
+      "result": "For each h ≥ 2, connected graphs agree through h readings sharing one last vertex and differ at h + 1. Clique joins preserve the first disagreement.",
+      "scope": "These are exact laws. The separating event can be very rare. No minimality is claimed for order 183.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "40672445db6db44eef3a5e219ec125933d6d7bfc16f13890c6051ce0b0d64648",
+      "requires": [],
+      "related": [
+        "02",
+        "10",
+        "32"
+      ]
+    },
+    {
+      "id": "34",
+      "dir": "papers/34-integer-obstructions",
+      "title": "Integer obstructions in permutation and three-column reconstruction",
+      "author": "Yue Wang",
+      "field": "discrete",
+      "pages": 23,
+      "msc": "05A05, 05B15, 05B20, 11H06, 15B36",
+      "result": "Any finite abelian group can occur as the obstruction to integer generation in two distinct counting models.",
+      "scope": "For permutations the full quotient is prescribed. For sparse three-column tables the statement is about torsion. No frequency in random data is claimed.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "c08a474d51a3463a5bf05ec0016531c5063c01ca47f549b49ae7805348889cd9",
+      "requires": [
+        "sympy==1.14.0"
+      ],
+      "related": [
+        "21",
+        "33"
+      ]
+    },
+    {
+      "id": "35",
+      "dir": "papers/35-product-mixtures",
+      "title": "Local and global identification of separated product mixtures",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 29,
+      "msc": "62H17, 15A69, 14N07",
+      "result": "For separated positive mixtures, local and global identification agree at m ≥ r + 1. At m = r ≥ 5 exactly two isolated positive decompositions can occur.",
+      "scope": "Exact joint probabilities and the stated positivity and separation are essential. No uniform numerical conditioning is asserted.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "711a3433105827105f6d7691473568b7552e0716d8dba8f6754e7404210ec896",
+      "requires": [],
+      "related": [
+        "33",
+        "21"
+      ]
+    },
+    {
+      "id": "36",
+      "dir": "papers/36-entropy-and-fidelity",
+      "title": "Additive entropy, Weyl coefficients and stabilizer fidelity",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 19,
+      "msc": "11B30, 94A17, 81P45, 20K01",
+      "result": "A logarithmic entropy bound on groups of bounded exponent feeds into an inverse theorem for stabilizer fidelity. Uniform type classes give a converse.",
+      "scope": "The exponent 26 uses squared overlap for pure qubit states and Liao’s lemma. Optional refinements have separate inputs.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "e9c233db57c103527bd4f644d1c680df176d5a20c8805871385b170dec28d71d",
+      "requires": [],
+      "related": [
+        "28",
+        "31"
+      ]
+    },
+    {
+      "id": "37",
+      "dir": "papers/37-matchings-and-cycles",
+      "title": "Large matchings from low-order marginals and domination in unitary Cayley graphs",
+      "author": "Yue Wang",
+      "field": "discrete",
+      "pages": 23,
+      "msc": "05B15, 05D15, 05C69, 05C45, 11B30",
+      "result": "Low-order marginals force a large matching at strength of order 1 + d/log k. The sampling estimates yield asymptotics for restricted total domination and cycles.",
+      "scope": "The group application requires a fixed Fourier decay exponent, many distinct prime factors and feasible multiplicities.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "6cb3d932db5681c52b7ea1a10102d69822b3a8fb0d3aab4a5ed753032f56dc21",
+      "requires": [],
+      "related": [
+        "34",
+        "21"
+      ]
+    },
+    {
+      "id": "38",
+      "dir": "papers/38-neighborhood-profiles",
+      "title": "Joint neighbourhood profiles from the vertex deck",
+      "author": "Yue Wang",
+      "field": "decks",
+      "pages": 8,
+      "msc": "05C60, 05C69, 11C08, 30C10",
+      "result": "The vertex deck determines joint neighbourhood profiles up to c√(n/log n) for c < 1/2, and every pair profile for n ≥ 28. A separate recursion works below the domination number in connected graphs.",
+      "scope": "The pair bound is sufficient. No matching of identities between tuples or solution of full graph reconstruction follows.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "e015f04829af97a120829eaba95c68c747787fa63815887a31439285aa034a0f",
+      "requires": [
+        "networkx==3.6.1"
+      ],
+      "related": [
+        "04",
+        "20"
+      ]
+    },
+    {
+      "id": "39",
+      "dir": "papers/39-primitive-elements",
+      "title": "Primitive elements with prescribed cubic coefficients or Frobenius differences",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 23,
+      "msc": "11T06, 11T24, 05C65",
+      "result": "The trace and subtrace classification has 254 further exceptions after structural exclusions. A second theorem prescribes every nonzero Frobenius difference for Q = pⁿ, p odd and n ≥ 5.",
+      "scope": "The proof uses Python and Java. The stronger general line assertion is left open here for (p, n) = (5, 6).",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "bb7990fcae1ea840a5ed69c9b7925c4ea8fed3532fc8fafe3a4c9eac6340ded8",
+      "requires": [],
+      "related": [
+        "07",
+        "05",
+        "59"
+      ]
+    },
+    {
+      "id": "40",
+      "dir": "papers/40-third-answer",
+      "title": "The cost of a third answer in anonymous reconstruction",
+      "author": "Yue Wang",
+      "field": "groups",
+      "pages": 16,
+      "msc": "05B30, 20B25, 43A25, 05C60",
+      "result": "The minimum orbit cap admitting three answers is determined for all finite abelian actions and through order five for arbitrary actions. The fifth-order value is 72.",
+      "scope": "Orders four and five in the general case use a finite table certificate. At order six the general bounds are 144 and 216.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "288fcdd7ca7822ef79d68efaf7f65555096237e52459a67043ef3598c4e7ac7a",
+      "requires": [],
+      "related": [
+        "17",
+        "33"
+      ]
+    },
+    {
+      "id": "41",
+      "dir": "papers/41-parity-decks",
+      "title": "Two detection thresholds for parity graphs and a converse for tree constraints",
+      "author": "Yue Wang",
+      "field": "decks",
+      "pages": 9,
+      "msc": "05C60, 05C50, 05C30, 05C76",
+      "result": "For parity graphs on a base with b vertices and r branch vertices, ordinary decks first differ at b retained vertices and paired polynomials at r deletions.",
+      "scope": "Tree rigidity uses a feasibility condition and class-preserving local isomorphisms. The walk product excludes cycle bases, handled separately.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "4828a7bb99b08774d52754bcf7751f0dcb0e3912a27333af2b289dc0fa023d99",
+      "requires": [
+        "numpy==2.4.2"
+      ],
+      "related": [
+        "04",
+        "11",
+        "38"
+      ]
+    },
+    {
+      "id": "42",
+      "dir": "papers/42-centroid-twins",
+      "title": "Two identical centroid branches with an unknown remaining forest",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 14,
+      "msc": "05C05, 05C31, 05C60",
+      "result": "A tree with two identical largest centroid branches is determined under either a remaining-mass bound or a local rooted-subtree criterion.",
+      "scope": "The two largest branches must agree as rooted trees. The other branches are unknown. Failure of the test is inconclusive.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "ea597aa09420931ffb85f4e0ec0bf5a3de7f0754349caa53365c2dbc3c57ff16",
+      "requires": [],
+      "related": [
+        "03",
+        "16",
+        "26"
+      ]
+    },
+    {
+      "id": "43",
+      "dir": "papers/43-average-point-counts",
+      "title": "A square-root threshold for identifying almost all isogeny classes by point counts",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 14,
+      "msc": "11G10, 14G15, 11C08, 11N13",
+      "result": "The threshold for almost all isogeny classes grows as (π/√6)√g. The paper also bounds the size of the largest list.",
+      "scope": "First take q to infinity at fixed g, then increase g. Uniformity over all inputs is a separate question.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "e3ae1ca1c8c1c8b5976892b47a38aab4158af20726089fac6c057cb0b9d66262",
+      "requires": [],
+      "related": [
+        "07",
+        "05"
+      ]
+    },
+    {
+      "id": "44",
+      "dir": "papers/44-line-and-ring",
+      "title": "Anonymous substring compositions on a line and on a circle",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 36,
+      "msc": "68R15, 05A16, 94B05, 11R18",
+      "result": "Linear and cyclic substring data recover typical binary words, with different error bounds. A uniform worst-case ring bound is equivalent to a binary autocorrelation bound.",
+      "scope": "The uniform divisor-count bound remains open. A circular record forgets the origins of the windows and identifies dihedral images.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "303c4851736dd57c16705292d4df779c72b773794a02c082678656fd83b84bd8",
+      "requires": [],
+      "related": [
+        "28",
+        "31"
+      ]
+    },
+    {
+      "id": "45",
+      "dir": "papers/45-moser-polynomials",
+      "title": "Reconstruction from subset sums: effective bounds for Moser polynomials and two nonsingular zeros",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 26,
+      "msc": "11B13, 11D61, 11Y50, 05A05",
+      "result": "Uniform Moser bounds, a root census through order 1024 and two grouped-moment exclusions give full classifications for 1,014 orders.",
+      "scope": "Seven orders remain open here. Both finite stages use computation.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "bde8b1953b391d71a0a4f56b150a2d0bc3229ada988f5a409db52ae33dc048b5",
+      "requires": [],
+      "related": [
+        "05",
+        "09"
+      ]
+    },
+    {
+      "id": "46",
+      "dir": "papers/46-exact-cover-gaps",
+      "title": "Tables with fixed projections: sharp counts, disjoint replacements and the first gap",
+      "author": "Yue Wang",
+      "field": "combinatorics",
+      "pages": 19,
+      "msc": "05B15, 05C69, 05A16, 52B05",
+      "result": "A connected family has at most 2^t+1 completions. With at most three choices per position the next count for t ≥ 3 is 3·2^(t−2)+2.",
+      "scope": "The second bound restricts choice multiplicities. Equality determines an affine family, with no uniqueness claim for labels.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "90ec98be41a7286b22028859dbca5f5e9ac60d9d205947f338f5bc41626212b2",
+      "requires": [],
+      "related": [
+        "34",
+        "35"
+      ]
+    },
+    {
+      "id": "47",
+      "dir": "papers/47-euclidean-decks",
+      "title": "Small subconfigurations of Euclidean point sets: translates, frames and rational interpolation",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 26,
+      "msc": "52C35, 05C60, 20C15, 20G20",
+      "result": "Rational squared-distance ratios give orders 103 for full isometries and 55 for direct motions in space. A distinct frame bound uses the unbounded places of the generated group.",
+      "scope": "An absolute order in unrestricted three-space is left open here.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "2c15e8b18079899d1087ed1dd8cda301f2e70b22287c861e1f2fba276627e457",
+      "requires": [],
+      "related": [
+        "17",
+        "23"
+      ]
+    },
+    {
+      "id": "48",
+      "dir": "papers/48-coupled-reversals",
+      "title": "Multiset reconstruction in direct products with one or two rotations per reversal",
+      "author": "Yue Wang",
+      "field": "groups",
+      "pages": 27,
+      "msc": "05C60, 20D10, 13A50, 05D05",
+      "result": "Four linear forms give the asymptotic multiset reconstruction order in products of ternary rotation blocks with a common reversal per block.",
+      "scope": "The finite bounds differ by at most four. The argument is for this family of regular actions.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "1db4a8d7f8c44f402141d563416a39e6a21bb5dfc1e6aa974149893a709f3c1e",
+      "requires": [],
+      "related": [
+        "21",
+        "23"
+      ]
+    },
+    {
+      "id": "49",
+      "dir": "papers/49-chains-of-trees",
+      "title": "Cut profiles of chains of trees: reversal and the first distinguishing partition",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 11,
+      "msc": "05C05, 05C31, 05C60, 05E05",
+      "result": "For chains of copies of one tree, one- and two-edge cuts leave at most a reversal. We compute the exact delay and construct a marked count differing by one.",
+      "scope": "The material and site orbits are fixed. The examples have different full cut profiles.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "93acca53b5828127de8fff1ba61e73ab50bb413b97114b218c11cb88c12cf478",
+      "requires": [
+        "networkx==3.6.1"
+      ],
+      "related": [
+        "25",
+        "27",
+        "42"
+      ]
+    },
+    {
+      "id": "50",
+      "dir": "papers/50-random-rectangles",
+      "title": "Random rectangle counts: typical lists, universal separation and a Poisson law",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 25,
+      "msc": "05A05, 05C70, 60C05, 60F05, 94A17",
+      "result": "Random rectangles identify a uniform permutation near 2n queries. Universal injectivity occurs near 4n, with a Poisson law for surviving differences.",
+      "scope": "The precise universal limit concerns perfect matchings. The sparse-table list law has its own degree hypothesis.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "e46ed2c45f7dbffb497dea8869c3199bd0ed7d252fc65aebe0acf0d529829b58",
+      "requires": [],
+      "related": [
+        "34",
+        "46",
+        "52"
+      ]
+    },
+    {
+      "id": "51",
+      "dir": "papers/51-walsh-precision",
+      "title": "Low bits of pair counts on the Boolean cube: precision and reflection",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 25,
+      "msc": "05C60, 42A38, 05E18, 94A17",
+      "result": "Two low bits suffice at odd binary weight. Full correlations on integer alphabets admit a separate reflection term with a computable probability.",
+      "scope": "All labelled displacements and the exact histogram are used. Sampling is a separate issue.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "eae0dd57a89c5823d737e7a13f3a5ebbdf2c34e7cddd43e6d55b1589d86459d2",
+      "requires": [],
+      "related": [
+        "06",
+        "28",
+        "52"
+      ]
+    },
+    {
+      "id": "52",
+      "dir": "papers/52-sampled-translates",
+      "title": "Robust recovery from sampled higher-order correlations on finite abelian groups",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 18,
+      "msc": "05C60, 43A25, 60C05, 94A12",
+      "result": "Linearly many random higher-order templates give robust recovery for typical inputs, up to translation and a possible sign at even order.",
+      "scope": "The proof covers fixed orders at least three. A logarithmic gap from the counting bound remains.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "dd7ae4ca84e34420191b25327d8c08f06cd52bb29bc4330307d78a3627ec1b84",
+      "requires": [
+        "numpy==2.4.2"
+      ],
+      "related": [
+        "51",
+        "44",
+        "50"
+      ]
+    },
+    {
+      "id": "53",
+      "dir": "papers/53-tensor-circuits",
+      "title": "Minimum span on a product of lines and the trees of shortest circuits",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 10,
+      "msc": "15A69, 05B35, 14N07",
+      "result": "Pairwise tests detect minimum span for connected product tensors. At excess δ at most 2δ factors need deleting, and this is sharp.",
+      "scope": "The tree classification applies to shortest circuits. Connectivity is matroidal.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "57f5c45b453d795669f8ab6750f18449e3a4cffc52a3312c3780e227172a4d5c",
+      "requires": [],
+      "related": [
+        "35",
+        "26"
+      ]
+    },
+    {
+      "id": "54",
+      "dir": "papers/54-prescribed-irreducibles",
+      "title": "Constructing irreducible polynomials with prescribed initial coefficients and residues",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 10,
+      "msc": "11T06, 11T24, 12Y05",
+      "result": "Over a fixed finite field there is a deterministic polynomial-time construction with given initial coefficients and a unit residue modulo a polynomial of logarithmic degree.",
+      "scope": "The construction chooses the degree. It does not handle an arbitrary prescribed degree.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "99ee18ba9de069531a4ba59022ce6cb4a027dcfc55d32e86c61e29825b2d4ae7",
+      "requires": [],
+      "related": [
+        "22",
+        "39",
+        "59"
+      ]
+    },
+    {
+      "id": "55",
+      "dir": "papers/55-labelled-projections",
+      "title": "Random tables from labelled projections: three ways of withholding rows",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 22,
+      "msc": "05C65, 05C80, 05B15, 60C05, 94A17",
+      "result": "Projection lists have a density threshold. In codimension one the random, optimal and adversarial choices of hidden rows have three different exponents.",
+      "scope": "The tight adversarial bounds assume at least four columns and the specified sparse range.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "0dcb878879d37f1ac5dfdde82ae2173fc5bb32a1804d1bab7cba9df9488d42b9",
+      "requires": [],
+      "related": [
+        "50",
+        "46",
+        "34"
+      ]
+    },
+    {
+      "id": "56",
+      "dir": "papers/56-random-necklaces",
+      "title": "Random binary necklaces from pair counts: opposite pairs, triples and compatible quotients",
+      "author": "Yue Wang",
+      "field": "signals",
+      "pages": 58,
+      "msc": "60C05, 05C60, 43A75, 11B30, 94A15",
+      "result": "Pair counts determine typical necklaces at even lengths and multiples of three up to the stated symmetries. Several simultaneous quotients sharpen the error for further divisibility classes.",
+      "scope": "All displacements are observed. The results do not cover arbitrary primes or imply a sampling threshold.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "c04c8fd3879bdad0c5a0804f47b003fc6b73a45526344fbeb3c927fa8e8f3c3c",
+      "requires": [],
+      "related": [
+        "44",
+        "51",
+        "52"
+      ]
+    },
+    {
+      "id": "57",
+      "dir": "papers/57-coloured-walks",
+      "title": "Reconstruction from vertex deletions by walks to named classes",
+      "author": "Yue Wang",
+      "field": "decks",
+      "pages": 7,
+      "msc": "05C60, 05C50, 15A18",
+      "result": "Walk rows to named classes determine the matrix when distinct with at least three colours, or with at least n−1 directions. A support test handles further cases.",
+      "scope": "For ordinary decks the classes must be recoverable on each card. These are sufficient criteria.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "7622eff04f209a11c2b42037a76efc8ba91f4be8425bcd19425a679a2bc14a4d",
+      "requires": [],
+      "related": [
+        "04",
+        "20",
+        "38"
+      ]
+    },
+    {
+      "id": "58",
+      "dir": "papers/58-branch-profiles",
+      "title": "Recovering the one-cut profiles of all largest centroid branches",
+      "author": "Yue Wang",
+      "field": "graphs",
+      "pages": 8,
+      "msc": "05C05, 05C31, 05C60, 05E05",
+      "result": "With at least three equally largest centroid branches, the chromatic symmetric function recovers the multiset of their full one-cut count vectors.",
+      "scope": "A vector can have several rooted realizations. A uniquely realized row suffices for full reconstruction under the theorem's hypotheses.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "c34ddd8e96a60a4749292319ddb3f3b02fd3209ae75f3e22707351669c556086",
+      "requires": [],
+      "related": [
+        "42",
+        "26",
+        "49"
+      ]
+    },
+    {
+      "id": "59",
+      "dir": "papers/59-quartic-lines",
+      "title": "Primitive elements on lines in quartic extensions",
+      "author": "Yue Wang",
+      "field": "algebra",
+      "pages": 17,
+      "msc": "11T06, 11T24, 11Y16",
+      "result": "The line and translate problems in quartic extensions have precisely 21 and 13 exceptional orders. At order 73 all 192 failing lines form one orbit.",
+      "scope": "Computer-assisted. The projective enumeration is needed beyond order 199. A separate polynomial basis gives the complete census of exceptional lines.",
+      "datestr": "2026-12-15",
+      "status": "preprint",
+      "doi": "",
+      "sha256": "3bbc486303f12378beae8e037251924fb258866a68a4cc452c39a58f2d4770e5",
+      "requires": [],
+      "related": [
+        "39",
+        "54",
+        "07"
+      ]
+    }
+  ]
+}

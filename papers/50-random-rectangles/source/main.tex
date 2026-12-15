@@ -1,0 +1,1802 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05A05, 05C70, 60C05, 60F05, 94A17}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{F}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\imag}{\mathrm i}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ee}{\mathrm e}
+\title{Random rectangle counts: typical lists, universal separation and a Poisson law}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Random rectangle counts: typical lists, universal separation and a Poisson law},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Independently include each label of each coordinate with probability one half and count the rows of a hidden table in the resulting box. For sparse labelled tables subject to a degree bound we prove a logarithmic list-size law, simultaneously after revealing arbitrary subsets of the true rows. In particular a uniform permutation is identified at a threshold asymptotic to $2n$. Requiring one design to distinguish \emph{all} permutations changes the threshold to $4n$. We locate the first injective time to two adjacent integers and obtain its transition probabilities. Distinct surviving differences have Poisson limits indexed by their numbers of unused rows. Pairs of permutations have a compound Poisson limit with divergent mean at a nondegenerate transition.
+\end{abstract}
+
+\section{One hidden matching or all matchings?}
+A rectangle reveals one integer. Its value on a perfect matching is the number of matched pairs with both ends selected. Two experiments with the same rectangle distribution lead to different answers. In the first one, a uniformly chosen matching must be the only one giving its observed counts. In the second, the whole map from matchings to answer vectors must be injective. We prove the first result as part of a conditional list estimate for tables in arbitrary fixed dimension. The decisive quantity is the drop in entropy per measurement. For the second experiment the rare events are indexed by distinct signed differences of matching matrices. A single difference can stand for many pairs.
+
+Theorem~\ref{th:regular} gives the first threshold. Theorems~\ref{th:sharp} and~\ref{th:pois} give the second threshold and its local law. The proof of the universal results, beginning in Section~\ref{sec:universal}, is independent of the first part.
+\section{Conditional lists of labelled tables}\label{sec:statement}
+Let \(r\ge2\) be fixed and write \(M=n^{\gamma+o(1)}\)
+for a fixed \(0<\gamma<r\). A table is an unordered set of
+\(M\) distinct rows of \([n]^r\), with the coordinates and
+their values labelled. Fix any nonempty family \(\cC\) of
+such tables before sampling. Draw \(X\) uniformly from \(\cC\).
+Queries are independent of it and of one another. Each query uses
+independent \(\operatorname{Ber}(1/2)\) variables \(B_{j,v}\),
+\(j\in[r],v\in[n]\), and reveals the variables and the integer
+\[
+                     q(X)=\sum_{x\in X}\prod_{j=1}^r B_{j,x_j}.
+\]
+Every occurrence of a given label in one column uses the same bit.
+Let \(Q_m\) be the vector of the first \(m\) integer answers
+for the known design. Use base-two logarithms unless a base or
+\(\ln\) is specified. Put
+\[
+ \begin{split}
+ H_m(P)&=\log\#\{Y\in\cC:P\subseteq Y,\ Q_m(Y)=Q_m(X)\},
+                                  \qquad P\subseteq X,\\
+ K&=M\log n,\qquad B=\tfrac m2\log M,\qquad [z]_+=\max(z,0).
+ \end{split}
+\]
+Only inclusion is asserted by a disclosure \(P\). There is no
+conditioning on a rule that chose the disclosed rows.
+
+\begin{theorem}[Simultaneous count and uniqueness]\label{th:main}
+Suppose for some fixed \(\delta>0\) every label of every column
+occurs at most \(M n^{-\delta}\) times in every table of \(\cC\).
+For every deterministic \(m=O(M)\),
+\begin{equation}\label{eq:main}
+ \max_{P\subseteq X}\left|H_m(P)-[H_0(P)-B]_+\right|
+                                         =o_{\pr}(K).
+\end{equation}
+For every fixed \(\eps>0\), with probability tending to one,
+\begin{equation}\label{eq:exact}
+       H_m(P)=0\quad\text{for all }P\subseteq X
+                   \text{ with } B\ge H_0(P)+\eps K .
+\end{equation}
+The estimates are uniform over the permitted families.
+\end{theorem}
+
+Common one-column margins are unnecessary here. The count law uses a uniform input inside the prior family.
+The upper and exact-uniqueness bounds in the proof will in fact
+work for each fixed input. Uniformity means that a family can
+vary with \(n\), independently of the queries. It does not assert
+that one design works for every family or every input.
+
+Here is the principal consequence for repeated labels. Let
+\(\cC_{r,d}\) be all tables having each label exactly \(d\)
+times in each column, with \(M=nd\) and
+\(d=n^{\alpha+o(1)}\) a positive integer, \(0\le\alpha<r-1\).
+Set \(a=r-1-\alpha\) and
+\[
+                   m_*=\frac{2a}{1+\alpha}M .
+\]
+Write \(L=2^{H_m(\varnothing)}\). Among the candidates consistent
+with all queries let \(D\) be the smallest \(|X\setminus Y|\)
+for \(Y\ne X\), with \(D=M+1\) if unique. Let \(T_{\min}\)
+be the least number of true rows whose disclosure can isolate \(X\),
+and \(T_{\forall}\) the least number for which every such disclosure
+does so.
+
+\begin{theorem}[Regular lists]\label{th:regular}
+For a uniform table in \(\cC_{r,d}\), simultaneously for all
+\(P\subseteq X\),
+\begin{align}
+ H_0(P)&=a(M-|P|)\log n+o_{\pr}(K),\label{eq:hzero}\\
+ H_m(P)&=aK[1-|P|/M-\rho]_++o_{\pr}(K)
+                         \quad\text{if }m/m_*\to\rho<\infty.
+                         \label{eq:regular}
+\end{align}
+For each fixed gap \(|P|/M+\rho\ge1+\eps\) there is simultaneous
+exact uniqueness with high probability. For \(0<\rho<1\),
+\[
+ \left(\frac{\log L}{\log|\cC_{r,d}|},
+       \frac D M,\frac{T_{\min}}M,\frac{T_{\forall}}M\right)
+           \ \xrightarrow{\pr}\ (1-\rho,\rho,1-\rho,1-\rho).
+\]
+For fixed \(\rho>1\) the undisclosed table is uniquely determined
+with high probability.
+\end{theorem}
+For \(d=1\) these are \(r\) lists matched to one another. For
+\(r=2,d=1\) they are permutations and \(m_*=2n\).
+Section~\ref{sec:projection} applies the method to tables with specified projections, including a finer \(O(M)\) scale when every proper projection is known.
+
+\subsection{Method and context}
+For a hidden partite uniform hypergraph these are additive
+queries, with all its vertex labels retained. Bshouty and
+Mazzawi~\cite{bm} studied optimal orders of query complexity
+for hidden hypergraphs. The present questions fix independent
+fair boxes, specify a prior family and ask for a leading constant
+and a simultaneous conditional list estimate. The observation
+map and admissible equivalence are explicit here.
+
+A matching of monomials gives polynomial anti-concentration,
+a subject treated much more generally by Meka, Nguyen and
+Vu~\cite{mnv}. We include the weak matching estimate we need.
+It suffices for a small exceptional class, but a large label degree
+can make the matching far smaller than \(M\). For most differences
+we obtain an exponent on the scale of the full number of rows.
+The main steps are as follows.
+\begin{enumerate}
+\item A difference with few rows spread across every split of the
+columns has a short description, using lists of high-degree partial
+rows.
+\item On a large set of spread rows, projection entropies determine
+how to restrict the labels to a rectangular subarray at each
+Fourier frequency. The subarray retains many of these rows and
+their coefficient matrices have small operator norms for every
+nontrivial split.
+\item Decouple all but one column. A mixed second moment against
+the spread part prevents cancellation by the other rows. This
+gives a bound for a single atom by Fourier inversion.
+\end{enumerate}
+The opposite list bound requires a separate argument. A box
+count may have variance much greater than \(M\). Recording a few
+large projection entries before counting typical answer vectors
+removes this difficulty.
+
+\section{An atom estimate for signed arrays}\label{sec:atom}
+Write \(\gamma_n=\log_n M\). A signed array \(D\) on \([n]^r\)
+has entries in \(\{-1,0,1\}\) and at most \(2M\) nonzero entries.
+In Sections~\ref{sec:atom}--\ref{sec:fourier}, \(D\) denotes
+this array, not the distance in Theorem~\ref{th:regular}.
+Write \(E=\supp D\), and for \(x\in E\) and \(I\subseteq[r]\)
+let
+\[
+   d_I(x)=|\{y\in E:y_I=x_I\}|,\qquad
+   Z_D=\sum_{x\in E}D_x\prod_{j=1}^r B_{j,x_j}.
+\]
+Both \(I\) and \(I^c\) retain their column names. Call \(x\)
+\(\lambda\)-spread if for every nonempty proper \(I\)
+\begin{equation}\label{eq:split}
+                       d_I(x)d_{I^c}(x)\le M n^{-\lambda}.
+\end{equation}
+
+\begin{theorem}[Spread rows]\label{th:atom}
+Fix \(\lambda>0,\ \eps>0\) and \(C<\infty\). If at least
+\(M/(\log n)^C\) rows satisfy~\eqref{eq:split}, then for all
+sufficiently large \(n\), uniformly in the signed array,
+\[
+                        \sup_{z\in\Z}\pr(Z_D=z)
+                                    \le M^{-1/2}n^\eps .
+\]
+No degree bound on the remaining rows is assumed.
+\end{theorem}
+
+\begin{proposition}[The exceptional count]\label{prop:few}
+Suppose \(d_{\{j\}}(x)\le 2M n^{-\delta}\) for every \(j,x\).
+For every \(\zeta>0\) there is a fixed \(\lambda>0\)
+such that at most \(2^{\zeta K}\) arrays have fewer than
+\(M/\log n\) spread rows, for all sufficiently large \(n\).
+\end{proposition}
+\begin{proof}
+Take \(0<\lambda<\min(\delta/2,\zeta/4)\).
+For any row failing~\eqref{eq:split} choose a witnessing
+split. Sort the two degrees into dyadic intervals
+\([u,2u),[v,2v)\). Then \(uv>Mn^{-\lambda}/4\), and
+\(u,v\ge n^{\delta-\lambda}/8\) by the individual degree
+bound. List all partial rows with these degrees on the two
+sides. Their counts are at most \(2M/u,2M/v\).
+Over all splits and dyadic pairs the dictionaries cost
+\(O(Mn^{-\delta+\lambda}(\log n)^3)=o(K)\) bits, with
+indices and delimiters included.
+
+For each pair the product of its two lists contains at most
+\(16Mn^\lambda\) possible full rows. The union of these products
+has size at most \(C_r Mn^\lambda(\log n)^2\).
+Encoding a subset of at most \(2M\) rows from this universe,
+with their signs, requires at most
+\(2M(\lambda\log n+O_r(\log\log n))\) bits by the binomial
+bound. This also holds if the realized universe is smaller,
+by padding to the stated upper bound. The remaining fewer than
+\(M/\log n\) rows can be stored literally in \(O_r(M)\) bits.
+This proves the estimate.
+\end{proof}
+
+\begin{lemma}[Two elementary atom bounds]\label{lem:matching}
+If \(D\ne0\), then \(\sup_z\pr(Z_D=z)\le1-2^{-r}\).
+If the support contains a matching of \(s\) rows, no two sharing
+a label in any column, the atom is at most \(C_r s^{-b_r}\)
+for some \(b_r>0\).
+\end{lemma}
+\begin{proof}
+For the first assertion condition on all bits outside one
+nonzero row. The coefficient of the product of its \(r\) bits
+remains nonzero, so at least one of the \(2^r\) values differs
+from any prescribed \(z\).
+
+For the second assertion allow arbitrary real coefficients.
+A linear form with \(s\) nonzero coefficients has atoms
+\(O(s^{-1/2})\): flip inputs to make those coefficients positive,
+then equal values form an antichain. A uniform random maximal chain
+meets it at most once, giving the middle binomial coefficient
+bound. This starts induction on the order \(r\).
+
+Expose the first \(r-1\) parts and consider the \(s\) random
+coefficients of the matched labels in the last part. If at least
+\(s^{1/4}\) are nonzero, the conditional atom is \(O(s^{-1/8})\).
+Otherwise a random sample of \(\lfloor\sqrt s\rfloor\) of the
+matched labels misses all nonzero coefficients with probability
+at least \(1/2\) for large \(s\). For any fixed sample, simultaneous
+vanishing implies vanishing of a linear combination of the sampled
+coefficients whose support contains the corresponding matching
+in the first \(r-1\) parts. Such a combination exists because
+cancellation of each specified monomial excludes only a proper
+hyperplane of weights. By induction this event has probability
+\(O_r(s^{-b_{r-1}/2})\). Averaging proves the claim, with constants
+enlarged for bounded \(s\).
+\end{proof}
+
+\section{A rectangular restriction at a chosen scale}\label{sec:thin}
+We prove a deterministic subarray statement for the hypothesis
+of Theorem~\ref{th:atom}. All exponent errors \(o(1)\) below
+are uniform in the arrays and in the scale parameter in the
+ranges stated. Constants may depend on \(r,\gamma,\lambda,C\)
+and fixed positive slack parameters.
+
+Select a subset \(G\) of the spread rows in which every degree
+\(d_I(x)\) lies in a common dyadic interval for its index \(I\).
+There are only \((O(\log n))^{2^r}\) choices of intervals.
+Taking a largest class gives
+\[
+              H=\log_n |G|=\gamma_n+o(1).
+\]
+Let \(h(I)\) be the entropy in base \(n\) of the projection onto
+\(I\) of a uniform row in \(G\). In particular \(h([r])=H\).
+For every \(x\in G\),
+\begin{equation}\label{eq:entropy}
+              \log_n d_I(x)=H-h(I)+o(1).
+\end{equation}
+Indeed an interval \([u,2u)\) gives at most \(2M/u\) projected
+values and no projected value has probability greater than
+\(2u/|G|\). The upper bound by the log of the support and the
+lower bound by minus the log of the largest atom prove the identity.
+For each nontrivial split it follows that
+\begin{equation}\label{eq:entropycut}
+             h(I)+h(I^c)\ge H+\lambda/2
+\end{equation}
+for large \(n\).
+
+\begin{lemma}[Allocation of restriction exponents]\label{lem:alloc}
+There is \(c>0\), independent of \(n\), such that for every
+\(0<\beta<H\) there are \(w_j\ge0\), \(j\in[r]\), satisfying
+\[
+ \sum_j w_j=H-\beta,\qquad
+ f(I):=h(I)-\sum_{j\in I}w_j\ge c
+               \quad (\varnothing\ne I\subsetneq[r]).
+\]
+Moreover for \(l_I=\min_{J\supseteq I}f(J)\) one has
+\begin{equation}\label{eq:slack}
+               l_I+l_{I^c}\ge \beta+\min(c,\beta)
+                    \quad(\varnothing\ne I\subsetneq[r]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a permutation of the columns give each column the conditional
+entropy of its label given all preceding labels. These numbers
+are nonnegative and sum to \(H\) by the chain rule. Their sum on
+\(I\) is at most \(h(I)\), since conditioning on preceding labels
+outside \(I\) can only decrease entropy. If \(I\) is last, the
+sum is \(H-h(I^c)\le h(I)-\lambda/2\).
+Average over all permutations, then multiply the resulting vector
+by \(1-\beta/H\). This gives the required \(w_j\), for example
+with \(c=\min(\lambda/2^{r+2},\gamma/8)\).
+
+For supersets \(J\supseteq I,\ T\supseteq I^c\), their union
+is all columns. If disjoint they are \(I,I^c\), so
+\eqref{eq:entropycut} gives the result. Otherwise entropy
+submodularity, unchanged by subtracting a modular function, gives
+\[
+          f(J)+f(T)\ge f([r])+f(J\cap T)
+                        \ge\beta+\min(c,\beta).
+\]
+Here \(f([r])=\beta\), and submodularity follows by applying
+the conditioning inequality to the variables in \(J\setminus T\)
+given \(J\cap T\) or \(T\). Minimize over the two supersets.
+\end{proof}
+
+For a tensor \(U\), let \(U_{I|I^c}\) denote the matrix whose
+row labels are \(I\)-tuples and whose column labels are the
+remaining tuples. Write \(\|\cdot\|_\HS\) for Frobenius norm
+and \(\|\cdot\|_\op\) for Euclidean operator norm.
+
+\begin{lemma}[Restriction]\label{lem:thin}
+For any fixed \(\kappa>0\) and \(\kappa\le\beta<H\) one can
+restrict each column to a subset of labels to get an array \(D'\).
+There is a subset \(G'\) of the retained rows of \(G\), giving
+a tensor \(U\) equal to \(D'\) on \(G'\) and zero elsewhere,
+such that
+\begin{align}
+ |G'|&\ge n^{\beta-o(1)},\qquad
+                    \|D'\|_\HS^2\le n^{\beta+o(1)},\label{eq:mass}\\
+ \|U_{I|I^c}\|_\op^2&\le n^{\beta-\min(c,\beta)+o(1)}
+                     \quad(\varnothing\ne I\subsetneq[r]),\label{eq:op}\\
+ d'_{\{j\}}(x)&\le n^{\max(0,\beta-c)+o(1)}
+                              \quad (x\in G',\ j\in[r]).\label{eq:local}
+\end{align}
+In~\eqref{eq:local} the degrees are in the \emph{whole} \(D'\).
+If \(\beta\le3c/4\), we may additionally require that every
+row of \(G'\) share no label with any other row of \(D'\).
+\end{lemma}
+\begin{proof}
+Independently retain each label in column \(j\) with probability
+\(n^{-w_j}\). The number \(Z\) of retained rows of \(G\) has
+mean \(n^\beta\). The total number of retained nonzero rows
+has mean at most \(2Mn^{\beta-H}=n^{\beta+o(1)}\).
+
+Condition on a fixed \(x\in G\) surviving. Group other rows
+according to the set \(J\) of coordinates where they agree
+with \(x\). For \(\varnothing\ne I\subseteq[r]\), the expected
+number of retained rows with the same \(I\)-projection as \(x\),
+including \(x\), is at most
+\begin{equation}\label{eq:conditional}
+ \sum_{J\supseteq I} d_J(x)
+              \prod_{j\notin J}n^{-w_j}
+     \le \sum_{J\supseteq I}n^{\beta-f(J)+o(1)}
+     \le n^{\beta-l_I+o(1)}.
+\end{equation}
+The count uses the original support, even outside \(G\).
+For distinct rows sharing any label we can omit \(J=[r]\)
+and sum only over nonempty proper \(J\). The bound is then
+\(n^{\beta-c+o(1)}\). Disjoint rows survive independently.
+Expanding the variance and bounding each remaining covariance
+by the joint survival probability gives
+\[
+              \Var Z\le n^\beta(1+n^{\beta-c+o(1)})
+                                 =o(n^{2\beta}).
+\]
+
+The errors in the exponent in~\eqref{eq:conditional} are
+\(O(\log\log n/\log n)\) from the dyadic classification.
+For each nonempty \(I\), discard from the retained portion of
+\(G\) rows whose degrees in \(D'\) exceed
+\(n^{\beta-l_I}\exp(\sqrt{\ln n})\).
+Conditional Markov in~\eqref{eq:conditional} shows that the
+expected total discarded for all \(I\) is \(o(n^\beta)\).
+In the isolated case the same is true if every row sharing a
+label is discarded, by the distinct-row bound. By Chebyshev
+and Markov we can retain at least \(n^\beta/2\) good rows
+after these discards and simultaneously bound the full size
+by its mean times \(\log n\). This is~\eqref{eq:mass}.
+The inequality \(l_I\ge\min(c,\beta)\) gives~\eqref{eq:local}.
+For a flattening of \(U\), each nonempty matrix row has
+absolute sum at most \(n^{\beta-l_I+o(1)}\), and similarly
+for its columns with \(I^c\). The squared operator norm is
+at most the product of these two bounds by Cauchy--Schwarz.
+Apply~\eqref{eq:slack} to obtain~\eqref{eq:op}.
+\end{proof}
+
+The discarded rows of \(G\) are never removed from \(D'\).
+The small operator norms concern an auxiliary test tensor only.
+This distinction will permit control of the full count.
+
+\section{Decoupling and cancellation}\label{sec:fourier}
+Let \(\phi(\theta)=\E\exp(2\pi\imag\theta Z_D)\).
+Fix any rectangular restriction \(D'\) and let \(z_{j,v}\)
+in the first \(r-1\) parts be independent differences of two
+independent fair bits. For every retained label \(i\) of the
+last part put
+\[
+       T_i=\sum_{u}D'_{u,i}\prod_{j<r}z_{j,u_j},\qquad
+       V_i=\sum_{u}U_{u,i}\prod_{j<r}z_{j,u_j}.
+\]
+Here \(u\) ranges over the retained \((r-1)\)-tuples.
+
+\begin{lemma}[Decoupling]\label{lem:dec}
+For every \(\theta\) and every such restriction,
+\[
+             |\phi(\theta)|^{2^{r-1}}
+                      \le \E_z\prod_i|\cos(\pi\theta T_i)|.
+\]
+\end{lemma}
+\begin{proof}
+Fix the bits outside the restriction. As a polynomial in the
+remaining bits the count has full-order array \(D'\), with
+arbitrary lower-order terms. To difference one part, apply
+Cauchy--Schwarz in all variables except that part:
+\[
+ |\E_{x,y}e^{2\pi\imag P(x,y)}|^2
+ \le \E_y|\E_x e^{2\pi\imag P(x,y)}|^2
+ =\E_{y,x,x'} e^{2\pi\imag(P(x,y)-P(x',y))}.
+\]
+Repeat successively in the first \(r-1\) parts, including
+previously doubled variables among the variables held fixed
+at each squaring. Only terms containing all of those parts
+survive. The resulting phase is a term independent of the
+last part plus \(\theta\sum_i T_i B_{r,i}\).
+Taking the modulus of the expectation over the last part gives
+the cosine product. The bound is independent of the outside
+bits, so it holds unconditionally.
+\end{proof}
+
+\begin{lemma}[Mixed second moment]\label{lem:mixed}
+For \(U,D'\) as in Lemma~\ref{lem:thin}, put \(A=\sum_i T_iV_i\).
+Then
+\begin{align*}
+ \E A&=2^{1-r}|G'|,\\
+ \Var A&\le C_r\sum_{\varnothing\ne S\subseteq[r-1]}
+       \big\|D'_{S|S^c} U_{S|S^c}^{\mathsf T}\big\|_\HS^2
+                           \le n^{2\beta-\min(c,\beta)+o(1)} .
+\end{align*}
+Complements in the matrix products are in all \(r\) parts.
+\end{lemma}
+\begin{proof}
+In each first-part coordinate expand
+\[
+ z_{j,a}z_{j,b}=\tfrac12\one_{\{a=b\}}+W_j(a,b).
+\]
+The centred variables \(W_j(a,b)\) have bounded second moments
+and are orthogonal for distinct unordered pairs, including
+diagonal pairs. This follows by independence and centring:
+off the diagonal an unpaired variable has mean zero, and centred
+diagonal terms at distinct indices are independent.
+
+In \(A\) the term with no centred factor gives the mean, since
+\(U\) agrees with \(D'\) on \(G'\). For each nonempty set \(S\)
+of centred factors, indices outside \(S\) have been equated and
+summed over, including the last part. The coefficient of
+\(\prod_{j\in S}W_j(a_j,b_j)\) before combining equal terms is
+\[
+         2^{-(r-1-|S|)}
+         (D'_{S|S^c}U_{S|S^c}^{\mathsf T})_{a,b}.
+\]
+Different sets \(S\) give orthogonal sums. At most \(2^{|S|}\)
+ordered choices yield any one list of unordered pairs. Apply
+Cauchy--Schwarz to each such group to obtain the first inequality.
+Finally \(\|PQ^{\mathsf T}\|_\HS\le\|P\|_\HS\|Q\|_\op\), and
+\eqref{eq:mass}--\eqref{eq:op} give the second one.
+\end{proof}
+
+We use a fixed-degree moment estimate. If \(P\) is a real
+polynomial of degree at most \(d\) in independent fair signs, and
+\(q\) is a positive integer, then
+\begin{equation}\label{eq:hyper}
+             \|P\|_{2q}\le(2q-1)^{d/2}\|P\|_2 .
+\end{equation}
+Indeed for real \(a,b\) and a fair sign \(\xi\),
+\(\E_\xi(a+\xi b)^{2q}\le(a^2+(2q-1)b^2)^q\) by the binomial
+coefficients, using
+\(\binom{2q}{2j}\le\binom qj(2q-1)^j\).
+Multilinearize by \(\xi^2=1\). Writing \(P=P_0+\xi P_1\)
+gives
+\(\|P\|_{2q}^2\le\|P_0\|_{2q}^2+(2q-1)\|P_1\|_{2q}^2\)
+by the triangle inequality in \(L^q\). Induct on the number
+of signs, using degrees \(d,d-1\) and orthogonality in \(L^2\).
+This proves~\eqref{eq:hyper}, also for the present \(z\)'s,
+which are linear forms in independent signs.
+
+\begin{proof}[Proof of Theorem~\ref{th:atom}]
+It suffices to prove, for fixed \(0<\xi<\min(\eps,\gamma/4)\)
+and any fixed \(A_0>0\),
+\begin{equation}\label{eq:outside}
+       \sup_{n^\xi/\sqrt M\le|\theta|\le1/2}
+                       |\phi(\theta)|=O(n^{-A_0}).
+\end{equation}
+For each such frequency separately, put
+\(\alpha=\log_n|\theta|^{-2}\) and
+\(\beta=\alpha+\kappa\), where
+\(0<\kappa<\min(\xi,c/8)\).
+Then \(\kappa\le\beta<H\) for large \(n\) since
+\(\alpha\le\gamma_n-2\xi\). Apply Lemma~\ref{lem:thin}.
+The restriction can depend on the frequency, as
+Lemma~\ref{lem:dec} is a deterministic bound at that frequency.
+
+If \(\alpha<c/2\) take the isolated version of the restriction.
+For each row of \(G'\) the corresponding \(T_i\) is a signed
+product of \(r-1\) differences, independent over these rows.
+Discard other factors from the cosine upper bound. The remaining
+expectation is
+\[
+       \big(1-2^{1-r}(1-|\cos(\pi\theta)|)\big)^{|G'|}
+                   \le \exp(-c_r n^{\kappa-o(1)}),
+\]
+since \(1-|\cos(\pi\theta)|\ge c_1\theta^2\) in this interval.
+
+Suppose next \(\alpha\ge c/2\). Let \(I_0\) be the last-part
+labels used in \(G'\). For each \(i\in I_0\),
+\[
+ \E T_i^2=2^{1-r}\#\{u:D'_{u,i}\ne0\}
+       \le n^{\max(0,\beta-c)+o(1)}
+       \le n^{\alpha-c/2+o(1)}.
+\]
+Also \(\sum_i \E V_i^2=2^{1-r}|G'|\). For every fixed
+\(A_1>0\), outside a set of probability \(O(n^{-A_1})\), all
+of the following hold:
+\begin{equation}\label{eq:good}
+ \max_{i\in I_0}|\theta T_i|\le\tfrac14,\quad
+ \sum_i V_i^2\le n^{\beta+\kappa/4},\quad
+ \sum_i T_iV_i\ge 2^{-r}|G'|.
+\end{equation}
+For the first assertion apply~\eqref{eq:hyper} to each \(T_i\)
+and sum the Markov bounds over at most \(n\) indices. For the
+second, the \(L^q\)-norm of the sum is bounded by
+\(\sum_i\|V_i\|_{2q}^2\le C_{r,q}|G'|\).
+For the third apply~\eqref{eq:hyper} to \(A-\E A\), of degree
+at most \(2(r-1)\), and use Lemma~\ref{lem:mixed}. Each ratio
+of a moment norm to the deviation scale has a fixed power saving.
+A sufficiently large fixed \(q\) therefore proves all three
+claims with the stated error.
+
+On~\eqref{eq:good}, since \(V_i=0\) for \(i\notin I_0\),
+\[
+        \sum_{i\in I_0}T_i^2
+             \ge\frac{(2^{-r}|G'|)^2}{n^{\beta+\kappa/4}}
+             \ge n^{\beta-\kappa/3}.
+\]
+Consequently the cosine product is at most
+\(\exp(-c_2\theta^2 n^{\beta-\kappa/3})
+=\exp(-c_2 n^{2\kappa/3})\).
+Choosing \(A_1>2^{r-1} A_0\) in Lemma~\ref{lem:dec}
+proves~\eqref{eq:outside}. The restriction and all probability
+bounds were uniform in the sense of constants independent of
+\(\theta,D\). No union over frequencies is needed.
+Fourier inversion on \([-1/2,1/2]\) bounds any atom by
+\(2n^\xi/\sqrt M+O(n^{-A_0})\), which gives the theorem.
+\end{proof}
+
+\section{Simultaneous list estimates}\label{sec:lists}
+\subsection{A short description of typical transcripts}
+\begin{lemma}\label{lem:answers}
+For every design of \(m=O(M)\) boxes one can specify a set of
+answer vectors of size at most
+\[
+                 2^{B+O(m\log\log n)+o(M)}
+\]
+such that for each fixed \(X\) the probability, over the random
+design, of falling outside the specified set is \(o(1)\).
+No degree assumption is needed.
+\end{lemma}
+\begin{proof}
+Write \(s_{j,v}=2B_{j,v}-1\) for the signs of a query.
+Let \(d_I^X(u)\) be the number of rows of \(X\) with projection
+\(u\) on the set \(I\) of columns. Expand
+\[
+            2^r q(X)=\sum_{I\subseteq[r]}\sum_{u\in[n]^I}
+                       d_I^X(u)\prod_{j\in I}s_{j,u_j}.
+\]
+Transmit the entries of all these arrays exceeding
+\(T=(\log n)^3\), including their indices and multiplicities.
+There are at most \(2^rM/T\) entries, costing
+\(O_r(M\log n/T+\log n)=o(M)\) bits. For any fixed design and
+any such dictionary its contribution to every answer is known.
+
+The remaining terms have mean zero for large \(n\), since the
+empty projection of size \(M\) was transmitted. Distinct sign
+monomials are orthogonal. The variance of the remaining integer
+is at most \(2^r MT\), since the remaining squared coefficients
+sum to at most \(T\) times the sum of all coefficients.
+For \(m>0\), Markov's inequality bounds the squared Euclidean
+length of the residual vector by \(2^r mMT\log n\) outside
+probability \(1/\log n\). Covering the corresponding integer
+points by disjoint unit cubes and using the unit ball volume
+bound \((2\pi e/m)^{m/2}\) shows that their number is at most
+\((C_r\sqrt{MT\log n})^m\). Take the union over dictionaries
+and undo the scaling. For \(m=0\) only one vector is needed.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+For a uniform input and any prior family as in
+Section~\ref{sec:statement}, even without the label bound,
+simultaneously for all \(P\subseteq X\),
+\[
+                      H_m(P)\ge[H_0(P)-B]_+-o_{\pr}(K).
+\]
+For just \(P=\varnothing\) and \(m=O(M/\ln M)\) the error can
+be replaced by \(o_{\pr}(M)\).
+\end{proposition}
+\begin{proof}
+For any potential disclosure \(P\) let \(c(P)\) be the number
+of prior tables containing it. Fix the design and use the answer
+set of Lemma~\ref{lem:answers}. For any \(\eta>0\), the number
+of inputs containing \(P\), having a listed answer, and violating
+\(H_m(P)\ge\log c(P)-B-\eta K\) is at most
+\(c(P)2^{-\eta K+o(K)}\). Indeed this is the product of the
+number of listed answers and the upper bound on the size of
+each violating fibre. Now
+\(\sum_P c(P)=2^M|\cC|\). Sum before dividing by \(|\cC|\).
+the factor \(2^M\) is negligible here. Average over designs
+and add the probability of an unlisted answer. Since \(H_m(P)\)
+is nonnegative, the positive part follows. For the last assertion
+there is no factor \(2^M\), and the excess length in the lemma
+is \(o(M)\). Use \(\eta M\) as the slack.
+\end{proof}
+
+\subsection{Upper bounds at a fixed truth}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The lower bound has just been proved. First work on a sequence
+with \(a_0M\le m\le a_1M\) for fixed \(0<a_0\le a_1\).
+Fix a true table \(X\). Every alternative \(Y\ne X\)
+has difference \(D=\one_X-\one_Y\) with support \(u\le2M\)
+and coordinate degrees at most \(2M n^{-\delta}\). Its
+survival probability is \(\pr(Z_D=0)^m\).
+
+There are \(\exp(o(M))\) nonzero signed arrays with
+\(u<M/(\log n)^3\), by literal encoding. Lemma~\ref{lem:matching}
+shows that with high probability none of these differences
+survives. For the rest, greedily taking disjoint rows gives
+a matching of size at least \(u/(2rM n^{-\delta})\).
+Lemma~\ref{lem:matching} bounds a single-query atom by
+\(n^{-b}\) for a constant \(b=b(r,\delta)>0\).
+Choose \(0<\zeta<a_0 b/2\) and then \(\lambda\) as in
+Proposition~\ref{prop:few}. All the exceptional arrays above
+the small-support cutoff together have survival probability
+at most \(2^{\zeta K} n^{-bm}=o(1)\).
+These two exclusions apply at once to every possible disclosure.
+
+Fix an error allowance \(\eta>0\) and use
+Theorem~\ref{th:atom} for the remaining arrays with
+\(\eps'<\eta/(4a_1)\). For a fixed \(P\subseteq X\)
+the expected number \(N_P\) of surviving alternatives from
+these arrays is at most
+\[
+          2^{H_0(P)}(M^{-1/2}n^{\eps'})^m
+                   \le2^{H_0(P)-B+\eta K/4}.
+\]
+By Markov and a union bound over at most \(2^M\) disclosures,
+with high probability simultaneously
+\[
+            \log(1+N_P)\le[H_0(P)-B]_++\eta K.
+\]
+Also all \(P\) with \(H_0(P)\le B-\eta K\) have
+\(N_P=0\) with high probability by the same expectation
+bound. Adding back the exclusion event proves both claims,
+uniformly at the fixed truth for this upper side.
+
+On any subsequence with \(m=o(M)\), \(B=o(K)\), the trivial
+upper bound \(H_m(P)\le H_0(P)\) suffices and the exact
+condition is empty eventually. Every subsequence has a further
+subsequence on which \(m/M\) converges, so these arguments
+cover the entire range. The uniform estimates also permit
+conditioning on independent prior data for which the family
+satisfies the hypotheses.
+\end{proof}
+
+The size condition on label frequencies has content. For instance,
+take a third column identically equal to a single label and
+two columns forming a uniform permutation. The margins are
+fixed, but half of the queries on average are identically zero.
+At \(m=\lfloor 2\rho n\rfloor\) with \(1<\rho<2\), the number
+of effective queries is \((\rho+o_{\pr}(1))n\). Conditional
+on this number they are ordinary permutation queries. By
+Theorem~\ref{th:regular} and monotonicity, the undivulged list
+has logarithm \((1-\rho/2+o_{\pr}(1))n\log n\), contradicting
+both claims if the degree hypothesis is simply deleted.
+
+\section{Regular tables and disclosures}\label{sec:regular}
+\begin{lemma}\label{lem:regcount}
+With \(M=nd\) as in Theorem~\ref{th:regular},
+\[
+       \binom{n^r}{M}\binom{M+n-1}{n-1}^{-r}
+                  \le |\cC_{r,d}|\le\binom{n^r}{M}.
+\]
+\end{lemma}
+\begin{proof}
+Among prescribed one-column margin arrays, balancing the
+counts of two labels of one column without changing their sum
+cannot decrease the number of realizations. Fix the rows not
+using either label there. For each \((r-1)\)-tuple of the other
+columns, also fix whether zero, one or two of the two possible
+rows occur. In a stratum with \(b\) double occurrences and \(s\)
+single ones, if the first label is needed \(a\) times there
+are \(\binom{s}{a-b}\) realizations, with zero for an impossible
+index. All other margins are fixed by the stratum. Moving the
+two counts closer gives a binomial coefficient at least as large.
+Sum over the strata. Repeated balancing reaches the constant
+counts \(d\) in every column. There are at most
+\(\binom{M+n-1}{n-1}^r\) choices of margin arrays, giving
+the lower bound by comparison with the average.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:regular}]
+Let \(a_n=r-\log_n M\to a\).
+Since \(M\ge n\), the logarithm of the margin factor in
+Lemma~\ref{lem:regcount} is \(O_r(M)\), so
+\(\log|\cC_{r,d}|=a_n K+O_r(M)\).
+Uniformly for \(0\le u\le M\) one has
+\[
+                    \log\binom{n^r}{u}
+                   \le a_n u\log n+O(M),
+\]
+by \(u\log(eM/u)=O(M)\). This bounds \(H_0(P)\) from above
+with \(u=M-|P|\). For the lower bound, the number of truth
+tables having some \(P\) of size \(p\) with fewer than
+\(2^{a_n(M-p)\log n-\eta K}\) completions is at most
+\[
+       \binom{n^r}{p}2^{a_n(M-p)\log n-\eta K}
+                          \le2^{a_nK-\eta K+O(M)} .
+\]
+Sum over \(p\) and divide by the family size.
+This proves~\eqref{eq:hzero} for all disclosures, including
+choices exploiting the actual table.
+
+All label degrees equal \(M/n\). Apply Theorem~\ref{th:main}
+and use \(B/K\to\rho a\). This gives~\eqref{eq:regular}
+and the exact assertion with any fixed positive gap.
+In particular for \(\rho<1\) no disclosure below
+\((1-\rho-\eps)M\) isolates the truth, while all above
+\((1-\rho+\eps)M\) do with high probability. Finally,
+\(T_{\forall}=M-D+1\) even when the solution is unique:
+a closest alternative shares the largest number of true rows.
+This proves the four limits. At \(d=1\),
+\(|\cC_{r,1}|=(n!)^{r-1}\), as expected.
+\end{proof}
+
+\subsection{Two consequences for permutations}
+Let \(r=2,\ d=1,\ m=\lfloor2\rho n\rfloor,\ 0<\rho<1\).
+Let \(F\) be the permutations consistent with the design and
+answers. Conditional on both, the truth is uniform in \(F\).
+Join two distinct members of \(F\) when their distance is at
+most \(\lfloor un\rfloor\). For \(u<\rho\), the fraction of
+isolated vertices tends in probability to one. Indeed the
+expectation of the nonisolated fraction is precisely the
+probability that the truth has a neighbour, which tends to
+zero by Theorem~\ref{th:regular}. This estimate does not imply a giant component for \(u>\rho\).
+
+A cell test asks whether the permutation contains a given pair.
+The next observation also applies to tests chosen using the box
+answers and even to adaptive strategies.
+
+\begin{proposition}\label{prop:yes}
+For any fixed \(\eta>0\), the probability of successful
+identification with at most \((1-\rho-\eta)n\) positive
+cell answers tends to zero. In particular, if all tested cells
+are chosen before the box design and answers, the optimal fraction
+of the \(n^2\) cells needed is \(1-\rho\) in the fixed-gap sense.
+\end{proposition}
+\begin{proof}
+We may eliminate repeated tests by storing their answers, and
+fix any internal randomness. Given the box data, a transcript
+is a binary path of length at most \(n^2\).
+Successful leaves can each identify at most one input. Padding
+the prefix-free leaves with zeros shows that the number with
+at most \(\lfloor vn\rfloor\) positive answers is at most
+\[
+                  \sum_{j\le vn}\binom{n^2}{j}
+                         \le 2^{vn\log n+O(n)}
+                         \qquad(0\le v\le1).
+\]
+Apply the typical list size in Theorem~\ref{th:regular} and
+conditional uniformity. This proves the first assertion, with
+a negative bound on positives interpreted as an empty event.
+
+If the initial tests are a fixed subset of at most \(cn^2\)
+cells, the number of positive answers has mean at most \(cn\)
+and variance \(O(n)\). For example, the indicators of the cells
+in distinct rows and columns have covariance
+\(1/(n(n-1))-1/n^2\), and pairs sharing a row or column have
+nonpositive covariance. Thus for \(c<1-\rho\) success probability
+tends to zero. For \(c>1-\rho\) test every cell in a predetermined
+set of \(\lfloor c'n\rfloor\) rows with \(1-\rho<c'<\min(c,1)\).
+This reveals enough pairs by the simultaneous uniqueness assertion.
+\end{proof}
+
+\section{Adding boxes to projected tables}\label{sec:projection}
+Now let \(X\) be a uniform \(M\)-subset of \([n]^r\).
+The data consist first of all \(k\)-column projections with
+multiplicity, for fixed \(3\le k<r\), then of the \(m\) box
+counts. Let \(L_k,L_{k,m}\) be the candidate counts before
+and after the boxes. Put
+\[
+ b=\binom rk,\qquad g=\frac{bk-r}{b-1},\qquad
+ \ell(\gamma)=[r-\gamma-b(k-\gamma)_+]_+ .
+\]
+
+\begin{corollary}[Additional box queries]\label{cor:p3}
+For \(M=\lfloor n^\gamma\rfloor,\ g<\gamma<r\),
+\(m=\lfloor cM\rfloor\), fixed \(c\ge0\),
+\[
+         \frac{\log L_{k,m}}{M\log n}
+                    \xrightarrow{\pr}[\ell(\gamma)-c\gamma/2]_+ .
+\]
+If \(c>2\ell(\gamma)/\gamma\), the table is unique with
+high probability.
+\end{corollary}
+\begin{proof}
+We give the initial list computation.
+The number of possible projected records is at most
+\(\binom{n^k+M-1}{M}^b\), whose logarithm is at most
+\(b(k-\gamma)_+K+O(M)\). Comparing with
+\(\log\binom{n^r}{M}=(r-\gamma)K+O(M)\) and summing over
+small fibres gives \(\log L_k\ge(\ell(\gamma)-o_{\pr}(1))K\).
+
+For the upper bound, when \(\gamma<k\) take a compatible tuple
+outside \(X\) and one witnessing row of \(X\) for each of its
+projections. Group coincident witnesses. For each distinct
+witness let \(j\) be its number of agreements with the tuple,
+so \(k\le j<r\). Convexity of the integer sequence \(\binom jk\)
+between \(k\) and \(r\), with equality at both endpoints for
+\(\gamma=g\), gives
+\[
+                         j-\gamma\ge\binom jk(k-\gamma).
+\]
+The witnesses cover at least \(b\) projection index sets counted
+with repetition. For a fixed pattern of witnesses and agreements,
+each witness has at most \(n^{r-j}\) choices. The joint inclusion
+probability for \(w\) distinct rows is at most \((M/n^r)^w\).
+Thus the expected number of compatible false tuples is
+\(O(n^{r-b(k-\gamma)})\), since there are boundedly many patterns.
+For \(\gamma\ge k\) the full universe suffices. In either case
+the number of available tuples is at most
+\(n^{\gamma+\ell(\gamma)+o_{\pr}(1)}\). Counting \(M\)-subsets
+gives the matching upper bound for \(\log L_k\).
+
+For a fixed projection cell on \(j\) columns and integer \(v>0\),
+the probability of count at least \(v\) is at most
+\(\binom{n^{r-j}}{v}(M/n^r)^v\le(eM/(vn^j))^v\).
+Using \(v=\lceil(1+M/n^j)(\log n)^2\rceil\) and a union bound
+gives, simultaneously on all nonempty projections,
+\begin{equation}\label{eq:typicalmargin}
+                 d_I^X(u)\le n^{(\gamma-|I|)_++o(1)}
+                                      \quad\text{with high probability}.
+\end{equation}
+Conditional on the \(k\)-column data, the table is uniform in its
+fibre. The one-column counts are fixed and satisfy the degree
+bound of Theorem~\ref{th:main} with high probability. Apply it
+with \(P=\varnothing\) and use the computed list exponent.
+\end{proof}
+
+\begin{theorem}[A finer estimate for proper margins]\label{th:fine}
+Suppose every proper nonempty projection is given, and
+\(M=n^{\gamma+o(1)}\) for fixed \(0<\gamma<r\). For a uniform
+\(M\)-subset of \([n]^r\), and \(m=\lfloor uM/\ln M\rfloor\)
+with fixed \(u\ge0\),
+\[
+           \ln L_{r-1,m}
+             =[\ln L_{r-1}-uM/2]_++o_{\pr}(M).
+\]
+For every \(\eta>0\), the event
+\[
+       \ln L_{r-1}\le(u/2-\eta)M,\qquad L_{r-1,m}>1
+\]
+has probability tending to zero. In particular the assumption
+\(\ln L_{r-1}/M\to s>0\) in probability gives $\ln L_{r-1,m}/M\to [s-u/2]_+$ in probability and uniqueness whenever \(u>2s\).
+\end{theorem}
+\begin{proof}
+For \(u=0\) this is immediate. Otherwise condition on all
+proper margins. These are exactly the information in the
+\((r-1)\)-column projections. Use~\eqref{eq:typicalmargin},
+valid also for \(M=n^{\gamma+o(1)}\) by the same argument.
+For any alternative \(Y\) in the fibre, the support of
+\(D=\one_X-\one_Y\) has degrees \(d_I(x)\le2d_I^X(x_I)\).
+For each nontrivial split with \(j=|I|\),
+\[
+ (\gamma-j)_++(\gamma-r+j)_+
+                         \le\gamma-\min(\gamma,1,r-\gamma).
+\]
+Thus all nonzero rows are spread with the same fixed positive
+slack. No exceptional-class count is needed.
+
+For support below \(M/(\log n)^3\), literal encoding gives
+\(\exp(O(M/(\log n)^2))=\exp(o(m))\) possibilities. The first
+bound in Lemma~\ref{lem:matching} excludes all with high
+probability. For the rest Theorem~\ref{th:atom} with \(C=3\)
+gives a survival probability at most
+\[
+                 \exp\big(-\tfrac m2\ln M+\eps m\ln n\big)
+               = \exp\big((-u/2+\eps u/\gamma+o(1))M\big)
+\]
+per alternative. At fixed margins and truth multiply by
+\(L_{r-1}\) and apply Markov's inequality, taking \(\eps\)
+arbitrarily small. This gives the upper bound with any fixed
+slack on the \(M\) scale, including absence of any surviving
+alternative in the stated gap. The lower bound is the last
+part of Proposition~\ref{prop:lower} on the uniform conditional
+fibre, converted to natural logs.
+\end{proof}
+
+The finer theorem compares the lists before and after adding
+random counts. It does not require a limit for the initial list,
+and gives no assertion about the critical constant or the
+minimum distance at critical density.
+
+\section{A boundary example and checks}
+For two parts take \(D_{ij}=a_i b_j\) on a \(v\)-by-\(v\)
+block, where both sign vectors are balanced. Then \(Z_D\)
+is a product of two independent signed sums. Its atom at
+zero is \(2p_v-p_v^2\), with
+\(p_v=2^{-v}\binom v{v/2}\), of order \(v^{-1/2}\).
+The support has size \(v^2\). The two degree factors in
+\eqref{eq:split} multiply to \(v^2\), so this example is
+excluded by the spread hypothesis. It is realized by the
+difference of the positive and negative halves of the block,
+two tables with equal one-column margins. The label bound by
+itself would not justify a square-root atom estimate for
+every pair.
+
+The accompanying checks evaluate the mixed moment in
+Lemma~\ref{lem:mixed} in two ways: by averaging all assignments
+of the differences \(z\) with their exact probabilities, and
+by grouping the centred pair products. For a fixed pair of arrays
+in each row of the table, the results are as follows.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Order&Labels per part&\(|\supp D'|\)&\(|G'|\)&\(\E A\)&\(\Var A\)\\
+\midrule
+2&5&19&10&5&\(109/4\)\\
+3&4&43&27&\(27/4\)&\(155/2\)\\
+4&3&63&37&\(37/8\)&68\\
+5&2&21&9&\(9/16\)&\(231/64\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These small arrays test the identity for arbitrary restrictions.
+They are not instances of an asymptotic spread hypothesis.
+The program also enumerates all disclosures for a regular
+two-column table with \(n=4,d=2\) and a permutation with \(n=6\),
+using one fixed query design per setting. In the former case
+the 90 truths give 23,040 truth--disclosure pairs. The mean
+optimal and guaranteed costs are \(18/5\) and \(7\) respectively.
+The limits in Theorem~\ref{th:regular} concern normalized costs,
+and the finite costs need not agree. The probability limits above
+use no finite enumeration.
+
+\section{The universal problem}\label{sec:universal}
+Return to perfect matchings. In the remaining sections probabilities are over the design alone, and notation for the local estimates is reset.
+Let \(A,B\subseteq[n]\) have independent fair membership bits,
+independent also between the two sets. For a permutation
+\(\pi\in S_n\) observe
+\[
+                       q_{A,B}(\pi)=|\pi A\cap B|.
+\]
+An ordered list of \(m\) independent rectangles determines a map
+\(Q_m:S_n\to\Z^m\) by these counts. The event of interest is
+that this one map is injective. Only the rectangles are random.
+We write \(\ln\) for the natural logarithm.
+
+An additive query
+on a bipartite graph counts the edges induced by the selected
+vertices, which gives the same rectangle model. For general
+nonadaptive reconstruction from additive queries see Bshouty
+and Mazzawi~\cite{bm}. The present question prescribes the
+distribution of the design and asks for its success probability
+on all perfect matchings at once. The related problem with
+a uniform hidden matching has a threshold asymptotic to \(2n\)
+by Theorem~\ref{th:regular}. The distinction matters even for the leading
+constant.
+
+For \(t\ge2\), \(j\ge0\), put
+\begin{equation}\label{eq:pars}
+ b_t=2\binom{2t}{t}4^{-t},\quad
+ \Lambda=(n!)^2 b_n^m,\quad
+ c_j=\frac{\ee^{2j}}{2\ee(j!)^2},\qquad c=\sum_{j=0}^\infty c_j.
+\end{equation}
+
+\begin{theorem}[Probability and hitting time]\label{th:sharp}
+Uniformly over integer \(m\ge0\), as \(n\to\infty\),
+\[
+                  \PP(Q_m\text{ is injective})
+                              =\exp(-c\Lambda)+o(1).
+\]
+In particular, for fixed \(0<\eps<4\) this probability tends
+to zero at \(\lfloor(4-\eps)n\rfloor\) and to one at
+\(\lceil(4+\eps)n\rceil\).
+Let \(\tau_n\) be the first injective time along an infinite
+sequence of independent queries. Put
+\[
+        m_0=\frac{\ln(c(n!)^2)}{\ln(1/b_n)},\qquad
+        k_n=\lfloor m_0+1/2\rfloor .
+\]
+Then \(\PP(\tau_n\in\{k_n,k_n+1\})\to1\), and
+\begin{equation}\label{eq:second}
+  m_0=4n-4\big(1-2\ln(2/\sqrt\pi)\big)\frac{n}{\ln n}
+                 +O\!\left(\frac{n}{(\ln n)^2}\right).
+\end{equation}
+\end{theorem}
+
+Write \(P_\pi\) for the matrix with a one at \((i,\pi(i))\)
+in row \(i\) and all other entries zero. A \emph{difference}
+is a nonzero \(D=P_\pi-P_\sigma\), identified with \(-D\).
+We choose either orientation for a computation. A difference
+with \(t\) nonzero rows also has \(t\) nonzero columns. Call
+\(j=n-t\) its defect. Its support consists of \(2t\) edges,
+the union of two disjoint perfect matchings on the active rows
+and columns, with alternating signs. A difference survives if
+every sampled rectangle has sum zero on it. Let \(X_j\) count
+distinct surviving differences of defect \(j\), putting \(X_j=0\)
+for \(j>n-2\).
+
+\begin{theorem}[Surviving differences]\label{th:pois}
+Suppose \(m=(4+o(1))n\).
+\begin{enumerate}
+\item If \(\Lambda\to\lambda\in[0,\infty)\), the law of the
+whole sequence \((X_j)_{j\ge0}\) converges in total variation to
+independent \((Z_j)_{j\ge0}\) with
+\(Z_j\sim\Pois(\lambda c_j)\).
+\item If \(\Lambda\to\infty\), then
+\(X_0/\Lambda\to1/(2\ee)\) in probability.
+\end{enumerate}
+\end{theorem}
+
+Each surviving difference of defect \(j\) represents exactly
+\(j!\) unordered colliding pairs. The unused rows can be matched
+arbitrarily to the unused columns, with the same matching used
+on both sides of the difference. Thus in the first case of
+Theorem~\ref{th:pois} the number of colliding pairs converges
+in total variation to
+\[
+                           \sum_{j\ge0}j!Z_j .
+\]
+This sum is finite almost surely. For \(\lambda>0\) it has
+mean \(\lambda\exp(\ee^2)/(2\ee)\) and infinite variance.
+In contrast the expected number of pairs before the limit
+diverges for every \(m=O(n)\). Indeed swapping two partners
+gives a difference surviving one query with probability \(3/4\).
+These differences alone contribute
+\[
+                    (n-2)!\binom n2^2(3/4)^m
+\]
+to the expected number of pairs. This explains why the first
+moment of the raw pair count would give little information at
+the transition.
+
+The proof has three steps. We estimate joint one-query atoms
+with small overlap to relative error \(o(1/n)\) for typical
+fixed tuples. We then show that an extra surviving difference
+with large overlap is unlikely, uniformly for a fixed tuple
+with small mutual overlaps. We use that single extension
+estimate to pass to Poisson laws after excluding nonisolated
+survivors. The last step avoids needing a local limit theorem
+for general clusters of almost dependent differences.
+
+\section{Counting distinct differences}
+Write \(\cD_j\) for the set of differences of defect \(j\),
+and \(!t\) for the number of derangements of \(t\) objects.
+For \(t=n-j\ge2\) we have
+\begin{equation}\label{eq:count}
+            |\cD_j|=\frac12\binom nt^2 t!\,{!t}
+                    =\frac{(n!)^2}{2(j!)^2}\frac{{!t}}{t!}.
+\end{equation}
+Indeed choose the active rows and columns, then the positive
+matching and a negative matching disjoint from it, and divide
+by two for reversal. By inclusion-exclusion
+\({!t}/t!=\sum_{\ell=0}^t(-1)^\ell/\ell!\), which is at
+least \(1/3\) for \(t\ge2\) and tends to \(1/\ee\).
+Throughout the proof, constants can depend on a fixed number
+of differences and a fixed bound on their defects.
+
+\begin{lemma}[Support tails]\label{lem:supp}
+For \(t\ge n/2\), a uniform difference of size \(t\) contains
+any \(a\ge1\) specified distinct edges with probability at most
+\((C/n)^a\). For any fixed set \(U\) of at most \(C_0 n\)
+edges and \(k=|\supp D\cap U|\),
+\[
+                     \PP(k\ge a)\le C_1^a/a!
+\]
+where \(C_1\) may depend on \(C_0\). The expected number
+of simple four-cycles in the union of any fixed number of
+independent such supports is bounded.
+\end{lemma}
+\begin{proof}
+Condition on the active vertices. We may use two independent
+uniform matchings and condition on disjointness at a probability
+cost of at most three. Assign the specified edges to the two
+matchings in at most \(2^a\) ways. Specifying \(b\) edges in
+one matching costs probability at most \(1/(t)_b\), where
+\((t)_b=t(t-1)\cdots(t-b+1)\), with incompatible choices
+discarded. The inequality \((t)_b\ge(t/\ee)^b\) follows by
+comparing the geometric mean of the first \(b\) factors to
+that of all \(t\). This proves the first bound. Sum over
+the subsets of \(U\) for the second. For the last assertion
+there are \(O(n^4)\) choices of a four-cycle. Assigning each
+edge to one of the independent supports shows that its
+probability is \(O(n^{-4})\).
+\end{proof}
+
+\section{One-query Fourier estimates}
+For integer matrices \(D_1,\ldots,D_r\) supported on a
+bounded-degree simple bipartite graph, let \(v_e\in\Z^r\)
+be the vector of entries at edge \(e\). The left and right
+membership bits are \(a_i,b'_j\), respectively. Put
+\[
+     Z=\sum_{e=(i,j)}v_e a_i b'_j,\qquad
+     \phi(\theta)=\E\exp(\ii\theta\cdot Z),\qquad
+     p(D_1,\ldots,D_r)=\PP(Z=0).
+\]
+Thus \(p\) is the joint survival probability for one query.
+We use \( |\cdot|\) for Euclidean norm when applied to vectors.
+The normalized integral of \(\phi\) on \([-\pi,\pi]^r\)
+is \(p\), by orthogonality of integer characters.
+
+\begin{lemma}[Induced matchings]\label{lem:torus}
+With maximum degree bounded by \(\Delta\),
+\begin{equation}\label{eq:fourier}
+  |\phi(\theta)|\le
+    \exp\!\left(-a_\Delta\sum_e
+            \dist(\theta\cdot v_e,2\pi\Z)^2\right)
+\end{equation}
+for a constant \(a_\Delta>0\). If some vertex bits are fixed,
+the same bound holds for the conditional characteristic function
+with the sum taken only over edges having both ends free.
+If \(r\) independent integer vectors occur on free edges
+with respective multiplicities at least \(N_1,\ldots,N_r\ge1\),
+then any conditional atom is at most
+\(C_{\Delta,r}\prod_i N_i^{-1/2}\).
+A single nonzero scalar bilinear form of fair bits has atom at
+most \(3/4\).
+\end{lemma}
+\begin{proof}
+Partition the free edges into a bounded number of induced
+matchings by greedily colouring the square of their line graph.
+Edges in one class have disjoint endpoints with no cross-edge.
+Take a class carrying at least a fixed fraction of the sum in
+\eqref{eq:fourier}. Fix all bits other than its endpoints.
+Each selected edge contributes an independent factor whose
+modulus is of the form
+\[
+      \left|1+\ee^{\ii u}+\ee^{\ii v}
+                  +\ee^{\ii(u+v+w)}\right|/4,\qquad
+                            w=\theta\cdot v_e .
+\]
+For four unit complex numbers the squared modulus of their
+mean equals one minus the sum of their six squared pairwise
+distances divided by 16. By the triangle inequality those
+distances control \(|1-\ee^{\ii w}|^2\): compare the products
+of opposite corners. This proves a bound by
+\(\exp(-a\,\dist(w,2\pi\Z)^2)\) on the modulus. Multiplication
+and then averaging give~\eqref{eq:fourier}.
+
+A nonsingular integer matrix maps the uniform torus measure to
+itself, as follows by integrating the Fourier characters.
+Use the \(r\) independent vectors as its rows and integrate
+the bound to get the product of \(r\) one-dimensional Gaussian
+bounds. Finally, for a scalar form fix all bits except the
+endpoints of any nonzero coefficient. The four values cannot
+all agree, since their alternating sum is the coefficient.
+\end{proof}
+
+For a tuple of differences define the total excess multiplicity
+\(K\) and the number \(H\) by
+\[
+        K=\sum_{\ell=1}^r 2t_\ell-
+                  \left|\bigcup_{\ell=1}^r\supp D_\ell\right|,
+   \qquad H=\#\{\text{simple four-cycles in that union}\}.
+\]
+Here \(t_\ell\) is the size, or number of nonzero rows,
+of \(D_\ell\). Bounded degree implies \(H=O_r(n)\).
+
+\begin{lemma}[Relative local estimate]\label{lem:local}
+Fix \(r\) and let \(n/2\le t_\ell\le n\). For a sufficiently
+small constant \(\delta_r>0\), uniformly when \(K\le\delta_r n\),
+\begin{equation}\label{eq:univlocal}
+     p(D_1,\ldots,D_r)=\left(\prod_{\ell=1}^r b_{t_\ell}\right)
+            \left(1+O_r\!\left(\frac{1+H+K^2}{n^2}\right)\right).
+\end{equation}
+In particular a single difference of size \(t\ge2\) has
+\[
+ p(D)=b_t\big(1+O((1+H)/t^2)\big),\qquad
+ p(D)\le\min(3/4,Ct^{-1/2}).
+\]
+\end{lemma}
+\begin{proof}
+Each coordinate has at least \(2t_\ell-K\) edges with vector
+equal up to sign to its unit vector. By Lemma~\ref{lem:torus}
+the modulus on the Fourier cube is at most
+\(\exp(-a_r n|\theta|^2)\) for small enough \(\delta_r\).
+It suffices to work on a small fixed cube about zero. Write
+\(s_i=2a_i-1\), \(u_j=2b'_j-1\). All row and column sums
+of every difference vanish, so
+\[
+                     Z=\tfrac14\sum_{e=(i,j)}v_e s_i u_j .
+\]
+With \(x_e=\theta\cdot v_e/4\), expansion over the independent
+signs gives the exact identity
+\begin{equation}\label{eq:even}
+   \phi(\theta)=\prod_e\cos x_e
+          \sum_{F\ {\rm even}}\ \prod_{e\in F}\ii\tan x_e ,
+\end{equation}
+where every vertex has even degree in \(F\), and the empty
+set contributes one. Every nonempty even edge set decomposes
+into edge-disjoint simple cycles. A cycle of length \(\ell\)
+has weight at most \((C_r|\theta|)^\ell\) in absolute value.
+There are at most \(2n(2r)^\ell\) such cycles. Keeping the
+four-cycles separate and summing over arbitrary collections
+of cycles, the nonempty terms in~\eqref{eq:even} have total
+absolute weight at most
+\begin{equation}\label{eq:nonempty}
+                 \exp(C_r H|\theta|^4+C_r n|\theta|^6)-1.
+\end{equation}
+Indeed the product over all cycles of one plus their absolute
+weights overcounts the edge-disjoint collections. Only even
+cycle lengths occur.
+
+For comparison put
+\[
+       P(\theta)=\prod_{\ell=1}^r
+                           \cos^{2t_\ell}(\theta_\ell/4).
+\]
+On our cube this is at most \(\exp(-a n|\theta|^2)\).
+Taking logarithms, only edges appearing in more than one
+difference contribute to the ratio of the cosine products.
+Taylor expansion of \(\ln\cos x=-x^2/2+O(x^4)\) gives
+\begin{align*}
+       \ln\left(\prod_e\cos x_e\big/P(\theta)\right)
+                &= L(\theta)+O_r(K|\theta|^4),\\
+       L(\theta)&=-\tfrac1{16}\sum_e\sum_{i<j}
+                       v_{e,i}v_{e,j}\theta_i\theta_j .
+\end{align*}
+In particular \(|L|\le C_rK|\theta|^2\).
+Exponentiating and using~\eqref{eq:nonempty}, first choose
+\(\delta_r\) and then the small cube sufficiently small
+to absorb the exponential factors into the Gaussian bound
+on \(P\). Since \(H=O_r(n)\), we obtain
+\[
+ |\phi-P(1+L)|\le C_r\ee^{-a'_r n|\theta|^2}
+              \big((K+K^2+H)|\theta|^4+n|\theta|^6\big).
+\]
+Its integral is \(O_r(n^{-r/2}(1+K^2+H)n^{-2})\).
+The term \(PL\) integrates to zero by symmetry in each
+coordinate. This cancellation removes the possible first-order
+overlap error.
+
+Finally the normalized integral of \(\cos^{2t}(\theta/4)\)
+on \([-2\pi,2\pi]\), with normalization \(1/(2\pi)\), is
+\(b_t\) by the middle binomial identity. Outside the fixed
+small interval the integrand there is exponentially small.
+As \(b_t\asymp t^{-1/2}\), comparison of the integrals proves
+\eqref{eq:univlocal}. For one difference use only its active
+vertices, and also apply Lemma~\ref{lem:torus}.
+\end{proof}
+
+For instance, if the support of a single difference is one
+cycle of length \(2t\), the only nonempty even set is the full
+cycle. In~\eqref{eq:even} the alternating signs yield
+\(\phi(\theta)=\cos^{2t}(\theta/4)+\sin^{2t}(\theta/4)\).
+Hence the probability is exactly \(b_t\). The estimate above
+allows many cycles and fixed tuples of differences.
+
+\section{Mass at fixed defects}
+Throughout Sections 4--6 we take \(m=(4+o(1))n\).
+Stirling's formula gives
+\begin{equation}\label{eq:b}
+      \ln b_t=\ln(2/\sqrt\pi)-\tfrac12\ln t
+                              -\frac1{8t}+O(t^{-2}).
+\end{equation}
+For fixed \(j\), \(b_{n-j}^m/b_n^m\to\ee^{2j}\).
+
+Call an ordered tuple separated when, for every two distinct
+indices, the two corresponding supports have at most \(\ln n\)
+edges in common. In particular the matrices must
+be distinct up to sign for bounded defects and large \(n\).
+
+\begin{lemma}\label{lem:mass}
+For fixed \(r\ge1\) and fixed defects \(j_1,\ldots,j_r\),
+\begin{equation}\label{eq:sep}
+ \sum_{\substack{D_\ell\in\cD_{j_\ell}\\\text{separated}}}
+               p(D_1,\ldots,D_r)^m
+               \ \sim\ \Lambda^r\prod_{\ell=1}^r c_{j_\ell}.
+\end{equation}
+If \(\Lambda=O(1)\) then
+\begin{equation}\label{eq:tail}
+                \lim_{J\to\infty}\limsup_{n\to\infty}
+                       \sum_{j>J}\E X_j=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Select the \(D_\ell\) independently and uniformly in their
+classes. Separation holds with probability tending to one by
+Lemma~\ref{lem:supp}. On separated tuples \(K=O_r(\ln n)\),
+and \(H=O_r(n)\) always, with bounded expectation.
+Consequently
+\[
+         \one_{\rm separated}
+             \frac{p(D_1,\ldots,D_r)^m}{\prod_\ell b_{n-j_\ell}^m}
+\]
+is uniformly bounded and tends in probability to one by
+Lemma~\ref{lem:local}. Take its expectation and apply
+\eqref{eq:count} and~\eqref{eq:b}.
+
+For \(j\le n/2\), the single-difference estimate gives
+\(p(D)^m\le b_{n-j}^m\exp(O(1))\).
+By~\eqref{eq:b}, \(\ln(b_{n-j}/b_n)\le C(j+1)/n\),
+so
+\[
+                 \E X_j\le \Lambda\,\frac{\exp(C'(j+1))}{(j!)^2}.
+\]
+For \(t=n-j<n/2\), there are at most \(n^{2t}\) differences
+of size \(t\). Below \(t=n/(\ln n)^2\) use \(p\le3/4\),
+giving total \(o(1)\). From there up to \(n/2\), sum
+\(n^{2t}(C/\sqrt t)^m\), which is at most
+\(\exp((-1+o(1))n\ln n)\) in total. This proves~\eqref{eq:tail}.
+\end{proof}
+
+\section{One extra difference with large overlap}
+Fix a constant \(J\) and write \(\cS_J=\bigcup_{0\le j\le J}\cD_j\).
+Say two distinct members conflict if their support overlap
+exceeds \(\ln n\). This definition is independent of orientation.
+The following estimate applies to any bounded number of separated
+matrices and only one additional matrix at a time.
+
+\begin{proposition}\label{prop:extra}
+Fix \(r\ge1\). For a separated tuple
+\(\mathbf D=(D_1,\ldots,D_r)\) in \(\cS_J\) let
+\(p_0=p(\mathbf D)\). Uniformly in that tuple,
+\begin{equation}\label{eq:extra}
+        \sum_E\left(\frac{p(\mathbf D,E)}{p_0}\right)^m
+                                    \le o(1)\Lambda+o(1),
+\end{equation}
+where \(E\in\cS_J\) is distinct from all tuple entries modulo
+sign and conflicts with at least one of them.
+\end{proposition}
+\begin{proof}
+We have \(p_0\asymp_r n^{-r/2}\) by Lemma~\ref{lem:local}.
+Write \(U\) for the union of the base supports and
+\(k=|\supp E\cap U|\). Thus \(k>\ln n\).
+Use a small fixed \(\delta>0\) so that adding \(k\le\delta n\)
+to the old excess \(O_r(\ln n)\) stays within the bound of
+Lemma~\ref{lem:local} for \(r+1\). We consider this case
+first, then handle larger \(k\) by distance to the base matrices.
+
+\paragraph{Moderate overlap.}
+For \(k\le\delta n\), applying~\eqref{eq:univlocal} twice and
+using \(H=O_r(n)\) gives, with \(t\) the size of \(E\),
+\[
+         \left(\frac{p(\mathbf D,E)}{p_0}\right)^m
+              \le b_t^m\exp(C_r(1+k^2/n)).
+\]
+Indeed the relative error in the denominator before raising
+to \(m\) is \(O_r(1/n)\). Equations~\eqref{eq:count}
+and~\eqref{eq:b} imply
+\(\sum_{j\le J}|\cD_j| b_{n-j}^m=O_J(\Lambda)\).
+By Lemma~\ref{lem:supp}, the contribution here is bounded by
+\[
+             O_{r,J}(\Lambda)
+             \sum_{\ln n<k\le\delta n}
+                \frac{C_1^k}{k!}\exp(C_r(1+k^2/n))
+                        =o(\Lambda).
+\]
+
+\paragraph{Large overlap away from all signed copies.}
+Fix \(\eta=1/10\). Suppose \(k>\delta n\) and \(E\) differs
+from each \(D_i,-D_i\) on at least \(\eta n\) matrix entries.
+There exist \(r+1\) independent edge vectors for
+\((\mathbf D,E)\), each occurring at least \(a n\) times,
+for some \(a>0\) independent of the matrices for all large \(n\).
+
+To prove this assertion, argue by contradiction along a
+subsequence. The edge vectors are from a fixed finite set.
+Pass to limits of all their multiplicities divided by \(n\).
+If the positive-frequency vectors span, some basis has strictly
+positive minimum frequency, contradicting failure of a uniform
+bound along a sequence with best minimum tending to zero.
+Otherwise a nonzero real linear combination of the matrices
+has squared Frobenius norm \(o(n)\). The base matrices alone
+have Gram matrix divided by \(n\) tending to \(2I_r\), by
+separation. Thus the coefficient of \(E\) is nonzero and,
+after rescaling,
+\[
+                    \left\|E-\sum_i d_iD_i\right\|_F^2=o(n)
+\]
+for fixed real \(d_i\). Each base matrix has \(2n-o(n)\)
+edges belonging to none of the other base matrices. On these
+edges \(E\) is \(0,1\) or \(-1\), so each \(d_i\) must belong
+to \(\{0,1,-1\}\). The norm of \(E\) then gives
+\(\sum_i d_i^2=1\). This means \(E\) differs from a signed
+copy on \(o(n)\) entries, a contradiction.
+
+By Lemma~\ref{lem:torus} the joint atom is
+\(O(n^{-(r+1)/2})\), so its ratio to \(p_0\) is at most
+\(C b_t\). The support tail for \(k>\delta n\) is
+\(\exp(-\Omega(n\ln n))\), absorbing \(C^m\).
+This gives another \(o(\Lambda)\).
+
+\paragraph{Near a signed copy.}
+It remains to consider
+\[
+              F=E-\xi D_i,\qquad 1\le u=|\supp F|\le\eta n,
+                       \qquad \xi\in\{-1,1\}.
+\]
+The joint zero event is unchanged on replacing \(E\) by \(F\).
+The entries of \(F\) have modulus at most two. Outside
+\(\supp F\), each base coordinate still has \(\Omega(n)\)
+edges carrying just its signed unit vector. On \(\supp F\)
+some edge vector with nonzero last entry occurs
+\(\Omega_r(u)\) times. These directions are independent, so
+Lemma~\ref{lem:torus} gives
+\[
+                      p(\mathbf D,E)/p_0\le C_r/\sqrt u .
+\]
+For \(u\ge n^{1/4}\), there are at most
+\(2r\sum_{u\le\eta n}(4n^2)^u\) possible modifications.
+Their contribution is at most
+\[
+           \exp\big((2\eta-1/2+o(1))n\ln n\big)=o(1).
+\]
+
+For \(u<n^{1/4}\) condition on all the bits at endpoints of
+\(\supp F\). Uniformly in their fixed values, the conditional
+one-query probability of the base zero event is
+\((1+o(1))p_0\). To see this, the conditional and unconditional
+base characteristic functions both have modulus bounded by
+\(\exp(-a n|\theta|^2)\) on the Fourier cube: only \(O_r(u)\)
+edges touch the fixed bits, leaving linearly many pure edges
+in every direction. Couple the two experiments by changing
+only these bits. The base answers change by at most \(O_r(u)\),
+so the characteristic functions differ by at most
+\(C_r u|\theta|\). Integrating this difference on
+\(|\theta|\le(\ln n)/\sqrt n\) costs
+\(O_r(u(\ln n)^{r+1}n^{-(r+1)/2})=o(n^{-r/2})\).
+The two tails are negligible by their Gaussian bounds.
+
+The answer on \(F\) is determined by the conditioned bits.
+Unconditionally its atom is at most \(3/4\) by
+Lemma~\ref{lem:torus}. Averaging the conditional estimate gives
+\(p(\mathbf D,E)/p_0\le3/4+o(1)\). There are
+\(\exp(o(n))\) modifications in this range, so their total
+contribution is \(o(1)\). This proves~\eqref{eq:extra}.
+\end{proof}
+
+\section{Poisson convergence}
+\begin{proof}[Proof of Theorem~\ref{th:pois}]
+First take \(\Lambda\to\lambda<\infty\) and fix \(J\).
+Call a surviving difference in \(\cS_J\) isolated if no other
+surviving difference in \(\cS_J\) conflicts with it. Let
+\(Y_j\) count the isolated ones of defect \(j\), \(j\le J\).
+Proposition~\ref{prop:extra} with \(r=1\), multiplied by the
+survival probabilities and summed as in Lemma~\ref{lem:mass},
+gives
+\[
+           \E\sum_{j\le J}(X_j-Y_j)
+                 \le O_J(\Lambda)\big(o(1)\Lambda+o(1)\big)=o(1).
+\]
+
+Fix nonnegative integers \(a_j\) with \(r=\sum_{j\le J}a_j>0\).
+The joint factorial moment \(\E\prod_{j\le J}(Y_j)_{a_j}\)
+counts ordered isolated tuples with the prescribed defects.
+These tuples are separated. In the sum over all separated
+tuples of the same defects, the excess over this moment is
+bounded by counting one further survivor conflicting with
+a tuple entry. For each tuple, Proposition~\ref{prop:extra}
+bounds this excess by its survival probability times
+\(o(1)\Lambda+o(1)\), uniformly. Thus by~\eqref{eq:sep},
+\[
+             \E\prod_{j\le J}(Y_j)_{a_j}
+                   \longrightarrow \prod_{j\le J}(\lambda c_j)^{a_j}.
+\]
+These factorial moments determine the independent Poisson
+limit. In detail, bounded first moments give tightness, higher
+moment bounds give uniform integrability of each fixed moment,
+and the target law has a moment generating function near zero.
+The convergence is in total variation since the state space
+is countable and the limiting measure has arbitrarily large
+mass on finite sets. The same holds for the \(X_j\) up to \(J\).
+Equation~\eqref{eq:tail} and \(\sum_{j>J}\lambda c_j\to0\)
+allow the remaining coordinates to be set to zero with arbitrarily
+small error on both sides. This proves the first assertion.
+
+Now let \(\Lambda\to\infty\). By Lemma~\ref{lem:mass},
+\(\E X_0\sim\Lambda c_0\), and the separated ordered pairs
+contribute \((1+o(1))(\Lambda c_0)^2\) to
+\(\E(X_0)_2\). The other ordered pairs contribute at most
+\(\E X_0\big(o(1)\Lambda+o(1)\big)=o(\Lambda^2)\)
+by Proposition~\ref{prop:extra} with \(J=0,r=1\).
+Hence \(\Var X_0=o(\Lambda^2)\), proving the second assertion.
+\end{proof}
+
+\section{Location and attainable limits}
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+For \(m=(4+o(1))n\), take a subsequence on which
+\(\Lambda\) tends to a finite value or infinity. Injectivity
+means \(X_j=0\) for every \(j\). Theorem~\ref{th:pois} gives
+the formula in either case. Since such a further subsequence
+exists for every subsequence, the error tends to zero throughout
+this range.
+
+Stirling's formula and~\eqref{eq:b} give~\eqref{eq:second}.
+In particular \(\Lambda\to\infty\) at
+\(m_-=\lfloor4n-5n/\ln n\rfloor\), and \(\Lambda\to0\)
+at \(m_+=4n\). By monotonicity the formula holds also below
+\(m_-\) and above \(m_+\), with error tending to zero
+uniformly there. Together these statements give uniformity
+over all integer \(m\). Finally \(c\Lambda=b_n^{m-m_0}\).
+At \(k_n-1\) this tends to infinity and at \(k_n+1\) to
+zero. Monotonicity proves the hitting-time assertion.
+\end{proof}
+
+The step of one query multiplies \(\Lambda\) by
+\(b_n\asymp n^{-1/2}\). The following verifies that the finite
+positive limits in the theorem actually occur for integer designs.
+
+\begin{proposition}\label{prop:attain}
+For every \(\lambda>0\) there are integers \(n\to\infty\)
+and \(m=m(n)\) along a subsequence for which
+\(\Lambda\to\lambda\).
+\end{proposition}
+\begin{proof}
+Write \(a=\ln(2/\sqrt\pi)\). For large real \(x\) put
+\[
+ f(x)=4x-
+      \frac{(2x+1)\ln x-2x+\ln(2\pi)-\ln\lambda}
+                      {(\ln x)/2-a+1/(8x)}.
+\]
+By Stirling's formula and~\eqref{eq:b},
+\[
+     f(n)=4n-\frac{2\ln(n!)-\ln\lambda}{\ln(1/b_n)}
+                                      +o(1/\ln n).
+\]
+Direct differentiation gives
+\(f'(x)\sim 4(1-2a)/\ln x\) and
+\(f''(x)=O(1/(x(\ln x)^2))\). Thus the inverse \(g\)
+on a final interval satisfies \(g'(y)\to\infty\) and
+\(g''(y)\to0\).
+
+Fix a positive integer \(q\). For arbitrarily large integers
+\(N\) choose \(y\) with \(g'(y)=N+1/q\). On the \(q\)
+consecutive integers beginning at \(\lceil y\rceil\),
+the values of \(g\), taken modulo one, differ by \(o(1)\)
+from a translated grid of spacing \(1/q\), by Taylor's
+formula for this fixed \(q\). Therefore for some such integer
+\(j\) and some integer \(n\), \(|g(j)-n|\le2/q\).
+For \(m=4n-j\) we get
+\(|f(n)-j|=O(1/(q\ln n))\) with absolute implied constant
+for all sufficiently large \(n\).
+Consequently \(|\ln\Lambda-\ln\lambda|\le O(1/q)+o(1)\).
+Let \(q\) tend to infinity by a diagonal choice.
+\end{proof}
+
+\section{Checks and scope}
+Evaluating~\eqref{eq:pars} gives \(c\approx7.415924\).
+The relative intensities \(c_j/c\) for \(j=0,1,2,3,4\) are
+approximately \(0.0248,0.1833,0.3386,0.2780,0.1284\).
+The ratio \(c_{j+1}/c_j=\ee^2/(j+1)^2\) gives a unique
+maximum at \(j=2\). In the limiting experiment, conditional
+on exactly one surviving difference, its two permutations
+are thus most likely to agree in exactly two rows.
+An undetected transposition, in contrast, agrees on \(n-2\)
+rows and has vanishing probability of occurring anywhere.
+
+The table gives the real centre \(m_0\), the nearest integer
+\(k_n\), and the main term for the probability of separation
+at that integer. The last column evaluates an asymptotic
+formula. It gives no certified error bar at a fixed \(n\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(n\)&\(m_0\)&\(m_0/n\)&\(k_n\)&
+\(\exp(-b_n^{k_n-m_0})\)\\
+\midrule
+100&334.15700&3.341570&334&0.244440\\
+1,000&3547.99820&3.547998&3,548&0.370086\\
+10,000&36620.24861&3.662025&36,620&0.047396\\
+100,000&373087.15123&3.730872&373,087&0.095847\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The supplied program groups all unordered permutation pairs for
+\(3\le n\le6\). At \(n=6\), for example, there are 95,400,
+95,040, 24,300, 2,400 and 225 distinct differences in order
+of increasing defect. Their sum weighted by \(j!\) is 258,840.
+For a selection of single, double and triple events it compares
+one-query atoms obtained from all rectangles with evaluations
+of~\eqref{eq:even} by Laurent polynomials.
+
+For \(n=4\) it sums all \(65{,}536\) ordered two-rectangle
+designs. The expected number of surviving differences is
+\(47091/512\), while the expected number of colliding pairs
+is \(57459/512\). The calculation of the second factorial
+moment for differences gives \(5424639/512\) by two orders of
+summation. For \(n=3\) inclusion-exclusion over the 15 distinct
+differences agrees with propagation of surviving subsets for
+one through fifteen queries. These finite checks do not enter
+the limiting proof.
+
+The queries here have independent fair bits on both sides,
+give exact counts, and are chosen without feedback. The result
+concerns the first time all inputs are separated in this random
+experiment. It does not optimize over
+deterministic designs.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bm} N.~H.~Bshouty and H.~Mazzawi.
+\href{https://arxiv.org/abs/1001.0405}{Optimal query complexity
+for reconstructing hypergraphs}. arXiv:1001.0405.
+\bibitem{mnv} R.~Meka, O.~Nguyen and V.~Vu.
+\href{https://arxiv.org/abs/1507.00829}{Anti-concentration for
+polynomials of independent random variables}.
+\emph{Theory of Computing} 12 (2016), article 11, 1--17.
+\end{thebibliography}
+\end{document}

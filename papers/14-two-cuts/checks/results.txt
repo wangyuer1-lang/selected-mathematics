@@ -1,0 +1,87 @@
+-- many.py
+round 1 graphs 2 vertices 63 leading degrees [25]
+First coefficient difference -2145
+L values 204923523506603222368733196161744323719623416921960946363864656044971748906710516088676567105569 204923523506603222368733196161914833467222466905477701572399434802124652268424198704386014911969
+round 2 graphs 4 vertices 189 leading degrees [25, 70]
+round 3 graphs 8 vertices 567 leading degrees [25, 70, 205]
+Valuations [(25, 1)]
+Integer check 1 2 317 ac37e49aa52fa08edba6
+Valuations [(25, 4), (70, 2)]
+Integer check 2 4 950 eb63067ecab36b6cdf1c
+Valuations [(25, 16), (70, 8), (205, 4)]
+Integer check 3 8 2850 dbab89f1d5bba28b449d
+Valuations [(25, 64), (70, 32), (205, 16), (610, 8)]
+Integer check 4 16 8549 acde035a9cd29ab99385
+Valuations [(25, 256), (70, 128), (205, 64), (610, 32), (1825, 16)]
+Integer check 5 32 25647 b37ae7643cb5cabd36fd
+Valuations [(25, 1024), (70, 512), (205, 256), (610, 128), (1825, 64), (5470, 32)]
+Integer check 6 64 76939 122a8695ac23a42a5546
+PASS: word correlations, leading terms and exact transfer evaluations
+-- two_cuts.py
+abbaabbabaab (2, 6, 9, 12) [4, 3, 2, 1]
+abbaabbabaab (2, 7, 9, 12) [6, 2, 1, 1]
+abbaabbabaab (3, 6, 9, 12) [3, 3, 2, 2]
+abbaabbabaab (3, 7, 9, 12) [4, 3, 2, 1]
+abbabaabbaab (2, 5, 8, 12) [4, 3, 2, 1]
+abbabaabbaab (2, 5, 9, 12) [4, 3, 2, 1]
+abbabaabbaab (3, 5, 8, 12) [4, 3, 2, 1]
+abbabaabbaab (3, 5, 9, 12) [4, 3, 2, 1]
+Different entries 2175 first (9, 5, 4, 0) 403502 403504
+Orders per pair 696729600
+P,Q ((53, 28, 68), (33, 18, 42), (59, 31, 77)) ((46, 30, 50), (13, 9, 14), (84, 54, 93))
+Trace, second coefficient, determinant (3299685, 3527820, 46656)
+Trace, second coefficient, determinant (3299715, 3526740, 46656)
+Nine junctions (119093269625666497393, 119093270006649831505)
+PASS: nested sets, repeated cycles, orientations at nine junctions
+-- thresholds.py
+Six-letter identity checked by all 64 colourings per word
+3 1 0 0
+4 2 0 0
+5 5 0 0
+6 13 0 0
+7 33 0 0
+8 89 0 0
+9 240 1 0
+Pair 238410 223410 three intervals 2114 2112
+10 657 1 0
+11 1806 4 0
+12 5026 17 3
+Pair 15480370 14355682 three intervals 22967 22951
+Pair 13839570 13839660 three intervals 29209 29222
+Pair 15775946 15780746 three intervals 19869 19868
+Binary cycle 3 1 0
+Binary cycle 4 2 0
+Binary cycle 5 3 0
+Binary cycle 6 5 0
+Binary cycle 7 5 0
+Binary cycle 8 8 0
+Binary cycle 9 9 0
+Binary cycle 10 14 0
+Binary cycle 11 16 0
+Binary cycle 12 26 0
+Binary cycle 13 31 0
+Binary cycle 14 49 0
+Binary cycle 15 64 0
+Binary cycle 16 99 0
+Binary cycle 17 133 0
+Binary cycle 18 209 1
+PASS: all small unicyclic classes, exact coefficients and binary cycle filters
+-- positive.py
+3 1 1 0
+4 2 2 0
+5 5 5 0
+6 13 13 0
+7 33 33 0
+8 89 89 0
+9 240 240 0
+10 657 657 0
+11 1806 1806 0
+12 5026 5026 0
+13 13999 13999 0
+14 39260 39260 0
+15 110381 110381 0
+16 311465 311465 0
+17 880840 880840 0
+18 2497405 2497405 0
+Total 3861222
+PASS: ordered three-state evaluation through 18 vertices and independent orbit counts

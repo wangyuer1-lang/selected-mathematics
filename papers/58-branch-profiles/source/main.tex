@@ -1,0 +1,443 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C05, 05C31, 05C60, 05E05}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Recovering the one-cut profiles of all largest centroid branches}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Recovering the one-cut profiles of all largest centroid branches},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a tree has at least three largest branches of equal order at its centroid. For each such branch count the edges cutting off each possible number of vertices away from the root. We prove that the chromatic symmetric function determines the multiset of these vectors. In particular it determines how the counts for different sizes are paired within each branch. The proof works for truncated products with arbitrary smaller factors. We recover mixed moments through the penultimate order and use complementary block sizes to supply the missing information. A separate argument handles exactly three largest branches. The vectors need not determine individual rooted trees.
+\end{abstract}
+
+\section{One cut in each branch}
+For a rooted tree $E$ of order $d$, let $c_s(E)$ count the proper descendant trees of order $s$, including their top vertices. Equivalently this counts the edges that cut off $s$ vertices away from the root. Write
+\[
+ \ell_E=\sum_{s=1}^{d-1} c_s(E)h_s .
+\]
+We call this linear form the one-cut profile of $E$. For an ordinary tree let $U$ sum $\prod_C h_{|C|}$ over all edge deletions, with $C$ ranging over the components left after deletion. The variables $h_i$ have weight $i$ and ordinary degree one. Inclusion-exclusion on the retained edges gives the coefficient of a partition with $b$ parts in $U$ by multiplying the corresponding power-sum coefficient of the chromatic symmetric function by $(-1)^{n-b}$, where $n$ is the tree order~\cite{stanley}.
+
+\begin{theorem}\label{th:ordinary}
+If a tree has $m\ge3$ largest branches of order $d$ at its centroid, $U$ determines the multiset of the $m$ forms $\ell_E$ for those branches. All remaining branches may be arbitrary.
+\end{theorem}
+
+For any rooted tree $E$ write $P_E$ for the same cut enumerator with the root component omitted. For background on rooted cut polynomials see~\cite{rooted}. Put $Q_E=P_E+U_E$. If $J$ ranges over the child trees, then
+\[
+ P_E=\prod_J Q_J,\qquad Q_E=1+h_d+B_E.
+\]
+Every term of $P_E$ has weight below $d$. All terms of $U_E$ have weight $d$. Hence $B_E$ has no $h_d$, has positive ordinary degree with linear part $\ell_E$, and has weight at most $d$. In particular
+\begin{equation}\label{eq:close}
+ [h_s h_{d-s}] Q_E=c_s(E)+c_{d-s}(E)\qquad (s\ne d-s).
+\end{equation}
+
+\begin{theorem}[Truncated products]\label{th:trunc}
+Let $E_1,\dots,E_m$ be rooted trees of order $d$, $m\ge3$. Let $X$ be a product of factors $Q_J$ for trees of order less than $d$ and combined order $M$. Given $m,d,M$ and
+\[
+ X\prod_{i=1}^m Q_{E_i}\quad\text{through weight}\quad T=(m-1)d+M ,
+\]
+one can determine the unordered multiset of the $\ell_{E_i}$.
+\end{theorem}
+
+Indeed, under the hypotheses of Theorem~\ref{th:ordinary} the centroid is unique. In the two-part terms there is no bisecting edge and the maximum smaller side is $d$, occurring $m$ times. This follows by orienting away from the centroid, since side sizes decrease strictly down a path. Every candidate has these same $m,d$ and $M=n-1-md$. Every component larger than $d$ contains the centroid. Consequently for $0\le j\le n-1-d$, $\partial_{h_{n-j}}U$ gives precisely the weight-$j$ part of the product in Theorem~\ref{th:trunc}. This proves the reduction.
+
+\section{Mixed moments below the last order}
+Compare two candidate products with equal truncations and denote differences by $\Delta$. Write $v=h_d$. We will sometimes set variables to zero. In each application the largest factors are
+\[
+ Q_i=W+B_i,\qquad W=1+v+L(y),
+\]
+where $L$ is a common linear form in auxiliary variables $y$. The $B_i$ have weight at most $d$, do not contain $v$, and every term includes a variable from a designated list of low variables. Initially all $h_s$ with $s<d$ are low and there are no auxiliary variables. Low degree counts low variables with multiplicity. We always retain the original weights even for auxiliary variables.
+
+\begin{lemma}\label{lem:read}
+The differences $\Delta X$, $\Delta\prod_i Q_i$ and $\Delta\sum_i B_i^j$ for $1\le j<m$ have no terms of low degree less than $m$.
+\end{lemma}
+\begin{proof}
+Put $k=m-1$, $L_0=\Delta\log X$, $F_j=\Delta\sum_i B_i^j$. Formal logarithms give
+\[
+ L_0+\sum_{j\ge1}\frac{(-1)^{j-1}F_j}{jW^j}=0
+               \quad\text{through weight }kd+M.
+\]
+Terms with $j>k$ have low degree at least $m$. Induct in increasing low degree and, at fixed low degree, increasing total auxiliary degree. In the current bidegree $L_0$ equals $\Delta X$ since all earlier differences vanish and the constant terms of $X$ are one. In particular the current terms of $L_0$ have weight at most $M$. Likewise only $(1+v)^{-j}$ is needed from $W^{-j}$ since higher auxiliary terms use earlier coefficients of $F_j$.
+
+Fix a nonconstant monomial of weight $w$ in the low and auxiliary variables and let $a=\lceil w/d\rceil$. Only $a\le j\le k$ can contribute. For $w>M$ use the coefficients of $v^0,\ldots,v^{k-a}$. For $w\le M$ use $v^1,\ldots,v^{k-a+1}$ to avoid $L_0$. All these terms are visible since $w+(k-a)d\le kd$ in the first case and $w+(k-a+1)d\le M+kd$ in the second. After nonzero scalings the matrix has entries $\binom{i+j-1}{i}$ for the chosen powers $i$. Starting at $i=0$ these are polynomials of successive degrees starting at zero in $j$. Starting at $i=1$, divide each column by $j$ first. Both matrices are invertible by evaluation at distinct positive integers. This kills the coefficients of $F_j$. Use $v^0$ for $L_0$ if needed. If $a>k$ only $L_0$ needs consideration. The constant monomial is immediate. Newton's identities give the product assertion since the product of all $B_i$ starts in low degree $m$.
+\end{proof}
+
+Applying this without auxiliary variables and extracting degree $j$ gives
+\begin{equation}\label{eq:mom}
+ \Delta\sum_i \ell_i^j=0\qquad (0\le j\le m-1).
+\end{equation}
+This includes every mixed moment of the specified degrees. Suppose some column has the same distribution on both sides, taking $g$ different values with $2\le g<m$. Interpolating its group indicators in degree $g-1$ gives the power sums of the forms within each group through degree $m-g$. Except for a possible largest group every group has size at most $m-g$, since two of size $m-g+1$ together with the rest would exceed $m$. Recover all the small groups by Newton's identities and factorization of the monic polynomial with the forms as roots. After subtracting them recover the remaining group of size at most $m-1$ by~\eqref{eq:mom}. In this case the full rows are known.
+
+\section{The distribution in a single column}
+Fix $s<d$ and put $c_i=c_s(E_i)$. Descendant trees of equal size are disjoint, so $0\le c_i\le\lfloor(d-1)/s\rfloor$. When $ms>d-1$, the $m$ moments counting the zeroth in~\eqref{eq:mom} suffice by interpolation on these values. Otherwise $s<d/2$ and $c_{d-s}$ takes values zero and one only. Its distribution agrees. If it varies we are done by grouping. Assume a common value $e$.
+
+Keep only $t=h_s,y=h_{d-s},v=h_d$ and put $z=v+ey$. Then
+\[
+ Q_i=1+z+B_i,\qquad B_i=t\big(c_i(1+y)+ey\big)+\sum_{a\ge2} b_{ia}t^a.
+\]
+This follows from~\eqref{eq:close}, and weight forces the $b_{ia}$ to be constants. Apply Lemma~\ref{lem:read} with $t$ low and $y$ auxiliary. Set $P=\prod_i Q_i$, $C=\Delta\prod_i c_i$, and
+\[
+ F(z,y)=[t^m]\Delta P=\sum_{j=1}^m Z_j(y)(1+z)^{m-j}.
+\]
+Here $Z_j$ is the $t^m$ coefficient in the difference of the elementary symmetric functions of order $j$ of the $B_i$. If the distributions differ, Newton's identities force $C\ne0$. For $j<m$ at least one chosen factor supplies degree at least two in $t$, so $\deg_y Z_j\le j-1$. The lower symmetric functions of the $c_i$ agree, giving $Z_m=C(1+y)^m$. Thus the only degree-$m$ term of $F$ is $Cy^m$, and
+\begin{equation}\label{eq:one}
+ F(-1,y)=C(1+y)^m,\qquad \partial_zF(-1,-1)=0 .
+\end{equation}
+For the derivative, $Z_{m-1}(-1)$ uses one quadratic term and $m-2$ linear terms, each with common linear coefficient $-e$. Hence it equals $(m-1)(-e)^{m-2}\Delta\sum_i b_{i2}$, zero by Lemma~\ref{lem:read} since $m\ge3$.
+
+We use the following elementary calculation twice. Suppose
+\[
+ D(z,y)=Cy^q+H_{q-1}(z,y),\qquad D(-1,y)=C(1+y)^q,
+\]
+where $q\ge2$ and $H_{q-1}$ is homogeneous of degree $q-1$. At $(-1,-1)$ the values of $H_{q-1}$ and its $y$-derivative are $-C(-1)^q$ and $qC(-1)^q$. Euler's formula gives
+\begin{equation}\label{eq:euler}
+ \partial_zD(-1,-1)=-C(-1)^q .
+\end{equation}
+All evaluations at negative arguments below are applied to polynomial identities established after coefficient extraction.
+
+Put $w=ms$. If $M<w$, Lemma~\ref{lem:read} gives $\Delta X=0$ in the restricted variables since a term of $t$-degree $m$ would already be too heavy. Divide by $X$, which has constant term one. In $[t^m]\Delta P$ every term of total degree at most $m-2$ in $v,y$ vanishes, since $w+(m-2)d\le T$. This remains true in $z,y$ by the linear change of variables. Thus $F$ has the form of $D$ with $q=m$. Equations~\eqref{eq:euler} and~\eqref{eq:one} contradict one another.
+
+If $M\ge w$, write $X_0=X|_{t=0}=(1+y)^b$ with $b$ a nonnegative integer, common to both candidates. Indeed each smaller tree contributes at most one descendant tree of order $d-s$ including itself. Write
+\[
+ L(y)=\frac{[t^m]\Delta X}{X_0}=L_0+L_1y+\cdots.
+\]
+By Lemma~\ref{lem:read}, division of $[t^m]\Delta(XP)$ by $X_0$ gives
+\begin{equation}\label{eq:large}
+ F(z,y)+L(y)(1+z)^m .
+\end{equation}
+This vanishes through total degree $m-1$ in $z,y$ because $w+(m-1)d\le T$. Division by a series with constant term one preserves vanishing in the given weight range before the linear substitution. Since $Cy^m$ is the entire top degree of $F$, its coefficients of $y^0,y^1$ as polynomials in $z$ are completely determined. They are $-L_0(1+z)^m$ through degree $m-1$ and $-L_1(1+z)^m$ through degree $m-2$, respectively, with the higher powers dropped. At $z=-1$,~\eqref{eq:one} therefore gives
+\[
+ C=(-1)^m L_0,\qquad mC=(-1)^{m-1}(m-1)L_1.
+\]
+Thus $L_1/L_0=-m/(m-1)$. If $M<w+d-s$ the numerator of $L$ is constant, giving $L_1/L_0=-b$. Otherwise the term $t^m v^{m-1}y$ is also visible. In the original variables $F$ has zero coefficient at $v^{m-1}y$, so~\eqref{eq:large} gives $m(L_1+eL_0)=0$. Both alternatives force an integer ratio, a contradiction. This proves agreement of every column distribution.
+
+\section{Matching different columns}
+Suppose the two multisets of rows differ. By the grouping argument each column must be constant or have $m$ distinct entries. Align by a nonconstant column. Some other column must be paired with it differently. Write
+\[
+ x_i=c_s(E_i),\qquad r_i=c_t(E_i),\qquad s<t
+\]
+for these two columns. Both have distinct entries. Since some $r_i\ge m-1$,
+\[
+ (m-1)t\le d-1,\qquad w=s+(m-1)t\le d-1+s,\qquad t<d/2 .
+\]
+Aligning by $r_i$, the sums $\sum_i x_i r_i^j$ agree for $0\le j\le m-2$ by~\eqref{eq:mom}. Agreement at $j=m-1$ would force identical pairings by the Vandermonde determinant. Redefine
+\[
+ C=(-1)^{m-1}\Delta\sum_i x_i r_i^{m-1}\ne0.
+\]
+
+Keep the five distinct variables $a=h_s$, $b=h_t$, $u=h_{d-s}$, $p=h_{d-t}$ and $v=h_d$. The columns for $d-s,d-t$ are binary and hence constant, say $e,f$. Set $z=v+eu+fp$, $Q_i=1+z+B_i$. With $a,b$ low and $u,p$ auxiliary, Lemma~\ref{lem:read} applies. By~\eqref{eq:close} and weight,
+\begin{align}
+ [a]B_i&=x_i(1+u)+eu+\alpha_i p,\qquad \alpha_i=[ap]Q_i,\nonumber\\
+ [b]B_i&=r_i(1+p)+fp. \label{eq:coeff}
+\end{align}
+Here $[a]$ means $[a^1b^0]$, and similarly for $[b]$. Coefficients of $b^j$ for $j\ge2$ and $ab^j$ for $j\ge1$ cannot contain $u,p$. We do not require this of $[a^2]B_i$.
+
+Put $P=\prod_i Q_i$ and expand
+\begin{equation}\label{eq:match}
+ F(z,u,p)=[ab^{m-1}]\Delta P
+           =\sum_{j=1}^m Z_j(u,p)(1+z)^{m-j}.
+\end{equation}
+The $Z_j$ are the corresponding coefficients in differences of elementary symmetric functions of the $B_i$. We can subtract $aeu+bfp$ from every $B_i$ when computing these differences. Indeed the change involves earlier symmetric differences multiplied by terms of positive low degree, so vanishes here by Lemma~\ref{lem:read} and Newton's identities. For $j<m$ some factor must provide at least two low variables, with at most one $a$, so $\deg Z_j\le j-1$. For $j=m$ only the linear parts enter. Newton's identities reduce their elementary product difference to $(-1)^{m-1}/m$ times the difference of the $m$th power sums at this degree. Extracting $ab^{m-1}$ gives
+\begin{equation}\label{eq:Zm}
+ Z_m=(1+p)^{m-1}\big(C(1+u)+A p\big),
+ \qquad A=(-1)^{m-1}\Delta\sum_i\alpha_i r_i^{m-1}.
+\end{equation}
+The total degree-$m$ part of $F$ is exactly $p^{m-1}(Cu+Ap)$.
+
+\subsection{The terms fixed by the truncation}
+If $M\ge w$, put $p=0$. Now $X_0=X|_{a=b=p=0}=(1+u)^q$ for an integer $q\ge0$. Define $L(u)=([ab^{m-1}]\Delta X)|_{p=0}/X_0$. As in~\eqref{eq:large},
+\[
+ F(z,u,0)+L(u)(1+z)^m
+\]
+vanishes through degree $m-1$. The first summand has no terms of degree $m$ and $F(-1,u,0)=C(1+u)$. Reading the first two coefficients in $u$ and evaluating their truncations at $z=-1$ yields
+\[
+ C=(-1)^m L_0,\qquad C=(-1)^{m-1}(m-1)L_1 .
+\]
+The ratio $-1/(m-1)$ is impossible. It must be $-q$ if $M<w+d-s$ by the numerator bound, or $-e$ otherwise by the visible coefficient of $v^{m-1}u$.
+
+Hence $M<w$. By Lemma~\ref{lem:read} there is no contribution from $\Delta X$ to the chosen monomial. Dividing by the common $X|_{a=b=0}$ forces the terms of $F$ in $v,u,p$ through weight $T-w$ to vanish. If $w\le d+M$, this includes total degrees through $m-2$. Otherwise, since $w\le d-1+s$, it includes degrees through $m-3$ and all degree-$(m-2)$ terms containing $u$ or $p$. In the latter case $e=0$. Indeed a row with $r_i\ge m-1$ cannot contain a descendant tree of order $d-s$. Outside that tree only $s<t$ vertices would remain. All the disjoint $t$-vertex trees would have to lie inside it, whereas $d-s<(m-1)t$. Thus even the one possible term at degree $m-2$ is a multiple of $(z-fp)^{m-2}$, independent of $u$.
+
+\subsection{Four or more largest branches}
+Taking the coefficient of $u$ at fixed $z,p$ therefore gives
+\begin{equation}\label{eq:G}
+ G(z,p)=[u]F(z,u,p)=Cp^{m-1}+H_{m-2}(z,p),
+ \qquad G(-1,p)=C(1+p)^{m-1},
+\end{equation}
+with $H_{m-2}$ homogeneous. By~\eqref{eq:euler} the derivative $\partial_z G(-1,-1)$ is nonzero. Yet by~\eqref{eq:match} it equals $[u]Z_{m-1}(u,-1)$. In this term one factor supplies two low variables and $m-2$ factors each supply one. After the common translation in~\eqref{eq:coeff}, every linear $b$ coefficient vanishes at $p=-1$. When $m\ge4$ at least one such factor is needed. This gives a contradiction.
+
+\subsection{Exactly three largest branches}
+Now $C=\Delta\sum_i x_i r_i^2$. Write $D_i=[b^2]B_i$ and $J_i=[ab]B_i$, both constants whose sums agree by Lemma~\ref{lem:read}. Using the translation and the quadratic elementary symmetric function yields
+\begin{equation}\label{eq:Z2}
+ Z_2=-\Delta\sum_i\big((x_i(1+u)+\alpha_i p)D_i+r_i(1+p)J_i\big).
+\end{equation}
+Indeed products of separate sums cancel, leaving the terms with coincident indices with a minus sign. By~\eqref{eq:G} we have $G=Cp^2+C(2p-z)$. Hence $[u]Z_2=-C$ and
+\begin{equation}\label{eq:xD}
+             \Delta\sum_i x_i D_i=C .
+\end{equation}
+
+Suppose $3t>d$. Then $r_i$ takes precisely the values $0,1,2$. The column for $2t$ is binary and therefore constant. The row with two disjoint $t$-vertex trees cannot have a $2t$-vertex descendant tree. Fewer than $t$ vertices would remain outside, and the two trees could not fit strictly inside while leaving room for the top vertex. Thus no row has a $2t$-vertex tree. As $2t<d$, a pair of detached $t$-parts comes from two cuts. Nested cuts would require a $2t$-vertex tree, so $D_i=\binom{r_i}{2}$. Equation~\eqref{eq:mom} gives $\Delta\sum_i x_iD_i=C/2$, contrary to~\eqref{eq:xD}.
+
+Suppose instead $3t\le d$. Then $w<3t\le d$, so the constant and linear terms of $F$ vanish. The constant and the coefficient of $z$ in~\eqref{eq:match} give
+\[
+ Z_1+Z_2(0,0)+C=0,\qquad 2Z_1+Z_2(0,0)=0.
+\]
+Consequently $Z_1=C$, $Z_2(0,0)=-2C$ and $\Delta\sum_i r_iJ_i=C$ by~\eqref{eq:Z2} and~\eqref{eq:xD}. The coefficient of $p$ at $z=u=0$ is $2C+A-\Delta\sum_i(\alpha_iD_i+r_iJ_i)$. Its vanishing gives
+\begin{equation}\label{eq:conflict}
+ \Delta\sum_i \alpha_i(D_i-r_i^2)=C.
+\end{equation}
+
+We show that the left side vanishes. Set $u=p=a=0$ and extract $b^3$. Since $M<w<3t$, the smaller forest has no difference contributing to this term, by Lemma~\ref{lem:read}. Both $v^0$ and $v^1$ are visible since $3t\le d$. In the expansion in powers of $1+v$ the constant coefficient is $\Delta\prod_i r_i=0$ by the known distribution. A polynomial $A_1(1+v)^2+A_2(1+v)$ with zero constant and linear terms has $A_1=A_2=0$. Here $A_2=-\Delta\sum_i r_iD_i$, using agreement of the separate sums. Since the third power sums of the $r_i$ agree, this and~\eqref{eq:xD} give
+\[
+ \Delta\sum_i (D_i-r_i^2)(1,x_i,r_i)=0 .
+\]
+We also have
+\[
+ \Delta\sum_i\alpha_i(1,x_i,r_i)=0 .
+\]
+For the first entry use $[ap]\sum B_i$. For the other two use $[a^2p]$ and $[abp]$ in $\sum B_i^2$ after the common translation. The latter reads $2\sum_i(x_i r_i+\alpha_i r_i)$, with the first mixed moment already known.
+
+The columns $\mathbf 1,(x_i),(r_i)$ have the same Gram matrix on both sides by~\eqref{eq:mom}. If it were singular, $x_i$ would be affine in $r_i$, with the same relation on both sides since the corresponding sum of squares vanishes on both. This contradicts a different pairing. Hence they give a basis of three-space. The common Gram matrix and common scalar products force $(\alpha_i)$ to be the same linear combination of this basis on both sides. The preceding two identities contradict~\eqref{eq:conflict}. This completes the proof of Theorems~\ref{th:trunc} and~\ref{th:ordinary}.
+
+\section{What the rows determine}
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{th:ordinary}, if one recovered row has a unique rooted realization of order $d$, the full tree is determined.
+\end{corollary}
+\begin{proof}
+Cancel the corresponding common $Q_E$ as a series with constant term one. The remaining product has weight at most $T$, so is known in full. Every $Q_J$ is irreducible over the rational polynomial ring since it is monic linear in $h_{|J|}$ with all other terms using smaller indices. Its constant term fixes the normalization. From $Q_J$ we recover $P_J$ by dropping its top weight. Factoring $P_J$ recursively recovers the rooted children and hence $J$, starting with $Q_{\bullet}=1+h_1$. Unique factorization of the remaining product now recovers all branches.
+\end{proof}
+
+\begin{example}
+Let one root have a three-vertex fork and a two-vertex path rooted at an endpoint as children. Let another have a three-vertex path rooted at an endpoint and two singletons. Both six-vertex trees have row $(3,1,1,0,0)$. Their coefficients of $h_1h_3$ in $Q$ are one and two. The three-vertex branch must be detached in full, leaving one or two choices for the singleton. Thus recovering rows alone does not settle reconstruction for arbitrary trees.
+\end{example}
+
+\paragraph{Finite check.}
+The accompanying program generates rooted trees as unordered lists of children. It tests the linear and complementary coefficients through order ten and compares truncated products within each of the following parameter sets. For $2\le d\le5$ take $m=3,4$ and $0\le M\le3$. Add $(d,m,M)=(6,3,0),(6,3,1),(4,3,6),(4,4,6)$. All $9{,}467$ candidate forests were tested with integer coefficients. Within each set all recorded keys were distinct. These cases illustrate the cutoff and the six-vertex obstruction independently of the proof.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{stanley} R.~P.~Stanley.
+\href{https://doi.org/10.1006/aima.1995.1020}{A symmetric
+function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} 111 (1995), 166--194.
+\bibitem{rooted}
+J.~Aliste-Prieto, A.~de Mier and J.~Zamora.
+\href{https://arxiv.org/abs/2002.08186}{On the smallest trees with the same restricted $U$-polynomial and the rooted $U$-polynomial}. arXiv:2002.08186.
+\end{thebibliography}
+\end{document}

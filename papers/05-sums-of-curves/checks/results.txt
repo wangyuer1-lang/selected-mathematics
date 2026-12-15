@@ -1,0 +1,273 @@
+-- curves.py
+{
+  "mixed": {
+    "assignments": [
+      {
+        "A": 13,
+        "B": 182,
+        "C": 275,
+        "common_polynomial": "S-5",
+        "count": 1
+      },
+      {
+        "A": 13,
+        "B": 275,
+        "C": 182,
+        "common_polynomial": "1",
+        "count": 0
+      },
+      {
+        "A": 182,
+        "B": 13,
+        "C": 275,
+        "common_polynomial": "1",
+        "count": 0
+      },
+      {
+        "A": 182,
+        "B": 275,
+        "C": 13,
+        "common_polynomial": "1",
+        "count": 0
+      },
+      {
+        "A": 275,
+        "B": 13,
+        "C": 182,
+        "common_polynomial": "1",
+        "count": 0
+      },
+      {
+        "A": 275,
+        "B": 182,
+        "C": 13,
+        "common_polynomial": "1",
+        "count": 0
+      }
+    ],
+    "pair_counts": {
+      "AB": 6,
+      "AC": 5,
+      "BC": 15
+    },
+    "BC_ascending": [
+      -20796875,
+      0,
+      -2268750,
+      4095125,
+      -3795000,
+      226875,
+      -22625,
+      -24750,
+      0,
+      -9075,
+      -825,
+      0,
+      -5,
+      0,
+      0,
+      1
+    ]
+  },
+  "interval_design": [
+    {
+      "n": 1,
+      "t": 0,
+      "rows": 2,
+      "incidences": 2,
+      "tests": 1
+    },
+    {
+      "n": 1,
+      "t": 1,
+      "rows": 3,
+      "incidences": 3,
+      "tests": 3
+    },
+    {
+      "n": 1,
+      "t": 2,
+      "rows": 4,
+      "incidences": 4,
+      "tests": 6
+    },
+    {
+      "n": 1,
+      "t": 3,
+      "rows": 5,
+      "incidences": 5,
+      "tests": 10
+    },
+    {
+      "n": 2,
+      "t": 0,
+      "rows": 3,
+      "incidences": 4,
+      "tests": 3
+    },
+    {
+      "n": 2,
+      "t": 1,
+      "rows": 4,
+      "incidences": 6,
+      "tests": 12
+    },
+    {
+      "n": 2,
+      "t": 2,
+      "rows": 5,
+      "incidences": 8,
+      "tests": 30
+    },
+    {
+      "n": 2,
+      "t": 3,
+      "rows": 6,
+      "incidences": 10,
+      "tests": 60
+    },
+    {
+      "n": 3,
+      "t": 0,
+      "rows": 4,
+      "incidences": 6,
+      "tests": 7
+    },
+    {
+      "n": 3,
+      "t": 1,
+      "rows": 5,
+      "incidences": 9,
+      "tests": 35
+    },
+    {
+      "n": 3,
+      "t": 2,
+      "rows": 6,
+      "incidences": 12,
+      "tests": 105
+    },
+    {
+      "n": 3,
+      "t": 3,
+      "rows": 7,
+      "incidences": 15,
+      "tests": 245
+    },
+    {
+      "n": 4,
+      "t": 0,
+      "rows": 5,
+      "incidences": 8,
+      "tests": 15
+    },
+    {
+      "n": 4,
+      "t": 1,
+      "rows": 6,
+      "incidences": 12,
+      "tests": 90
+    },
+    {
+      "n": 4,
+      "t": 2,
+      "rows": 7,
+      "incidences": 16,
+      "tests": 315
+    },
+    {
+      "n": 4,
+      "t": 3,
+      "rows": 8,
+      "incidences": 20,
+      "tests": 840
+    },
+    {
+      "n": 5,
+      "t": 0,
+      "rows": 6,
+      "incidences": 10,
+      "tests": 31
+    },
+    {
+      "n": 5,
+      "t": 1,
+      "rows": 7,
+      "incidences": 15,
+      "tests": 217
+    },
+    {
+      "n": 5,
+      "t": 2,
+      "rows": 8,
+      "incidences": 20,
+      "tests": 868
+    },
+    {
+      "n": 5,
+      "t": 3,
+      "rows": 9,
+      "incidences": 25,
+      "tests": 2604
+    },
+    {
+      "n": 6,
+      "t": 0,
+      "rows": 7,
+      "incidences": 12,
+      "tests": 63
+    },
+    {
+      "n": 6,
+      "t": 1,
+      "rows": 8,
+      "incidences": 18,
+      "tests": 504
+    },
+    {
+      "n": 6,
+      "t": 2,
+      "rows": 9,
+      "incidences": 24,
+      "tests": 2268
+    },
+    {
+      "n": 6,
+      "t": 3,
+      "rows": 10,
+      "incidences": 30,
+      "tests": 7560
+    },
+    {
+      "n": 7,
+      "t": 0,
+      "rows": 8,
+      "incidences": 14,
+      "tests": 127
+    },
+    {
+      "n": 7,
+      "t": 1,
+      "rows": 9,
+      "incidences": 21,
+      "tests": 1143
+    },
+    {
+      "n": 7,
+      "t": 2,
+      "rows": 10,
+      "incidences": 28,
+      "tests": 5715
+    },
+    {
+      "n": 7,
+      "t": 3,
+      "rows": 11,
+      "incidences": 35,
+      "tests": 20955
+    }
+  ]
+}
+-- reciprocal.py
+x**6 + 3*x**4 + 4*x**3 + 3*x**2 + 1 [12, 48, 108, 768, 12]
+x**6 + 2*x**5 + 3*x**4 + 3*x**2 + 2*x + 1 [12, 48, 108, 768, 972]

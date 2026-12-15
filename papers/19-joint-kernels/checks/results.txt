@@ -1,0 +1,4 @@
+-- pencil.py
+PASS [{'sites': 3, 'checked': 35, 'withExtra': 1, 'largestMiddle': 2}, {'sites': 4, 'checked': 70, 'withExtra': 0, 'largestMiddle': 2}, {'sites': 5, 'checked': 126, 'withExtra': 5, 'largestMiddle': 5}, {'sites': 6, 'checked': 210, 'withExtra': 0, 'largestMiddle': 5}, {'sites': 7, 'checked': 330, 'withExtra': 15, 'largestMiddle': 14}] [1, 0, 2, 5, 1, 0]
+-- gram.py
+PASS 68 original ranks, 294 complex-bound cases, 196 positive lists, 13832 interlacing tests, 2652 monotonicity coefficients

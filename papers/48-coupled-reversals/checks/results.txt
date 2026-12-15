@@ -1,0 +1,7 @@
+-- coupled.py
+PASS {'interval1 deficit0': 4995, 'interval2 deficit0': 43415, 'interval2 deficit1': 54425, 'interval3 deficit0': 28868, 'interval3 deficit1': 18307, 'interval4 deficit0': 43175} {'prime': 1009, 'systems': 37, 'rank': 16, 'incidenceRank': 28}
+{'size': 5832, 'transitions': 52488, 'total': 291600, 'delta': ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '10589741315112960000'], 'meanPlane': '-194400', 'meanSix': '-388800'}
+-- transversal.py
+PASS {'5': {'d10 extra0': 1506, 'd8 extra0': 546, 'd8 extra2': 390, 'd8 extra4': 15, 'd9 extra0': 1246}, '7': {'d10 extra0': 1206, 'd8 extra0': 349, 'd8 extra2': 153, 'd8 extra4': 2, 'd9 extra0': 785}} 5772 {'typeSizes': [(1, 4, 4), (2, 3, 4), (3, 3, 3)], 'swaps': 296}
+seven {'0': 38, '3': 32} [0, 0, 0, 0, 0, 0, 0, 8, 1]
+eight {'0': 100, '2': 100, '6': 10} [0, 0, 0, 0, 0, 0, 0, 0, 25, 10, 1]

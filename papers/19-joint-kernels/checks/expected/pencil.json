@@ -1,0 +1,317 @@
+{
+  "examples": [
+    {
+      "additional": 1,
+      "base": 0,
+      "joint": 1,
+      "middle": 1,
+      "weights": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "additional": 0,
+      "base": 0,
+      "joint": 0,
+      "middle": 1,
+      "weights": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "additional": 2,
+      "base": 0,
+      "joint": 2,
+      "middle": 2,
+      "weights": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "additional": 5,
+      "base": 0,
+      "joint": 5,
+      "weights": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "additional": 1,
+      "base": 0,
+      "joint": 1,
+      "middle": 1,
+      "weights": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "additional": 0,
+      "base": 0,
+      "joint": 0,
+      "weights": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "checked": 35,
+      "largestMiddle": 2,
+      "sites": 3,
+      "withExtra": 1
+    },
+    {
+      "checked": 70,
+      "largestMiddle": 2,
+      "sites": 4,
+      "withExtra": 0
+    },
+    {
+      "checked": 126,
+      "largestMiddle": 5,
+      "sites": 5,
+      "withExtra": 5
+    },
+    {
+      "checked": 210,
+      "largestMiddle": 5,
+      "sites": 6,
+      "withExtra": 0
+    },
+    {
+      "checked": 330,
+      "largestMiddle": 14,
+      "sites": 7,
+      "withExtra": 15
+    }
+  ],
+  "rationalChecks": [
+    {
+      "evaluations": 12,
+      "sites": 3,
+      "values": [
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "evaluations": 50,
+      "sites": 5,
+      "values": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "evaluations": 210,
+      "sites": 7,
+      "values": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "evaluations": 882,
+      "sites": 9,
+      "values": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "evaluations": 3696,
+      "sites": 11,
+      "values": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

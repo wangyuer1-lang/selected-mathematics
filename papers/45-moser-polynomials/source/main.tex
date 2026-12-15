@@ -1,0 +1,1085 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{11B13, 11D61, 11Y50, 05A05}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Reconstruction from subset sums: effective bounds for Moser polynomials and two nonsingular zeros}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Reconstruction from subset sums: effective bounds for Moser polynomials and two nonsingular zeros},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The exceptional lengths for recovery from $s$-sums must be integer roots of Moser polynomials. For every $s\ge3$ we bound the moment index by $s^{3+o(1)}$ and the logarithm of the length by $s^{2+o(1)}$, with explicit constants. A comparison of neighbouring congruence classes reduces the number of indices to test to at most $(1+o(1))s^2$. The complete root list for each supplied order is computable in time polynomial in $s$. Separately, by a finite calculation, we verify Fomin's maximum-index conjecture for $4\le s\le1024$ and give all roots in those orders. Grouping moments by residue then proves that six-sums at length $27$ and ten-sums at length $32$ determine the input in every torsion-free abelian group, although both have a vanishing coefficient. This gives counterexamples to the implications in Questions 7.2 and 7.3 of Fomin. Taken together these results classify the singular lengths for $1\,014$ of the $1\,021$ orders.
+\end{abstract}
+\section{Effective bounds for every order}
+
+\label{sec:unimos}
+Choose $s$ distinct positions in a list of $n$ integers, add their values, and record the sums with multiplicity over all choices. The question is whether the unordered list is determined by this record. A necessary condition for failure is the vanishing of a Moser polynomial
+\[
+ F_{s,k}(n)=\sum_{j=1}^s(-1)^{j-1}j^{k-1}\binom{n}{s-j}.
+\]
+Indeed, if the first differing power sum has order $k$, take the order-$k$ coefficient in
+$\prod_{i=1}^n(1+z\exp(a_i u))$ as a series in $u$ and then extract degree $s$ in $z$. The logarithm of the product shows that the coefficient of the differing power sum, after multiplication by $k!$, is $F_{s,k}(n)$. The first difference occurs by $k=n$ by Newton's identities. The converse fails in general, as we will show.
+
+There are two logically separate tasks. First we bound and enumerate the zeros without attempting to construct lists. Then we study whether actual lists can occur at two of these zeros. The second argument begins at Section~\ref{sec:twozeros} and uses only a direct calculation for the two orders, independently of the large root table. The final classification in Corollary~\ref{cor:unising} uses both calculations.
+
+We study $s\ge3$, $k\ge1$ and integers $n>s$ with $F_{s,k}(n)=0$, allowing even $k>n$. Put $t=k-1$, let $\mathcal K_s$ denote the set of such $k$ and put $L_s=\lcm(1,2,\ldots,s-1)$. All unmarked logarithms are natural. Gordon, Fraenkel and Straus~\cite{GFStrM} already proved finiteness for fixed $s$ using Ridout's theorem. The adjacent terms and the factorization of $n$ in our first argument follow their approach. Here we retain uniform control as $s$ grows and make the bounds computable.
+
+\begin{theorem}[Uniform bounds]\label{thm:unicount}
+For $s\ge3$ set $\lambda(a)=\lceil\log_2 a\rceil$, $d=2+\omega(s)$, where $\omega$ counts different prime factors, and
+\[
+ C_s=2\cdot30^{d+3}d^5 s\,\lambda(s)^2\prod_{p\mid s}\lambda(p),
+ \qquad b_s=\lambda(2s^2 C_s),\qquad T_s=4s^2 C_s b_s .
+\]
+All the roots specified above satisfy
+\[
+        t<T_s=s^{3+o(1)},\qquad
+        \log n\le\log(6s)+8sC_sb_s=s^{2+o(1)}.
+\]
+Moreover there is a list containing $\mathcal K_s$ which can be produced deterministically in time polynomial in $s$ and has at most
+\[
+         s\log L_s+s^{5/3+o(1)}=(1+o(1))s^2
+\]
+entries. Only $s^{5/3+o(1)}$ entries above $1+s\log L_s$ are needed. If the only prime divisors of $s$ are two and three, or a subset of them, every root satisfies $t<4s^2$ and $t\le s\log L_s+O(s\log s)$.
+\end{theorem}
+
+In particular a finite search can decide Fomin's maximum-index conjecture~\cite[Conjecture 7.5]{Fomin} separately for \emph{any supplied order}. The predicted value $2s-1$ for $s>3$ is much smaller than the general bound. We prove the two explicit bounds here. The subsequent sections prove the statements about the list and the orders supported on two and three.
+
+\subsection{The two largest terms}
+
+\begin{lemma}\label{lem:adjacentuni}
+For a root as above,
+\[
+   n\mid L_s s^t,\qquad (s/(s-1))^t<n<(s-1)2^t+s-2.
+\]
+For $t\ge4s$, one has $2^t\nmid n$. There is an $h$ with $2\le h<s$ and a $j\in\{h-1,h\}$ such that
+\[
+ \left|\frac{n}{(s-j)((j+1)/j)^t}-1\right|
+                        \le 5\exp(-t/h^2).
+\]
+\end{lemma}
+\begin{proof}
+Multiply the equation by $L_s$. For $1\le r<s$, $r\binom nr=n\binom{n-1}{r-1}$, so $n$ divides every term except possibly the last, giving the divisibility.
+
+Write $T_i=i^t\binom n{s-i}$ and $\rho_i=T_{i+1}/T_i$. Then
+\[
+ \rho_i=(1+1/i)^t\frac{s-i}{n-s+i+1},
+ \qquad
+ \frac{\rho_i}{\rho_{i-1}}\le(1-1/i^2)^t\le e^{-t/i^2}.
+\]
+The ratios decrease strictly. Pairing successive terms in the alternating sum from either end shows $\rho_1>1$ and $\rho_{s-1}<1$, giving the strict bounds on $n$.
+
+If $t\ge4s$ and $n=c2^t$, then $1\le c\le s-1$. In this case
+\[
+       \rho_2\le 2(s-2)(3/4)^t<1/(s-1).
+\]
+The last inequality holds at $s=3,t=12$ and its left side times $s-1$ decreases along $t=4s$ by the ratio test. If $c\le s-2$ then $T_1/T_2\le(s-2)/(s-1)$, leaving the tail too small. If $c=s-1$, then $T_2-T_1=(s-2)T_2/n$, whereas
+\[
+       T_3-T_4\ge T_3/2\ge (3/2)^t(s-2)T_2/(2n)>T_2-T_1 .
+\]
+Set $T_4=0$ if $s=3$. The subsequent alternating tail starting at $T_5$ is nonnegative. This excludes all such multiples.
+
+At a largest term $T_h$ put $u=T_{h-1}/T_h$ and $v=T_{h+1}/T_h$. Both are at most one. The two alternating tails give $u+v\ge1$, and $uv\le e^{-t/h^2}$. Thus $\max(u,v)\ge1/2$ and $1-\max(u,v)\le 2e^{-t/h^2}$. Use $j=h-1$ if $u\ge v$ and $j=h$ otherwise. With $n$ in the numerator replaced by $n-s+j+1$, the ratio in the lemma equals $u$ or $1/v$, respectively. Its distance from one is at most $4e^{-t/h^2}$. The correction is at most $(1+1/j)^{-t}\le e^{-t/h^2}$, since $\log(1+1/j)\ge1/(j+1)$ and $h\ge2$.
+\end{proof}
+
+\subsection{Keeping the number of logarithms small}
+For $t\ge4s$ the ratio in the lemma cannot be one. Otherwise $j^t\mid s-j$, forcing $j=1$, and then $2^t\mid n$. Write $n=m\prod_{p\mid s}p^{a_p}$ with $\gcd(m,s)=1$. Then $m\mid L_s$.
+
+We use the positive rational case of Matveev's theorem~\cite{MatUni}, in the multiplicative form recorded by Luca and Oyono~\cite[Theorem 2]{LOUni}. For a product $\prod_{i=1}^l \gamma_i^{u_i}\ne1$ with positive rational $\gamma_i$ and nonzero integer exponents of modulus at most $B\ge1$, a lower bound for the distance from one is
+\[
+ \exp\left(-1.4\cdot30^{l+3}l^{4.5}(1+\log B)\prod_i A_i\right)
+\]
+with $A_i$ at least $0.16$ and at least the logarithm of the larger of numerator and denominator in lowest terms. This also majorizes the absolute real logarithm of the base.
+
+Use the factors $m/(s-j)$, $j/(j+1)$ to exponent $t$, and the primes dividing $s$ with exponents $a_p$. Omit trivial factors. The exponent bound $2t$ follows from $n<s2^t$. The first two height bounds are $s\lambda(s)$ and $\lambda(s)$, and the prime bounds are $\lambda(p)$. All are at least one. In particular no separate logarithm is needed for each prime of $m$. Comparison gives
+\[
+              t/h^2 \le C_s(1+\log(2t))+\log 5 .
+\]
+Consequently $t<4h^2 C_s b_s$. Indeed, at equality with the latter expression the right side divided by $C_s$ is at most $1+b_s\log 2+\log(4b_s)+\log 5<4b_s$ for $b_s\ge4$. Beyond this point the left side increases faster. Applying the upper estimate in Lemma~\ref{lem:adjacentuni} to $n$ gives
+$\log n\le\log(6s)+t/j\le\log(6s)+8s C_s b_s$. Both explicit bounds are immediate from the elementary upper estimate for $t<4s$.
+
+To see the asymptotic exponents, put $w=\omega(s)$. Since $w!\le s$, we have $w=O(\log s/\log\log s)$ for large $s$. Also
+\[
+ \prod_{p\mid s}\lambda(p)\le(2\log_2 s/w)^w=s^{o(1)}
+\]
+by the arithmetic-geometric mean inequality and $w/\log s\to0$. Thus $C_s=s^{1+o(1)}$ and $b_s=O(\log s)$.
+
+\begin{corollary}\label{cor:uniLLL}
+The exact list of integer pairs $(k,n)$ in the theorem can be computed in deterministic time polynomial in the \emph{value} of $s$.
+\end{corollary}
+\begin{proof}
+For each $t$ below the explicit cutoff, expand $(s-1)!F_{s,t+1}$ in $\ZZ[X]$. Its degree is $s-1$ and the coefficient bit lengths are $O((s+t)\log s)$ by the falling factorial expansion. Factor over $\QQ$ by the polynomial-time algorithm of Lenstra, Lenstra and Lov\'asz~\cite{LLLUni} and read off the positive integral roots greater than $s$. The shorter list below can replace the initial range. The complexity statement does not imply a practical implementation with this large cutoff.
+\end{proof}
+
+\section{Prime powers in the length}
+
+\label{sec:primeuni}
+For each $p^e\parallel s$, write $\ell_p=\lfloor\log_p(s-1)\rfloor$ and
+\[
+       B_p(t)=\sum_{\substack{1\le j<s\\p\nmid j}}\frac{j^t}{s-j}.
+\]
+This is a positive rational with denominator prime to $p$. The next test replaces the factorial occurring in the constant coefficient of the monic polynomial by a least common multiple.
+
+\begin{lemma}\label{lem:contlocal}
+Suppose $F_{s,t+1}(n)=0$, $n>s$, and $a=v_p(n)$. If $H\ge1$ satisfies
+\[
+       a\ge\ell_p+H,\qquad et-a\ge H,\qquad t\ge\ell_p+H ,
+\]
+then $v_p(B_p(t))\ge H$.
+\end{lemma}
+\begin{proof}
+Divide by $n$ in the equation and write
+\[
+        \frac1n\binom nr=\frac{(-1)^{r-1}}r
+                      \prod_{i=1}^{r-1}(1-n/i),\qquad 1\le r<s .
+\]
+The factors are all one modulo $p^H$. The terms with $r=s-j$ divisible by $p$ vanish modulo $p^H$ since $p\mid j$ and the denominator costs at most $\ell_p$. At $r=0$ the term has valuation $et-a$. The remaining terms give $B_p(t)$ up to one common sign.
+\end{proof}
+
+\begin{lemma}[Two small primes]\label{lem:smalluni}
+For $p=2,3$ dividing $s$ and every $t\ge0$, one has
+\[
+\begin{array}{c|cc}
+       &t\text{ odd}&t\text{ even}\\ \midrule
+ v_2(B_2(t))&e-1&2e-2\\
+ v_3(B_3(t))&e-1&2e-1+v_3(t+1).
+\end{array}
+\]
+Here $e=v_p(s)$ in the row in question.
+\end{lemma}
+\begin{proof}
+For any even integer $i$, including negative ones, the sum of $j^i$ over $1\le j<s$, $p\nmid j$, has valuation $e-1$. In one complete reduced system modulo $p$, all terms are one. For the step from $p^a$ to $p^{a+1}$ sum over the $p$ lifts $j+bp^a$. The linear correction is zero modulo $p^{a+1}$ since either $p$ is odd and $p\mid\sum_{b=0}^{p-1} b$, or $i$ is even. Higher terms vanish as well, including for inverses by expansion at a unit. This gives the claim by induction and repetition over $s/p^e$ complete systems. For odd $t$ use $B_p(t)\equiv-\sum j^{t-1}\bmod p^e$.
+
+Suppose $t$ is even. At $p=2,e=1$ the sum is odd directly. In all other cases pair $j$ and $s-j$ by adding both copies of the sum:
+\[
+ 2B_p(t)=\sum_{p\nmid j}\frac{j^{t+1}+(s-j)^{t+1}}{j(s-j)}
+        =-(t+1)s\sum_{p\nmid j} j^{t-2}\big(1+R_j\big),
+        \qquad v_p(R_j)\ge e .
+\]
+To see the error estimate, put $z=s/j$. After removal of the leading factors one has
+\[
+ (1-z)^{-1}\frac{1-(1-z)^{t+1}}{(t+1)z}.
+\]
+In the second factor the term of degree $a\ge1$ is $(-1)^a\binom ta z^a/(a+1)$. At odd $p$, $ae-v_p(a+1)\ge e$ for $a\ge1$. At two with $e\ge2$ this holds for $a\ge2$ and the linear term uses the evenness of $t$. The first factor is one modulo $p^e$. Applying the even-power sum estimate proves the table.
+\end{proof}
+
+\subsection{An elementary quadratic bound on a family of orders}
+
+Suppose $s$ has no prime divisor above three. Put $H_p=1+v_p(B_p(t))$. The table gives $H_p\le 2e+ \log_p(t+1)$, and gives $H_2=1$ for $2\parallel s$. For all $t\ge4s^2$ the second and third inequalities of Lemma~\ref{lem:contlocal} hold. For $2\parallel s$ use $2^t\nmid n$. For $p^e>2$, use $n<s2^t$ and
+\[
+ (p^e/2)^t\ge(3/2)^t>s^3(t+1)\ge s\,p^{H_p}.
+\]
+The strict inequality holds at $t=4s^2,s=3$, and taking logarithms shows it persists as $s$ grows along $t=4s^2$ and then as $t$ grows. Also $t\ge3\log_2 s+\log_2(t+1)$. Lemma~\ref{lem:contlocal} now gives $v_p(n)\le\ell_p+H_p-1$. At primes outside $s$ use $n\mid L_s s^t$. Hence
+\[
+          n\le L_s s^2(t+1),\qquad
+          t/s<\log n\le (s-1)\log4+2\log s+\log(t+1).
+\]
+Here $\lcm(1,\ldots,m)\le4^m$ follows by induction. It divides the product of $\lcm(1,\ldots,\lceil m/2\rceil)$ and $\binom{m}{\lfloor m/2\rfloor}$, since a prime power above $\lceil m/2\rceil$ contributes an extra factor of its prime to the binomial coefficient. For odd $m$ the two middle coefficients are equal, giving the bound $2^{m-1}$ for either. For even $m$ use $2^m$.
+
+The displayed logarithmic inequality fails at $t=4s^2$ for $s\ge3$, by checking $s=3$ and differentiating the difference. It fails for larger $t$ as well. This proves $t<4s^2$. For the refinement, if $t\ge100s\log s$, the same two preliminary inequalities hold since $t+1\le 4s^2+1$. Use the actual $\log L_s$ in the upper estimate for $\log n$. Smaller $t$ already satisfy the stated asymptotic bound.
+
+\section{How many congruence classes can be hard?}
+
+\label{sec:branchuni}
+
+Fix an odd prime $p\mid s$. For each $r\in\ZZ/(p-1)\ZZ$ put
+\[
+          w_r=\min_{\substack{t\ge0\\t\equiv r\bmod(p-1)}} v_p(B_p(t)).
+\]
+We first have the rough bound
+\begin{equation}\label{eq:wrough}
+          w_r\le 2p\log_p s.
+\end{equation}
+Indeed choose $0\le r<p-1$ as representative. The positive integer
+\[
+       s^{p-1}B_p(r)-B_p(r+p-1)
+        =\sum_{p\nmid j}j^r\sum_{i=0}^{p-2}s^{p-2-i}j^i
+\]
+is less than $s^{2p}$, with $1\le j<s$ in all such sums. Its valuation is at least $w_r$. A gain in the average of these bounds will be important because a higher valuation forces a deeper search in that class.
+
+\begin{proposition}\label{prop:weightuni}
+For every $\epsilon>0$ there is a constant $C(\epsilon)$ independent of $s,p$ such that
+\[
+             \sum_{r\bmod(p-1)} w_r
+                  \le C(\epsilon)p^{5/3+\epsilon}\log_p s .
+\]
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:wrough} we may assume $p$ sufficiently large. Set $L=p-1$, $D=\lfloor p^{1/3}\rfloor$. The main step is a bound for neighbouring classes, for every $2\le b\le D$:
+\begin{equation}\label{eq:neighbouruni}
+ \sum_{r\bmod L}\min(w_r,w_{r+b})
+          \le p^{1+o(1)} b\log_p s .
+\end{equation}
+The $o(1)$ here depends only on $p$.
+
+\paragraph{An algebraic integer from two classes.}
+In the $p$-adic integers let $\tau(j)$ be the unique $L$th root of unity congruent to $j\bmod p$ for a unit $j$. Existence and uniqueness follow by lifting a simple root of $X^L-1$ one digit at a time. For any $m\ge0$ choose nonnegative $t$ tending to $m$ $p$-adically, with $t\equiv r\bmod L$, by the Chinese remainder theorem. Then $j^t$ tends to $\tau(j)^{r-m}j^m$, since $j/\tau(j)$ is one modulo $p$. Taking a limit of $s^bB_p(t)-B_p(t+b)$ gives the cyclotomic integer
+\[
+ U(r,m,b)=\sum_{p\nmid j}\tau(j)^{r-m} j^m
+                     \sum_{i=0}^{b-1}s^{b-1-i}j^i,
+ \qquad v_p(U(r,m,b))\ge\min(w_r,w_{r+b}).
+\]
+We need nonzero values, since a zero supplies no upper bound on its valuation.
+
+\paragraph{Selecting a small exponent.}
+Put $I=m+b-1$, and take $\eta=0$ if $r+b-1$ is even, $\eta=1$ otherwise. There is an $m$ between $2$ and $M=2+2\cdot9^{\omega(L)}$ such that
+\[
+             \gcd(r-m,L)=\gcd(I-\eta,L)=1 .
+\]
+For each prime dividing $L$ avoid at most two residues for $m$. At two the exclusions agree by the choice of $\eta$. Thus the allowed proportion is at least $3^{-\omega(L)}$. Inclusion-exclusion in an interval of length $M-1$ differs from this proportion times its length by at most $3^{\omega(L)}$, since each prime contributes at most two exclusions. This proves existence. In particular $M=p^{o(1)}$, so $I+2<p$ for all the gaps considered when $p$ is large.
+
+Choose a cyclotomic automorphism raising roots of unity to a common power $a$ coprime to $L$ with
+\[
+                   a(r-m)\equiv-(I-\eta)\pmod L .
+\]
+Such a power exists by the two gcd conditions. Write $\chi(j)=\tau(j)^{a(r-m)}$ and $V_i=\sum_{p\nmid j}\chi(j)j^i$. In this embedding
+\[
+               v_p(V_{I-\eta})=e-1,\qquad e=v_p(s).
+\]
+Indeed, for $1\le u<p$ and $i\ge0$ one has
+\[
+ \sum_{\ell=0}^{s/p-1}(u+p\ell)^i\equiv (s/p)u^i\pmod {p^e}.
+\]
+For a block of length $p^{e-1}$ use induction, grouping the $p$ lifts of each shorter residue. The first correction sums to zero modulo $p^e$ since $p$ is odd, and all higher terms vanish. Additional complete blocks have the same residues. The character is constant on each residue $u$, and $\chi(u)u^{I-\eta}$ reduces to one, proving the valuation.
+
+The conjugate of $U$ is $V_I+sV_{I-1}+\cdots+s^{b-1}V_m$. For $\eta=0$ its first term has uniquely smallest valuation. For $\eta=1$, $\chi(-1)(-1)^I=-1$. Replacing $j$ by $s-j$ in $V_I$ yields
+\[
+         2 V_I\equiv I s V_{I-1}\pmod{p^{2e}} .
+\]
+Since $b\ge2$, the conjugate of $U$ is congruent to $(1+I/2)sV_{I-1}$ modulo $p^{2e}$, of valuation exactly $2e-1$ because $I+2<p$. In either case $U(r,m,b)$ is nonzero.
+
+\paragraph{Bounding a product before summing over gaps.}
+Fix $m,b$. The product of all nonzero $U(r,m,b)$ as $r$ runs modulo $L$ is an ordinary nonzero integer. Indeed each automorphism permutes the factors, with their multiplicities, via $r\mapsto m+a(r-m)$. In any complex embedding each factor has modulus at most $b\,s^{m+b}$. Hence the sum of their valuations in our fixed $p$-adic embedding is at most $p(m+b+1)\log_p s$. Summing over $2\le m\le M$ includes at least one nonzero factor for each $r$ by the preceding paragraph. Since $M=p^{o(1)}$, this proves~\eqref{eq:neighbouruni}.
+
+Partition $0,\ldots,p-2$ into consecutive blocks of length $D$, with a possible shorter final block. In each block and each parity keep a largest $w_r$. Bound those retained by~\eqref{eq:wrough}. Every other entry equals the smaller member of a pair with a retained entry, at gap between two and $D$. These pairs are distinct. Thus
+\[
+  \sum_r w_r
+     \le 4p\lceil(p-1)/D\rceil\log_p s
+           +p^{1+o(1)}D^2\log_p s
+     \le p^{5/3+o(1)}\log_p s .
+\]
+This proves the proposition.
+\end{proof}
+
+\section{A quadratic budget for the moment indices}
+
+\label{sec:budgetuni}
+It is useful to distinguish the size of the largest index we can exclude from the number we have to examine individually. The following construction bounds the latter even if an occasional index is very large.
+
+\subsection{A polynomial for each residue class}
+For each odd $p\mid s$ let $D_p$ be the least positive integer with $p^{D_p}>T_s$, $R_p=\lceil2p\log_p s\rceil$ and $N_p=(1+2D_p)R_p+1$. All are computable by integer comparisons. For $0\le r<p-1$ form the polynomial
+\[
+ A_r(X)=\sum_{i=0}^{N_p-1}\binom Xi
+      \sum_{\substack{1\le j<s\\p\nmid j}}
+        \frac{j^r(j^{p-1}-1)^i}{s-j}.
+\]
+It has coefficients integral at $p$. Indeed the summand at $i$ has all coefficients of valuation at least $i-v_p(i!)\ge i/2$. For every nonnegative integer $x$,
+\[
+             A_r(x)\equiv B_p(r+(p-1)x)\pmod {p^{N_p}}
+\]
+by the binomial theorem, since all omitted terms are multiples of $p^{N_p}$ at nonnegative integers. Let $c_r$ be the minimum coefficient valuation of $A_r$. By~\eqref{eq:wrough},
+\[
+              0\le c_r\le w_r\le R_p .
+\]
+The reduction of $p^{-c_r}A_r$ has degree at most $2c_r$.
+
+\begin{lemma}[Exceptional indices per class]\label{lem:treeuni}
+For $t=r+(p-1)x\le T_s$ with $x\ge0$, at most $2c_r$ choices can satisfy
+\[
+                v_p(B_p(t))\ge H_{p,r}:=(1+2D_p)c_r+1 .
+\]
+All these choices can be found in time polynomial in $s$.
+\end{lemma}
+\begin{proof}
+Divide $A_r$ by its content at $p$. At any step, for the current polynomial $Q$ with nonzero reduction, try only roots $a$ of its reduction modulo $p$. If $a$ has multiplicity $l$, then $Q(a+pX)$ has content valuation $b$ with $1\le b\le l$. Indeed the coefficient of $X^l$ has valuation $l$ by the multiplicity condition. Terms above degree $l$ vanish modulo $p$ after division by $p^b$. Use this normalized polynomial at the child $x=a+px'$.
+
+The sum of the reduction degrees of the children is at most the parent's reduction degree. The number of children is also at most that degree. Thus each positive level has at most $2c_r$ nodes. The total valuation removed along a path, including the original $c_r$ and $D_p$ steps, is at most $(1+2D_p)c_r$. A candidate meeting the displayed threshold must therefore follow the tree through all $D_p$ digits. At this depth each residue contains at most one candidate $x$, so exact evaluation suffices. All steps are possible modulo $p^{N_p}$ with the precision reduced after each division. The degrees, bit lengths, number of branches and number of trials per node are polynomial in $s$.
+\end{proof}
+
+\subsection{Counting the remaining indices}
+Use $H_2=2e-1$ at $2^e\parallel s$, with no exceptional list there. For odd $p\mid s$ use $H_p(t)=H_{p,r}$ on the class $r$ of $t$. The uniform bound gives $D_p=O(\log s/\log p)$. Since $p/\log p$ is at most a constant times $s/\log s$ for $3\le p\le s$, we obtain
+\[
+        H_p(t)\log p=O(s\log s)
+\]
+uniformly. In particular for $t$ above a threshold of order $O(s\log s)$ we have both $t\ge \ell_p+H_p(t)$ and $et-v_p(n)\ge H_p(t)$ at every prime dividing $s$. For the second inequality use $n<s2^t$ and $p^e/2\ge3/2$ when $p^e>2$. For $2\parallel s$ use $2^t\nmid n$.
+
+More explicitly, include $k=t+1$ whenever $t<4s$, $t<\ell_p+H_p(t)$ for some $p\mid s$, or $(p^e/2)^t<s p^{H_p(t)}$ for some $p^e>2$ exactly dividing $s$ with $p$ prime. Include also the exceptional lists of Lemma~\ref{lem:treeuni}, shifted by one. For all other $t$, Lemma~\ref{lem:contlocal} and the divisibility in Lemma~\ref{lem:adjacentuni} allow us to retain only those satisfying
+\begin{equation}\label{eq:uniwindow}
+     (s/(s-1))^t < L_s\prod_{p\mid s}p^{H_p(t)-1}.
+\end{equation}
+Only $0\le t\le T_s$ need be considered. All comparisons can thus use integers of polynomial bit length. We bound the number of indices on this list.
+
+The number coming from Lemma~\ref{lem:treeuni} is at most
+\[
+        2\sum_{\substack{p\mid s\\p>2}}\sum_r c_r
+        \le s^{5/3+o(1)}
+\]
+by Proposition~\ref{prop:weightuni}, since there are at most $\log_2 s$ primes and $p\le s$. To count the indices in~\eqref{eq:uniwindow} with $t>s\log L_s$, use $\log(s/(s-1))\ge1/s$. At least one prime must satisfy
+\[
+     0<t-s\log L_s<s\,\omega(s)(H_p(t)-1)\log p .
+\]
+At $p=2$ this adds $O(s(\log s)^2)$ candidates. At odd $p$ the right side is fixed in each class modulo $p-1$. The total over those classes is bounded by
+\[
+ (p-1)+
+ \frac{s\omega(s)(1+2D_p)\log p}{p-1}\sum_{r\bmod(p-1)} c_r
+            \le s^{5/3+o(1)}
+\]
+again by Proposition~\ref{prop:weightuni}. Summation over the prime divisors preserves the bound. Finally $\log L_s=\sum_{p^a\le s-1}\log p=(1+o(1))s$ by the prime number theorem~\cite{PNTUni}. This completes the proof of Theorem~\ref{thm:unicount}.
+
+\paragraph{Dependence on the neighbouring-class argument.}
+Even replacing the proposition by the rough pointwise bound~\eqref{eq:wrough} gives a polynomial list. The gain above is that, beyond the contribution $s\log L_s$ from primes unrestricted by the order, only a subquadratic number of indices remains. No limit is asserted for the actual number of indices giving roots.
+
+\section{Checking a thousand orders}
+
+\label{sec:uniimplementation}
+The theoretical list uses a convenient uniform depth. For a finite verification the following variant terminates earlier in most classes. All logarithmic cutoffs in the code use integer arithmetic.
+
+\subsection{The infinite part of each computation}
+
+Use $T_s$ from Theorem~\ref{thm:unicount}. For each $p^e\parallel s$ take a positive precision $h_p$. At two take $2e-1$ and at three take $2e-1$ plus the number of ternary digits of $T_s+1$. Lemma~\ref{lem:smalluni} guarantees $v_p(B_p(t))<h_p$ over $0\le t\le T_s$ at these primes.
+
+For each $p\ge5$ dividing $s$ determine all the exceptions to $v_p(B_p(t))<h_p$ over the same range. In each class modulo $p-1$ use $A_r$ from Section~\ref{sec:budgetuni} with exactly $h_p$ terms. The congruence of values modulo $p^{h_p}$ still holds, regardless of the coefficient valuations. In forming the coefficient of the $i$th falling factorial, accumulate the numerator modulo
+\[
+             p^{h_p+v_p((h_p-1)!)} .
+\]
+Divide by the $p$-part of $i!$ exactly, then invert its prime-to-$p$ part modulo $p^{h_p}$. The routine \pkg{series} computes all the sums over $j$ using disjoint bit intervals for $i$. With $M$ the larger modulus, each interval has capacity greater than $s M^2$. An individual summand is a product of two integers less than $M$, so no carries cross intervals.
+
+Search the progression $r+u x$ up to $T_s$, starting at $u=p-1$. At a node containing at most one possible value, evaluate it. Otherwise divide the polynomial and modulus by their common $p$-power and take the roots of the reduction modulo $p$. Recurse on $r+ub+up x'$ for each such root $b$, substituting $b+pX'$ in the polynomial. If all coefficients vanish at the available precision on a progression containing more than one possible value, restart the entire calculation for this prime at higher precision. This variant needs no estimate on the number of roots at intermediate levels. Each retained final value is again tested by modular exponentiation directly in $B_p$. The file \path{checks/results/moser_cutoffs.csv} gives the final precisions, node counts and results. In the column of extra indices we store $k=t+1$.
+
+Write $\operatorname{bits}(a)=\lfloor\log_2 a\rfloor+1$ for a positive integer. Define
+\[
+ N=L_s\prod_{p\mid s}p^{h_p-1}.
+\]
+Let $K$ be the maximum of
+\[
+ \begin{gathered}
+  4s,\qquad (s-1)\operatorname{bits}(N),\qquad
+  \max_{p\mid s}(\ell_p+h_p),\\
+  \max_{p^e\parallel s,\ p^e>2} 2(\operatorname{bits}(s)+h_p\operatorname{bits}(p)).
+ \end{gathered}
+\]
+Check all $1\le k\le K$ and the recorded exceptions with $k>K$. Indeed if $t\ge K$ for an unrecorded root, then $(p^e/2)^t\ge2^{t/2}> s p^{h_p}$ for $p^e>2$. For $2\parallel s$ use $h_2=1$ and $2^t\nmid n$. Thus Lemma~\ref{lem:contlocal} gives $n\mid N$. But $(s/(s-1))^{s-1}\ge2$ by the binomial expansion and $n>(s/(s-1))^t>N$, a contradiction. The local computations at $0\le t\le T_s$ suffice since the general bound has already excluded every higher index.
+
+\subsection{Reusing a table over a prime field}
+
+Take primes $q>2s$. We must check for each individual index that the polynomial after division by the known factors has no root modulo at least one such prime. The leading coefficient $1/(s-1)!$ is a unit. For a fixed $s$ set $f_k(X)=F_{s,k}(X)$, and use the polynomial identities
+\[
+  f_1(X)=\binom{X-1}{s-1},\qquad
+  f_{k+1}(X)=(s-X)f_k(X)+X f_k(X-1).
+\]
+The first is the alternating binomial identity. For the second, use $X\binom{X-1}{s-j}=(X-s+j)\binom{X}{s-j}$. Differentiating gives
+\[
+ f'_{k+1}(X)=(s-X)f'_k(X)+X f'_k(X-1)+f_k(X-1)-f_k(X).
+\]
+It therefore costs $O(q^2)$ field operations to obtain all values and derivatives at all field elements for $1\le k<q$. Since $1\le j\le s<q$, the values for any larger index repeat with period $q-1$. This permits an entire interval and isolated large indices to use the same table.
+
+\paragraph{The roots removed.}
+For $k=1$ remove $1,\ldots,s-1$. For $2\le k\le s$ remove $k,\ldots,s$. For every odd $k$ in $[3,2s-1]$ also remove $2s$. The second list follows by taking the $n$th difference of a polynomial of degree $k-1<n$ at length $k\le n\le s$. For the third list extend the alternating sum to $-s\le j\le s$. The negative and positive halves agree, and the middle term is zero. The order $2s$ difference vanishes. All further listed roots are tested directly over $\ZZ$.
+
+For $1\le k<2s$, reject a prime at which two removed roots coincide. Check that the number of different zeros is exactly the number of removed factors, and the derivative at each zero is nonzero. This certifies that the remaining quotient has no zero in $\FF_q$. For $k\ge2s$ no factor is removed, even when the index used to evaluate it has reduced below $2s$. In this case the test is simply the absence of zeros in $\FF_q$.
+
+\paragraph{Verification details.}
+The checker \path{checks/programs/MoserLayers.java} uses increasing primes proved by trial division. For a few remaining individual high indices it can switch to evaluating a row of forward differences. For a fixed $k$, the differences at zero in orders $i=0,\ldots,s-1$ are $(-1)^{s-i-1}(s-i)^{k-1}$. Add the next entry to each entry simultaneously, with a final zero, to move the row one step to the right. If the reduced index already has a known zero the prime can be skipped. The checker demands a successful prime for each required index. The bound $q<20000$ ensures that the nonnegative intermediate numerators of the recurrence are below $2^{31}$. For modular reduction of such an $x$, multiplying by $\lfloor 2^{32}/q\rfloor$ and shifting right by 32 underestimates $\lfloor x/q\rfloor$ by at most one. The product fits in a signed 64-bit word.
+
+The last column of \path{checks/results/moser_layers.csv} hashes the sequence of first successful primes, each in two bytes, high byte first. Indices are in increasing order including the extra indices. This is a reproducibility check. The program recomputes every witness without any inference from hash equality.
+
+\section{The resulting list and the ambiguity question}
+
+\label{sec:unitable}
+
+\begin{theorem}[Finite calculation]\label{thm:unifinite}
+For every $4\le s\le1024$, the maximum $k$ for which an integer $n>s$ has $F_{s,k}(n)=0$ is $2s-1$. At $n=2s$ the indices are $3,5,\ldots,2s-1$. Below are all remaining pairs, in the notation $n[k]$. No omitted order has another pair.
+\end{theorem}
+\begin{center}
+\begin{tabular}{r l @{\qquad}r l}
+\toprule
+$s$ & Other roots & $s$ & Other roots\\\midrule
+4&12[6]&62&64[7]\\
+6&8[4], 27[4]&77&98[4], 363[4]\\
+8&12[6]&126&128[8]\\
+10&32[6]&133&147[5], 1444[5]\\
+14&16[5], 147[5]&232&256[5], 2523[5]\\
+21&27[4], 98[4]&254&256[9]\\
+22&32[6]&286&363[4], 1352[4]\\
+24&27[5], 27[9], 256[5]&483&486[9]\\
+30&32[6]&510&512[10]\\
+&&1022&1024[11]\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+The displayed extra pairs are verified by exact binomial sums. Section~\ref{sec:uniimplementation} gives the finite computation excluding all other pairs. The results in the two tables of certificates cover $1\,021$ orders. In all, $613\,736\,990$ indices belong to the initial intervals and eleven more lie beyond them. The largest initial endpoint is $1\,853\,908$ at $s=1023$. Some sample rows are
+\[
+\begin{array}{r l r r r}
+ s& p^{h_p}\text{ for each prime} &\operatorname{bits}(N)&K&\text{extras}\\\midrule
+ 4&2^3&5&18&0\\
+ 77&7^{34},11^{28}&295&22420&0\\
+ 200&2^5,5^{41}&395&78605&1\\
+ 286&2^1,11^{32},13^{30}&634&180690&0\\
+ 483&3^{64},7^{40},23^{26}&1020&491640&0\\
+ 509&509^{14}&850&431800&0\\
+ 1024&2^{19}&1496&1530408&0
+\end{array}
+\]
+For example at $s=200$ there is just one extra index,
+$k=4\,300\,981\,876\,706\,170\,614\,819\,252$.
+Modulo $439$, $k$ can be replaced by $288$. The $439$ evaluations give $275$ different residues, none zero. The eleven extra indices are checked independently by \path{checks/programs/isolated.py}, with the primes and residue statistics in \path{checks/results/isolated.csv}.
+
+For a complete replay of the root calculation from the directory containing this article, use Python 3.10 or later with assertions enabled, then Java 17 or later in source-file mode. The following command leaves the certificates unchanged.
+\begin{verbatim}
+python -B checks/verify.py roots
+\end{verbatim}
+The driver runs the cutoff calculation, the isolated checks and the layer search in a temporary directory. The Java run checks the finite lists calculated by Python, so a full verification requires both. The independent eleven-index check is redundant. The large computation is part of the proof of this finite theorem. It plays no role in Theorem~\ref{thm:unicount}.
+\end{proof}
+
+\section{Two zeros of Moser polynomials}
+
+\label{sec:twozeros}
+We change the point of view. An integer root at $n$ only prevents division by a coefficient. A putative pair of lists at that root would have to satisfy simultaneous equations in every residue class. In this part we use the order $(n,s)$, length first, to agree with Fomin's questions.
+Let $A$ be a multiset of $n$ elements of an abelian group. From every choice of $s$ distinct positions record its sum, and forget the choice. Denote the resulting multiset by $D_s(A)$. The values at different positions can coincide. Call $(n,s)$ \emph{singular} for integers if $D_s(A)=D_s(B)$ is possible with $A\ne B$.
+
+\begin{theorem}[Computer-assisted]\label{thm:twozeros}
+Let $A,B$ be multisets in a torsion-free abelian group. For
+\[
+              (n,s)=(27,6),\ (27,21),\ (32,10),\ (32,22)
+\]
+equality $D_s(A)=D_s(B)$ implies $A=B$.
+\end{theorem}
+
+In particular this holds for complex numbers and, using logarithms, for products of positive reals. The result gives negative answers to Questions 7.2 and 7.3 of Fomin~\cite{Fomin} and resolves the two instances singled out in Question 7.1. The remaining list in that question is longer. This paper includes the mathematical reductions and specifies the finite computations required by the proof. The code and output tables form part of the argument.
+
+\subsection{What the ungrouped moments can and cannot show}
+
+For integer inputs let $p_k(A)=\sum_{x\in A}x^k$. The classical calculation in the recovery problem~\cite{SStrM,GFStrM,Fomin} has the triangular form
+\begin{equation}\label{eq:mospoly}
+ p_k(D_s(A))=F_{s,k}(n)p_k(A)+Q_k(p_1(A),\ldots,p_{k-1}(A)),\quad
+ F_{s,k}(n)=\sum_{j=1}^s(-1)^{j-1}j^{k-1}\binom{n}{s-j}.
+\end{equation}
+A proof including residue classes follows below. If $A\ne B$ with equal records then the first moment where the inputs differ has index $k\le n$ by Newton's identities, and $F_{s,k}(n)=0$. For our two cases direct substitution gives
+\[
+\begin{array}{c|c|c|r}
+       n&s&\{k\in[1,n]:F_{s,k}(n)=0\}&\binom ns\\\hline
+       27&6 &\{4\}&296010\\
+       32&10&\{6\}&64512240
+\end{array}
+\]
+Write $K$ for that unique index. Thus a collision would have equal moments below $K$ and unequal moments at $K$. That observation provides a finite stopping rule for the local tests.
+
+\begin{corollary}\label{cor:mosconj}
+A nontrivial integer zero of $F_{s,k}$ need not yield a singular pair. Even for $k=4$ the two nontrivial roots at fixed $s,k$ can have different singularity status.
+\end{corollary}
+\begin{proof}
+We have
+\[
+ 120 F_{6,4}(n)=(n-4)(n-5)(n-6)(n-8)(n-27).
+\]
+For $n=8$ the two different bags
+\[
+       (0,3,5,6,9,10,12,15),\qquad (1,2,4,7,8,11,13,14)
+\]
+have equal two-sums. Indeed these are the subset sums of $1,2,4,8$ grouped by parity of the size of the subset. If $f,g$ are their enumerators in $X$, then $f-g=\prod_{j\in\{1,2,4,8\}}(1-X^j)$ and $f+g=\prod_j(1+X^j)$. Hence $f^2-g^2=f(X^2)-g(X^2)$, giving the assertion for distinct positions. The totals agree, so complements give equal six-sums. Theorem~\ref{thm:twozeros} excludes singularity at $27$. The roots $8,27$ form precisely the $\langle6,4\rangle$-conjugate pair in Fomin's terminology~\cite[Section 5 and Question 7.3]{Fomin}.
+\end{proof}
+
+\subsection{Why the size of the entries is irrelevant}
+
+The sum of the record is $\binom{n-1}{s-1}$ times the input total. Torsion-freeness makes the two input totals equal. This proves the equivalence of recovery for $s$ and $n-s$ by taking complements. It suffices to exclude integer counterexamples. The subgroup generated by the two bags is finitely generated and torsion-free, hence free abelian of finite rank. Choose an integer functional injective on the union of the two supports. In a basis one may use coefficients $1,L,L^2,\ldots$ and avoid finitely many roots in $L$. The projected records still agree, and different inputs remain different.
+
+For a hypothetical integer counterexample subtract one common reference value from both bags and divide by the gcd of all differences in the union of their supports. Then no prime has both bags concentrated in one and the same residue class. This property is preserved by common translations. When using modulus $M$ coprime to $n$, translate once more to make the common total zero modulo $M$. We use $M=32$ for $n=27$, and $M=105$ for $n=32$. All the relevant smaller moduli divide $M$. The computation searches residue counts only. In particular, there is no bound on the magnitudes of the integers hidden in the search.
+
+\section{Moments grouped by residue}
+
+\label{sec:resmom}
+We give the test for general $n,s$. A modulus partitions the entries of the original bag and the entries of the observed record. Moments within each class of the record are available directly. This is useful even if the partition of the input is unknown.
+
+Let $m$ be a positive integer. Write $c_r=\#\{x\in A:x\equiv r\bmod m\}$ and $X_{h,r}=\sum_{x\equiv r} x^h$ for $h\ge1$, with $0\le r<m$. Use $d_r,Y_{h,r}$ for the other bag. In the ring $\QQ[u]/(u^m-1)$ form
+\[
+   E^c(z)=\prod_r(1+zu^r)^{c_r}=\sum_j E^c_j z^j,\qquad
+   L_h(v)=\sum_{j=1}^s(-1)^{j-1}j^{h-1}z^j\sum_r v_r u^{jr}.
+\]
+The coefficient vector of $E_s^c$ is the residue histogram of the record. Use the linear maps
+\[
+   M_h^c v=[z^s]E^c(z)L_h(v),\qquad
+   (M_h^c)_{\ell r}=\sum_{j=1}^s(-1)^{j-1}j^{h-1}(E^c_{s-j})_{\ell-jr}.
+\]
+Indices of group-ring coefficients are read modulo $m$. For formal variables $t,z$ the expansion
+\begin{equation}\label{eq:residualexp}
+  \prod_{x\in A}(1+zu^xe^{tx})=
+  E^c(z)\exp\left(\sum_{h\ge1}\frac{t^h}{h!}L_h(X_h)\right)
+                    \pmod {z^{s+1}}
+\end{equation}
+follows by expanding the formal logarithm about $z=0$. The coefficient $h![z^st^h]$ is exactly the vector of $h$-th moments of the record grouped by residue. For $m=1$ this proves~\eqref{eq:mospoly}.
+
+\subsection{Two tests at the first differing order}
+
+First require $E^c_s=E^d_s$. If $c\ne d$, a necessary condition at order one is
+\begin{equation}\label{eq:diffmom}
+                M_1^c X_1=M_1^d Y_1.
+\end{equation}
+Delete unoccupied coordinates. Every integral row in the rational row space of $[M_1^c\ M_1^d]$ must annihilate the vector with entries $r c_r$ followed by $-r d_r$ modulo $m$, because it annihilates $(X_1,-Y_1)$ exactly. This statement holds separately modulo each prime power dividing $m$.
+
+Now suppose $c=d$. Let $k$ be the first positive index with $v=X_k-Y_k\ne0$. In our applications $k\le K$, since summing the components gives the ungrouped moment difference. On refining the modulus the first difference can occur earlier, never later. If $c_r<k$, the first $k-1$ moments already determine the entire class by Newton's identities. Thus
+\begin{equation}\label{eq:leadinggroup}
+       M_k^c v=0,\qquad \supp(v)\subseteq T=\{r:c_r\ge k\}.
+\end{equation}
+The identity follows by subtracting the two series in~\eqref{eq:residualexp}. Full column rank on $T$ modulo any prime excludes this $k$ over $\QQ$. A rank drop modulo a prime is only a reason for further testing.
+
+\begin{lemma}[One more moment]\label{lem:secondgroup}
+Set $S=(X_1+Y_1)/2$. For every row $\ell$ killing the columns of $M_{k+1}^c$ at classes $r$ with $c_r>k$, one has
+\[
+ \ell\left(
+       k[z^s]E^c L_k(v)L_1(S)
+          +\sum_{c_r=k} (M_{k+1}^c)_{\cdot r} v_r S_r
+                  \right)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Write $\Delta=X_{k+1}-Y_{k+1}$. Comparing the coefficients of order $k+1$ gives
+\[
+         M_{k+1}^c\Delta+(k+1)[z^s]E^cL_k(v)L_1(S)=0.
+\]
+When $k=1$ the difference of two squares supplies the average $S$. For $k>1$ the first moments agree separately. On a class of size $k$ one has
+$\Delta_r=(k+1)v_r S_r/k$.
+For $k=1$ this is the difference of two squares again. For $k>1$ the elementary symmetric functions below degree $k$ agree and the last one differs by $(-1)^{k-1}v_r/k$. Subtract Newton's identities at degree $k+1$ to obtain the formula. Smaller classes have $\Delta_r=0$. Multiply by $k/(k+1)$ and apply $\ell$.
+\end{proof}
+
+\subsection{Exact reduction at a prime}
+
+The following details specify how the test avoids losing equations at bad primes. Work over $\ZZ_{(p)}$, the rationals whose denominators are prime to $p$. Given integer rows, eliminate previous pivot columns by cross multiplication, dividing each nonzero row by the gcd of its entries. Use a column with coefficient prime to $p$ for the next pivot. The primitive row always has one. This does not change the rational kernel. Back substitution gives an integer basis for the kernel over $\ZZ_{(p)}$ by using one free coordinate at a time and clearing denominators prime to $p$. The free-coordinate submatrix is diagonal with unit diagonal entries. Taking the kernel twice gives a basis of the rational row space intersected with $\ZZ_{(p)}^d$ in $d$ coordinates. The script calls these operations \pkg{kernel} and \pkg{row_basis}. In particular, dividing out a power of $p$ occurs for exact equations before taking congruences.
+
+Let $U=\{r:c_r>0\}$. Pad the kernel basis $B_1,\ldots,B_b$ from~\eqref{eq:leadinggroup} by zeros on $U\setminus T$. As $v\ne0$ we can write
+\[
+             v=p^\nu \sum_{j=1}^b a_jB_j,\qquad
+             a_j\in\ZZ_{(p)},\qquad \bar a\ne0\text{ in }\FF_p^b
+\]
+where $\nu=\min_r v_p(v_r)$. Apply Lemma~\ref{lem:secondgroup} using a basis of its left annihilator. Substitute this expression for $v$ and cancel the common scalar. Use $R'=S$ if $k>1$, and $R'=2S$ if $k=1$. Each resulting equation is linear in the list of products $a_j R'_r$ ordered first by $j$, then by $r\in U$. Take a basis $W$ of the saturated row space by the double-kernel procedure. Necessarily
+\begin{equation}\label{eq:bilinear}
+                         W(a\otimes R')=0 .
+\end{equation}
+
+Fix a power $q=p^e$ dividing $m$. Modulo $q$ we know $R'_r=r c_r$ for $k>1$ and $R'_r=2r c_r$ for $k=1$. When $k=1,p=2$ we use the stronger congruence
+\[
+     R'_r=2Y_{1,r}+v_r
+          \equiv 2r c_r+\epsilon q\sum_j \bar a_j B_{j,r} \pmod {2q},
+          \qquad \epsilon\in\{0,1\}.
+\]
+Indeed $m\mid v_r$, and $\epsilon=1$ exactly if $\nu=e$. For other cases use modulus $q$. In each branch let $N$ be the chosen modulus and let $R$ denote the chosen representative of $R'$.
+
+For each nonzero $\bar a$ take a lift $a_0$ and let $D$ have columns $W(e_j\otimes R)$. The necessary test is
+\[
+          Da_0\equiv0\bmod p,\qquad
+          D x\equiv -Da_0/p\pmod{N/p}.
+\]
+This substitutes $a=a_0+px$ into~\eqref{eq:bilinear}. For a linear congruence use any unit pivot, eliminating its row and column. If no unit coefficient remains, the right side must be divisible by $p$ as well, and we divide the system and modulus by $p$. Consistency is automatic at modulus one. This is the finite test \pkg{local}. Failure at one prime eliminates the indicated $k$. Passing all the tests is only a necessary condition. One additional lift of~\eqref{eq:bilinear}, keeping the next unknown digit of $S$, will be useful at $m=21$.
+
+\section{Six sums at length 27}
+
+\label{sec:mosdouble}
+Use the successive moduli $2,4,8,16,32$. At each step a candidate consists of an equal pair of histograms with a list of possible first orders, or an unequal pair with identical residue records. A useful restriction detects a change from the first type to the second.
+
+\begin{lemma}[Splitting a residue class in two]\label{lem:splitparity}
+Suppose the parent histograms at modulus $m$ coincide, with first moment difference at order $k$. Let $x,y$ be the two histograms modulo $2m$. For $0\le r<m$ one has
+\[
+  2^{k-1}\mid x_r-y_r,\qquad
+  \frac{x_r-y_r}{2^{k-1}}\equiv
+      \frac{v_r}{k!m^k}\pmod 2 ,
+\]
+where the right side is integral. If the left vector is nonzero modulo two it is the reduction of the primitive direction of $v$ at two.
+\end{lemma}
+\begin{proof}
+Use the Laurent polynomial
+\[
+   H_r(X)=\sum_{a\in A,\ a\equiv r} X^{(a-r)/m}
+          -\sum_{b\in B,\ b\equiv r} X^{(b-r)/m}
+\]
+with both congruences taken modulo $m$. Derivatives of orders below $k$ vanish at one by equality of the corresponding moments. Dividing by the monic polynomial $(X-1)^k$ gives an integral Laurent polynomial $J_r$ with $J_r(1)=v_r/(k!m^k)$. Evaluate at $-1$. We get $2(x_r-y_r)=(-2)^kJ_r(-1)$, and $J_r(-1)\equiv J_r(1)\pmod 2$. If some quotient is odd the minimum valuation of $v$ is exactly that of $k!m^k$. Dividing by its odd part has no effect modulo two.
+\end{proof}
+
+\paragraph{A finite recurrence.}
+Start with all centered histograms at modulus two, omitting $(27,0)$. All centered inputs have even count in the odd class. The omitted histogram gives the record concentrated at zero, which no other centered histogram can give. Indeed swapping two positions in equal-sized sums would force all their residues equal. A pair both having this histogram was excluded by normalization. For each subsequent doubling do the following.
+\begin{enumerate}
+\item For a parent $c$, list
+\[
+     x=(c_0-t_0,\ldots,c_{m-1}-t_{m-1},t_0,\ldots,t_{m-1}),
+       \qquad 0\le t_i\le c_i,\qquad \sum_j j x_j\equiv0\bmod 2m.
+\]
+The count is $\prod_i(1+c_i)/2$ since at least one $c_i$ is odd. For a pair of different parents generate both lists.
+\item For an equal parent, keep equal children reaching a rank drop in~\eqref{eq:leadinggroup} modulo $65537$ for some $1\le k\le H$, where $H$ is the largest retained parent order. Retest every $k$ up to $H$ by the rational and local tests at the new modulus. For the initial stage use $H=4$.
+\item For distinct children compare their full histograms $E_s$ within a list or between the lists. First use~\eqref{eq:diffmom} at the new modulus. If the parents coincide, check Lemma~\ref{lem:splitparity} for $1\le k\le4$, followed by \pkg{local} at the parent with the specified parity vector whenever nonzero. In this case $k=1$ and a nonzero vector force $\epsilon=1$. Retain the pair if at least one order remains possible.
+\end{enumerate}
+At each new modulus one representative per orbit suffices. Units act simultaneously by multiplication on the residue labels. For different histograms one can also interchange the inputs. A unit at the parent modulus lifts to a unit at twice that modulus. Multiplying integer inputs by such a unit preserves record equality, centering at the required power of two, the first moment order, and nonconcentration modulo two. Thus the recurrence cannot lose a genuine counterexample. When the parents differ, the implementation can also test pairs within the first list. This only adds possible candidates to the necessary tests.
+
+\begin{center}
+\begin{tabular}{r r rr rrr}
+\toprule
+ & &\multicolumn{2}{c}{Equal histograms}&\multicolumn{3}{c}{Different histograms}\\
+$m$&Lists generated& Rank drop & Kept & Reply match & Linear & Kept\\\midrule
+ 2 &13&10&10&0&0&0\\
+ 4 &885&58&57&6&1&0\\
+ 8 &84\,503&336&121&106&11&2\\
+ 16&5\,347\,728&7\,342&33&125&10&10\\
+ 32&86\,907\,446&6&0&17&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+Here the second column counts individual histograms generated, including separate uses of a parent. The other columns count orbits. The last row, obtained by \pkg{check27}, has no survivors. This proves the length-$27$ part of Theorem~\ref{thm:twozeros} subject to the enumerations.
+
+\paragraph{The last unequal pair.}
+The final application of the parity condition can be seen on a small matrix. Encode a histogram in increasing residue order using A for zero, B for one, C for two, and so on. After the linear test the remaining pair at modulus $32$ is
+\[
+\begin{array}{l}
+ \texttt{BBABABABBBBBBBBBCBBBBBBBBBABABAB}\\
+ \texttt{BBBBBBBBBBABABABCBABABABBBBBBBBB}.
+\end{array}
+\]
+Both project to \texttt{DCBCBCBCCCBCBCBC}. Some child differences are odd, so $k=1$. The parity vector has ones at $2,4,6,10,12,14$. In the order used by the checker, the five parent kernel columns have supports modulo two given by
+\[
+ \{0,8\},\quad\{4,12\},\quad\{3,5,11,13\},\quad
+ \{2,6,10,14\},\quad\{1,7,9,15\}.
+\]
+Consequently $\bar a=(0,1,0,1,0)$. Substituting the required residue of $2S$ in~\eqref{eq:bilinear} gives three zero rows modulo $32$ and the rows
+\[
+       (16,16,0,0,0),\qquad(0,16,0,0,0),\qquad(16,0,0,0,0).
+\]
+The middle equation forces the second coefficient even. This is incompatible with the split. The individual checks and complete terminal lists are recorded in \path{checks/results/moser27.json}.
+
+\section{Ten sums at length 32}
+
+\label{sec:mosten}
+This proof uses a different way to pass between moduli. We look at the same bag through three partitions and require their pairwise refinements to be consistent. Center the total modulo $105$ as before. Here $K=6$.
+
+\subsection{Prime moduli}
+Directly compare the records of all centered histograms. For equal histograms exclude pure ones by normalization, and apply the tests of Section~\ref{sec:resmom} up to $k=6$. The finite results are
+\begin{center}
+\begin{tabular}{r r r r l}
+\toprule
+$m$&Centered&Distinct records&Unequal pairs&Equal, nonconstant, up to units\\\midrule
+3&187&187&0&24 histograms, all $k=6$\\
+5&11\,781&11\,778&4&$(6,6,7,7,6)$, $k=1$\\
+7&394\,383&394\,382&1&$(8,4,4,4,4,4,4)$, $k=3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unequal pairs count unordered pairs before quotienting by units. At modulus three the $24$ orbits are exactly the centered triples $z=(z_0,z_1,z_2)$ with every entry at least six, up to exchanging the last two positions. All moments through five agree separately on each row of this partition.
+
+In a joint table modulo $3p$ with $p=5$ or $7$, use the residues modulo three as rows and the residues modulo $p$ as columns. For each row let $d_j$ be its count in the first bag minus that in the second at column $j$. The preceding moment equalities give
+\[
+        \sum_{j=0}^{p-1} j^h d_j\equiv0\bmod p\qquad(0\le h\le5),
+\]
+where $h=0$ counts all occurrences. For $p=5$ the Vandermonde matrix has full column rank. Each difference is divisible by five. None of the four unequal pairs at modulus five agree coordinatewise modulo five. Thus the two histograms there must be equal, with the shape shown in the table. For $p=7$ the matrix has rank six and the constant vector is in its kernel. Each row of differences is therefore constant modulo seven.
+
+\subsection{What is possible at modulus 21?}
+Write $a=(8,4,4,4,4,4,4)$ and $b=(2,5,5,5,5,5,5)$. The single unequal pair at modulus seven is $\{a,b\}$.
+
+\paragraph{Equal margins $a,a$.}
+Each column has matching first and second moments because the order at seven is three. Applying the same Vandermonde argument modulo three makes each difference a multiple of three. On the six nonzero columns these differences lie in $\{-3,0,3\}$. The three choices are distinct modulo seven, so within any row all six are identical. The remaining column has total eight and cannot compensate a difference of magnitude $18$. Thus the two joint histograms coincide. Their first differing order is at most three, by projection to modulus seven.
+
+\paragraph{Unequal margins $a,b$.}
+Order the inputs with $a$ first. Write $u_i\in[0,6]$ for the constant residue in row $i$. Let $\delta$ be the vector of sixth moment differences in the three rows. Then
+\[
+ \delta_i\equiv -u_i\pmod7,\qquad
+           \sum_i\delta_i\equiv-6\equiv1\pmod7 .
+\]
+This follows from $j^6\equiv1$ for the six nonzero columns. On each of the $24$ triples $z$ the rational kernel of $M_6^z$ has dimension one. Choose a generator $w$ primitive at seven. A zero sum of $w$ modulo seven is impossible, and otherwise
+\[
+                       u_i\equiv-w_i/\sum_jw_j\pmod 7 .
+\]
+
+There is an elementary size test. A difference at column zero lies in $[-2,8]$, while the other six lie in $[-5,4]$. All seven sum to zero in each row. Listing the at most two integers congruent to $u_i$ in the latter interval gives the following possibilities. The lower bound is the minimum sum of positive differences in the row.
+\begin{center}
+\begin{tabular}{c r c c}
+\toprule
+$u_i$ & Column zero & Other six differences & Lower bound for $z_i$\\\midrule
+0&0&six zeros&0\\
+2&2&four $2$, two $-5$&10\\
+3&3&three $3$, three $-4$&12\\
+4&4&two $4$, four $-3$&12\\
+6&6&six $-1$&6\\\bottomrule
+\end{tabular}
+\end{center}
+The values $1,5$ cannot occur. The column-zero total difference is six, so $\sum_i u_i=6$ over the integers. Computing the one-dimensional kernel for the $24$ triples and applying this table leaves, up to row exchange of $1,2$,
+\[
+      z=(8,9,15)\ \text{or}\ (12,7,13),\qquad u=(6,0,0).
+\]
+In ordinary residue order the only displacement from the first histogram $c$ to the second therefore subtracts six at zero and adds one at $3,6,9,12,15,18$.
+
+\subsection{The two finite joint-table computations}
+
+\paragraph{At modulus 21.}
+Enumerate $c$ by splitting each column of $a$ into three nonnegative counts. Keep centered tables with row sums at least six. Use one representative per orbit under the twelve units. The conditions on row totals and on the displacement are invariant under these units. Apply~\eqref{eq:leadinggroup} modulo $65537$ for $1\le k\le3$. Independently, if a displacement is possible, compare $E_{10}$ directly against the displaced table. The counts are
+\[
+ \begin{array}{lr}
+    \text{Representatives}&10\,892\,071\\
+    \text{Representatives with possible displacement}&100\,633\\
+    \text{Displacements with identical records}&1\\
+    \text{Equal histograms with a rank drop}&3.
+ \end{array}
+\]
+The one displaced pair in residue order is
+\[
+ \texttt{GBCBBCBBCBBCBBBBBCBBC}\qquad
+ \texttt{ABCCBCCBCCBCCBBCBCCBC}.
+\]
+Its common row totals are $(12,7,13)$.
+
+\paragraph{At modulus 15.}
+We now only need row totals $(12,7,13)$. Use column totals $(6,6,7,7,6)$ as forced by the prime test. The two unit choices can be made simultaneously by the Chinese remainder theorem. There are $198957$ tables with these margins and all their records $E_{10}$ are distinct. Thus equal records require the same joint histogram. Its leading order must be one, by projection to modulus five. The modular rank test leaves $1040$ orbits under units, with simultaneous relabeling of the margins allowed. Of these $1009$ pass the local test at three and none of the latter pass at five. This excludes the displaced pair.
+
+\paragraph{Eliminating the three equal histograms.}
+The following are all the equal candidates at modulus $21$. The dimensions are those of the leading kernels in orders one through three over $\QQ$. The two last columns refer to a lift modulo $49$ described below.
+\begin{center}
+\begin{tabular}{l c c c}
+\toprule
+Histogram& Dimensions & Rank & Augmented rank\\\midrule
+\texttt{CBCBBCBDCBBCBBDBBCBBC}&$(2,0,0)$&7&8\\
+\texttt{CBCBBBBDCBCCBCDBBBBCB}&$(1,0,0)$&--&--\\
+\texttt{EBBCBBCCBCBBCBCCBBCBB}&$(2,0,0)$&11&12\\\bottomrule
+\end{tabular}
+\end{center}
+Here $k=1$ is forced. Work over $\ZZ_{(7)}$ with $S=(X_1+Y_1)/2$. Division by two is permitted, so use $S$ itself in~\eqref{eq:bilinear}. All $21$ coordinates are occupied. Write $R=(r c_r)_r$ and $W=(W_1\ \cdots\ W_b)$ in blocks of width $21$. In each case $W$ has twelve rows. At $S=R\bmod7$ the columns $W_jR$ have rank one modulo seven. This eliminates the middle case $b=1$ at once. For the others $W_1R=W_2R\bmod 7$ and this column is nonzero. The primitive coefficient pair can be rescaled by a unit to $(1,-1+7t)$. Put $S=R+7T$ with $T$ unknown. Dividing~\eqref{eq:bilinear} by seven and reducing modulo seven gives
+\[
+     (W_1-W_2)T+tW_2R\equiv-(W_1-W_2)R/7\pmod7 .
+\]
+The augmented ranks in the table are strictly larger than the coefficient ranks. We have used no information about the records modulo $49$ beyond the original exact equations. The variable $T$ allows all the unknown next digits. The function \pkg{final21} and \path{checks/results/moser32.json} supply the matrices. This eliminates every remaining case, completing the length-$32$ proof subject to the finite checks.
+
+\section{How to reproduce the finite proof}
+
+\label{sec:moscheck}
+From the directory containing this article, with Python 3.10 or later and a Java 17 or later JDK on the path, run the following commands with assertions enabled.
+\begin{verbatim}
+python -B checks/verify.py quick
+python -B checks/verify.py moments
+python -B checks/verify.py plain
+\end{verbatim}
+The first command replays the terminal obstructions and a counting check. It takes the lists of terminal cases as input. The second command generates the lists exhaustively and compares all stored stages. The third regenerates the same files in memory using alternative routines for the large enumerations. The checks share the mathematical reductions and the Python linear algebra. Agreement between them is useful for auditing the enumeration. It does not check every line of the proof independently.
+
+\paragraph{Implementation map.}
+\path{checks/programs/moser.py} uses only the standard library. The routines \pkg{columns}, \pkg{equations}, \pkg{local} and \pkg{distinct_moments} implement the moment tests. The two finite proofs are \pkg{check27} and \pkg{check32}. The latter includes \pkg{cross3} for the joint-table size test. \path{checks/programs/ResidueDeck.java} is invoked in source-file mode for the integer loops. Java uses one worker and requires no external library. The output files are \path{checks/results/moser27.json} and \path{checks/results/moser32.json}.
+
+\paragraph{Record calculation.}
+The direct recurrence initializes $E_0=1$, $E_j=0$ for $j>0$. For each copy at residue $r$, in descending order $j=s,\ldots,1$ add $u^rE_{j-1}$ to $E_j$. All coefficients count selections and fit in signed 32-bit integers for the two instances. Entries of a moment column are accumulated with signed 64-bit arithmetic before reduction. Even the crude bound $10\cdot10^5\cdot64512240$ is sufficient for the ten-sum columns. The alternative calculation for ten-sums uses the integer Newton recurrence
+\[
+   j E_j=\sum_{i=1}^j(-1)^{i-1}E_{j-i}\sum_r c_r u^{ir}
+\]
+and a separate rank routine with reversed elimination order and no modular inverses.
+
+\paragraph{A faster doubling calculation.}
+The reference mode \pkg{--plain} builds full records and full columns at every new modulus. In the faster version the substitution $u^m=1$ gives the parent record. The substitution $u^m=-1$ gives the differences of the two halves. In the latter ring a split of $c_r$ with $t$ occurrences in the upper half contributes
+\[
+             (1+zu^r)^{c_r-t}(1-zu^r)^t .
+\]
+Precompute its binomial coefficients through degree six and update the running product while choosing successive $t$'s. The absolute sum of coefficients at degree $j$ is at most $\binom{27}j$. The folded column loops fit in signed 32-bit integers before basis multiplication since $6\cdot6^3\binom{27}5<2^{31}$. Basis multiplication uses 64 bits.
+
+Over $\FF_{65537}$ the two substitutions together preserve the entire column, since two is invertible. For a proposed support, add coefficients on siblings to project any null vector to the parent. Restrict the parent matrix to the available projected coordinates. Lift a basis of its nullspace by putting each coordinate on one allowed child. Adjoin one sibling difference for each index where both are allowed. These vectors form a basis for the kernel of the projected test. Check their images under $u^m=-1$ for dependence. Dividing a sibling difference by two is harmless. These are the operations in \pkg{foldedTest}. The inverse table is checked by multiplication for every nonzero field element. At moduli four and eight both complete lists are also checked by a direct Python enumeration.
+
+\paragraph{Avoiding accidental exclusions.}
+Use equality of integer hash values only to collect potential matches. Equal integer vectors always produce equal keys, including when the 64-bit hash wraps. The doubling search uses the vector of differences of the two halves as key input. The first item in a bucket is returned together with every later item matching the key, and the Python stage reconstructs all pairs in the bucket and compares complete records. For a comparison across two lists only pairs with one member in each are needed. Within-list hits in the first list are retained for assembling the buckets. No pair is discarded on the assumption that a hash is collision-free. Full column rank modulo $65537$ certifies independence over $\QQ$ even if a different prime could have resulted in a rank drop.
+
+\paragraph{Counting checks independent of the rank calculation.}
+For $m=3,5,7$ each translation orbit contains a unique centered histogram because $n$ is a unit. The count is $\binom{31+m}{m-1}/m$. For modulus $15$ a small recursion subtracts a possible column from the remaining row totals, stopping at zero. At $21$, \pkg{count21} counts the orbits independently by averaging the number of fixed tables over the twelve units. For a unit, go around each cycle of columns under multiplication modulo seven. Its first triple determines the other triples by the permutation of rows modulo three, and it must return to itself at the end of the cycle. A convolution over cycles counts the possible row sums, keeping a bit for whether the top left entry is at least six. This gives both representative counts in Section~\ref{sec:mosten}.
+
+\paragraph{Scope.}
+The proof concerns equality of the full multiset with multiplicities, under exact arithmetic. It gives a necessary-condition method for other orders. A surviving local candidate need not come from a pair of integer bags. No inference of nonuniqueness from an uneliminated candidate is valid.
+
+\section{How many orders give a complete classification?}
+An integer length $n>s$ is called singular at order $s$ if two different integer multisets give identical records. Each order has singular length $2s$, by taking any zero-sum list differing from its negative and using complementary subsets. More generally the total of the list follows from the total of the observed sums by division by $\binom{n-1}{s-1}$. Thus the question is unchanged by $s\leftrightarrow n-s$.
+
+\begin{corollary}[Combining the calculations]\label{cor:unising}
+For $4\le s\le1024$, the singular lengths besides $2s$ proved here or by the cited constructions are
+\[
+\begin{split}
+ & (s,n)=(4,12),(8,12),(24,27),(483,486),\\
+ & (s,n)=(2^a-2,2^a)\qquad(3\le a\le10).
+\end{split}
+\]
+In addition to these, the only pairs left undecided here are as follows, with complementary orders in the same row.
+\begin{center}
+\begin{tabular}{r l r @{\qquad}r l r}
+\toprule
+$n$&$s$&$k$&$n$&$s$&$k$\\\midrule
+98&21,77&4&1352&286&4\\
+147&14,133&5&1444&133&5\\
+256&24,232&5&2523&232&5\\
+363&77,286&4&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the classification is complete for $1\,014$ of the $1\,021$ orders.
+\end{corollary}
+
+\begin{proof}
+The power-of-two construction takes all subset sums of $1,2,\ldots,2^a$ using only powers of two in this list, and splits them according to the parity of the number used. For the two generating polynomials $f,g$ we have $f-g=\prod_{i=0}^a(1-X^{2^i})$ and $f+g=\prod_{i=0}^a(1+X^{2^i})$. Thus $f^2-f(X^2)=g^2-g(X^2)$, giving equal two-sums and hence the indicated complementary records.
+
+For twelve entries see Isomurodov and Kokhas~\cite{IsomK}. For the three-sum collisions at $27$ and $486$ use the reflected lists of Boman and Linusson~\cite{Boman486}. One can check these examples by expanding the generating products. For clarity, the first face of each reflected pair has values and counts
+\[
+ (-4,-1,2)\colon(1,16,10),\qquad
+ (-7,-4,-1,2,5)\colon(1,56,231,176,22).
+\]
+The counts of triple sums at the successive nonnegative multiples of three up through the maximum are $(1245,720,120)$ and
+$(5826304,4358893,1800568,392161,40656,1540)$, respectively, and the negative counts are equal to the corresponding positive counts.
+
+Returning to the order $(s,n)$, Theorem~\ref{thm:twozeros} excludes $(6,27)$ and $(10,32)$ by grouped moment calculations.
+
+These exclusions also apply to their complementary orders. This leaves exactly the rows in the corollary by Theorem~\ref{thm:unifinite}.
+\end{proof}
+
+\paragraph{Scope.}
+Fomin's survey~\cite{Fomin} records candidate lengths in orders through two hundred. Several recurring chains of roots in the larger range were already known algebraically. The contribution of the finite computation is the exclusion of all other positive integer roots above $s$ in the indicated range, without assuming any cutoff on the exponent. Neither the existence of a root nor survival in a local test proves that there are two lists.
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Fomin}
+D. Fomin.
+\href{https://arxiv.org/pdf/1709.06046\#page=15}{Is the multiset of $n$ integers uniquely determined by the multiset of its $s$-sums?}
+\href{https://doi.org/10.1080/00029890.2019.1577088}{\emph{American Mathematical Monthly} (2019)}.
+Question numbers refer to arXiv:1709.06046, Section 7.
+\bibitem{SStrM}
+J. L. Selfridge and E. G. Straus.
+\href{https://msp.org/pjm/1958/8-4/pjm-v8-n4-p17-p.pdf}{On the determination of numbers by their sums of a fixed order}.
+\emph{Pacific Journal of Mathematics} 8 (1958), 847--856.
+\bibitem{GFStrM}
+B. Gordon, A. S. Fraenkel and E. G. Straus.
+\href{https://msp.org/pjm/1962/12-1/pjm-v12-n1-p17-p.pdf}{On the determination of sets by the sets of sums of a certain order}.
+\emph{Pacific Journal of Mathematics} 12 (1962), 187--196.
+\bibitem{IsomK}
+J. E. Isomurodov and K. P. Kokhas.
+A set of 12 numbers is not determined by its set of 4-sums. \emph{Journal of Mathematical Sciences} 224 (2017), 258--262. Example as reproduced in
+\href{https://arxiv.org/pdf/1709.06046\#page=10}{Fomin's survey, page 10}.
+\bibitem{Boman486}
+J. Boman and S. Linusson.
+\href{https://doi.org/10.7146/math.scand.a-12583}{Examples of non-uniqueness for the combinatorial Radon transform modulo the symmetric group}.
+\emph{Mathematica Scandinavica} 78 (1996), 207--212.
+\href{https://staff.math.su.se/jabo/Boman-Linusson.pdf\#page=6}{Examples on page 211}.
+\bibitem{MatUni}
+E. M. Matveev.
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}.
+\emph{Izvestiya Mathematics} 64 (2000), 1217--1269.
+\bibitem{LOUni}
+F. Luca and R. Oyono.
+\href{https://math.colgate.edu/~integers/n33/n33.pdf\#page=3}{The Diophantine equation $F_n^y+F_{n+1}^x=F_m^x$}.
+\emph{Integers} 13 (2013), A33. Theorem 2.
+\bibitem{LLLUni}
+A. K. Lenstra, H. W. Lenstra Jr. and L. Lov\'asz.
+\href{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1982f/art.pdf}{Factoring polynomials with rational coefficients}.
+\emph{Mathematische Annalen} 261 (1982), 515--534.
+\bibitem{PNTUni}
+Y.-T. Siu. \href{https://people.math.harvard.edu/~siu/math213a/prime_number_theorem_nov5_2024.pdf}{The prime number theorem}.
+Math 213a, Harvard University, 2024. We use the classical Chebyshev function formulation.
+\end{thebibliography}
+\end{document}

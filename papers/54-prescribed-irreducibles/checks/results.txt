@@ -1,0 +1,2 @@
+-- prescribed.py
+PASS. Reciprocal successes: [[4, 4, 4, 4], [6, 4, 4, 3, 6, 6, 5, 4, 2]] sufficient-bound degrees: [(620, 1240), (620, 1240), (620, 1240), (620, 1240)]

@@ -1,0 +1,598 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{42C10, 94A12, 60F10}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\title{Exponential ambiguity from the signs of Walsh coefficients}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Exponential ambiguity from the signs of Walsh coefficients},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform binary sign vector, the signs of all Walsh coefficients have exponentially many compatible inputs with exponentially high probability. Recording the zero coefficients does not remove this ambiguity. A double-threshold estimator nevertheless achieves limiting coordinate accuracy $0.907183\ldots$. We give extensions to diffuse orthogonal matrices and certain frames.
+\end{abstract}
+
+\section{Introduction}
+A transform with the same number of signs as input bits might seem to spend exactly the information required for recovery. That count ignores how unevenly sign patterns occur. We compare inverse absolute-value scores under the true observation law and the uniform law. The gap bounds the size of a typical fibre. A separate calculation concerns the much weaker task of estimating one coordinate at a time.
+
+
+\section{The observation and the obstruction}
+
+\label{sec:signs}
+Let $X$ be uniform on $\{-1,1\}^n$. For $n=2^l$ the normalized Walsh matrix $W$ has entries $n^{-1/2}(-1)^{s\cdot t}$, where $s,t\in\FF_2^l$. We are given just
+\[
+                     S(X)=\operatorname{sgn}(WX).
+\]
+Unless specified otherwise, zero is assigned sign $+1$. We ask to recover the input itself. A question of Le Roux~\cite{MOsign} asks for a polynomial-time algorithm succeeding with high probability, and an addendum asks about the size of the fibres when the zeroth input coordinate is set to zero. The initial formulation assumed typical uniqueness. The addendum already exhibits failure of injectivity at finite lengths. The probability of a collision between \emph{two independent draws} does not by itself bound the probability that the fibre of one draw contains \emph{some} other point.
+
+Let $G$ be a standard real normal variable, let $\Phi$ be its distribution function, and define
+\begin{align*}
+ a&=\mathbb E|G|=\sqrt{2/\pi},\qquad b=\sqrt{1-a^2},\\
+ q&=\mathbb E|a+bG|
+    =a(2\Phi(a/b)-1)+ab\exp(-a^2/(2b^2)),\\
+ r_*&=(q-a)^2/(4\log 2).
+\end{align*}
+Here $q>a$ since $a+bG$ is negative with positive probability. Numerically $q=0.8500758\ldots$, $a=0.7978845\ldots$ and $r_*=0.0009824\ldots$. Logarithms without a subscript are natural.
+
+\begin{theorem}[Signs on the binary cube]\label{thm:signs}
+For each $0<r<r_*$ there is $c_r>0$ such that, for all sufficiently large $n=2^l$,
+\[
+ \Pr\big\{\#\{z\in\{-1,1\}^n:S(z)=S(X)\}<2^{rn}\big\}
+                   \le \exp(-c_r n).
+\]
+This holds also with $X_0$ fixed to $+1$, $-1$ or $0$, counting only inputs with that same constraint. It holds for any fixed rule assigning signs to zero coefficients, and even if the zero locations are reported separately. The best probability of exact recovery, with arbitrary computation, is exponentially small. The same is true up to any prescribed equivalence with subexponential class sizes.
+\end{theorem}
+
+A different conclusion holds for coordinatewise agreement. With the convention above, the estimate $\widetilde X=\operatorname{sgn}(W^\top S(X))$ satisfies
+\begin{equation}\label{eq:walshaccuracy}
+  \frac{1}{n}\#\{i:\widetilde X_i=X_i\}
+            \ \xrightarrow{\ \Pr\ }\ \Phi(a/b)=0.9071833\ldots .
+\end{equation}
+For each fixed tolerance the probability of exceeding that tolerance is exponentially small. This is a statement about one explicit estimate, with no optimality claim. In particular a high coordinatewise agreement and an exponentially small probability of getting the whole vector right can coexist.
+
+\paragraph{How to detect a typical output without knowing the input.}
+Consider the statistic
+\[
+                  T(s)=n^{-1}\|W^\top s\|_1 .
+\]
+A uniform sign vector $s$ typically gives a value close to $a$. For the output $S(X)$ the value concentrates near the strictly larger number $q$. In fact
+\[
+        \frac1n\langle X,W^\top S(X)\rangle=\frac1n\|WX\|_1
+                         \ \longrightarrow\ a
+\]
+in probability, while changing the signs of individual coordinates to maximize the left side gives the larger value $T(S(X))$. This excess is the measurable discrepancy used in the proof. Large deviations on the \emph{output} cube make the set of typical observations exponentially small relative to that cube. Counting the inputs over this set then gives large fibres. The argument needs control of two uses of the \emph{same} matrix.
+We first compute the law of a typical inverse coordinate. We then
+establish concentration on the two cubes separately and convert
+the difference in scores into an upper bound on success. The final
+calculation gives exact finite counts independently of the limit argument.
+
+\section{More general matrices}
+Let $U$ be a deterministic real $m\times n$ matrix with orthonormal columns. Put $\lambda_n=m/n$ and $B=\sqrt{\lambda_n}U$. The assumptions, throughout the proof, are
+\begin{equation}\label{eq:framehyp}
+ \lambda_n\longrightarrow\lambda\in[1,2),\qquad
+   \|B_{j,\cdot}\|_2=1\quad(1\le j\le m),\qquad
+   \max_{ji}|B_{ji}|\longrightarrow0 .
+\end{equation}
+Write $S(X)=\operatorname{sgn}(BX)$ and $T(s)=n^{-1}\|U^\top s\|_1$. For a nonempty coding alphabet the fibre of $x$ always refers to all admissible inputs producing its \emph{complete} observation. Define
+\[
+ q_\lambda=\mathbb E\big|a\sqrt\lambda+
+            b\sqrt{1-(\lambda-1)^2}\,G\big|,
+ \qquad
+ R_\lambda=\frac{(q_\lambda-a)^2}{4\log 2}-(\lambda-1).
+\]
+The lower estimate $q_\lambda\ge a\sqrt{\lambda}$ and $q_1=q$ ensure $q_\lambda>a$.
+
+\begin{theorem}[A rectangular version]\label{thm:rectsign}
+Under \eqref{eq:framehyp}, if $R_\lambda>0$, Theorem~\ref{thm:signs} holds for all $0<r<R_\lambda$ with this measurement in place of $W$. One may fix or set to zero any prescribed $o(n)$ input coordinates. In particular the conclusion holds at $\lambda=1$ for every real orthogonal sequence with maximum entry tending to zero. It also holds throughout $1\le\lambda\le1.0009$ under \eqref{eq:framehyp}.
+\end{theorem}
+The numerical interval is deliberately conservative. For $0\le t\le0.0009$, increasing the nonnegative location of a symmetric normal variable increases its mean absolute value. By the triangle inequality,
+$q_{1+t}\ge q-ab(1-\sqrt{1-t^2})\ge q-abt^2$.
+For example $0.79788<a<0.79789$ and $q>0.85007$ suffice to verify the interval. These elementary enclosures follow by integrating the alternating series for $\exp(-u^2/2)$ on $[0,a/b]$ through degree 20 with the next term as error, and using $3.14159265<\pi<3.14159266$.
+
+\paragraph{Method and relation to other estimates.}
+We give the required limit calculation below, including the small-influence replacement step. It belongs to the invariance-principle approach of Mossel, O'Donnell and Oleszkiewicz~\cite{MOO}. The subtraction of the first Hermite term also has a counterpart in the analysis of approximate message passing, for example~\cite{DLS,WZF}. We use no iteration theorem or random-matrix assumption. The matrices here can be fixed in advance, and no bound on the rate of decay of the individual entries is needed. We do not assert priority for a general limit principle.
+
+\section{A limit for the inverse transform of the signs}
+Use the probabilists' Hermite polynomials defined by
+\[
+             e^{tz-t^2/2}=\sum_{d\ge0}\operatorname{He}_d(z)t^d/d!.
+\]
+Their squared normal norms are $d!$, by taking the expectation of a product of two generating functions. Polynomials are dense in the Gaussian $L^2$ space. Indeed the signed measure with density any orthogonal remainder against the normal law has an entire Laplace transform by Cauchy--Schwarz. All its derivatives at zero vanish, and Fourier uniqueness makes the remainder zero. In particular, for suitable odd polynomials
+\begin{equation}\label{eq:signpoly}
+ P(z)=az+\sum_{\substack{3\le d\le D\\d\ {\rm odd}}}c_d\operatorname{He}_d(z),
+ \qquad
+ \mathbb E(P(G)-\operatorname{sgn}G)^2\longrightarrow0,\qquad
+ b_P^2:=\sum_{d\ge3}d!c_d^2\longrightarrow b^2 .
+\end{equation}
+The first coefficient is $\mathbb E G\operatorname{sgn}G=a$. We first hold $P$ fixed. All limits with fixed $P$ are as $n\to\infty$.
+
+Let $h_j$ be row $j$ of $B$, $u_i$ column $i$ of $U$, and
+$R=BB^\top$. Thus $R_{jj}=1$, $R^2=\lambda_n R$, and every row has squared norm $\lambda_n$. Write $R^{\circ d}$ for entrywise powers. For $d\ge1$ we have
+\begin{equation}\label{eq:gramest}
+ \|R^{\circ d}\|_{\rm op}\le\lambda_n,\qquad
+ \|R^{\circ d}-I_m\|_{\rm op}\le(\lambda_n-1)^{d-1}\quad(d\ge2).
+\end{equation}
+For the first bound, the map $e_j\mapsto e_j\otimes h_j$ is isometric. Compressing $A\otimes I_n$ by this map takes $A$ to $A\circ R$ and cannot increase its operator norm. For the second, off the diagonal $|R_{jk}|\le\lambda_n-1$ by positivity of $\lambda_n I_m-R$. The sum of the off-diagonal squares in one row is $\lambda_n-1$. Use absolute row sums.
+
+For each input coordinate $i$ and degree $d\ge3$ put
+\[
+ K_{i,d}=\sum_j U_{ji}h_j^{\otimes d},\qquad
+ v_{i,P}=\sum_{d\ge3}d!c_d^2\|K_{i,d}\|_2^2 ,
+\]
+where the tensor norm is Euclidean over all ordered indices. Since $\|K_{i,d}\|_2^2=u_i^\top R^{\circ d}u_i$, for all large $n$
+\begin{equation}\label{eq:varsign}
+      (1-(\lambda_n-1)^2)b_P^2\le v_{i,P}\le\lambda_n b_P^2 .
+\end{equation}
+Let $\xi$ be a fair sign independent of $G$.
+
+\begin{lemma}[One coordinate on average]\label{lem:backproject}
+Let $\psi:\{-1,1\}\times\RR\to\RR$ be Lipschitz in the second variable. For $Z_P=U^\top P(BX)$, with $P$ applied entrywise,
+\begin{equation}\label{eq:signclt}
+ \frac1n\sum_{i=1}^n\left(\mathbb E\psi(X_i,(Z_P)_i)
+   -\mathbb E\psi(\xi,a\sqrt{\lambda_n}\xi+\sqrt{v_{i,P}}G)\right)
+        \longrightarrow0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We separate the linear term, which gives exactly $a\sqrt{\lambda_n}X$. Write $\delta_n=\max_{ji}|B_{ji}|$.
+
+\paragraph{Step 1. Discard repeated input coordinates before replacement.}
+For a unit row $h$ define
+\[
+ Q_{h,d}(z)=\sum_{t_1,\ldots,t_d\ {\rm distinct}}
+               h_{t_1}\cdots h_{t_d}z_{t_1}\cdots z_{t_d}.
+\]
+For independent fair signs or independent standard normals $z$,
+\[
+   \mathbb E Q_{h,d}(z)^2
+   =\mathbb E Q_{h,d}(z)\operatorname{He}_d(h\cdot z)
+   =d!\sum_{t_1,\ldots,t_d\ {\rm distinct}}\prod_{\nu=1}^d h_{t_\nu}^2 .
+\]
+Indeed to pair with $d$ distinct variables, each must occur at least once in the other polynomial, forcing its leading term with exactly those indices. The sum of products on the right differs from one by at most $\binom d2\max_t h_t^2$, by sampling indices with weights $h_t^2$. Also $\mathbb E\operatorname{He}_d(h_j\cdot z)^2\to d!$ uniformly in $j$. For signs the linear forms converge to a standard normal by the triangular-array central limit theorem, with all fixed moments uniformly integrable by $\mathbb E e^{t h_j\cdot z}\le e^{t^2/2}$. Uniformity follows by taking any sequence of rows. The Gaussian case is exact.
+
+Thus replacing $\operatorname{He}_d$ by $Q_{h_j,d}$ costs $o(1)$ in mean square per row. Since $\|U^\top\|_{\rm op}=1$ and $m/n$ is bounded, it costs $o(1)$ in \emph{average} mean square per input coordinate after applying $U^\top$. This argument works in both directions in the two input laws. It is important here to use the average, since no supremum over inverse coordinates follows from this calculation.
+
+\paragraph{Step 2. Replace all higher orders by their Gaussian counterparts.}
+For coordinate $i$, let $F_i$ be the multilinear polynomial obtained from the terms of degrees at least three after Step 1. Its ordered coefficients in degree $d$ are $c_d K_{i,d}$ off the repeated-index diagonals. For an input index $t$, the sum of squares of the unordered monomial coefficients involving $t$ is at most
+\[
+ C_P \sum_{\substack{3\le d\le D\\c_d\ne0}}
+    \sum_{t_2,\ldots,t_d} K_{i,d}(t,t_2,\ldots,t_d)^2
+ \ \le\ C'_P\delta_n^2.
+\]
+In fact the inner sum is $w^\top R^{\circ(d-1)}w$ with $w_j=U_{ji}B_{jt}$, and $\|w\|_2^2\le\delta_n^2$. The sum of all these influences is $O_P(1)$ by \eqref{eq:gramest}, since each squared coefficient is charged at most $D$ times.
+
+First remove terms involving $t=i$ from $F_i$, at mean square cost $O_P(\delta_n^2)$. We may now keep $X_i$ as an independent sign. For any smooth function of the remaining polynomial with bounded third derivative, replace the other inputs successively. Writing the polynomial as $A+z_t C$, Taylor expansion cancels through order two because the two input laws have the same first two moments. The expectation error at this step is $O_\psi(\mathbb E|C|^3)$. For a multilinear polynomial $\sum a_S z_S$ of degree at most $D$ in any mixture of these independent variables,
+\[
+ \|\textstyle\sum a_S z_S\|_4^2
+                \le\sum_S 3^{|S|}a_S^2\le 3^D\sum_S a_S^2 .
+\]
+To prove it, condition on all but the last variable, use
+$\mathbb E_{z_t}(A+z_t C)^4\le(A^2+3C^2)^2$, then apply the triangle inequality in $L^2$ and induct. In particular the error is at most a constant times the influence to power $3/2$. The total error is $O_{P,\psi}(\delta_n)$. Convolution in the second variable with a smooth compactly supported approximate identity gives the same convergence for Lipschitz tests, including unbounded ones of at most linear growth. Reinsert the terms involving index $i$, now with a Gaussian coordinate independent of the retained sign. By Step 1 it remains to understand, for a standard Gaussian vector $g$ independent of $\xi$,
+\[
+     L_i(g)=\sum_{d\ge3}c_d\sum_j U_{ji}\operatorname{He}_d(h_j\cdot g).
+\]
+
+\paragraph{Step 3. The Gaussian nonlinear part is asymptotically normal.}
+We give the moment argument. In any splitting of its $d$ indices into two nonempty blocks of sizes $s,d-s$, the tensor $K_{i,d}$ is a matrix of operator norm at most $\lambda_n\max_j|U_{ji}|=o(1)$ uniformly in $i$. Indeed its matrix is
+\[
+ M_s^\top\operatorname{diag}(u_i)M_{d-s},
+ \qquad (M_s)_{j,\cdot}=h_j^{\otimes s},\qquad M_sM_s^\top=R^{\circ s}.
+\]
+Its Euclidean norm as a tensor is bounded by \eqref{eq:gramest}.
+
+For clarity, in a fixed moment of $L_i$, a factor of degree $d$ supplies $d$ distinguishable slots. The expectation sums over pairings of the slots with no pair internal to a factor. This follows by extracting coefficients from
+\[
+ \mathbb E\prod_{\nu}\exp(t_\nu h_{j_\nu}\cdot g-t_\nu^2/2)
+       =\exp\Big(\sum_{\nu<\mu}t_\nu t_\mu R_{j_\nu j_\mu}\Big).
+\]
+After summing the $j_\nu$, each pairing identifies and sums tensor indices along the edges between its factors. A component of exactly two factors uses equal degrees and, including its possible bijections, contributes $d!\|K_{i,d}\|_2^2$ times $c_d^2$. In any component of at least three factors choose two adjacent vertices, one of them also adjacent to a third. Contract all edges between the two. The resulting Euclidean norm is $o(1)$, by the operator bound for the nonsaturated vertex and the Euclidean bound for the other. All further contractions cost at most the product of the two Euclidean norms by Cauchy--Schwarz, merging all edges between the two blocks at once. This leaves $o(1)$ for the component. There are only finitely many diagrams at each fixed moment.
+
+Consequently all moments agree up to $o(1)$ with those of a normal variable of variance $v_{i,P}$, uniformly in $i$. On every sequence of coordinates choose a subsequence on which this bounded variance converges. The normal law is moment determinate, also at zero variance. Bounded second moments give convergence for Lipschitz tests. Applying this subsequence argument to a hypothetical worst coordinate shows uniformity. Combining the three steps proves \eqref{eq:signclt}.
+\end{proof}
+
+\begin{corollary}[The actual sign observations]\label{cor:signlaw}
+For $Z=U^\top\operatorname{sgn}(BX)$,
+\begin{equation}\label{eq:qbound}
+            \liminf_{n\to\infty}\frac1n\mathbb E\|Z\|_1\ \ge\ q_\lambda .
+\end{equation}
+If $\lambda=1$, for every test as in Lemma~\ref{lem:backproject},
+\[
+ \lim_{n\to\infty}\frac1n\sum_i\mathbb E\psi(X_i,Z_i)
+                          =\mathbb E\psi(\xi,a\xi+bG).
+\]
+\end{corollary}
+\begin{proof}
+By the same uniform central limit estimate for rows, for each fixed $P$ the mean square error in replacing the sign by $P$ converges per row to its Gaussian value. The discontinuity at zero has normal measure zero, and any choices in $\{-1,1\}$ at ties make a vanishing contribution. Average mean square error after $U^\top$ is bounded by $\lambda_n$ times the average before. Use \eqref{eq:signpoly} after taking the limit with $P$ fixed. For the absolute value test the Gaussian expectation is increasing in its variance at a fixed mean, by adding an independent normal and using convexity. The lower bound in \eqref{eq:varsign} gives \eqref{eq:qbound}. At $\lambda=1$ both bounds in \eqref{eq:varsign} have the same limit, giving the asserted law.
+\end{proof}
+
+\section{Concentration and the counting argument}
+The two cubes require different estimates. On the input cube any fixed positive exponential rate is enough. On the output cube we will track the constant.
+
+\begin{lemma}[Concentration on the input cube]\label{lem:signinput}
+Let $S(X)$ be as above. For fixed $\epsilon>0$, except on a set of probability at most $\exp(-c_\epsilon n)$,
+\[
+             T(S(X))\ge q_\lambda-\epsilon,\qquad
+             \#\{j:(BX)_j=0\}\le\epsilon m .
+\]
+For $\lambda=1$, the average of a fixed bounded Lipschitz test of $(X_i,Z_i)$ differs from $\mathbb E\psi(\xi,a\xi+bG)$ by at most $\epsilon$, with the same type of probability bound.
+\end{lemma}
+\begin{proof}
+We first note that a function $F$ on a uniform sign cube satisfying
+\[
+                 |F(x)-F(y)|\le C\sqrt{d_H(x,y)/n}
+\]
+concentrates about its expectation at every fixed tolerance with exceptional probability $\exp(-\Omega(n))$, with constants depending on $C$ and the tolerance. Indeed, for a median $u$ let $A=\{F\le u\}$ and $D(x)=d_H(x,A)$. The distance changes by at most one per bit. Its upper and lower tails at distance $t$ from its mean are at most $\exp(-2t^2/n)$ each. For completeness, expose one bit at a time in the conditional-expectation martingale. Given the past, each centered increment takes two opposite values of absolute value at most $1/2$. Its conditional exponential moment at $s$ is at most $\exp(s^2/8)$. Iterate and optimize. Since $D=0$ with probability at least $1/2$, $\mathbb E D\le\sqrt{n\log 2/2}$. The event $F>u+\epsilon$ requires $D\ge n(\epsilon/C)^2$, proving the bound above the median, and similarly below it. Bounded oscillation gives $|\mathbb E F-u|=o(1)$.
+
+For fixed $\eta>0$ replace the sign by $f_\eta(t)=\max(-1,\min(1,t/\eta))$. The fraction of coordinates with $|(BX)_j|\le\eta$ is at most the average of the function equal to one on $[-\eta,\eta]$, zero outside $[-2\eta,2\eta]$, and linear in between. The expectation of this upper bound is $O(\eta)+o(1)$ by the row central limit estimate. The average satisfies the displayed modulus of continuity with $C=2/\eta$, by Cauchy--Schwarz and $\|B\|_{\rm op}=\sqrt{\lambda_n}$. Hence the small-coordinate fraction is at most $C_1\eta$ with exponentially high probability for fixed small $\eta$ and a sufficiently large absolute $C_1$.
+
+The same concentration applies to $T(f_\eta(BX))$ and to averages of bounded Lipschitz tests with the smoothed inverse coordinates. Indeed $T$ is $1/\sqrt n$-Lipschitz and $\|U^\top\|_{\rm op}=1$. The input signs in the tests change on only $d_H(x,y)$ sites. On removing smoothing, Cauchy--Schwarz gives
+\[
+  |T(S(X))-T(f_\eta(BX))|
+      \le 2\sqrt{\lambda_n\,m^{-1}\#\{j:|(BX)_j|\le\eta\}} .
+\]
+For a test average multiply this bound by its Lipschitz constant. The same errors in expectation are $O(\sqrt{\eta})+o(1)$. Choose $\eta$ small depending on the desired tolerance, then use Corollary~\ref{cor:signlaw}. This proves the lemma simultaneously for any choices of signs at ties.
+\end{proof}
+
+At $\lambda=1$, approximate the indicator of $X_i Z_i>0$ from above and below by Lipschitz functions, allowing an arbitrarily small interval around zero. The limiting variable $a+bG$ has no atom at zero. This proves \eqref{eq:walshaccuracy} with the asserted concentration, independently of ties in the second thresholding step. The convergence of $n^{-1}\|WX\|_1$ used earlier follows directly from the row central limit theorem and the same modulus-of-continuity estimate.
+
+\begin{lemma}[Concentration on the output cube]\label{lem:signoutput}
+If $Y$ is uniform on $\{-1,1\}^m$, then $\mathbb E T(Y)\to a$, and for $t>0$,
+\begin{equation}\label{eq:signoutput}
+            \Pr\{T(Y)\ge\mathbb E T(Y)+t\}\le \exp(-nt^2/4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each coordinate of $U^\top Y$ is a variance-one sum with maximum weight tending to zero. Uniform convergence of its mean absolute value proves the first assertion.
+
+Here are details of the constant for a convex $L$-Lipschitz function $F$. For a positive random variable $V$ let $\operatorname{Ent}V=\mathbb E[V\log V]-\mathbb EV\log\mathbb EV$. On a product space $\operatorname{Ent} V\le\sum_j\mathbb E\operatorname{Ent}_j V$, where the partial entropy averages just variable $j$. This follows by conditioning successively, since
+$\operatorname{Ent}V=\mathbb E\operatorname{Ent}_1 V+\operatorname{Ent}(\mathbb E_1 V)$
+and entropy is convex in its argument by the log-sum inequality.
+
+On a single two-point fibre put $D=sF$, $s>0$, and $\phi(u)=\log\mathbb E_j e^{uD}$. With $\Delta$ the difference of the two values of $D$, $\phi''$ is a tilted variance at most $\Delta^2/4$. Therefore
+\[
+ \operatorname{Ent}_j e^D
+   =(\mathbb E_j e^D)\int_0^1u\phi''(u)\,du
+   \le e^{\max D}\Delta^2/8
+   =\tfrac14\mathbb E_j[e^D(D(Y)-D(Y^{(j)}))_+^2] ,
+\]
+where $Y^{(j)}$ flips coordinate $j$. A subgradient of $F$ at $Y$ of norm at most $L$ bounds the sum of the squared positive differences of $F$ by $4L^2$, since the change of a single sign has size two. Thus $\operatorname{Ent} e^{sF}\le s^2 L^2\mathbb E e^{sF}$. Integrating the derivative of $s^{-1}\log\mathbb E e^{sF}$ from zero gives
+$\log\mathbb E e^{s(F-\mathbb EF)}\le s^2 L^2$.
+The function $T$ is convex and $L=1/\sqrt n$ suffices, so optimization proves \eqref{eq:signoutput}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:signs} and~\ref{thm:rectsign}]
+Write $h_2(t)=-t\log_2 t-(1-t)\log_2(1-t)$ for binary entropy. For $0<\epsilon<1/2$ small, all but an exponentially small fraction of inputs produce an output in the following list. Take every $s$ with $T(s)\ge q_\lambda-\epsilon$, and optionally report an arbitrary set of at most $\epsilon m$ tie positions. The list has size at most
+\begin{equation}\label{eq:outputslist}
+           2^{m+m h_2(\epsilon)}
+                \exp\big(-n(q_\lambda-a-2\epsilon)^2/4\big)
+\end{equation}
+for large $n$, by Lemmas~\ref{lem:signinput} and~\ref{lem:signoutput}. Here $2\epsilon<q_\lambda-a$. The binomial sum bound follows by giving marked coordinates independent probability $\epsilon$. Each set of size at most $\epsilon m$ then has probability at least $2^{-m h_2(\epsilon)}$.
+
+For clarity, this reasoning still applies with $o(n)$ prescribed or zeroed input coordinates. Couple the input to an unrestricted sign vector by changing only those positions. Its Euclidean change is $o(\sqrt n)$, and so is the change after $B$. At fixed $\eta>0$ only $o(n)$ entries can change by more than $\eta$. All other sign changes and all new ties are among the old small entries, whose fraction is at most $C_1\eta$ except on an exponentially small event. The normalized inverse transform changes by $O(\sqrt{\eta})+o(1)$ in root mean square. Apply the previous bounds with smaller tolerances. This coupling bounds probabilities for the uniform law on the remaining coordinates. The accuracy statement transfers the same way using the limiting small mass around zero.
+
+The base-two logarithm of the list size divided by $n$ is at most $1-R_\lambda+o_{\epsilon\to0}(1)+o_{n\to\infty}(1)$. For $r<R_\lambda$, choose $\epsilon$ and then $n$ so there is a fixed $\gamma>0$ with list size at most $2^{(1-r-\gamma)n}$. The fibres of size less than $2^{rn}$ over this list can contain at most $2^{(1-\gamma)n}$ inputs. There are $2^{n-o(n)}$ equally likely inputs. Adding the exceptional probability proves the fibre bound. Conditional on a deterministic observation the input is uniform on its fibre. The best success probability on a fibre of size at least $2^{rn}$ is at most $2^{-rn}$ for exact recovery, and at most the maximum equivalence-class size times this for recovery modulo an equivalence. Randomization cannot improve that bound.
+\end{proof}
+
+\paragraph{A rate consequence.}
+A decoder may request up to $\sigma n$ further bits, even adaptively, and return a list of at most $2^{\tau n}$ guesses. It still has exponentially small probability of getting within $\theta n$ Hamming errors of the truth if $0\le\theta<1/2$ and
+\[
+                      \sigma+\tau+h_2(\theta)<R_\lambda .
+\]
+On each large fibre the possible transcripts and the Hamming balls around all guesses cover at most $2^{(\sigma+\tau+h_2(\theta))n}$ inputs, with integer parts understood. This applies also with fixed coordinates. In particular marking the zero coefficients or reporting a vanishing fraction of extra bits cannot restore exact recovery.
+
+\section{Exact finite results, including the punctured length 32}
+At small orders the whole distribution can be counted. These finite claims are computer-assisted and are independent of the preceding limit proofs. Positions are indexed from zero. The convention at ties is $+1$ and the observation in the tables includes just the binary signs, without flags.
+
+\paragraph{The punctured experiment.}
+Set $x_0=0$ and take all remaining coordinates in $\{-1,1\}$. No transform coefficient is zero because $n-1$ is odd. At $n=16$ we recover the two sizes $1$ and $16$ reported in the addendum to~\cite{MOsign}. At $n=32$ the complete distribution is
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Size of a fibre & Observations with this size & Inputs in these fibres\\
+\midrule
+1&171,737,088&171,737,088\\
+2&170,655,744&341,311,488\\
+4&133,324,800&533,299,200\\
+16&1,777,664&28,442,624\\
+32&6,856,704&219,414,528\\
+64&13,332,480&853,278,720\\
+\midrule
+Total&497,684,480&2,147,483,648\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the two-size law already fails at the next order. The example in the addendum has exactly \emph{four} preimages. Starting from that example, the three others are obtained by flipping the pairs
+\[
+                    \{2,27\},\qquad\{12,27\},\qquad\{27,28\}.
+\]
+For reproducibility, with a negative entry encoded as a set bit of weight $2^j$ at index $j$, the original input mask is \pkg{37e4ae86} and the signed output mask is \pkg{5e586231}, both hexadecimal.
+
+\paragraph{An independent check of that one fibre.}
+Split $x$ into its two halves. Write $u$ and $v$ for their unnormalized length-16 Walsh transforms. The two measured halves are the signs of $u+v$ and $u-v$. At positions with equal output signs, $u$ must have that sign and $|u|>|v|$. At opposite signs, $v$ must have the first sign and $|v|>|u|$. Equality is impossible by parity. Testing just the prescribed signs leaves 136 possibilities for the first half and 141 for the second. Comparing absolute values on their Cartesian product leaves exactly the four inputs above. The routine \pkg{split_check32} uses direct dot products for this test.
+
+\paragraph{Why the orbit calculation is exhaustive.}
+The group $\operatorname{GL}(l,2)$ permutes the nonzero input positions and fixes zero. In the output it acts by the inverse transpose, because $s\cdot t$ is unchanged under these simultaneous substitutions. Its action on the output positions therefore ranges over the very same linear group. The sign rule commutes with this action, including at zero coefficients. Each input orbit maps onto a single output orbit and sends the same number of points to every member of that orbit.
+
+Here is the counting algorithm in \pkg{checks/onesign.py}.
+\begin{enumerate}
+ \item Classify subsets of the $n-1$ nonzero positions by weight. Start with the empty set of mass one. For each representative of weight $k-1$, add each absent position and credit the old orbit mass to the resulting orbit. Divide every total by $k$. This is exact by counting deletions of a single element. Complementation supplies the upper half of the weight range.
+ \item In testing equality of two orbits, first refine the membership colors by recording at each point $t$ the multiset of pairs of colors at $j$ and $j+t$, with zero initially distinguished. This is only a rejection filter. For each surviving pair extend a linear bijection of spans by all possible new independent images of a generator of the same color. Check colors on the whole new coset and original membership on the full span. A valid map can never be lost. A hash collision in the filter can only cause extra work.
+ \item Transform each representative and locate its output orbit, recording the output sign at zero separately. Divide the total mass arriving at each such orbit by its size. The resulting integer is the fibre size for each member of this orbit.
+\end{enumerate}
+At $n=32$ the number of orbits on subsets of the nonzero positions is $1{,}372$. The counts at weights $0$ through $15$ are
+\[
+           1,1,1,2,3,5,9,14,21,34,50,67,91,113,129,145 .
+\]
+The program checks the total at every weight and verifies all laws at $n\le16$ against enumeration by direct dot products without group reduction.
+
+\paragraph{Ordinary inputs at $n=32$.}
+Fixing the first sign, allowing both, and setting the first coordinate to zero give distinct questions.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$x_0$ & Inputs & Observations & Singleton inputs & Largest fibre\\
+\midrule
+$0$ &2,147,483,648&497,684,480&171,737,088&64\\
+$-1$&2,147,483,648&497,684,480&171,737,088&64\\
+$+1$&2,147,483,648&389,151,713&140,693,376&622\\
+free&4,294,967,296&599,401,185&105,867,264&638\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows agree pointwise in their observations. Subtracting one from each odd unnormalized coefficient preserves its sign under the chosen convention at zero. The two fixed signs are inequivalent under this convention. For a uniform input the optimal exact success probability equals the number of observations divided by the number of inputs, by taking one preimage per observation. For the free case this is about $13.96\%$, while the fraction having a singleton fibre is about $2.46\%$. These are different probabilities.
+
+\paragraph{Numerical illustration of the limit.}
+The following seeded check averages the inverse score, a control score for fresh uniform signs and the agreement in \eqref{eq:walshaccuracy}. It is an illustration, not an input to the limit proof.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Samples & Output score & Control score & Agreement\\
+\midrule
+32 &128&0.847458&0.791352&0.899658\\
+256 &128&0.847977&0.796280&0.908173\\
+4,096 &64&0.849942&0.797429&0.906918\\
+65,536 &8&0.850011&0.797468&0.906986\\
+\midrule
+Limit & &0.850076&0.797885&0.907183\\
+\bottomrule
+\end{tabular}
+\end{center}
+The directory \pkg{checks} contains the exact counts in \pkg{walsh_fibres.csv} and the seeded runs in \pkg{walsh_samples.csv}. The script \pkg{checks/verify.py} recomputes both
+tables, checks small lengths by direct summation, and compares the
+split calculation with the orbit count. The sampled table uses
+Python's \pkg{Random(512654)} and a fixed ordering of the draws.
+
+\section{Scope of the result}
+For example, allowing global negation and affine changes of
+input coordinates on $\FF_2^l$ still leaves exponentially many
+inequivalent possibilities with exponentially high probability.
+There are at most $2^{1+l+l^2}$ such maps. Hence even a list
+of $2^{o(n)}$ orbits has exponentially small success probability
+by Theorem~\ref{thm:signs}. We do not obtain a complete classification for all powers of two, a sharp information-loss exponent or the optimal coordinatewise agreement.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{MOsign}
+J. Le Roux.
+\href{https://mathoverflow.net/questions/512654}{Walsh-Hadamard phase retrieval with binary alphabet: existence of a polynomial algorithm}. MathOverflow 512654 (2026), question and July 26 addendum. The second setting fixes the zeroth coordinate to zero. The numerical example above is identified by its mask.
+\bibitem{MOO}
+E. Mossel, R. O'Donnell and K. Oleszkiewicz.
+\href{https://annals.math.princeton.edu/2010/171-1/p05}{Noise stability of functions with low influences: invariance and optimality}.
+Annals of Mathematics 171 (2010), 295--341.
+\bibitem{DLS}
+R. Dudeja, Y. M. Lu and S. Sen.
+\href{https://arxiv.org/abs/2204.04281}{Universality of approximate message passing with semi-random matrices}. arXiv:2204.04281.
+\bibitem{WZF}
+T. Wang, X. Zhong and Z. Fan.
+\href{https://arxiv.org/abs/2206.13037}{Universality of approximate message passing algorithms and tensor networks}. arXiv:2206.13037.
+\end{thebibliography}
+\end{document}

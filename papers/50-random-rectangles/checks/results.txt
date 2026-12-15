@@ -1,0 +1,55 @@
+-- lists.py
+Python 3.13.14
+r n |D| |G| mean variance max_atom 2 5 19 10 5 109/4 141/512
+r n |D| |G| mean variance max_atom 3 4 43 27 27/4 155/2 1577/4096
+r n |D| |G| mean variance max_atom 4 3 63 37 37/8 68 1079/2048
+r n |D| |G| mean variance max_atom 5 2 21 9 9/16 231/64 853/1024
+block atom 2 3/4
+block atom 4 39/64
+block atom 8 7735/16384
+block atom 12 419727/1048576
+block atom 16 380314935/1073741824
+heavy/light cells #heavy 5 light variance 47
+n d m prior outputs disclosures oracle_tests 4 2 4 90 3 7151 23040
+mean L,D,Tmin,Tall 45 2 18/5 7
+truths with unequal two disclosure costs 90
+n d m prior outputs disclosures oracle_tests 6 1 6 720 28 13327 46080
+mean L,D,Tmin,Tall 2218/45 2 107/45 5
+truths with unequal two disclosure costs 720
+margin check n r M tables types regular comparisons 4 2 8 12870 2653 90 13824
+margin check n r M tables types regular comparisons 3 3 3 2925 811 36 2628
+margin check n r M tables types regular comparisons 2 4 6 8008 665 152 1976
+All checks passed.
+-- universal.py
+Python 3.13.14
+differences 3 [(0, 6), (1, 9)] pairs 15
+exact Fourier tests, n 3 by tuple size [(1, 14), (2, 12), (3, 12)]
+moments n 3 designs 4096 E X 237/32 E X(X-1) 2049/32 E Y 237/32
+n=3 m 5 injectivity 6345/65536
+n=3 m 10 injectivity 84430879335/137438953472
+n=3 m 15 injectivity 64116586645523685/72057594037927936
+differences 4 [(0, 108), (1, 96), (2, 36)] pairs 276
+exact Fourier tests, n 4 by tuple size [(1, 15), (2, 11), (3, 3)]
+moments n 4 designs 65536 E X 47091/512 E X(X-1) 5424639/512 E Y 57459/512
+differences 5 [(0, 2640), (1, 2700), (2, 600), (3, 100)] pairs 7140
+exact Fourier tests, n 5 by tuple size [(1, 10), (2, 1)]
+differences 6 [(0, 95400), (1, 95040), (2, 24300), (3, 2400), (4, 225)] pairs 258840
+exact Fourier tests, n 6 by tuple size [(1, 11)]
+c 7.415923915843639077594829797460201358592531055442738042
+j lambda_fraction
+0 0.02480335
+1 0.18327331
+2 0.33855419
+3 0.27795510
+4 0.12836411
+5 0.03793959
+6 0.00778716
+7 0.00117428
+8 0.00013558
+9 0.00001237
+n m0 m0/n nearest_k predicted_at_k
+100 334.15700 3.341570 334 0.2444397191
+1000 3547.99820 3.547998 3548 0.3700864180
+10000 36620.24861 3.662025 36620 0.0473960672
+100000 373087.15123 3.730872 373087 0.0958468408
+All checks passed.

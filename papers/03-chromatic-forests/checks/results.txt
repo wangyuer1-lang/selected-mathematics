@@ -1,0 +1,12 @@
+-- moments.py
+Counter({'rank': 72, 'sharp': 32})
+-- truncation.py
+Counter({'total': 3046, 'saved': 277})
+-- single_block.py
+Counter({'cases': 152, 'max_n': 86})
+-- two_blocks.py
+Counter({'pairs': 200, 'max n': 77, 'trees': 50})
+-- substitution.py
+Counter({'cases': 104, 'branching': 78, 'max_n': 65})
+-- centroid.py
+Counter({('special', 1): 110, ('special', 2): 110, ('special', 3): 107, ('special', 4): 103, ('central', 1): 69, ('central', 2): 41}) 540

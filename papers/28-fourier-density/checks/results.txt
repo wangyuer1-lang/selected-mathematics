@@ -1,0 +1,35 @@
+-- run_all.py
+High orders {'groups': 39, 'cases': 114101, 'diameter': 106347, 'outer': 7612, 'special': 142}
+Low orders {'supports': 8672, 'assignments': 4131868, 'special': 25, 'two_orbit_fibres': 36}
+k=7 |K|=2 phase_order=8 single=28 double=3
+k=8 |K|=2 phase_order=8 single=8 double=1
+k=9 |K|=2 phase_order=8 single=28 double=3
+k=10 |K|=2 phase_order=8 single=16 double=1
+k=7 |K|=3 phase_order=6 single=192 double=16
+k=8 |K|=3 phase_order=6 single=96 double=8
+k=9 |K|=3 phase_order=6 single=192 double=16
+k=7 |K|=4 phase_order=4 single=256 double=8
+k=8 |K|=4 phase_order=4 single=256 double=8
+Cyclic fibre totals {1: 1072, 2: 64}
+Integer k=4 entries=165 L=(14568, 14376)
+  f+ = (5, 3, 6, 4, 3, 1, 2, 0)
+  f- = (3, 5, 4, 6, 1, 3, 0, 2)
+Integer k=6 entries=6188 L=(5107840, 5110720)
+  f+ = (2, 0, 3, 1, 6, 4, 8, 6, 7, 5, 4, 2)
+  f- = (0, 2, 1, 3, 4, 6, 6, 8, 5, 7, 2, 4)
+PASS
+-- deletions.py
+Python 3.13.14
+Orders 7 to 300, p=3..100. Residual nontrivial tuples: [(7, 4, 9, 2), (7, 6, 14, 3), (9, 4, 12, 2)]
+Order six, quotient checks: 50 20 [(2, 1), (4, 2)]
+Order five. Two-triangle pairs, one-triangle triples, confined-leg cases: 59 90 1
+Deleted slices k=5, m=10: 5759 states, first separation 6, 14 distinct separating phase pairs mod 20
+Deleted slices k=6, m=10: 8319 states, first separation 7, 14 distinct separating phase pairs mod 120
+Deleted slices k=7, m=10: 11279 states, first separation 8, 14 distinct separating phase pairs mod 140
+Deleted slices k=8, m=10: 14639 states, first separation 9, 14 distinct separating phase pairs mod 160
+Deleted slices k=9, m=10: 18399 states, first separation 10, 14 distinct separating phase pairs mod 180
+Deleted slices k=10, m=10: 22559 states, first separation 11, 14 distinct separating phase pairs mod 40
+Deleted slices k=11, m=10: 27119 states, first separation 12, 14 distinct separating phase pairs mod 220
+Deleted slices k=12, m=10: 32079 states, first separation 13, 14 distinct separating phase pairs mod 240
+D01 integer example, k=6. Spatial entries through six: 6188 order-seven numerators: [5107840, 5110720]
+PASS

@@ -1,0 +1,44 @@
+--- check_designs ---
+subset-2 n, m, width, span tests (2, 1, 2, 2)
+subset-3 n, m, width, span tests (3, 3, 2, 3)
+subset-4 n, m, width, span tests (4, 5, 3, 10)
+subset-5 n, m, width, span tests (5, 8, 3, 15)
+subset-6 n, m, width, span tests (6, 9, 4, 41)
+subset-7 n, m, width, span tests (7, 13, 4, 63)
+subset-8 n, m, width, span tests (8, 16, 5, 225)
+signed-8 n, m, width, span tests (8, 16, 4, 339)
+subset-8-width4 n, m, width, span tests (8, 17, 4, 270)
+Rows individually essential in these lists: 88
+Unsigned version of signed-8 fails. Replacing 44 with 88,228 passes.
+five-parity extra rows 10 witness {'p': 2, 'x': (1, 0, 0, 0, 0), 'q': 3, 'y': (0, 1, 1, 1, 1), 'different_rows_zero_based': []}
+  Sign classes seen before and after one cross pair (15, 16)
+seven-mixed extra rows 33 witness {'p': 2, 'x': (1, 1, 1, 0, 0, 0, 0), 'q': 3, 'y': (0, 0, 0, 1, 1, 1, 1), 'different_rows_zero_based': []}
+  Sign classes seen before and after one cross pair (60, 64)
+--- check_minors ---
+subset-2 valid normalized vectors 2 minor-gcd tests 2
+subset-3 valid normalized vectors 3 minor-gcd tests 3
+subset-4 valid normalized vectors 10 minor-gcd tests 10
+subset-5 valid normalized vectors 15 minor-gcd tests 15
+subset-6 valid normalized vectors 41 minor-gcd tests 41
+subset-7 valid normalized vectors 63 minor-gcd tests 63
+subset-8 valid normalized vectors 722 minor-gcd tests 421
+signed-8 valid normalized vectors 212402 minor-gcd tests 485
+subset-8-width4 valid normalized vectors 722 minor-gcd tests 389
+five-parity ambiguous normalized vectors 1 minor-gcd tests 1
+seven-mixed ambiguous normalized vectors 29 minor-gcd tests 29
+--- check_constructions ---
+Generic interval/cycle designs: 594 complementary cut pairs: 368064
+Nontrivial cuts in consecutive cyclic matchings: 495126
+Transversal layers: 6, lines: 15518 all cross pairs covered once
+All pair/triple lists on four positions by distance: {0: 721, 1: 277, 2: 25, 3: 1}
+Pair multiplicities: all 15 cases at their exact distance
+--- check_partitions ---
+Literal row/coordinate partitions: 299 lists, positive distance: 58
+--- triple_range ---
+N 4 nonempty three-partitions 6 h 1 through 8
+N 5 nonempty three-partitions 25 h 2 through 12
+N 6 nonempty three-partitions 90 h 3 through 16
+N 7 nonempty three-partitions 301 h 4 through 20
+N 8 nonempty three-partitions 966 h 5 through 24
+Exact range constructions checked: 70
+All checks passed.

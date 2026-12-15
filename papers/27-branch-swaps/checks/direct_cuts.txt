@@ -1,0 +1,10 @@
+4 2 trees 16 edge subsets
+5 3 trees 48 edge subsets
+6 6 trees 192 edge subsets
+7 11 trees 704 edge subsets
+8 23 trees 2944 edge subsets
+9 47 trees 12032 edge subsets
+10 106 trees 54272 edge subsets
+11 235 trees 240640 edge subsets
+12 551 trees 1128448 edge subsets
+PASS 984 trees 1439296 edge subsets; all keys, branch bounds and split checksums agree

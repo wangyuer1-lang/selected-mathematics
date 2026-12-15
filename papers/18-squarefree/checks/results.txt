@@ -1,0 +1,9 @@
+-- counter.py
+PASS {'term': 6, 'ordinary': 3, 'permanent': 4, 'permanentMod7': 4} [24, 153, 288, 135, 0, 0] 16 root families
+-- sites.py
+determinant coefficients [{'sites': 2, 'order': 1, 'coefficients': 2, 'digest': 'e1252ab9da8980afe336caeccc13098fa46bafcc3f64063d7392ef9797015d68'}, {'sites': 4, 'order': 2, 'coefficients': 12, 'digest': '89772bdff26eed02c2150564e75b91454e25ca3a034de6eba8d3006d34f369e8'}, {'sites': 6, 'order': 5, 'coefficients': 1352, 'digest': 'd9d3b8166de0f96368abe525ead249b279a6e5688606861d90f608de045d0f04'}]
+PASS 9 old monomials, 2310 reports, 21 Legendre cases, 60 exact ranks, 136500 intervals
+-- flip.py
+PASS 4 27 [[339, 726, 171], [339, 937, 815]] [[1, 1002, 957, 414], [395, 176, 495, 414], [1, 1002, 984, 373], [395, 420, 275, 373]]
+patterns [(20, 8), (2801, 328), (82372, 6098), (720, 62)]
+signs [1, 1, 1, 1, -1, -1, -1, -1, -1, 1, -1, 1, -1, -1, 1, 1]

@@ -1,0 +1,1048 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05B15, 05D15, 05C69, 05C45, 11B30}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Large matchings from low-order marginals and domination in unitary Cayley graphs}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Large matchings from low-order marginals and domination in unitary Cayley graphs},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many uniform column marginals force a matching of size
+$\lfloor\vartheta k\rfloor$ among $k$-ary words of length $d$?
+For fixed $0<\vartheta<1$ the required strength has order
+$1+d/\log k$, uniformly in $d$ as $k$ grows. The proof controls
+the surviving probabilities in sequential sampling from separate
+lists. We apply this estimate to the unitary Cayley graph modulo
+$N$. Suppose the uniform law on a set $A$ has every nonprincipal
+Fourier coefficient at most $N^{-\sigma}$ in modulus for fixed
+$\sigma>0$. With $t=\omega(N)$, the minimum size of a subset of
+$A$ giving every residue at least $r$ neighbours is asymptotic to
+$(t+r)N/\varphi(N)$ as $t\to\infty$, uniformly over feasible $r$.
+The same asymptotic holds for cycles subject to the feasibility
+criterion. A finite example separates pair marginals from
+cycle constraints.
+\end{abstract}
+\section{Matchings forced by uniform marginals}
+
+\label{sec:ramatch}
+Let $d\ge1$ and let a row be a word in $[k]^d$, with $[k]=\{1,\ldots,k\}$. Two rows are disjoint if they differ in every column. A matching is a set of pairwise disjoint rows. Multiplicities in a table do not create extra matching edges.
+
+An observer sees all marginal counts on at most $s$ columns, with the names of the rows suppressed. A table is an orthogonal array of strength $s$ when all these tables of counts are uniform. In probability language a uniformly sampled row then gives independent uniform symbols in every set of at most $s$ columns. We also permit arbitrary probability laws with this property. Our question is which strengths force a large matching in the support.
+
+Fix $0<\vartheta<1$ and let $m=\lfloor\vartheta k\rfloor$. Write $s_*(d,k,\vartheta)$ for the least strength forcing a matching of size $m$. Write $s_{\rm col}(d,k,\vartheta)$ for the corresponding threshold with $m$ separate laws, each having that strength, when we must use one row from each law.
+\begin{theorem}\label{thm:ramain}
+There are positive constants $c_\vartheta,C_\vartheta$ such that for all sufficiently large $k$, uniformly in $d\ge1$,
+\[
+ c_\vartheta\left(1+\frac d{\log k}\right)
+ \le s_*(d,k,\vartheta)
+ \le s_{\rm col}(d,k,\vartheta)
+ \le C_\vartheta\left(1+\frac d{\log k}\right).
+\]
+The same order holds if all input tables must be finite with integer multiplicities.
+\end{theorem}
+The upper bound is obtained by sampling one admissible row at a time and deleting its symbols. Its main estimate is a bound for the sum of the squared deviations of the remaining marginal densities. The lower bound constructs even a single table that is indistinguishable at low orders from a complete product, despite having no such matching.
+
+The upper bound is proved for separate lists, since a single uniform table does not describe the choices available in the graph application. After proving the matching bound we construct tables showing its order is necessary. We then apply the separate-list estimate to simultaneous prime constraints. Section~\ref{sec:unreal} is the point where a matching supplies vertices of the required cycle.
+
+\subsection{Two tables with all two-column reports equal}
+
+\label{sec:raexample}
+For a prime power $k$, take one row for each $(x,y)\in\FF_k^2$. Use the $k+1$ columns
+\[
+                     y,\qquad x+a y\quad(a\in\FF_k).
+\]
+Any two are linearly independent forms. Thus every ordered pair of entries occurs exactly once at those columns. But any two different rows agree somewhere. If the difference in $y$ vanishes, they agree in the first column. Otherwise setting $a=-\Delta x/\Delta y$ gives an agreement. The matching number is one.
+
+Repeat each row $k^{k-1}$ times. The resulting table and the table of all $k^{k+1}$ words give exactly the same counts on every pair of columns. For instance, when $k=3$ each table has $81$ rows and every pair occurs nine times. The full table contains the $k$ disjoint constant words. This elementary example is the usual two-dimensional finite-field array, and serves to distinguish identical low-order records from a common global matching number.
+
+\paragraph{A boundary at perfect coverage.}
+When $k$ is even, take the uniform law on
+\[
+        \{(x_1,\ldots,x_d)\in(\ZZ/k\ZZ)^d:
+                              x_1+\cdots+x_d=0\}.
+\]
+This has strength $d-1$. If $d$ is odd it has no matching of size $k$. Indeed each column of a perfect matching would be a permutation, and summing all its entries gives $d\,k(k-1)/2\equiv k/2\bmod k$, contradicting the row sums. Thus the restriction to a fixed proportion below one matters. The constants in Theorem~\ref{thm:ramain} may depend on that proportion.
+
+\subsection{Separate lists and varying alphabets}
+
+\label{sec:rasetup}
+There are $d$ columns with alphabets $P_i$ of sizes $q_i$. A request $j$ specifies a subset $I_j\subseteq [d]$ and a probability measure $\mu_j$ on $\prod_{i\in I_j}P_i$. A solution chooses a row in the support of each measure, using no symbol twice in any column. This is a rainbow matching, with one colour per request and vertices $(i,x)$ for $x\in P_i$.
+
+Fix $B\ge 1$, $0<c<1$ and $A\ge 1$. Let $u$ grow, let the number of requests be at most $u^B$, and suppose
+\begin{equation}\label{eq:raslack}
+     u\le q_i\le u^B,\qquad
+     b_i:=|\{j:i\in I_j\}|\le(1-c)q_i .
+\end{equation}
+Write $(q)_b=q(q-1)\cdots(q-b+1)$, with $(q)_0=1$.
+
+\begin{theorem}\label{thm:rarainbow}
+There is a constant $C=C(A,B,c)$ with the following property. Take an integer $h$ with $h\ge C(1+d/\log u)$. Suppose that on every set of at most $2h$ columns of a request the marginal density relative to the uniform product differs from one pointwise by at most $u^{-h}$. If fewer columns are present, impose the condition on all of them.
+
+In any fixed order, sample each requested row according to its law conditioned to avoid previously used symbols. With probability at least $1-u^{-A}$ this procedure finishes. Moreover, for independent unconditioned draws the probability of pairwise compatibility is at least
+\[
+                   (1-u^{-A})\prod_{i=1}^d\frac{(q_i)_{b_i}}{q_i^{b_i}} .
+\]
+Both conclusions hold for all sufficiently large $u$, uniformly in $d$.
+\end{theorem}
+
+The product is exactly the answer under independent uniform symbols. For uniform lists, multiplying the bound by the product of their sizes gives a lower bound on the number of compatible choices, counting positions in lists with multiplicities.
+
+\section{The surviving mass in sequential sampling}
+
+\label{sec:radensity}
+At an intermediate step let $B_i\subseteq P_i$ consist of the unused symbols and set $n_i=|B_i|$. All restrictions satisfy $n_i\ge c q_i$. For an unprocessed request $j$ and $S\subseteq I_j$, use the following density on $\prod_{i\in S} B_i$ given by
+\begin{equation}\label{eq:raf}
+ f_{j,S}(z)=
+ \frac{\mu_j\{x:x_S=z,\ x_i\in B_i\ (i\in I_j\setminus S)\}}
+ {\displaystyle\prod_{i\in S}(1/q_i)\prod_{i\in I_j\setminus S}(n_i/q_i)}.
+\end{equation}
+The denominator is exactly the probability of the event under the original uniform product law. In particular $f_{j,\varnothing}$ records how the mass of the allowed box compares with its uniform mass. The average of $f_{j,S}$ over any coordinates is the density for the remaining coordinates. All norms and expectations on a current box use its uniform product probability, unless another law is indicated.
+
+Set
+\[
+ D_{j,S}=\|f_{j,S}-1\|_2,\qquad w=u^{1/2},\qquad
+ V=\sum_j\ \sum_{\substack{S\subseteq I_j\\ |S|\le h}}
+                       w^{-|S|} D_{j,S}^2 .
+\]
+A bound $V\le u^{-h/4}$ gives $|f_{j,\varnothing}-1|\le u^{-h/8}$ for every remaining request. In particular a legal next step exists.
+
+We will write $\exp(O(d))$ for a bound whose implicit constant depends only on $c,B$. The constant can increase from line to line. All marginal densities of order at most $2h$ obey the crude bound
+\begin{equation}\label{eq:racrude}
+               0\le f_{j,S}\le 2 c^{-d}.
+\end{equation}
+Indeed the numerator is at most its initial marginal, and the omitted factors of the denominator cost at most $c^{-d}$. This is valid for every allowed history, including those for which the potential has become large.
+
+\subsection{An exact formula after a row is chosen}
+
+\label{sec:raupdate}
+Process request $b$ next. Let $y_i$ be the symbols removed in $i\in I_b$. For another request $j$ and $S\subseteq I_j$ with $|S|\le h$, let $T=(I_b\cap I_j)\setminus S$. On the old box set
+\[
+               Y_i(x,y)=\frac{n_i\one_{\{x=y\}}-1}{n_i-1}.
+\]
+For an old uniform symbol $x$ the function $1-Y_i(x,y)$ is the density of the uniform law avoiding $y$. It has mean one. In~\eqref{eq:raf}, deleting a symbol in a displayed coordinate simply restricts $z$ to the remaining symbols. All other deletions multiply the density inside the marginal average. Thus the new density minus one on its domain is the restriction of
+\begin{equation}\label{eq:raexpand}
+ \E_{x_T}\left[f_{j,S\cup T}(z,x_T)
+                         \prod_{i\in T}(1-Y_i(x_i,y_i))\right]-1 .
+\end{equation}
+
+Write $P_i^0$ for averaging over the old $i$-th coordinate, and define
+\[
+ g_R=\left(\prod_{i\in R}(1-P_i^0)\right)(f_{j,S\cup R}-1),
+ \qquad c_R=\prod_{i\in R}\frac{-1}{n_i-1}\quad(R\subseteq T).
+\]
+We evaluate $g_R$ at $(z,y_R)$. Expansion of~\eqref{eq:raexpand} gives exactly $\sum_{R\subseteq T}c_R g_R$. In fact
+\[
+    \E_x\big[Y_i(x,y) f(x)\big]=(f(y)-\E_x f(x))/(n_i-1).
+\]
+The empty term is $f_{j,S}-1$. For $R\ne\varnothing$ the function has mean zero in each coordinate of $y_R$. In uniform $L^2$ the centring operators are commuting orthogonal projections. Therefore
+\begin{equation}\label{eq:raproject}
+       \|g_R\|_2\le D_{j,S\cup R},\qquad
+       \|g_R\|_\infty\le \exp(O(d))\quad (|R|\le h).
+\end{equation}
+Here the first bound uses the same norm definition for larger sets if necessary. The second follows from~\eqref{eq:racrude} and the factor at most two per projection.
+
+\subsection{Discarding high orders and taking a square}
+
+\label{sec:ratail}
+We first reduce~\eqref{eq:raexpand} to
+\[
+                      W(z,y)=\sum_{|R|\le h}c_R g_R(z,y_R).
+\]
+Sums over $R$ here are over subsets of $T$. A term with $|R|>h$ is the integral of the nonnegative density $f_{j,S\cup T}$ times a signed product of factors $Y_i$. Since $|Y_i|\le1$, its absolute value is bounded by dropping all but any $h$ factors in that product. Let $H\subset R$ be their indices. The remaining marginal $f_{j,S\cup H}$ is bounded by~\eqref{eq:racrude}, and $\E_x |Y_i(x,y_i)|=2/n_i$. The term has modulus at most
+\[
+                   2c^{-d}\prod_{i\in H}(2/n_i)
+                          \le \exp(O(d))u^{-h}.
+\]
+This uniform pointwise argument uses only orders up to $2h$. Summing at most $2^d$ such terms preserves the stated form. Since $W$ itself is bounded by $\exp(O(d))$, squaring changes the answer by at most $\exp(O(d))u^{-h}$.
+
+Let $a_b=\sum_{i\in I_b}n_i^{-1}$. Restricting the nonnegative square to the new box in the $z$ coordinates costs at most $\prod_{i\in S\cap I_b}(1-1/n_i)^{-1}\le e^{2a_b}$ in its average. If $D'$ denotes the post-deletion error then
+\begin{equation}\label{eq:ratop}
+         (D'_{j,S})^2\le
+            e^{2a_b}\E_z W(z,y)^2+\exp(O(d))u^{-h}.
+\end{equation}
+The $z$ average on the right is over the old product, independent of the deleted vector. Over all steps
+\[
+            \sum_b a_b\le\sum_i b_i/(c q_i)\le d/c.
+\]
+All these bounds hold regardless of the actual choices of deleted symbols.
+
+\section{From independent deletions to an actual matching}
+
+\label{sec:radiag}
+First average~\eqref{eq:ratop} over independent uniform $y_i$ on the current alphabets $B_i$. We use $\E_0$ for this comparison law. Different $R$ in $W$ give orthogonal terms. Indeed a coordinate of their symmetric difference appears in only one, and the term containing that coordinate has mean zero in it. Consequently
+\[
+                 \E_0\E_z W^2 =\sum_{|R|\le h} c_R^2\|g_R\|_2^2.
+\]
+Put $s=|S|$ and $r=|R|$. For $s+r>h$, the weight $w^{-s}c_R^2$ is at most $\exp(O(d))u^{-s/2-2r}$, with $s/2+2r>h/2$. The total of these terms per request is at most $\exp(O(d))u^{-h/2}$ by~\eqref{eq:raproject}.
+
+For the other terms, collect the coefficient of $D_{j,U}^2$ in the sum over $S$, with $U=S\cup R$. Using~\eqref{eq:raproject}, this coefficient is bounded by
+\[
+ w^{-|U|}\prod_{i\in U\cap I_b}
+               \left(1+\frac{w}{(n_i-1)^2}\right)
+ \le w^{-|U|}\exp(4a_b)
+\]
+for $u$ sufficiently large. Each $i\in U$ either stays in $S$ or enters $R$, and the latter is possible only in a deleted column. We have used $w\le n_i$.
+
+Summing~\eqref{eq:ratop} gives
+\begin{equation}\label{eq:radiag}
+               \E_0 V'\le e^{6a_b}V+
+                         \exp(O(d))u^{B-h/2}.
+\end{equation}
+Requests removed from the potential need no contribution. The same estimate works for any step that removes independent uniform digits, without taking a requested row. In this case $I_b$ is simply the set of affected columns.
+
+\subsection{The cost of using an actual row}
+
+\label{sec:raerr}
+Assume $V\le u^{-h/4}$. The next request $b$ has $f_{b,\varnothing}\ge1/2$. On any $U\subseteq I_b$ its chosen symbols have density $1+H_U$ relative to independent uniform symbols, where
+\[
+            H_U=f_{b,U}/f_{b,\varnothing}-1.
+\]
+For $|U|\le h$,
+\begin{align}
+  \|H_U\|_2 &\le 4 w^{|U|/2}\sqrt V,\label{eq:raL2}\\
+  \|H_U\|_\infty &\le
+       4 u^{(B/2+1/4)|U|}\sqrt V .\label{eq:raLinf}
+\end{align}
+Indeed $f_{b,\varnothing}$ is the mean of $f_{b,U}$. The uniform point masses on this product are at least $u^{-B|U|}$. The errors on large collections of coordinates need not be small.
+
+Expand $W^2$ before taking its expectation. For $R,R'\subseteq T$ with $|R|,|R'|\le h$, set $U=R\cup R'$. The change from the independent uniform calculation, after weighting by $w^{-s}$, is exactly
+\begin{equation}\label{eq:racross}
+    w^{-s}c_R c_{R'}\,
+            \E_{z,y_U}\big[g_R(z,y_R)g_{R'}(z,y_{R'}) H_U(y_U)\big].
+\end{equation}
+All variables inside this last expectation use independent uniform laws. This formula includes the case $R=R'$. Dependence in the removed $S$ coordinates causes no extra term since~\eqref{eq:ratop} restored the entire old $z$ box.
+
+Write $r=|R|\ge r'=|R'|$ by interchanging the indices if necessary. If $s+r>h$ or $r+r'>h$, the contribution of~\eqref{eq:racross} in absolute value is at most
+\[
+       \exp(O(d))u^{-s/2-r-r'}\le \exp(O(d))u^{-h/2}.
+\]
+Here $\E|H_U|\le2$ for any probability density minus one, and both $g$ factors obey~\eqref{eq:raproject}. The two remaining cases use different norm bounds.
+
+\subsection{Closing the error bound}
+
+\label{sec:rabound}
+Suppose now that $s+r\le h$ and $r+r'\le h$. Set $\lambda=1/(16(B+1))$ and $\rho=\lambda/4$. We claim that the modulus of~\eqref{eq:racross} in this range is at most
+\[
+                          \exp(O(d))u^{-\rho h} V .
+\]
+
+\paragraph{Few coordinates in the union.}
+For $|U|\le\lambda h$, equation~\eqref{eq:raLinf} gives
+$\|H_U\|_\infty\le4u^{-h/16}$, since $\sqrt V\le u^{-h/8}$. Apply Cauchy--Schwarz to the two centred terms using~\eqref{eq:raproject}. The remaining factors are bounded by
+\[
+ \begin{split}
+ w^{-s}|c_R c_{R'}|\,
+            D_{j,S\cup R}D_{j,S\cup R'}
+ &\le \exp(O(d)) w^{-s}u^{-r-r'} w^{s+(r+r')/2} V\\
+ &\le \exp(O(d))V .
+ \end{split}
+\]
+
+\paragraph{Many coordinates in the union.}
+Otherwise $r\ge\lambda h/2$. Bound $g_R$ in supremum norm by~\eqref{eq:raproject}. Apply Cauchy--Schwarz this time to $H_U$ and $g_{R'}$, using~\eqref{eq:raL2}. This gives a bound
+\[
+             \exp(O(d)) u^{-s/2-r-r'+(|U|+s+r')/4} V.
+\]
+The exponent is at most $-r/2$ since $|U|\le r+r'$. This proves the claim in both cases.
+
+For each request there are at most $8^d$ triples $(S,R,R')$. Absorb that number and the restriction factor $e^{2a_b}$ into the error bounds. Combining with~\eqref{eq:radiag}, we obtain, conditional on any history with $V\le u^{-h/4}$,
+\begin{equation}\label{eq:rarec}
+  \E V'\le
+   \big(e^{6a_b}+\exp(O(d))u^{B-\rho h}\big)V
+                 +\exp(O(d))u^{B-h/2}.
+\end{equation}
+The leading factor depends on the sum of reciprocal alphabet sizes in this step. This is essential because there may be many more requests than columns.
+
+\subsection{Completion and the number of choices}
+
+\label{sec:rastop}
+Freeze the potential at its first value greater than $u^{-h/4}$, if there is such a value. At a frozen step~\eqref{eq:rarec} remains an upper bound since the multiplier is at least one. The quantities $a_b$ for the prescribed schedule can be computed before any choices.
+
+Initially $V\le 2^d u^{B-2h}$. Over at most $u^B$ steps the product of multipliers in~\eqref{eq:rarec} is at most
+\[
+        \exp\big(6d/c+\exp(O(d))u^{2B-\rho h}\big)\le \exp(O(d)).
+\]
+Indeed, for any fixed $K,L,\eta>0$, choosing $C$ sufficiently large in $h\ge C(1+d/\log u)$ ensures $e^{Kd}u^{L-\eta h}\le 1$ for all $u\ge2$. Iteration and then Markov's inequality give
+\[
+  \E V_{\rm end}\le\exp(O(d))u^{2B-h/2},\qquad
+  \Pr(\text{frozen})\le \exp(O(d))u^{2B-h/4}\le u^{-A-2}.
+\]
+A failure to have an admissible next row requires freezing first. This proves the sampling assertion.
+
+For each successful history the ratio of its probability under independent draws to its probability in the sequential procedure is the product of the conditional admissible masses. On histories that never froze, each mass is at least
+\[
+                    (1-u^{-h/8})\prod_{i\in I_b} n_i/q_i
+\]
+by~\eqref{eq:raf}. The product of the alphabet factors along any complete history equals $\prod_i(q_i)_{b_i}/q_i^{b_i}$. The probability of all histories that never froze under independent draws is therefore at least
+\[
+       (1-u^{-A-2})(1-u^{-h/8})^{u^B}
+                      \prod_{i=1}^d (q_i)_{b_i}/q_i^{b_i}.
+\]
+Increasing $C$ if necessary gives the asserted bound. This completes the proof of Theorem~\ref{thm:rarainbow}.
+
+\subsection{Random reservations shared by the lists}
+
+\label{sec:raanchors}
+In applications the generation of the lists can already have used some symbols. The following statement separates a condition on each individual request from a condition on the whole random experiment.
+
+\begin{corollary}\label{cor:raanchors}
+Allow random measures $\mu_j$ in Theorem~\ref{thm:rarainbow}. The alphabets, request sets $I_j$ and nonnegative integers $a_i$ are fixed. A common set of $a_i$ symbols is reserved in each column $i$, with $a_i+b_i\le(1-c)q_i$. For each $j$, conditional on $\mu_j$ alone, the reserved sets in $I_j$ are independent uniform subsets of the specified sizes. They may be dependent on the other measures.
+
+With $C$ sufficiently large, the probability that all the original measures pass the marginal tests but there is no solution avoiding the reservations is at most $u^{-A}$.
+\end{corollary}
+\begin{proof}
+For one request condition on its own law, assuming it passes the tests. Expose its reserved sets in rounds $l=1,\ldots,\max a_i$, deleting one uniform unused symbol independently in each of its columns with $a_i\ge l$. This samples exactly the required sets. Apply~\eqref{eq:radiag} to the contribution $V_j$ of that request alone. The sum of reciprocal costs is at most $d/c$. As in the preceding proof, after the reservations
+\[
+                  \E[V_j\mid\mu_j]\le \exp(O(d))u^{2B-h/2}.
+\]
+Multiply $V_j$ by the indicator that its own law passes and sum the unconditional expectations. Markov's inequality bounds the probability that all pass but $V>u^{-h/3}$ by $\exp(O(d))u^{3B-h/6}\le u^{-A}$.
+
+For any realisation left over with all tests passed and $V\le u^{-h/3}$, the crude bound~\eqref{eq:racrude} holds through all subsequent deletions, by the total slack. Starting~\eqref{eq:rarec} at this potential, the freezing probability is at most
+$\exp(O(d))(u^{-h/12}+u^{2B-h/4})<1$.
+Thus a solution exists. No joint conditioning on the event that all tests pass was used in the reservation estimate.
+\end{proof}
+
+\section{The lower bound by exact correction of marginals}
+
+\label{sec:rakernel}
+Return to the alphabet $\ZZ/k\ZZ$. Let $\Omega=(\ZZ/k\ZZ)^d$, $n=k^d$ and $0\le s\le d$. Let $\mathcal H$ be the span of the characters involving at most $s$ coordinates. Its dimension is
+\[
+                         D=\sum_{i=0}^s\binom di(k-1)^i .
+\]
+A probability supported on a sample has strength $s$ precisely when it integrates all of $\mathcal H$ exactly for uniform measure. We give an elementary random sampling argument for the lower bound.
+
+\begin{lemma}\label{lem:rapos}
+Set $L=\lceil\log_2(8D)\rceil$, $M=\lceil8192D\log(32n(D+1)L)\rceil$. With probability at least $3/4$, a sample of $LM$ independent uniform words, with replacement, supports strictly positive rational weights of strength $s$.
+\end{lemma}
+\paragraph{Proof of Lemma~\ref{lem:rapos}, first step.}
+Let $K(z,x)=\sum_\chi\chi(z)\overline{\chi(x)}$ over these $D$ characters. This kernel is integer valued because summing over the nonconstant characters of one coordinate gives $k\one_{\{z_i=x_i\}}-1$. Also $|K|\le D$ and $\E_x|K(z,x)|^2=D$.
+
+Split the sample into $L$ blocks. For block $l$ with words $X_{li}$ put
+\[
+      G_l P(z)=M^{-1}\sum_{i=1}^M P(X_{li})K(z,X_{li}),\qquad H_l=I-G_l .
+\]
+For fixed $P\in\mathcal H$, $\E G_l P=P$. With failure probability at most $4n\exp(-M/(2048D))$ we have
+\begin{equation}\label{eq:racontract}
+                         \|H_lP\|_\infty\le\|P\|_\infty/8 .
+\end{equation}
+Indeed normalise $\|P\|_\infty=1$, omitting the trivial zero case. Each centred real or imaginary summand before division by $M$ is bounded by $2D$ and has variance at most $D$. For such a real variable $X$, use $e^v\le1+v+v^2$ for $|v|\le1$ to get $\E e^{\pm X/(32D)}\le\exp(1/(1024D))$. Exponential Markov at deviation $1/16$ for the average gives the asserted bound after a union over $z$, signs and parts. The same reasoning applies conditionally to any $P$ determined by earlier blocks.
+
+\subsection{A finite correction with positive weights}
+
+\label{sec:raweights}
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:rapos}]
+Write $T_0=I$, $T_l=H_lT_{l-1}$, and put
+\[
+         a_l=\frac{2^{-l}}{1-2^{-L}},\qquad r_0=0,\qquad
+                              r_l=H_l(a_l+r_{l-1}).
+\]
+At block $l$ test~\eqref{eq:racontract} on $a_l+r_{l-1}$ and all $D$ functions $T_{l-1}\chi$. All tests succeed with probability at least $3/4$ by the conditional bound and a union over $(D+1)L$ tests. Henceforth fix such a sample. Inductively,
+\[
+   \|r_l\|_\infty\le a_l/4,\qquad \|T_l\chi\|_\infty\le 8^{-l}.
+\]
+Indeed $\|r_{l-1}\|_\infty\le a_l/2$. Each Fourier coefficient of $P\in\mathcal H$ is bounded by $\|P\|_\infty$, so $\|T_l\|_{\infty\to\infty}\le D8^{-l}$ on this space. Thus $Q=(I-T_L)^{-1}r_L$ exists and $\|Q\|_\infty\le a_L/2$.
+
+At the $i$-th word of block $l$ use weight
+\[
+           M^{-1}(a_l+r_{l-1}+T_{l-1}Q)(X_{li}).
+\]
+The last correction costs at most $D8^{1-l}a_L/2\le a_l/8$, since $2^L\ge8D$. The weights are real by the real kernel and uniqueness, and strictly positive. Summing their kernel contributions gives
+\[
+   \sum_{l=1}^L G_l(a_l+r_{l-1}+T_{l-1}Q)
+          =1-r_L+(I-T_L)Q=1 .
+\]
+This is the required set of Fourier identities including total mass. All computations can use rationals. Indeed the vectors $K(\cdot,x)$ span $\mathcal H$ by reproduction, a basis can be chosen among them, and all matrices and right sides in that basis are rational. Clearing denominators gives a finite table with integer row multiplicities.
+\end{proof}
+
+\subsection{A counting obstruction for a fixed proportion}
+
+\label{sec:ralower}
+Put
+\[
+      J(\vartheta)=-\frac1\vartheta\int_0^\vartheta\log(1-x)\,dx
+          =1+\frac{1-\vartheta}{\vartheta}\log(1-\vartheta)>0 .
+\]
+For every fixed $0<\epsilon<J(\vartheta)$ and $k$ sufficiently large, uniformly in $d$, we claim
+\begin{equation}\label{eq:ralower}
+             s_*(d,k,\vartheta)>(J(\vartheta)-\epsilon)d/\log k .
+\end{equation}
+Take $s=\lfloor(J(\vartheta)-\epsilon)d/\log k\rfloor$. If $s=0$, a constant row suffices as a counterexample, since $m=\lfloor\vartheta k\rfloor\ge2$. Otherwise $d\gg_\vartheta\log k$ and the dimension in Lemma~\ref{lem:rapos} satisfies
+\[
+ \log D\le s\log(edk/s)
+     \le (J(\vartheta)-\epsilon)d+O_{\vartheta,\epsilon}
+                                  (d\log\log k/\log k).
+\]
+For the first inequality weight the binomial sum by $(s/(dk))^i$ and bound it by $e^s$. The second uses monotonicity in $s$ up to $dk$. Thus $\log(LM)\le(J(\vartheta)-\epsilon/2)d$ for large $k$, since $\log d+\log\log k=o(d)$ uniformly in this range.
+
+For $m$ distinct positions in the sample the probability of disjointness is $((k)_m/k^m)^d$. By a Riemann sum, $\log((k)_m/k^m)/m=-J(\vartheta)+o(1)$. The probability of even one matching is at most
+\[
+                 (LM)^m\big((k)_m/k^m\big)^d
+                       \le \exp(-\epsilon dm/3)<1/4.
+\]
+Choose a sample having no matching but admitting the positive weights. The resulting integer table proves~\eqref{eq:ralower}. Multiplying both this table and the complete product table to a common size gives identical marginal reports.
+
+Finally apply Theorem~\ref{thm:rarainbow} with $u=k$, $B=A=1$, $c=1-\vartheta$, and $h=\lceil C(1+d/\log k)\rceil$. Strength $\min(d,2h)$ suffices. Together with~\eqref{eq:ralower}, $s_*\ge1$, and the option of using identical laws, this proves Theorem~\ref{thm:ramain}.
+
+\subsection{What the threshold says and what remains open}
+
+\label{sec:rarelated}
+An immediate consequence is that if $s/(1+d/\log k)\to\infty$, then the support of every strength-$s$ law has a matching of size $(1-o(1))k$. The implication only requires applying the theorem once for each fixed proportion. The parity example in Section~\ref{sec:raexample} prevents upgrading this conclusion to a perfect matching in general.
+
+\paragraph{Related bounds.}
+For fixed uniformity, regular hypergraphs with small pair codegrees fall under Pippenger and Spencer~\cite{RaPS}. In the special case of an array with distinct rows of strength two on $d\ge2$ columns, view the rows as edges on $dk$ vertices. The vertex degree is the number of rows divided by $k$, and the largest pair codegree is $1/k$ of this degree. Thus for $d=o(\log k)$ Theorem 4(a) of Bennett and Frieze~\cite{RaBF} already yields an almost perfect matching. Our argument uses higher marginal counts when $d$ grows further. It also accommodates different weighted lists and reservations.
+
+The sampling step in Lemma~\ref{lem:rapos} is an instance of positive quadrature. A stronger sampling estimate follows from Neumayer, Sch\"afer and Ullrich~\cite{RaNSU}, Theorem 1.1 and Remark 2.6. The real form of $\mathcal H$ is invariant under translations, so their density is uniform and order $D\log(2D)$ samples suffice at fixed confidence. Rational weights follow by rational approximation within the affine solution space. We supplied a self-contained proof with a larger logarithmic factor. The use of fresh blocks to correct a residual is related to the golfing scheme of Gross~\cite{RaGr}.
+
+\begin{question}
+As $k\to\infty$ and $d/\log k\to\infty$, do $s_*\log k/d$ and $s_{\rm col}\log k/d$ tend to the same limit? Is $J(\vartheta)$ the right constant?
+\end{question}
+\paragraph{Checks.}
+The program \pkg{checks/rainbow.py} checks the examples and finite identities, including the centred deletion formula and a rational correction on an incomplete support. The asymptotic estimates are proved above.
+
+\section{Domination and cycles in unitary Cayley graphs}
+The matching theorem will be used with an alphabet for each
+large prime and a separate distribution for each requested
+vertex. Counting compatible choices is useful here because
+the selected vertices must also be distinct across several
+applications of the theorem. The small prime divisors are
+handled before these distributions are formed.
+
+
+\label{sec:unmain}
+For $N\ge2$ let $G=\ZZ/N\ZZ$. The unitary Cayley graph $X_N$ joins $x,y$ when $\gcd(x-y,N)=1$. Thus an edge means different digits at every prime dividing $N$. All targets in $G$ must be served, including members of the chosen list. Only the choices of serving vertices are restricted.
+
+Let $A\subseteq G$. Write $m_r(A)$ for the minimum size of a subset of $A$ containing at least $r$ neighbours of every target. Write $c_r(A)$ for the corresponding minimum with the subset required to be the vertex set of a simple cycle. All edges count, including chords. A minimum over no choices is infinite. Put
+\[
+    t=\omega(N),\quad \kappa=N/\varphi(N),\quad W=\log t,\qquad
+    \widehat\mu(j)=\sum_{x\in G}\mu(x)e^{2\pi\ii jx/N}.
+\]
+Here $\omega$ counts distinct prime factors. Logs are natural.
+
+\begin{theorem}\label{thm:unbasic}
+Fix $\sigma>0$. Suppose $A$ is nonempty and its uniform probability has $|\widehat\mu(j)|\le N^{-\sigma}$ for $j\ne0$. As $t\to\infty$, each of the two minima, whenever finite, is
+\[
+            \big(1+O_\sigma(\sqrt{\log W/W})\big)(t+r)\kappa .
+\]
+Both are finite at least for $1\le r\le(1-3/W)|A|/\kappa$. A cycle exists for a given $r$ exactly when a serving subset exists that, if $N$ is even, has equally many even and odd vertices. For odd $N$ the entire set $A$ admits a Hamilton cycle. So does every largest parity-balanced subset for even $N$.
+\end{theorem}
+
+Without the restriction on $A$, the asymptotic estimates are due to Aquila~\cite{UnAq}. The difficulty in a sparse set is that one cannot freely write down all the digits of a vertex. We first specify only coarse conditions. We then use a matching theorem on the still available digits.
+
+\subsection{A weighted version and its range}
+
+\label{sec:unweighted}
+A useful support may carry a nonuniform law. We allow it to be approximated by a signed function. This permits truncated inclusion--exclusion in applications.
+
+\begin{theorem}\label{thm:unweight}
+There is an absolute constant $K$ with the following property. Let $t\to\infty$ and let
+\[
+        w/\log W\longrightarrow\infty,\qquad w\le W/3,\quad
+        \varepsilon=\sqrt{\log W/w},\qquad \rho=e^{-2tw}.
+\]
+Suppose $\nu$ is a probability supported on $A$ and $f:G\to\RR$ has total mass one, with
+\[
+       \|\nu-f\|_1\le e^{-Kt},\qquad
+                 |\widehat f(j)|\le \rho\quad(j\ne0).
+\]
+Use counting measure for this $L^1$ norm, and set
+\[
+               D=\frac1{\min\{\|\nu\|_\infty,\,1/N+\rho\}}.
+\]
+Uniformly for integers $1\le r\le(1-3/W)D/\kappa$ we have
+\[
+ (1-O(\varepsilon))(t+r)\kappa
+       \le m_r(A)\le c_r(A)\le(1+O(\varepsilon))(t+r)\kappa .
+\]
+When $\nu$ is uniform on $A$, the conclusions of Theorem~\ref{thm:unbasic} hold with the error $O(\varepsilon)$ and with the same feasibility statements.
+\end{theorem}
+
+The first theorem follows with $f=\nu=\mu$ and $w=\min(\sigma/4,1/3)W$. Indeed $N\ge t!$ gives $\log N\ge(1-o(1))tW$. The weighted theorem also applies if the nonprincipal coefficients of $f$ are bounded by $N^{-\sigma}$ and the error in $L^1$ is $N^{-\delta}$ for any fixed $\sigma,\delta>0$.
+
+The proof separates $r\le tW^{400}$ from larger multiplicities. The exponent $400$ is only a convenient overlap allowance. A list construction for the first range permits a different probability law at every position.
+
+\subsection{Elementary prime estimates and a lower bound}
+
+\label{sec:unprime}
+Set $z_0=e^w/W^5$, $z=t/W^5$. Divide the prime divisors of $N$ into small ($p\le z_0$), middle ($z_0<p\le z$) and large ($p>z$). Denote the products of $(1-1/p)^{-1}$ over the first two ranges by $\kappa_0,\kappa_1$, respectively. We will use
+\begin{gather}
+ \kappa_1\ll W/w,\quad
+ \kappa=(1+O(\log W/W))\kappa_0\kappa_1\ll W,\label{eq:unkappa}\\
+ \sum_{z<p\le tW^{410}}p^{-1}\ll\log W/W,\qquad
+ \sum_{p\le y}\log p\ll y .\label{eq:unpr}
+\end{gather}
+The last two sums may use all primes. Indeed $\prod_{a<p\le 2a}p$ divides $\binom{2a}a$ for positive integers $a$, giving the last estimate by dyadic summation. Thus each dyadic interval above $z$ contributes $O(1/\log z)$ to the reciprocal sum. There are $O(\log W)$ such intervals up to $tW^{410}$. Beyond that endpoint the contribution from prime divisors is at most $W^{-410}$.
+
+For completeness, the product over all primes up to $y$ is comparable to $\log y$ for $y\ge3$. Expanding gives the harmonic sum through $y$ as a lower bound. Replacing $p^{-1}$ by $p^{-1-1/\log y}$ costs a factor with logarithm $O((\log y)^{-1}\sum_{p\le y}(\log p)/p)$. This is $O(1)$ by the same dyadic estimate. The modified product is at most $1+\log y$ by the integral test. Taking a ratio and using $\log z_0\sim w$ proves~\eqref{eq:unkappa}.
+
+For any serving list of size $m$, some choice of the small and middle target digits leaves at most $m/(\kappa_0\kappa_1)$ rows, by averaging. Each large prime can remove a separate survivor until none remain. All these digits jointly specify a target by the Chinese remainder theorem. Hence
+\[
+ m\ge (t-z+r)\kappa_0\kappa_1
+       \ge (1-O(\log W/W))(t+r)\kappa .
+\]
+
+\subsection{One or two prescribed neighbours}
+
+\label{sec:unfourier}
+Write $\xi=e^{-Kt}$. Replace $\nu$ for the construction by the probability $\lambda$ proportional to $\min(\nu,\max(f,0))$ pointwise. The mass removed is at most $\xi$. By Fourier inversion, $f\le1/N+\rho$. Consequently
+\begin{equation}\label{eq:unlambda}
+ \|\lambda-f\|_1\le3\xi,\quad
+ \|\lambda\|_\infty\le\frac{1}{(1-\xi)D}\le 3e^{-2tw}
+\end{equation}
+for large $t$. This law still has support in $A$.
+
+Two vertices are called compatible if $N$ is odd or their parities agree. For each $x$ write $\Gamma(x)$ for its open neighbourhood. Uniformly for all $x$ and compatible $x,y$,
+\begin{equation}\label{eq:undegree}
+  \lambda(\Gamma(x))=\kappa^{-1}+O(3^t\rho+\xi),\qquad
+  \lambda(\Gamma(x)\cap\Gamma(y))\gg\kappa^{-2}.
+\end{equation}
+Indeed a residue-class indicator has Fourier expansion with absolute coefficient sum one, using the usual expansion of a test function in characters. Avoiding up to two digits has absolute sum at most three. The product over primes therefore has absolute sum at most $3^t$. Its expectation against $f$ differs from the uniform answer by at most $3^t\rho$. A compatible pair forbids at most one digit at 2. At each odd $p$ the ratio $(1-2/p)/(1-1/p)^2=1-(p-1)^{-2}$ has product bounded below by an absolute positive constant. This proves~\eqref{eq:undegree}. For even $N$ the two parities have $\lambda$-mass $1/2+O(\rho+\xi)$. The same estimates hold for $\nu$ itself.
+
+In particular any two endpoints can be joined using at most two fresh vertices of $A$ while avoiding a specified list of polynomial size in $t$. For compatible endpoints take a common neighbour. For opposite parities take a neighbour of the first and then a common neighbour of it and the second. The forbidden mass is negligible by~\eqref{eq:unlambda}.
+
+\section{Constructing cycles with prescribed neighbours}
+
+\label{sec:unpacket}
+Suppose $1\le r\le tW^{400}$. Write $S=t+r$ and fix a sufficiently large absolute constant $C$, with $C\varepsilon\le1$ eventually. Use the integers
+\[
+ R=\lfloor te^{-w}\rfloor,\quad
+ P=\left\lceil(1+C\varepsilon)S\kappa_0\kappa_1/R\right\rceil,\quad
+ L=\left\lceil S\kappa_1/(R\varepsilon)\right\rceil,\quad
+ b=\lceil1/\varepsilon\rceil .
+\]
+Make $P$ packets of $R$ positions and number them from zero. Packet $j$ has label $j\bmod L$. A turn consists of one traversal of the labels, possibly incomplete at the end. In each turn cut the labels into consecutive blocks of length $b$, allowing a short final block. Use the same cuts in every turn. Each position within a packet has an index from 1 to $R$.
+
+Our objective is to turn the $PR$ positions into distinct vertices serving each target at least $r$ times. Within a block, positions with the same index in consecutive packets will be adjacent. This makes a collection of paths. Their number is at most
+\[
+           R(P/b+P/L+1)=O(\varepsilon PR)
+\]
+since $P,L\gg e^w$. The coverage proof will keep just one surviving packet of each label for the given target. Different targets may keep different packets.
+
+The label device comes from the argument for unrestricted choices in~\cite[Section 2]{UnAq}. The new grouping allows packets to be long. On the large primes one label will specify a set of digits wide enough for a whole packet. Thus a single position needs only $\log L=w+O(\log W)$ units of information per large prime to locate its set, even for primes much larger than $N^{1/t}$. A separate matching argument will assign different digits inside each packet.
+
+We can give each position its own pair $\nu,f$ satisfying the hypotheses of Theorem~\ref{thm:unweight} with the same $K,w$. All random choices of digits made below are auxiliary. Actual vertices in the prescribed supports are chosen only after those auxiliary choices have passed the required tests.
+
+\subsection{The small and middle digits}
+
+\label{sec:unlabels}
+At each small prime choose a common digit for each packet. In a block of one turn begin uniformly and choose each succeeding digit uniformly among those different from its predecessor. Use independent choices between blocks, turns and primes. At each middle prime do the same separately for every index in the packet, with fresh randomness. Every position has independent uniform digits across all these primes.
+
+We use the elementary lower-tail bound $\Pr(X\le(1-a)\E X)\le\exp(-a^2\E X/(2b))$ for sums of independent variables in $[0,b]$, $0<a<1$. It follows by exponential Markov after scaling to $[0,1]$ and bounding the exponential by its chord. The same argument yields $2\exp(-a^2\E X/(3b))$ for the two-sided tail.
+
+Fix a small target. A packet survives if all its small digits differ from the target. Let $U$ count labels with a surviving packet. For a fixed label the trials are independent across turns and have probability $1/\kappa_0$. If $d_l$ packets have label $l$, then $d_l-1\le P/L$. Two terms of inclusion--exclusion give
+\[
+             P/\kappa_0-P^2/(2L\kappa_0^2)
+                  \le \E U\le P/\kappa_0 .
+\]
+With $X=S\kappa_1/R$, this is at least $(1+(C-4)\varepsilon)X$ for large $t$, since $L\ge X/\varepsilon$ and $P/\kappa_0\le(2+o(1))X$.
+
+Group the counts by blocks of labels, combining all turns in a block. The block counts are independent and at most $b$. Thus $U\ge(1+(C-5)\varepsilon)X$ simultaneously for every small target with probability tending to one. In fact the failure probability per target is $\exp(-\Omega(\varepsilon^2 X/b))$, there are at most $\exp(O(z_0))$ targets, and $X\ge e^w$.
+
+Retain the first surviving packet per surviving label for each small target. Conditional on the small choices, the surviving positions after a fixed middle target have mean $RU/\kappa_1$. Grouping by turn, block and index again gives independent sums bounded by $b$. Since $\varepsilon^2 S/b\gg z$ with ratio tending to infinity, the same bound over $\exp(O(z))$ joint targets leaves at least $(1+(C-6)\varepsilon)S$ positions for every target, with probability tending to one.
+
+\subsection{A target can strike few large-prime bins}
+
+\label{sec:unbins}
+Put $u=2R$. At a large prime $p$ form
+\[
+             a_p=\min\{L,\lfloor p/u\rfloor\},\qquad
+             d_p=\lfloor p/(u a_p)\rfloor .
+\]
+Use $a_p$ disjoint bins, each partitioned into $u$ cells of $d_p$ digits. Unused digits may be ignored. Start with consecutive intervals and apply a uniform random cyclic shift of the whole partition, independently at each prime, also independently of the small and middle digits. A packet of label $l$ is required to lie in bin $l\bmod a_p$. Since $p>z$ and $R\le te^{-w}$, we have $a_p\ge2$ for all large $t$. Consecutive labels in each block therefore receive disjoint bins.
+
+Impose one further rule. At each large prime, all $R$ positions within a packet must use different cells. If it is met, one target digit can remove at most one position from each retained packet using the hit bin. The number of positions lost over all large primes is at most
+\begin{align*}
+ \sum_{p\mid N,\ p>z}\lceil L/a_p\rceil
+ &\le t+2Lu\sum_{z<p\le 2Lu}1/p\\
+ &\le t+O\big(S\kappa_1\varepsilon^{-1}\log W/W\big)
+       \le t+C_0\varepsilon S .
+\end{align*}
+Indeed if $a_p=L$ the cost is one. Otherwise $p<Lu$ and $a_p\ge p/(2u)$. Also $2Lu\le tW^{410}$ eventually, so~\eqref{eq:unpr} applies, and $\varepsilon^2=\log W/w$. The constant $C_0$ does not depend on $C$. Choosing $C>C_0+7$ proves the required coverage subject to the cell rule.
+
+The rule only couples positions within one packet. No condition across packets of the same label is needed for this coverage count. To realise the rule we will apply Theorem~\ref{thm:rarainbow}. We next check its local hypotheses on each position.
+
+\subsection{Low-order tests of the available cells}
+
+\label{sec:untest}
+Use
+\[
+       h=\left\lceil C_1(1+t/\log u)\right\rceil
+\]
+where $C_1\ge2$ is an absolute constant sufficient in~Theorem~\ref{thm:rarainbow} for lower size parameter $u$, upper exponent $1$, slack $1/2$ and failure exponent $2$. Thus $h\log u=O(t)$. For each position test the event $E$ of its prescribed small and middle digits and its assigned bins at all large primes. Include tests prescribing additionally any cell indices at at most $2h$ large primes. Let $\alpha$ be the uniform probability of one such event.
+
+For a fixed test the random set $E$ has the law of a uniform translate of a fixed set in $G$. This uses only the individual marginal distribution of a position's auxiliary choices and the Chinese remainder theorem. Distinct tests need not be independent. As $u d_p/p\ge1/(2a_p)$,
+\begin{equation}\label{eq:unalpha}
+      \alpha\ge \exp(-O(z))(2L)^{-t}u^{-2h}
+                       \ge \exp(-(1+o(1))tw).
+\end{equation}
+Here $\log L=w+O(\log W)$ and $w/\log W\to\infty$. The estimate holds even when $p$ has a large power in $N$.
+
+For the law of that position the translate test satisfies
+\begin{equation}\label{eq:unparse}
+ \E |f(E)/\alpha-1|^2\le\rho^2/\alpha,\qquad
+              \E|\lambda(E)-f(E)|/\alpha\le3\xi .
+\end{equation}
+For the first assertion expand the fixed set indicator in characters. Its squared coefficient sum is $\alpha$ by Parseval. Averaging the squared error over translations kills distinct frequencies, the constant term is exact, and the other multipliers have size at most $\rho$. The second assertion follows by averaging the absolute mass difference term by term.
+
+There are at most $PR\,2^t u^{2h}=\exp(O(t))$ tests. Markov's inequality in~\eqref{eq:unparse} and a union bound give, with probability tending to one,
+\[
+                         |\lambda(E)/\alpha-1|\le u^{-2h}
+\]
+for every test. Indeed $\rho^2/\alpha\le\exp(-(3-o(1))tw)$, while $K$ in $\xi$ can be chosen larger than all fixed exponential costs involving $C_1$.
+
+\subsection{Distinct representatives and a cycle}
+
+\label{sec:unreal}
+Fix auxiliary choices passing all tests and count estimates, possible by their unconditional failure bounds. Condition each position's $\lambda$ on its event without cell prescriptions. On the product of the large-prime cell alphabets, each of size $u$, the resulting law has marginal densities of orders at most $2h$ differing pointwise from one by at most $u^{-h}$. Indeed the test with $j$ additional cells has uniform mass exactly $u^{-j}$ times the unrefined test. Taking the ratio of the two relative errors costs at most $3u^{-2h}$.
+
+Within a packet sample these laws sequentially, conditioning each to avoid previously chosen cells at every large prime. This is precisely the process of~Theorem~\ref{thm:rarainbow}. The number of requests per column is $R=u/2$. We recall the specific probability estimate used here. Along a set of histories of probability at least $1-u^{-2}$, every next conditioning event has mass at least
+\[
+                     (1-u^{-h/8})(1/2)^t .
+\]
+This follows from the nonfreezing event in the proof of that theorem, since at least half of each alphabet remains. We sample actual vertices with the same conditioning, which induces the stated process on the cells.
+
+Construction can proceed packet by packet even if different packets have overlapping supports. Before freezing, the conditional probability of any one vertex at a step is at most
+\[
+ \frac{3e^{-2tw}}{(1-u^{-2h})\alpha(1-u^{-h/8})2^{-t}}
+                         \le e^{-(1-o(1))tw}
+\]
+by~\eqref{eq:unlambda} and~\eqref{eq:unalpha}. Only polynomially many vertices have already been used. A union bound over the steps of this packet gives a positive probability of success with no repetition of any earlier vertex. Fix such a choice and proceed to the next packet.
+
+The paths specified in Section~\ref{sec:unpacket} now exist. Small and middle digits differ along the paths by construction, and the large bins are disjoint for consecutive labels. For a common support $A$, join the paths in cyclic order by the fresh vertices of Section~\ref{sec:unfourier}. This costs $O(\varepsilon PR)$ vertices. We have a simple cycle of length at most $(1+O(\varepsilon))S\kappa$. With individual supports the original $PR$ positions alone give the required distinct serving list.
+
+\section{Hamilton cycles on selected sets}
+
+\label{sec:unham}
+For large multiplicities it is useful to be able to use every vertex of a selected set. The following quantitative form allows the degree fraction to tend to zero. We give the proof, using the absorbing path method. For background on absorption see~\cite{UnKO}.
+
+\begin{lemma}\label{lem:unham}
+Let $W\to\infty$ and let a simple graph on $n$ vertices satisfy $n/W^a\to\infty$ for every fixed $a$. Allow either of two settings. In the first, every pair is compatible. In the second, the graph is bipartite with parts of the same size and compatibility means being in the same part. Suppose, for a fixed $c>0$ and some $d\ge cn/W$, that
+\begin{enumerate}
+\item every degree is $d(1+O(W^{-140}))$,
+\item every compatible pair has at least $cn/W^2$ common neighbours.
+\end{enumerate}
+Then the graph has a Hamilton cycle for all sufficiently large $W$.
+\end{lemma}
+
+\paragraph{Local insertions.}
+In the first setting, an edge $ab$ absorbs a new vertex $x$ if $a,b$ are neighbours of $x$. Replace $ab$ by $axb$. Use the first edge of a block of four vertices along a path. In the second setting, take new vertices $x$ in the first part and $y$ in the second. A consecutive block $abcd$, with $a$ in the first part, absorbs the pair by
+\[
+                    a\,b\,c\,d\ \longmapsto\ a\,y\,c\,b\,x\,d
+\]
+if $a,c$ are neighbours of $y$ and $b,d$ are neighbours of $x$. Both moves preserve the two endpoints of the block.
+
+We first find many disjoint paths containing enough such blocks for every possible insertion. To keep the remaining graph nearly regular the paths are obtained from long independent stationary random walks. We then cover most other vertices by matchings between random layers, close up the paths, and insert the few remaining vertices. All constants below may depend on $c$ and on the degree error constant.
+
+\subsection{Disjoint paths from stationary walks}
+
+\label{sec:unwalks}
+Take $h_0=4\lceil W^{20}\rceil$ and $M=\lfloor nW^{-80}/h_0\rfloor$. Generate $M$ independent simple random walks of $h_0$ positions each, allowing repeated vertices for now. Each starts with stationary law proportional to degree and moves uniformly to a neighbour. At every position each vertex has probability $(1+O(W^{-140}))/n$. Split each walk into successive disjoint four-position blocks.
+
+For any specified insertion, the probability a block meets its adjacency requirements is $\gg W^{-7}$. In the first setting choose $a$ adjacent to $x$, then $b$ common to $x,a$. These steps have probabilities $\gg W^{-1}$ and $\gg W^{-2}$, respectively. In the second, choose $b$ adjacent to $x$, then $a,c$ common to $b,y$, then $d$ common to $c,x$. This gives the claimed lower bound. Indeed given $b$, its predecessor and successor are independent uniform neighbours by reversibility. Equal arguments in a common-neighbour test cause no problem, since a single degree suffices.
+
+The counts per walk are independent between walks and bounded by $h_0$. The bounded-variable tail estimate gives $\gg nW^{-87}$ suitable blocks for each insertion, simultaneously over at most $n^2+n$ choices. Also for every vertex $v$ the number of visits to its neighbourhood is
+\[
+                Mh_0\,\deg(v)/n+O(nW^{-112}).
+\]
+For the latter, the mean differs from the main term by $O(Mh_0W^{-140})$. Hoeffding's inequality at additive threshold $nW^{-112}$ has exponent $\gg n^2W^{-224}/(Mh_0^2)\gg n W^{-164}$. Both union bounds tend to zero by the growth assumption on $n$.
+
+Discard every walk participating in any repeated pair of positions, internally or with another walk. Across walks the expected number of coincidences is $O((Mh_0)^2/n)$. Within a walk the conditional chance of returning to a specified earlier vertex at a later position is $O(W/n)$ by the final transition. Thus the expected number of discarded positions is
+\[
+       O\left(h_0\big((Mh_0)^2/n+Mh_0^2 W/n\big)\right)
+            =O(nW^{-140}+W^{-39}).
+\]
+With probability tending to one at most $nW^{-115}$ positions are discarded. Fix disjoint paths satisfying all these estimates. They retain $\gg nW^{-87}$ suitable disjoint blocks per insertion.
+
+\subsection{Layers, connectors and insertions}
+
+\label{sec:unlayers}
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:unham}]
+Let $\theta=1-Mh_0/n$. On removal of the retained paths, $\theta n+O(nW^{-115})$ vertices remain, and every original vertex has $\theta d+O(nW^{-112})$ neighbours there. Choose each remaining vertex independently for a reserve with probability $W^{-92}$, and otherwise assign it uniformly to one of $J=\lceil W^{110}\rceil$ layers. Write $\alpha=(1-W^{-92})/J$.
+
+The reserve has $O(nW^{-92})$ vertices and gives $\gg nW^{-94}$ common neighbours to every compatible pair. Each layer has size $\alpha\theta n(1+O(W^{-110}))$ and every vertex has $\alpha\theta d(1+O(W^{-110}))$ neighbours in each layer. All assertions hold simultaneously with probability tending to one. The reserve estimate uses that at most $Mh_0=o(n/W^2)$ vertices were removed. For the layer estimates the expected relative errors are $O(W^{-111})$, and deviations of relative size $W^{-110}$ have tail exponents $\gg n W^{-331}$ by the multiplicative bounds. These suffice for the union over layers, vertices and pairs.
+
+Between successive layers take a matching missing $O(\alpha n W^{-110})$ vertices on the left. Indeed every left subset $U$ has at least $(1-O(W^{-110}))|U|$ right neighbours by comparison of minimum and maximum degrees. Adding the possible deficiency in dummy right vertices and using Hall's theorem proves the assertion. All these matchings together form paths including singletons. Their number, counting right endpoints, is $O(n/J+nW^{-110})$.
+
+Including the original walks gives $O(n W^{-100})$ paths. As in Section~\ref{sec:unfourier}, concatenate in cyclic order with fresh reserve vertices, at most two per join. In the bipartite case opposite parts require first taking a neighbour of one endpoint in the reserve. This is available by the reserve degree estimate, obtained as for pairs. There are many paths since the last layer alone has size tending to infinity.
+
+Only $O(nW^{-92})$ vertices can be left out. In the bipartite case they occur equally in both parts since the cycle is even and balanced. Insert them singly or in opposite-part pairs, each time using an unused suitable block of a retained walk. Each need has $\gg nW^{-87}$ available blocks before these insertions, and using a block leaves all others intact. This proves the lemma.
+\end{proof}
+
+\section{Large multiplicities and the end of the feasible range}
+
+\label{sec:untrace}
+The size of $N$ need not be bounded in terms of $t$. We record a uniform sampling estimate which avoids a union bound over $N$.
+
+\begin{lemma}\label{lem:untrace}
+Let $\mathcal F$ be a family of subsets of a finite space whose intersections with any $l$ points give at most $H(l)$ different sets, where $H$ is nondecreasing. Form a random subset $B$ by independent inclusions with arbitrary probabilities of sum $m$. For $0<a\le1$ and $a^2m\ge8$,
+\[
+ \Pr\left(\max_{F\in\mathcal F}
+          \big||B\cap F|-\E|B\cap F|\big|>am\right)
+ \le 4H(\lceil4m\rceil)e^{-a^2m/32}+2e^{-m/2}.
+\]
+\end{lemma}
+\begin{proof}
+Draw an independent copy $B'$. On failure pick one offending $F$ as a function of $B$. Its count in $B'$ has variance at most $m$, so with conditional probability at least $1/2$ that count is within $am/2$ of its mean by Chebyshev's inequality. The original failure probability is thus at most twice the probability of some difference of counts larger than $am/2$ in absolute value.
+
+The probability that $|B|+|B'|>4m$ is at most $e^{-m/2}$ by the exponential bound for a sum of Bernoulli variables with mean $2m$. Conditional on the unordered pair of membership bits at each point, the signs on the symmetric difference are independent and fair. This uses independence across points and identical probabilities for the two copies at that point. For at most $4m$ signs, the absolute tail at $am/2$ is bounded by $2e^{-a^2m/32}$, using $\cosh x\le e^{x^2/2}$. There are at most $H(\lceil4m\rceil)$ traces to test. This proves the result.
+\end{proof}
+
+For neighbourhoods in $G$, each prime contributes at most $l+1$ choices of which points are excluded, including exclusion of none. Intersections of two neighbourhoods therefore have at most $(l+1)^{2t}$ traces. Including single neighbourhoods, parities when present, and the full space, one may use $H(l)=2(l+1)^{2t}+3$.
+
+\subsection{A balanced sample for large multiplicities}
+
+\label{sec:unhigh}
+Suppose now $tW^{400}<r\le (1-3/W)D/\kappa$. Put
+\[
+                       m=(1+1/W)r\kappa .
+\]
+Sample vertices independently with probabilities $m\lambda(x)$, which are at most one by~\eqref{eq:unlambda} and the slack in $r$. Apply Lemma~\ref{lem:untrace} with $a=W^{-146}$ and the indicated family. Its failure bound tends to zero since
+\[
+                     m W^{-292}/(t\log m)\longrightarrow\infty .
+\]
+This holds at the lower endpoint, and $m/\log m$ is increasing here.
+
+Choose a successful outcome. The sample has $m(1+O(W^{-146}))$ vertices. At even $N$, the two parity counts differ by $O(m W^{-146})$ by Section~\ref{sec:unfourier}. Remove the excess from the larger part arbitrarily. If $n$ vertices remain, every target has
+\[
+              m/\kappa+O(m W^{-146})
+                     =(n/\kappa)(1+O(W^{-145}))
+\]
+neighbours among them. In particular the count exceeds $r$. All compatible pairs have $\gg n/W^2$ common neighbours there by~\eqref{eq:undegree}. The sampling and trimming errors are smaller than this lower bound. Since $n$ dominates every fixed power of $W$, Lemma~\ref{lem:unham} gives a simple cycle through the entire trimmed sample. Its length is $(1+O(1/W))r\kappa$.
+
+This proves the first conclusion of Theorem~\ref{thm:unweight}, using $t/r=o(1/W)$ in this range and the construction of Section~\ref{sec:unreal} in the other range. In both ranges every vertex of the cycle comes from $A$. The estimates against $\Gamma(x)$ were imposed for every $x$ in the ambient group, including those outside the permitted support.
+
+\subsection{The upper endpoint for a uniform support}
+
+\label{sec:uncap}
+Suppose $\nu$ is uniform on $A$, with $n=|A|$. Then $D\ge n$, and \eqref{eq:unlambda} gives $n\ge e^{2tw}/3$. Section~\ref{sec:unfourier}, applied to $\nu$, shows that in the induced graph each degree is
+\[
+                 n/\kappa+O(n(3^t\rho+\xi))
+\]
+and that every compatible pair has $\gg n/W^2$ common neighbours. If $N$ is even, the parity counts differ by $O(n(\rho+\xi))$. Trimming this excess arbitrarily preserves the hypotheses of Lemma~\ref{lem:unham}. Thus for odd $N$ the whole induced graph is Hamiltonian, and for even $N$ every largest balanced subset induces a Hamiltonian graph. In particular an even modulus forces the following exact distinction.
+\begin{itemize}
+\item A serving cycle gives a balanced serving subset because its vertices alternate in parity.
+\item Given any balanced serving subset, extend it to a largest balanced subset by adding pairs of opposite parity. Coverage cannot decrease, and a Hamilton cycle now serves.
+\end{itemize}
+For odd $N$, using all of $A$ suffices whenever coverage by a subset is possible.
+
+If $r>(1-3/W)n/\kappa$ and a given minimum is finite, its upper bound $n$ is already at most $(1+O(1/W))r\kappa$. Together with the lower bound in Section~\ref{sec:unprime} and the other ranges proved above this completes both theorems.
+
+For sets the largest feasible $r$ is $\min_{x\in G}|A\cap\Gamma(x)|$. For even moduli and cycles replace $A$ in this expression by a largest balanced subset and maximise over all such subsets. Both largest multiplicities lie between $(1-3/W)n/\kappa$ up to rounding and $n/\kappa$, the latter by summing incidences. Parity can matter even if its imbalance is a very small fraction of the support.
+
+\section{What two-prime reports miss}
+
+\label{sec:unexample}
+For an unlabelled set of residues modulo $30$ record the histograms of all pairs of digits modulo $2,3,5$. Consider
+\[
+ \begin{split}
+     A&=\{0,2,3,4,5,16,19,21,25\},\\
+     B&=\{1,2,3,4,5,6,10,15,19\}.
+ \end{split}
+\]
+The common part is $\{2,3,4,5,19\}$. In the other four places $A$ uses the even-sum triples of the digit cube $\{0,1\}^3$, while $B$ uses the odd-sum triples. Thus all three two-prime reports coincide.
+
+Both have $m_1=6$. Indeed, each parity of a serving set must contain at least three vertices. Two can be blocked using one digit modulo 3 and one modulo 5, while choosing the target parity to block the other part. Conversely three vertices of each parity suffice if within each part the digits modulo 3 are all distinct, and likewise modulo 5. Use
+\[
+           \{0,2,3,4,5,19\}\subset A,\qquad
+           \{2,3,4,5,6,19\}\subset B.
+\]
+In $B$ the order $2,3,4,5,6,19,2$ is already a cycle, so $c_1(B)=6$. In $A$ the target $7$ has just one neighbour, $0$. But $0$ has just one neighbour in $A$, namely $19$. Every serving set must include $0$, which cannot belong to any simple cycle in $A$. Thus $c_1(A)=\infty$, despite the existence of a balanced serving subset.
+
+This example clarifies why a distributional assumption is useful in the asymptotic theorem. It also extends to a product of three complete graphs with part sizes $2,a,b$ for $a\ge3$ and $b\ge5$, by using the same triples of digits in the larger alphabets. Extra target symbols only exclude fewer rows. The coverage certificates, the forced vertex and the cycle obstruction all persist.
+
+\subsection{Nine is minimal for this comparison modulo 30}
+
+\label{sec:unminimal}
+\begin{proposition}\label{prop:unmin}
+Among pairs of subsets of $\ZZ/30\ZZ$ with identical two-prime reports, each of which can serve all targets, the least common size at which $c_1$ can differ is nine.
+\end{proposition}
+\begin{proof}
+Here are details of the finite exhaustion in \pkg{checks/unitary.py}. Represent a set by the two parity layers $X,Y$ in a $3$ by $5$ grid. Each layer serves its opposite targets precisely if for each grid position there is a member in both a different row and a different column. Thus each layer has size at least three. At total size $n\le8$ interchange the parities if necessary so that $3\le |X|\le n/2$. Digit relabellings preserve reports up to the same relabelling on both sets, and preserve adjacency. We may take $X$ up to row and column permutations.
+
+The serving layers of sizes $3,4,5$ number $60,900,2700$ respectively by testing the $\binom{15}j$ subsets. For sizes $3,4$ there are respectively one and six representatives. For each representative, loop over all serving layers $Y$ of the remaining size. A second pair $V,Z$ has the same reports exactly when $V$ has the same row and column sums as $X$ and
+\[
+             X\cap Y\subseteq V\subseteq X\cup Y,\qquad
+             Z=X\mathbin{\triangle}Y\mathbin{\triangle}V .
+\]
+Indeed the last two conditions say the cellwise integer sums agree. The sums of the second layer then follow. Require both new layers to serve and $V\ne X$.
+
+For each pair try all equal-sized serving sublayers, beginning at size three per side, and all alternating cyclic orders with one starting vertex fixed. The counts below are literal loop counts after normalising only $X$.
+\[
+\begin{array}{c|rrr}
+ n & \text{both infinite} & \text{both six} & \text{different}\\ \hline
+ 6&11&0&0\\
+ 7&129&0&0\\
+ 8&1036&18&0
+\end{array}
+\]
+No pair has another outcome. As a separate check, \pkg{checks/unitary_audit.py} uses no digit relabelling. It groups $3\,600$, $108\,000$ and $1\,134\,000$ serving supports by their histograms modulo $6,10,15$, giving $3\,270$, $100\,260$ and $1\,059\,945$ reports. A search over simple paths finds the same minimum within every repeated report. Section~\ref{sec:unexample} supplies the upper bound.
+\end{proof}
+
+\subsection{Dependencies and further questions}
+
+\label{sec:uncontext}
+\paragraph{Domination.}
+Vemuri~\cite{UnVe} studied domination in direct products of complete graphs and proposed an unbounded gap between Jacobsthal's function and the total domination number of $X_N$. The December 2026 preprint by Aquila~\cite{UnAq} gives that gap in Theorem 1.1 and the unrestricted asymptotics, including cycles and multiplicities, in Theorem 1.2. Its repository entry describes primarily AI-generated text with no human verification recorded for this version. We have used its label idea, and included the estimates that this application needs. Conjecture 4.7 of~\cite{UnVe} compares Jacobsthal functions at two ordered prime tuples. The present argument does not address it.
+
+\paragraph{Where the matching theorem enters.}
+The proof above uses Theorem~\ref{thm:rarainbow} only in Section~\ref{sec:unreal}, including its estimate for the conditional mass at each successful step. The restriction on general supports enters through the average over translations in~\eqref{eq:unparse}. Uniformity of a few literal prime digits would not by itself supply the required information about simultaneous bin membership at all large primes.
+
+\begin{question}
+Can one replace $w/\log W\to\infty$ by a sufficiently large constant lower bound on $w$, still obtaining a relative error tending to zero? How small can the Fourier exponent be for arbitrary permitted supports?
+\end{question}
+
+The present argument incurs a loss in summing the cost of the bins between $z$ and $2Lu$. It also incurs a separate cost for the number of tests of the small target. Improving only the precision of a single local marginal test does not resolve these constraints.
+
+\paragraph{Reproduction.}
+The finite checks include the minimum at $N=30$, neighbourhood counts, translate averaging and the two insertion rules. They are designed to be independent of the asymptotic bounds. Run \pkg{python -B checks/unitary.py} from the paper directory.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{RaPS}
+N. Pippenger and J. Spencer.
+\href{https://doi.org/10.1016/0097-3165(89)90074-5}{Asymptotic behavior of the chromatic index for hypergraphs}.
+\emph{J. Combin. Theory Ser. A} 51 (1989), 24--42.
+\bibitem{RaBF}
+P. Bennett and A. Frieze.
+\href{https://arxiv.org/abs/2603.10293}{Binomial random matroids}.
+arXiv:2603.10293, Theorem 4.
+\bibitem{RaNSU}
+S. Neumayer, M. Sch\"afer and T. Ullrich.
+\href{https://arxiv.org/abs/2610.32699}{Random nodes with positive weights: Richter--Tchakaloff rules and optimal positive quadrature}.
+arXiv:2610.32699.
+\bibitem{RaGr}
+D. Gross.
+\href{https://arxiv.org/abs/0910.1879}{Recovering low-rank matrices from few coefficients in any basis}.
+arXiv:0910.1879.
+
+\bibitem{UnAq}
+W. Aquila.
+\href{https://hexagonmath.org/pdf/2612.00735v1}{Jacobsthal's function and domination in unitary Cayley graphs}.
+Hexagon 2612.00735v1, 8 December 2026.
+\href{https://hexagonmath.org/2612.00735v1}{Version and contributor record}.
+\bibitem{UnVe}
+H. Vemuri.
+\href{https://arxiv.org/abs/1908.02445}{Domination in direct products of complete graphs}.
+arXiv:1908.02445, especially Conjectures 1.11 and 4.7.
+\bibitem{UnKO}
+D. K\"uhn and D. Osthus.
+\href{https://arxiv.org/abs/1402.4268}{Hamilton cycles in graphs and hypergraphs: an extremal perspective}.
+arXiv:1402.4268.
+\end{thebibliography}
+\end{document}

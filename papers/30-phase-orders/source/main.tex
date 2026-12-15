@@ -1,0 +1,2192 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{43A75, 11H06, 20K01, 94A12}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\GG}{\Gamma}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\tor}{\operatorname{Tor}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\norm}[1]{\lVert#1\rVert_1}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ku}{k_{\rm all}}
+\newcommand{\kg}{k_{\rm gen}}
+\newcommand{\ko}{k_{\rm or}}
+\newcommand{\kf}{k_{\rm fin}}
+\newcommand{\TTor}{\operatorname{Tor}}
+\newcommand{\bb}{\overline}
+\title{From continuous ambiguity to unique recovery in reflection-averaged correlations}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={From continuous ambiguity to unique recovery in reflection-averaged correlations},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study real signals on finite abelian groups with prescribed
+Fourier support. Four observation orders govern finite ambiguity,
+oriented recovery, generic recovery after averaging over inversion,
+and recovery for every phase choice. We describe each fibre by
+characters of a group of relations. Its generic component count
+depends on a finite index and the connected components of a vector
+matroid. A partition criterion detects the exceptional phases and
+gives a two-sided stability estimate for normalized data. For a
+fixed number of frequency pairs and involutions, we determine the
+largest possible values of the last three orders given the first.
+An example on 128 points has respective orders \(4,6,8,10\).
+Two positive integer signals on this group agree through order nine
+and separate at order ten. More generally, an integer family has
+first finite order four and first distinguishing order \(2m+4\)
+for every \(m\ge3\). For odd \(m\ge3\), binary indicators
+realize orders \(4,2m,2m,4m\), attaining the largest possible
+ratio between uniform and oriented recovery. For groups with
+\(4G=0\) and \(|G|\le X\), the largest binary distinguishing
+order attaining this ratio is
+\(\log_2 X-\log_2\log_2 X+O(1)\).
+\end{abstract}
+\section{Four questions about the same data}\label{sec:intro}
+Let \(G\) be a finite abelian group and \(\GG=\widehat G\) its
+additively written dual. For a real signal \(f\) and \(s\in G^j\)
+consider the arrays
+\begin{align*}
+ A_j(f;s)&=|G|^{-1}\sum_{x\in G}\prod_{i=1}^j f(x+s_i),\\
+ C_j(f;s)&=\tfrac12\big(A_j(f;s)+A_j(f;-s)\big).
+\end{align*}
+All offsets, including repetitions, are allowed. Data through order
+\(k\) include the arrays of every order \(1\le j\le k\).
+For the \(A_j\) we identify translations. For the \(C_j\) we
+identify translations and inversion \(x\mapsto-x\).
+
+Write \(f(x)=\sum_{s\in\GG}z_s s(x)\). The first two orders
+determine its mean and all Fourier moduli. We fix these and write
+\begin{equation}\label{eq:support}
+ S=\{0\}\cup\{s:z_s\ne0\}
+   =\{0,\pm a_1,\ldots,\pm a_n,b_1,\ldots,b_t\},
+\end{equation}
+where the displayed entries are distinct and \(2b_j=0\).
+Thus each \(a_i\) carries a circle of phases and each \(b_j\)
+carries a sign. Adding a known constant preserves equivalence of
+data through \(k\), by expansion of the products. We may assume
+\(z_0>0\). The support need not generate \(\GG\).
+
+For this support define the following least orders, starting at
+two. A fibre is the set of signals giving the prescribed data,
+modulo the indicated symmetries.
+\begin{description}[nosep]
+\item[\(\kf\)] Every averaged fibre is finite.
+\item[\(\ko\)] Every oriented fibre is a singleton.
+\item[\(\kg\)] A generic averaged fibre is a singleton.
+\item[\(\ku\)] Every averaged fibre is a singleton.
+\end{description}
+Generic means outside a finite union of proper lower-dimensional
+translated subtori in each fixed sign sector. In dimension zero
+generic means every point.
+
+\begin{theorem}[Sharp bounds for the four orders]\label{thm:orders}
+For every support,
+\begin{equation}\label{eq:hierarchy}
+ \kf\le\ko\le\kg\le\ku\le2\ko .
+\end{equation}
+Fix \(n\ge2,\ t\ge0\) and \(p=\kf\ge3\). Put \(h=\lfloor p/2\rfloor\)
+and for \(m\ge1\) set
+\[
+ C(m)=mh+t-\ind_{\{p=3,\ t>0,\ m\ {\rm odd}\}} .
+\]
+Over all such supports and finite abelian groups, the separate
+maxima are
+\begin{equation}\label{eq:maxima}
+ \boxed{\begin{aligned}
+ \max\ko &= \max\{p,C(n)\},\\
+ \max\kg &= \max\{2p,C(n)\},\\
+ \max\ku &= \max\{2p,p+C(n-1)\}.
+ \end{aligned}}
+\end{equation}
+For \(n=1\) each maximum is
+\(\max\{p,t+\ind_{\{p\ {\rm even}\}}h\}\).
+For \(n=0\), one has \(\kf=2\) and each maximum is \(\max(2,t)\).
+All maxima are attained. The factor two in \eqref{eq:hierarchy}
+is sharp even with \(\kg=\ko\).
+\end{theorem}
+
+The indicators at \(p=3\) are genuine integer corrections.
+For example, at \(n=5,\ t=2,\ p=3\), the maxima of the
+oriented, generic and uniform orders are \(6,6,9\).
+For \(t=0\) and \(p\) even the last maximum is
+\(\max(2,(n+1)/2)p\). Thus no dimension-free multiple of the
+order that removes continuous ambiguity guarantees recovery.
+
+\begin{example}[Four distinct orders]\label{ex:first}
+Consider the subgroup
+\[
+ G=\{x\in(\ZZ/4\ZZ)^4:x_1+x_2+x_3\equiv0\pmod2\}.
+\]
+For \(\sigma\in\{1,-1\}\) define
+\begin{equation}\label{eq:positive}
+ f_\sigma(x)=13+2\re\big((1-\sigma\mathrm i)\mathrm i^{x_1}
+       +\mathrm i^{x_2}+\mathrm i^{x_3}+(2+\mathrm i)\mathrm i^{x_4}\big).
+\end{equation}
+These signals take odd integer values from 3 through 23. For
+their common support the four orders are \(4,6,8,10\).
+The generic number of averaged orbits falls from 16 at order four
+to two at order six and one at order eight. Yet \(f_1,f_{-1}\)
+agree on all averaged arrays through order nine.
+Section~\ref{sec:examples} proves these claims and gives a
+single spatial measurement separating the two signals.
+\end{example}
+
+\paragraph{Context.}
+The role of Fourier vanishing in higher autocorrelations is
+developed in \cite{AB,CO}. The dihedral bispectrum provides an
+important setting for real parts of invariant products \cite{EK}.
+Binary signals connect this question to the reconstruction of
+sets under group actions \cite{AC,Pe}. In Section~\ref{sec:binary}
+the first discrepancy can occur at nearly the logarithm to base
+two of the size of the group, even after finiteness at order four.
+The passage from invariant monomials to short lattice vectors is
+part of the invariant-field literature \cite{BS,BCGMS}.
+Babanskyy \cite[Section~3]{Ba} gives a supportwise phase-lattice
+description of oriented cyclic autocorrelations. The distinction
+between averaging and later identifying reflections is essential.
+In particular, taking a real part can discard the relative
+orientation of several products.
+
+The real-frame complement property and its quantitative versions
+\cite{BCE,BCMN} motivate comparison with the partition criterion
+in Section~\ref{sec:split}. Here the relevant conditions involve
+integer generation and a group of signs. The companion article
+\cite{W} studies support density with a prescribed number of free
+phases. We include the necessary reductions and assume no result
+from that article.
+
+\paragraph{Guide to the proofs.}
+Sections~\ref{sec:char}--\ref{sec:split} compute the fibres
+and give exact tests for the four orders. Sections~\ref{sec:stability}
+and~\ref{sec:finitecount} treat stability and finite counts.
+The upper bounds in Theorem~\ref{thm:orders} follow from the
+path argument in Section~\ref{sec:paths} and the parity argument
+in Section~\ref{sec:parity}. Section~\ref{sec:sharp} supplies
+the extremizers. Sections~\ref{sec:examples}--\ref{sec:binary}
+give integer and binary witnesses. Section~\ref{sec:size}
+bounds the size needed by a binary witness to the full factor
+of two. Section~\ref{sec:checks} describes the reproducible checks.
+
+\section{The group of relations and individual fibres}\label{sec:char}
+
+Set \(F=\ZZ^n\oplus\FF_2^t\). Map its coordinate generators to
+the \(a_i,b_j\) of \eqref{eq:support}, respectively. Define
+\[
+ A=\ker(F\longrightarrow\GG),\qquad
+ T=\tor A=A\cap(0\oplus\FF_2^t),\qquad
+ L=\pi A\subseteq\ZZ^n ,
+\]
+where \(\pi\) forgets the binary coordinates. Thus \(A\) has
+rank \(n\), \(L\) has finite index, and \(2T=0\). The weight
+\(\ell(x,u)=\norm{x}+\wt(u)\) uses the Hamming weight of \(u\).
+There is no nonzero element of \(A\) of weight one or two. Conversely,
+a finite-index subgroup \(A\le F\) with this property gives a
+support as in \eqref{eq:support} by taking \(\GG=F/A\).
+Indeed, the property rules out zero entries, coincidences, opposite
+pairs from different coordinates and involutions in the first block.
+
+Let \(R_k\) contain one of \(r,-r\) for each nonzero relation of
+weight at most \(k\). In a word, either sign of a member of \(R_k\)
+may be used. Write
+\begin{equation}\label{eq:invariants}
+ B=B_k=\gen{R_k},\qquad d=n-\rank B,\qquad
+ \tau=|\tor(A/B)|.
+\end{equation}
+For a discrete abelian group \(D\), write
+\(\widehat D=\Hom(D,\TT)\) with \(\TT=\{z\in\CC:|z|=1\}\).
+We use the elementary extension property of these characters.
+For a subgroup of a finitely generated abelian group, adjoin one
+generator \(x\) at a time. If a least positive \(m\) with \(mx\)
+in the subgroup exists, take an \(m\)-th root of its assigned
+value. Otherwise any value of \(x\) works.
+
+\begin{proposition}[Reduction to characters]\label{prop:reduction}
+At fixed mean and nonzero moduli on the prescribed support, the
+space of translation classes is \(\widehat A\). Inversion acts
+by \(\chi\mapsto\chi^{-1}\). Equality of oriented data through
+\(k\) is equivalent to equality of restrictions to \(B\).
+Equality of averaged data is equivalent to equality of
+\begin{equation}\label{eq:map}
+ \mathcal C_k(\chi)=\big(\re\chi(r)\big)_{r\in R_k}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+After division by the moduli the coefficients at \(a_i,b_j\)
+give a character on \(F\). Its restriction to \(A\) is arbitrary
+by extension. Two choices with the same restriction differ by
+a character on \(F/A=\gen S\). Extend to \(\GG\) and use
+\(\widehat\GG=G\) to obtain precisely a translation. Reflection
+conjugates all the coefficients.
+
+The Fourier coefficient of \(A_j\) in the offset variables at
+\((s_1,\ldots,s_j)\) is zero unless \(\sum s_i=0\), when it is
+\(\prod z_{s_i}\). The other orientation gives its conjugate.
+Cancel opposite pairs, equal pairs of involutions and known
+constant factors. After normalization the result is \(\chi(r)\)
+for a relation of weight at most \(j\), or 1 for the zero
+relation. Conversely every nonzero \(r\) occurs at order
+\(\ell(r)\) by writing out its coordinates. Fourier inversion
+gives both assertions.
+\end{proof}
+
+Each oriented fibre is a coset of \(\widehat{A/B}\), hence a
+disjoint union of \(\tau\) copies of \(\TT^d\).
+For a fixed \(\chi\), choose
+\[
+ u_r\in\{\chi(r),\chi(r)^{-1}\}\qquad (r\in R_k).
+\]
+Count a list only once if some choices coincide. Call the list
+compatible if
+\begin{equation}\label{eq:compatible}
+ \prod_r u_r^{m_r}=1
+ \quad\text{whenever}\quad
+ \sum_r m_r r=0\text{ in }A,\qquad m_r\in\ZZ .
+\end{equation}
+This is a finite test using a basis for the kernel of the map
+\(\ZZ^{R_k}\to A\). Let \(N\) count the compatible lists and put
+\(D[2]=\{z\in D:2z=0\}\).
+
+\begin{theorem}[All connected components]\label{thm:fibre}
+The averaged fibre modulo both symmetries has
+\begin{equation}\label{eq:number}
+ \frac{N\tau+J}{2}\quad\text{connected components},\qquad
+ J=
+ \begin{cases}
+ |(A/B)[2]|,&\chi|_B\text{ real and }\chi|_{B\cap 2A}=1,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Exactly \(J\) components are quotients of \(\TT^d\) by inversion.
+The remaining components are copies of \(\TT^d\).
+In particular all components have dimension \(d\).
+\end{theorem}
+
+\begin{proof}
+A compatible list defines a character of \(B\), hence extends to
+\(A\). Before inversion there are \(N\tau\) connected components.
+Inversion pairs the lists unless all values are real, in which case
+there is just one list. A component preserved by inversion contains
+a real character. Indeed, if it is \(\eta H\) with \(H\) the identity
+torus of \(\widehat{A/B}\), then \(\eta^2\in H\). Dividing \(\eta\)
+by a square root of \(\eta^2\) in \(H\) gives a real character.
+Using that character as origin identifies the action with inversion.
+
+A real extension exists precisely when the prescribed real character
+of \(B\) factors through the image of \(B\) in \(A/2A\), since linear
+forms on binary subspaces extend. When one such extension exists,
+the set of them has size
+\(2^d|(A/B)[2]|\) by the structure theorem. Each fixed component
+contains \(2^d\) of them. This counts \(J\). The quotient of each
+pair of exchanged components is one torus, proving the formula.
+\end{proof}
+
+\begin{remark}
+A point counts as a zero-dimensional torus. When the dimension is
+positive, identifying inversion on a single torus can change its
+topology. For instance a circle becomes a closed interval.
+\end{remark}
+
+\section{Generic counts and exceptional phases}\label{sec:split}
+
+Form a vector configuration from the nonzero projections
+\(\pi r\), \(r\in R_k\), retaining their indices even if parallel.
+A circuit is a minimally dependent subset over \(\QQ\). Group two
+members together if they lie in a common circuit and take the
+equivalence relation generated by these identifications. Write
+\(c\) for the number of resulting components, with \(c=0\) for
+the empty configuration. A member in no circuit forms its own
+component. These are the components of the vector matroid with
+its loops deleted.
+
+\begin{theorem}[Generic component count]\label{thm:generic}
+For generic phases the number of averaged components is
+\begin{equation}\label{eq:generic}
+ \tau\,2^{\max(c-1,0)}.
+\end{equation}
+Thus at order \(k\), finiteness is equivalent to \(\rank B=n\),
+oriented recovery to \(B=A\), and generic averaged recovery to
+\(B=A\) and \(c\le1\).
+\end{theorem}
+
+\begin{proof}
+For each circuit \(E\) choose a primitive integral dependence
+\(\sum_{r\in E}m_r\pi r=0\). Then \(2\sum_{r\in E}m_r r=0\)
+in \(A\). A compatible sign assignment
+\(u_r=\chi(r)^{\epsilon_r}\), \(\epsilon_r\in\{1,-1\}\),
+which takes both signs on \(E\), would imply
+\[
+ \chi\left(4\sum_{r\in E:\,\epsilon_r=1}m_r r\right)=1 .
+\]
+The argument has nonzero projection by minimality. Exclude all
+such constraints and the constraints \(\chi(2r)=1\) for
+\(\pi r\ne0\). These finitely many exclusions have the required
+lower dimension in every sign sector. Therefore the signs are
+constant on components, and the two choices at each nonloop
+are distinct.
+
+Conversely, the rational spans of the components form a direct
+sum. To see this, take a basis in each component. Dependence
+of their union would give a circuit crossing components.
+In any relation in \eqref{eq:compatible}, the partial sum on
+each component therefore lies in \(T\), where negation changes
+nothing. Values on the omitted loops are themselves real.
+Hence every choice of component signs works. If \(c>0\), the
+\(2^c\) lists pair freely under inversion. If \(c=0\), then
+\(B\subseteq T\), and \(A/B\) has only elementary binary torsion.
+Every component is fixed, since \(B\cap2A=0\).
+Now apply Theorem~\ref{thm:fibre}.
+\end{proof}
+
+The next test detects failure at a specified phase, even when
+the generic count is one. For every partition
+\(R_k=R'\sqcup R''\), including empty parts, put
+\[
+ U=\gen{R'},\qquad V=\gen{R''},\qquad I=U\cap V .
+\]
+Write \(\eta|_U=1\) when a character is trivial on \(U\).
+
+\begin{theorem}[Partition criterion]\label{thm:split}
+Assume \(B=A\). A character \(\chi\) has more than one averaged
+answer precisely when some partition satisfies
+\begin{equation}\label{eq:ambig}
+ \chi^2|_I=1,\qquad \chi^2|_U\ne1,\qquad \chi^2|_V\ne1 .
+\end{equation}
+The associated set of phases is empty unless both
+\(U\not\subseteq I+T\) and \(V\not\subseteq I+T\). When both
+hold, it is nonempty in every sign sector and has codimension
+\(\rank I=\rank U+\rank V-n\).
+Uniform averaged recovery is equivalent to the following test
+for every partition,
+\begin{equation}\label{eq:partition}
+ \boxed{\quad A=U+(V\cap T)\quad\text{or}\quad A=V+(U\cap T).\quad}
+\end{equation}
+This last equivalence holds without assuming \(B=A\).
+\end{theorem}
+
+\begin{proof}
+A competing character \(\psi\) agrees with \(\chi\) on some
+readings and with \(\chi^{-1}\) on the others. This gives one
+partition. Conversely the rule
+\(\psi(u+v)=\chi(u)\chi(v)^{-1}\) on \(U+V=A\) is well-defined
+exactly when \(\chi^2|_I=1\). It gives neither \(\chi\) nor
+\(\chi^{-1}\) exactly under the last two conditions
+of \eqref{eq:ambig}.
+
+The square map in each sign sector of \(\widehat A\) is a finite
+covering onto \(\widehat{A/T}\), since \(A\) splits as a free
+group and its torsion. Thus \(\chi^2\) may be any character on
+\(A/(I+T)\) if the first condition is imposed. Each of the other
+two conditions deletes a subgroup, proper precisely when the
+corresponding image is nonzero. Two proper subgroups cannot
+cover a group. Indeed, if neither contains the other, the sum
+of elements chosen in their respective differences lies outside
+both. The remaining set is relatively open and nonempty in a
+finite union of tori of dimension \(n-\rank I\). This proves
+the codimension assertion.
+
+Finally \(V\subseteq I+T\) precisely when \(V=I+(V\cap T)\),
+equivalently \(A=U+(V\cap T)\), using \(U+V=A\).
+Interchange the two sides for the other case. If \(B\ne A\)
+the partition with an empty part already fails the test and
+the trivial character is indistinguishable from a nontrivial
+character of \(A/B\).
+\end{proof}
+
+\begin{corollary}\label{cor:orders}
+The inequalities \eqref{eq:hierarchy} hold.
+\end{corollary}
+\begin{proof}
+Only the last inequality remains. If \(R_{\ko}\) generates
+\(A\), at order \(2\ko\) the real parts on every pair sum are
+also available. When two readings are nonreal their relative
+choice of orientation is determined, since
+\(\re(zw)-\re(z\bar w)=-2\operatorname{Im}(z)\operatorname{Im}(w)\).
+A single common inversion therefore resolves every ambiguity on
+the generating set. If all readings are real there is no choice.
+\end{proof}
+
+\begin{remark}
+In the torsion-free case \eqref{eq:partition} asks that one side
+of every partition generate the entire lattice over \(\ZZ\).
+Rational spanning suffices to test finiteness. It can miss both
+a finite index and a phase ambiguity on a lower-dimensional set.
+Section~\ref{sec:examples} exhibits each effect.
+\end{remark}
+
+\subsection{An exact formula for independent cyclic coordinates}
+
+The four thresholds can be read without lattice elimination for
+the following family. It also illustrates how exceptional phases
+affect the threshold, even in the absence of torsion in \(A\).
+
+\begin{proposition}\label{prop:diagonal}
+Let \(\GG=\bigoplus_{i=1}^n\ZZ/p_i\ZZ\) with
+\(3\le p_1\le\cdots\le p_n\), \(n\ge2\), and use just zero and
+the signed coordinate generators. The \(p_i\) need not be prime.
+Then
+\[
+ (\kf,\ko,\kg,\ku)=(p_n,p_n,p_n+p_1,p_n+p_{n-1}).
+\]
+More precisely, at \(k\ge p_n\), put \(w_i=\chi(p_ie_i)\)
+for the character \(\chi\in\widehat A\) describing the signal.
+Form a graph on the indices with \(w_i\notin\{1,-1\}\),
+joining \(i,j\) when \(p_i+p_j\le k\). If this graph has \(c_*\)
+components, the number of averaged orbits is
+\(2^{\max(c_*-1,0)}\).
+\end{proposition}
+\begin{proof}
+Here \(A=\bigoplus_i p_i\ZZ e_i\). An axis first occurs in a
+nonzero relation at its own length. Thus both finiteness and
+oriented recovery first hold at \(p_n\). At that order the
+real parts of all \(w_i\) are given, so each candidate is
+obtained by conjugating some \(w_i\)'s. On an edge we know
+\(\re(w_iw_j)\), and changing only one nonreal factor changes
+this value by a nonzero multiple of
+\(\Im(w_i)\Im(w_j)\). All indices of a component must therefore
+make the same choice.
+
+Conversely, the nonreal indices appearing in a measured
+relation form a clique. Indeed using two indices already costs
+at least the sum of their lengths. Componentwise conjugation
+preserves each real part, since the other factors are real.
+Simultaneous inversion accounts for one common choice when
+the graph is nonempty. This proves the count.
+
+Generically all \(w_i\) are nonreal. The graph first becomes
+connected when the last index can join the first, since the
+first is then adjacent to every other index. Uniform recovery
+requires every induced subgraph on two vertices to be connected:
+the character values can be chosen independently, making
+exactly that pair nonreal. Conversely the complete graph
+suffices. The last edge appears at \(p_n+p_{n-1}\).
+\end{proof}
+
+For instance, factors of orders \(3,5,7\) give the four
+thresholds \(7,7,10,12\). At order ten the first index connects
+the other two for generic phases. Taking \(w_1=1\) and
+\(w_2=w_3=\mathrm i\) leaves two answers until order twelve.
+The supplementary calculation enumerates all fourth-root
+characters and every allowed relation for this example and
+two other sets of axis lengths.
+
+\section{Stability of the normalized measurements}\label{sec:stability}
+
+Choose a finite generating set \(W\) of \(A\) containing \(T\).
+For \(\chi,\psi\in\widehat A\) set
+\begin{align*}
+ a=\psi\chi^{-1},\qquad b=\psi\chi,\qquad
+ D(\eta)&=\max_{w\in W}|\eta(w)-1|,\\
+ \delta&=\min\{D(a),D(b)\},\\
+ \varepsilon&=\|\mathcal C_k(\psi)-\mathcal C_k(\chi)\|_\infty .
+\end{align*}
+An empty maximum of nonnegative errors is zero. Here \(\delta\)
+is a distance on inversion orbits. These errors concern normalized
+Fourier products at known moduli. Converting a raw signal error to
+this scale can involve small divisors from the Fourier moduli.
+
+\begin{theorem}[Product estimate]\label{thm:stability}
+Let \(H\ge1\) bound the word lengths of all members of \(R_k\)
+in \(W\). Under uniform recovery there is an integer \(M\ge1\)
+depending only on \(W,R_k\) such that
+\begin{equation}\label{eq:product}
+ \frac{D(a)D(b)}{2M^2}
+ \ \le\ \varepsilon\ \le\ \frac{H^2}{2}D(a)D(b).
+\end{equation}
+Conversely the lower bound implies uniform recovery.
+In particular \(\delta\le\sqrt{2}\,M\sqrt{\varepsilon}\), and
+for fixed \(\chi\) with \(\chi^2\ne1\),
+\begin{equation}\label{eq:linear}
+ \delta\le\frac{4M^2}{D(\chi^2)}\,\varepsilon .
+\end{equation}
+For \(n>0\) the exponent \(1/2\) cannot be improved at any real
+character.
+\end{theorem}
+
+\begin{proof}
+On the unit circle,
+\[
+ 2|\re\psi(r)-\re\chi(r)|=|a(r)-1|\,|b(r)-1| .
+\]
+Also \(|z_1\cdots z_j-1|\le\sum_i|z_i-1|\) for unit \(z_i\).
+These give the upper bound. Assume \(D(a)D(b)>0\) and put
+\(q=(2\varepsilon/(D(a)D(b)))^{1/2}\). Split \(R_k\) by assigning
+\(r\) to the first part when
+\[
+ \frac{|a(r)-1|}{D(a)}\le\frac{|b(r)-1|}{D(b)}
+\]
+and to the second otherwise. On the first part the left ratio
+is at most \(q\). On the second the right ratio is at most \(q\).
+
+For each partition use \eqref{eq:partition} to select a successful
+side, say \(U\). Write each \(w\in W\) as a word in the first part
+plus an element of \(V\cap T\) expressed as a word in the second
+part. If the successful side is \(V\), reverse the roles. Take
+\(M\) to bound the sum of the two word lengths, over these finitely
+many choices. On \(T\) the characters \(a,b\) coincide. Their
+normalized errors there also agree, since either both are trivial
+there or \(D(a)=D(b)=2\) by \(T\subseteq W\). Thus in the first
+case \(|a(w)-1|\le MqD(a)\) for every \(w\), and in the reversed
+case the same holds for \(b\). In either case \(1\le Mq\).
+This proves the lower bound. At zero product both bounds are
+automatic. At zero error the lower bound forces equality of orbits.
+
+Finally \(D(\chi^2)=D(b/a)\le D(a)+D(b)\), giving
+\eqref{eq:linear}. At a real character take
+\(\psi(x)=\chi(x)\exp(\mathrm i s\lambda(x))\), where
+\(\lambda:A\to\ZZ\) is nonzero. Both \(D(a)\) and \(D(b)\) are
+of order \(|s|\), and \(\varepsilon\) is of order \(s^2\).
+\end{proof}
+
+For an individual phase the following test needs only uniqueness
+at that phase. It applies even before uniform recovery.
+
+\begin{proposition}[Pointwise rates]\label{prop:local}
+Suppose the averaged orbit of \(\chi\) is unique at order \(k\)
+and \(n>0\). The best local exponent in
+\(\delta\le C_\chi\varepsilon^\alpha\), for comparisons with
+this fixed \(\chi\), is 1 if the relations with nonreal
+\(\chi(r)\) project to a spanning set over \(\QQ\). Otherwise
+it is \(1/2\).
+\end{proposition}
+\begin{proof}
+Uniqueness forces \(\rank B=n\) by Theorem~\ref{thm:fibre}.
+Compactness places any solution with small error near \(\chi\)
+or its inverse. After inversion if needed, write
+\(\psi(r)=\chi(r)\exp(\mathrm i\,v\cdot\pi r)\) for small
+\(v\in\RR^n\). This is a local chart because \(L\) has full
+rank and the sign sector is discrete. For a nonreal reading,
+the absolute error is comparable to \(|v\cdot\pi r|\) by
+the nonzero derivative of cosine. For a real reading it is
+comparable to \(|v\cdot\pi r|^2\). The full spanning set bounds
+\(\|v\|\) by a constant times \(\sqrt\varepsilon\), and the
+nonreal subset gives a linear bound when it spans. The distance
+\(\delta\) is comparable to \(\|v\|\) near the orbit because \(W\)
+generates. A nonzero direction perpendicular to the nonreal
+projections gives quadratic error if these fail to span.
+Otherwise a nonzero direction gives linear error.
+\end{proof}
+
+\section{How many finite answers can remain?}\label{sec:finitecount}
+
+\begin{theorem}[Finite count and equality]\label{thm:finitecount}
+Assume \(n\ge1\). Choose \(v_1,\ldots,v_n\in R_k\) with
+independent projections, and set \(\ell_i=\ell(v_i)\).
+For any \(\chi\) the number \(N_k(\chi)\) of averaged orbits
+satisfies
+\begin{equation}\label{eq:finite}
+ N_k(\chi)\le
+ \frac{2^{n+t-1}\prod_{i=1}^n\ell_i}{|\gen S|}
+ \le\frac{2^{n+t-1}k^n}{|\gen S|}.
+\end{equation}
+For \(n\ge2\), equality in the first bound holds exactly when,
+up to coordinate permutations and changes of sign,
+\begin{enumerate}[nosep]
+ \item \(v_i=(\ell_i e_i,0)\) for every \(i\),
+ \item each \(\chi(v_i)\) is nonreal, and
+ \item every member of \(R_k\) is an integer multiple of a single
+ \(v_i\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let \(P=\gen{v_1,\ldots,v_n}\) and let \(D_0\) be the absolute
+determinant of their projected columns. The group \(F/P\)
+has order \(2^tD_0\), since \(P\) meets the binary part trivially.
+Hence
+\[
+ [A:P]=2^tD_0/|\gen S|,\qquad
+ D_0\le\prod_i\|\pi v_i\|_2\le\prod_i\norm{\pi v_i}
+       \le\prod_i\ell_i .
+\]
+On the chosen \(n\) relations, if \(s\ge1\) readings are nonreal
+the number of orbits is exactly \(2^{s-1}[A:P]\). The \(2^s\)
+lists extend, and pair freely. If \(s=0\) there are at most
+\([A:P]\) orbits. Further readings can only reduce the count.
+
+For equality with \(n\ge2\) one needs \(s=n\) and determinant
+equality. The latter forces pure columns of disjoint single
+coordinate support. Moreover every extension for every sign
+choice must satisfy all remaining readings. If a short relation
+in \(P\) uses two coordinates, the corresponding pair sum
+\(v_i+v_j\) is also short and distinguishes a relative sign,
+which is impossible.
+
+Suppose a short \(r\notin P\) exists. Reduce its integer coordinates
+modulo the \(\ell_i\) to absolute values at most \(\ell_i/2\),
+retaining the binary part. The resulting \(u\notin P\) is still
+short. If \(u+P\) has order \(m\), extensions of any one list
+take exactly \(m\) values on \(u\), by character extension from
+the cyclic subgroup of \(A/P\). A real part allows only two
+values, so \(m=2\). They must be opposite and purely imaginary.
+Consequently every choice of signs must give value \(-1\) on
+\(2u=\sum_i d_i v_i\) with \(d_i\in\{0,\pm1\}\).
+A nonzero \(d_i\) contradicts this on flipping the \(i\)-th
+choice, and all \(d_i=0\) would give value 1. This excludes \(r\).
+Conversely the three stated conditions make the remaining
+readings automatic, so the bound is attained.
+\end{proof}
+
+For instance take \(A=k\ZZ^n\oplus0\) with \(k\ge3\).
+At order \(k\) the count for nonreal coordinate readings is
+\(2^{n-1}\), attaining both bounds. The example in
+Section~\ref{sec:examples} also attains both with \([A:P]=2\).
+
+\section{Short representatives from integer paths}\label{sec:paths}
+
+Take \(n\ge1\), \(p=\kf\) and choose \(v_1,\ldots,v_n\in R_p\)
+with independent projections \(x_i=\pi v_i\). Set
+\(P=\gen{v_1,\ldots,v_n}\) and \(Q=\pi P\). Write
+\(a_i'=\norm{x_i}\) and \(h_i=\lfloor a_i'/2\rfloor\).
+We need representatives in \(F/P\) and, for some classes, two
+representatives that differ by a prescribed generator.
+
+\begin{lemma}[Path determinant]\label{lem:path}
+Let \(x_1,\ldots,x_n\) be independent integer columns.
+For each \(i\) take any path of signed coordinate steps from
+0 to \(x_i\). For a step from \(u\) to \(u+e_j\) use the base \(u\),
+direction \(j\) and sign \(+1\). For the reverse step use the
+same base and sign \(-1\). In each class of \(\ZZ^n/Q\) the signed
+number of ways to choose one step per path with distinct directions
+and with sum of bases in that class equals
+\(\operatorname{sgn}\det[x_1,\ldots,x_n]\).
+The weight of a choice is the product of its signs times the
+sign of its direction permutation.
+\end{lemma}
+
+\begin{proof}
+For \(\rho\in\widehat{\ZZ^n/Q}\) form a matrix whose \(i\)-th
+column is the sum of \(\epsilon\,\rho(u)e_j\) over the steps
+of path \(i\). Its determinant is the character sum of the
+signed counts. The row \((\rho(e_j)-1)_{j=1}^n\) annihilates
+every column by telescoping to \(\rho(x_i)-1=0\).
+For nontrivial \(\rho\) this row is nonzero, so the determinant
+vanishes. For the trivial character the determinant is
+\(\det[x_1,\ldots,x_n]\). Fourier inversion and
+\([\ZZ^n:Q]=|\det[x_1,\ldots,x_n]|\) give the claim.
+\end{proof}
+
+\begin{corollary}[Two representatives]\label{cor:paths}
+Every class of \(F/P\) has a representative of weight at most
+\(\sum_i h_i+t\). For each prescribed \(j\), it has two
+representatives differing by \(v_j\), each of weight at most
+\begin{equation}\label{eq:lift}
+ a_j'+\sum_{i\ne j}h_i+t .
+\end{equation}
+For a class of \(A/P\) these representatives lie in \(A\).
+\end{corollary}
+\begin{proof}
+Use shortest paths. By Lemma~\ref{lem:path} the projected class
+is a sum of path vertices \(u_i\) modulo \(Q\). Replace each by
+the shorter of \(u_i,u_i-x_i\), of length at most \(h_i\).
+To see how to lift, start with any representative in \(F\)
+and subtract the combination of the \(v_i\) needed to obtain
+this projection. The residual binary part costs at most \(t\).
+For the second assertion retain both choices at \(j\), each of
+length at most \(a_j'\), adjusting the binary parts by the same
+subtraction in \(F\). Their difference is \(v_j\).
+\end{proof}
+
+\begin{proposition}[First bounds]\label{prop:basic}
+With \(n\ge2,\ h=\lfloor p/2\rfloor\), one has
+\begin{align}
+ \ko&\le\max\{p,nh+t\},\label{eq:orbase}\\
+ \kg&\le\max\{2p,nh+t\},\label{eq:genbase}\\
+ \ku&\le\max\{2p,p+(n-1)h+t\}.\label{eq:allbase}
+\end{align}
+In fact \(\kg\le\max\{2p,\ko\}\).
+\end{proposition}
+
+\begin{proof}
+The short representatives and the generators of \(P\) generate
+\(A\), proving \eqref{eq:orbase}. At order \(2p\) all \(v_i+v_j\)
+for \(i\ne j\) are available. Each connects its two basis vectors
+by a circuit. Every other nonzero projection is linked to this
+basis by its dependence on the basis. Theorem~\ref{thm:generic}
+now gives the generic bounds.
+
+Suppose two characters agree in averaged data through the
+right-hand side of \eqref{eq:allbase}. As in
+Section~\ref{sec:stability}, put \(a=\psi/\chi\) and
+\(b=\psi\chi\). Each measured relation belongs to
+\(\ker a\cup\ker b\). One of \(a,b\) must be trivial on \(P\).
+Otherwise there would be \(v_i,v_j\) on which respectively
+\(a,b\) are nontrivial, and their sum would escape both kernels.
+Interchange \(a,b\) if necessary, so \(a|_P=1\).
+
+If \(b|_P=1\), the short representatives show that the two
+kernels cover \(A/P\) and one character is trivial.
+Otherwise fix \(j\) with \(b(v_j)\ne1\). If \(a\) is nontrivial
+on some class of \(A/P\), the two representatives in
+Corollary~\ref{cor:paths} would both belong to \(\ker b\),
+contradicting their difference. This proves \eqref{eq:allbase}.
+\end{proof}
+
+\section{The correction for length three}\label{sec:parity}
+
+When \(p=3\), the projections \(x_i\) have length three with
+no binary part, or length two with a single binary entry.
+A projection of length one would imply \(2e_j\in A\) for some
+ordinary coordinate, which is excluded. Each folded vertex in
+the proof of Corollary~\ref{cor:paths} is zero or a signed unit
+vector in the support of its path.
+
+\begin{lemma}[Odd dimension]\label{lem:odd}
+Let \(m\) be odd and \(Q_0\subseteq\ZZ^m\) be generated by
+\(m\) independent columns \(y_i\) of \(\ell^1\)-length three.
+For any class of order a power of two in \(\ZZ^m/Q_0\), some
+odd multiple has a representative of length at most \(m-1\).
+\end{lemma}
+
+\begin{proof}
+Represent the class by \(\sum_i\lambda_i y_i\) with the
+coefficients taken modulo 1. Their denominators are powers
+of two. Multiply by an odd residue \(s\) chosen uniformly modulo
+a common power of two, at least two, and reduce each coefficient
+to \([-1/2,1/2]\). For a coefficient of denominator at least four
+the mean absolute reduced value is \(1/4\), by summing the odd
+residues. Zero coefficients cost nothing. Write
+\(J=\{i:\lambda_i=1/2\bmod 1\}\). For a fixed \(s\) let \(z\)
+be the sum of the reduced terms outside \(J\). Then
+\[
+ \mathbb E\norm z\le\tfrac34(m-|J|).
+\]
+
+We may choose either sign for each half-column \(y_i/2\),
+\(i\in J\). In each coordinate pair the indices whose entries
+in that coordinate are odd, leaving at most one unpaired.
+Join the indices of each pair by an edge. Join an unpaired
+index to an extra vertex \(0\) representing \(z\). For such
+an edge the corresponding coordinate of \(z\) is a nonintegral
+half-integer by integrality of the full sum, so it supplies
+at least half a unit there. Every ordinary vertex has positive
+degree because each \(y_i\) has odd length.
+
+Retain a spanning tree in each connected component. There are
+at least \(|J|/2\) retained edges, since a component away from
+0 has at least two vertices. Along the forest choose signs to
+oppose the two contributions on every retained edge, starting
+with the fixed signs of \(z\) at 0 when present. Each edge saves
+at least one unit in the triangle bound, as it cancels two
+opposite halves. For each coordinate these pairs use disjoint
+contributions, with at most one half from \(z\). Thus some
+choice of signs gives a representative of length at most
+\[
+ \norm z+\tfrac32|J|-\tfrac12|J|=\norm z+|J|.
+\]
+All \(m\) coefficients cannot be halves. Their doubled sum
+would have all entries even, although the total sum of the
+entries of the \(m\) columns is odd. Hence \(|J|<m\), and the
+mean of the last bound is strictly less than \(m\). Integrality
+gives the assertion.
+\end{proof}
+
+\begin{proposition}[The missing unit]\label{prop:parity}
+For \(p=3,\ t>0,\ n\ge2\) the following refinements hold.
+\begin{align*}
+ n\text{ odd}\quad&\Longrightarrow\quad
+ \ko\le\max\{3,n+t-1\},\\
+ n\text{ even}\quad&\Longrightarrow\quad
+ \ku\le\max\{6,n+t+1\}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+\emph{Odd \(n\).}
+Suppose a nontrivial character \(a\) of \(A\) kills every
+relation of weight at most \(\max\{3,n+t-1\}\). It kills \(P\).
+Take a class of \(A/P\) on which \(a\ne1\). Its folded
+representative must have weight exactly \(n+t\). Thus every
+path contributes a signed unit, with no cancellation, and every
+binary coordinate is one. If any \(v_i\) has a binary entry,
+the corresponding path has length two. Replace its middle
+vertex by the alternative folded vertex, changing the lift by
+\(\pm v_i\). The projected contribution is still a unit, but
+one binary entry disappears. This contradicts the required
+weight. All columns are therefore pure, of projected length
+three.
+
+It follows that \(a\) kills \(2A\), since each doubled class
+has a folded representative with zero binary part and weight
+at most \(n\). In particular every odd multiple of our class
+still has \(a\ne1\). Multiply by the odd part of the order
+of its projected class in \(\ZZ^n/Q\) to reach a class of
+power-of-two order. Lemma~\ref{lem:odd} gives a further odd
+multiple of projected length at most \(n-1\). The binary part
+costs at most \(t\), a contradiction.
+
+\emph{Even \(n\).}
+Suppose there are two inequivalent answers at
+\(k=\max\{6,n+t+1\}\). Use \(a,b\) from the proof of
+Proposition~\ref{prop:basic}. We may suppose \(a|_P=1\).
+The case \(b|_P=1\) is excluded as before, since \(k\ge n+t\).
+Call \(j\) active when \(b(v_j)\ne1\). Choose a class with
+\(a\ne1\). Every representative \(w\) of this class of weight
+at most \(n+t\) satisfies \(b(w)=1\) and
+\begin{equation}\label{eq:avoid}
+ \ell(w)\ge n+t-1,\qquad
+ \operatorname{supp} w\cap\operatorname{supp}v_j=\varnothing
+ \quad\text{for each active }j .
+\end{equation}
+Indeed, if \(\ell(w)\le n+t-2\), then \(w+v_j\) is measured.
+If the supports meet, one of \(w\pm v_j\) saves at least two
+units by cancellation in that coordinate and is also measured.
+In either case \(a\ne1\) on the new representative, contradicting
+activity.
+
+Fold \(w\) as in Corollary~\ref{cor:paths}. There is no
+cancellation between opposite projected units, since that would
+lose at least two units. Every active path must contribute zero
+by \eqref{eq:avoid}. Thus there is exactly one active index
+\(j\), the other paths each contribute a unit, and all \(t\)
+bits are present. In particular \(v_j\) has no binary entry.
+For any inactive \(i\) choose the sign in \(w\pm v_i\) to cancel
+its contributing unit. If \(v_i\) had a binary entry we would
+also cancel that bit, reaching weight at most \(n+t-2\).
+Hence all columns are pure. With a pure column the new weight
+is at most \(n+t\), so \eqref{eq:avoid} forces \(x_i\) to avoid
+all coordinates of \(x_j\). Independence of the other \(n-1\)
+columns now forces \(x_j=\pm3e_1\) after relabelling, with
+every other column in the last \(n-1\) coordinates.
+
+The same folded-weight argument applies to any class with
+\(a\ne1\), so such a class must have all bits present.
+Consequently \(a|_{2A}=1\). Our folded representative has first
+coordinate zero. As in the odd case, take an odd multiple
+removing the odd part of the projected order, now using the
+last \(n-1\) coordinates. Lemma~\ref{lem:odd} gives a further
+odd multiple of projected length at most \(n-2\). This contradicts
+\eqref{eq:avoid} and proves the second bound.
+\end{proof}
+
+Combining Propositions~\ref{prop:basic} and~\ref{prop:parity}
+gives all three upper bounds in \eqref{eq:maxima}.
+
+\section{Extremal supports}\label{sec:sharp}
+
+Throughout the constructions we specify \(A\le F\), take the
+dual frequency group \(F/A\), and use the images of the coordinate
+generators. The checks of minimum weight ensure that we obtain
+exactly the required numbers of distinct frequencies. For use in
+showing failure we record a converse to the two-kernel argument.
+
+\begin{lemma}\label{lem:two}
+If two nontrivial characters \(a,b\) of \(A\) agree on \(T\)
+and \(R_k\subseteq\ker a\cup\ker b\), then uniform recovery
+fails at \(k\).
+\end{lemma}
+\begin{proof}
+Choose \(\chi^2=b/a\), possible since \(b/a\) kills \(T\).
+Put \(\psi=a\chi\). Then \(\psi/\chi=a\), \(\psi\chi=b\).
+The two characters give the same real parts on \(R_k\) but
+are inequivalent.
+\end{proof}
+
+\subsection{Two basic constructions}
+
+For \(n\ge2\) the subgroup \(A=p\ZZ^n\oplus0\) has
+\(\kf=\ko=p\). Up to order \(2p-1\) the short projections
+lie on separate axes. Hence \(\kg=\ku=2p\), by
+Theorem~\ref{thm:generic} and Corollary~\ref{cor:orders}.
+The binary coordinates in \(F\) impose no relations here.
+
+We next give a subgroup on \(m\) ordinary coordinates and \(t\)
+binary coordinates whenever \(C(m)>p\). We first take \(m\ge2\).
+The subgroup has the form
+\[
+ D=P_0+\ZZ w,\qquad P_0\subseteq\ZZ^m\oplus0,
+ \qquad \min_{r\in D\setminus P_0}\ell(r)=C(m),
+\]
+where \(P_0\) is generated by independent pure columns of weight
+at most \(p\) and first reaches rank \(m\) at \(p\).
+Write \(\mathbf1_t\) for the vector of all binary ones, empty
+if \(t=0\).
+
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0.45em]
+\item For \(p=2h\) take \(P_0=p\ZZ^m\oplus0\) and
+\(w=(h,\ldots,h\,;\mathbf1_t)\). The nonzero coset of \(D/P_0\)
+has order two and minimum weight \(mh+t\).
+
+\item For \(p=2h+1\ge5\) use the two projected columns
+\((2h,1),(0,2h+1)\) in the first two coordinates and \(2h e_i\)
+in the others. Take the projection of \(w\) to be half the sum
+of all columns and its binary part to be \(\mathbf1_t\).
+In the first block the nontrivial coset has representatives
+\[
+ (h+2h a,\ h+1+a+(2h+1)b),\qquad a,b\in\ZZ .
+\]
+The first entry has absolute value at least \(3h\) unless
+\(a=0,-1\), in which case the second has absolute value at
+least \(h\). The value \(2h\) for the block is attained.
+Every nonzero vector of the original block lattice costs
+at least \(2h+1\), as follows from the first coordinate
+\(2h a\) and the second \(a+(2h+1)b\).
+The remaining coordinates each cost \(h\) in the nontrivial
+coset, giving \(mh+t\). Here too \(D/P_0\) has order two.
+
+\item For \(p=3,\ t>0\), repeat the two-coordinate block
+\((2,1),(0,3)\) on \(\lfloor m/2\rfloor\) disjoint pairs.
+Use \(3e_m\) on a remaining coordinate if \(m\) is odd.
+Take \(w\) to have the half-sum in each paired block, zero
+on the remaining coordinate, and binary part \(\mathbf1_t\).
+The preceding block computation at \(h=1\) gives minimum
+\(2\lfloor m/2\rfloor+t=C(m)\) for the nonzero coset of order two.
+
+\item For \(p=3,\ t=0\), let \(P_0=3\ZZ^m\) and
+\(w=(1,\ldots,1)\). Both nonzero cosets of \(D/P_0\) have
+minimum weight \(m\).
+\end{enumerate}
+
+In all four cases \(D\) is torsion-free, since the order of
+the projected class of \(w\) equals its order modulo \(P_0\).
+No nonzero relation has weight below three. When \(m=n\),
+taking \(A=D\) forces \(\ko\ge C(n)\) and \(\kf=p\).
+Together with the separate-axis construction and
+\(\kg\ge\ko\), this attains the first two maxima in
+\eqref{eq:maxima}.
+
+\subsection{The uniform maximum}
+
+It remains to attain \(p+C(n-1)\) when \(C(n-1)>p\).
+For \(m=n-1\ge2\) take
+\[
+ A=p\ZZ e_1\oplus D
+\]
+on disjoint coordinates, with all binary coordinates assigned
+to \(D\). Use a character \(a\) trivial on \(p\ZZ e_1\) and
+on \(P_0\), nontrivial on \(D/P_0\). Use \(b\) trivial on \(D\)
+and nontrivial on \(p\ZZ e_1\). A relation escaping both kernels
+costs at least \(p+C(m)\). Lemma~\ref{lem:two} gives the lower
+bound, and the first coordinate forces \(\kf=p\).
+
+For \(m=1,\ p\ge4\) use \(P_0=2h\ZZ\oplus0\) and
+\(w=(h\,;\mathbf1_t)\) in this construction. In this case
+\(C(1)>p\) ensures a nonzero binary part and the required
+coset minimum \(h+t\). Only the isolated coordinate needs to
+first reach rank at \(p\).
+
+For \(n=2,\ p=3,\ C(1)>3\) one has \(t>3\). Use
+\[
+ v_1=(2,-1\,;0),\quad v_2=(0,3\,;0),\quad
+ w=(1,1\,;\mathbf1_t),\qquad 2w=v_1+v_2.
+\]
+Take \(P_0=\gen{v_1,v_2}\), \(A=P_0+\ZZ w\).
+The nonzero projected vectors of \(P_0\) have length at least
+three. The only elements of \(w+P_0\) of weight below \(t+3\)
+are \(\pm w\). Indeed, the first coordinate \(1+2a\) forces
+\(a=0,-1\) and the second \(1-a+3b\) then has minimum absolute
+value one with a unique minimizing \(b\). Take \(a_0\) trivial
+on \(P_0\) with \(a_0(w)=-1\). Take \(b_0(w)=1\) with
+\(b_0(v_1)=b_0(v_2)^{-1}\ne1\). The displayed relation is
+respected and the group is torsion-free. Lemma~\ref{lem:two}
+shows failure through \(t+2\), as required.
+
+\subsection{One or no frequency pairs}
+
+If \(n=1\), write \(L=m\ZZ\) and let \(c_0\) be the minimum
+binary weight of a lift of \(m\) to \(A\). Necessarily \(m\ge2\),
+since \(m=1\) gives \(2e_1\in A\). Even multiples have pure
+lifts and odd multiples use the same binary coset. Thus
+\[
+ p=\min\{m+c_0,2m\},\qquad \ku\le\max\{t,m+c_0\}.
+\]
+Indeed all of \(T\) and one generator modulo \(T\) suffice,
+with just one orientation choice. If \(p\) is odd then
+\(p=m+c_0\). If \(p\) is even, either \(p=m+c_0\) or \(m=p/2\).
+These give the stated bound. For attainment one can always
+use \(A=p\ZZ\oplus0\). When \(p\) is odd and \(t>p\) add the
+single pure binary relation \(\mathbf1_t\) to this subgroup.
+When \(p\) is even and \(t+p/2>p\), use instead
+\(A=\gen{(p/2\,;\mathbf1_t)}\). Its double has weight \(p\),
+but generation requires weight \(t+p/2\). Each construction
+reaches the stated maximum already at \(\ko\).
+
+For \(n=0\) all readings are signs. All fibres are finite
+at order two and every relation has weight at most \(t\).
+For \(t\ge3\) the subgroup generated by \(\mathbf1_t\)
+requires order \(t\). For \(t\le2\) take the zero subgroup.
+This finishes the proof of Theorem~\ref{thm:orders} except for
+the last sharpness assertion, proved next.
+
+\subsection{Doubling can be necessary after generic recovery}
+
+\begin{proposition}\label{prop:double}
+For every positive multiple \(p\) of four there is a support with
+\(n=4,\ t=0\) and
+\(\kf=\ko=\kg=p,\ \ku=2p\).
+\end{proposition}
+\begin{proof}
+Use \(v_i=p e_i\), \(P=p\ZZ^4\), \(w=(p/4)(1,1,1,1)\) and
+\(A=P+\ZZ w\). Every nonzero relation costs at least \(p\).
+At \(p\) the displayed vectors generate and the relation
+\(4w=\sum_i v_i\) connects all projections in one circuit.
+
+Take \(a,b\) both trivial on \(w\), with values on the \(v_i\)
+given respectively by
+\((-1,-1,1,1)\) and \((1,1,-1,-1)\).
+In \(P\), escaping both kernels requires weight at least \(2p\).
+The class \(2w+P\) already costs \(2p\).
+In \(\pm w+P\), escaping both requires changing a coordinate
+in each of the two pairs by a nonzero multiple of \(p\).
+Each change costs at least \(p/2\) beyond the initial weight
+\(p\). Lemma~\ref{lem:two} gives \(\ku\ge2p\).
+Corollary~\ref{cor:orders} gives equality.
+\end{proof}
+
+\section{Examples and an integer family}\label{sec:examples}
+
+\subsection{Exceptional sets of arbitrarily high codimension}
+
+Let \(p=2h\ge4\), \(n=m+s\), \(m\ge3\), \(s\ge1\), \(t=0\).
+Use the following relation lattice,
+\begin{equation}\label{eq:half}
+ v_i=p e_i,\quad P=p\ZZ^n,\quad
+ w=h(e_1+\cdots+e_m),\quad A=P+\ZZ w .
+\end{equation}
+Write \(u_i=\chi(v_i)\) and \(z=\chi(w)\), so \(z^2=\prod_{i=1}^m u_i\).
+
+\begin{theorem}\label{thm:half}
+The four orders for \eqref{eq:half} are
+\[
+ p,\qquad mh,\qquad \max\{2p,mh\},\qquad mh+p .
+\]
+For \(\max\{2p,mh\}\le k<mh+p\), the ambiguous phases are exactly
+those satisfying
+\begin{equation}\label{eq:exception}
+ u_1,\ldots,u_m\in\{1,-1\},\qquad
+ \prod_{i=1}^m u_i=-1,\qquad
+ u_j\notin\{1,-1\}\ \text{for some }j>m .
+\end{equation}
+They have codimension \(m\), and each such fibre consists of
+exactly two orbits.
+\end{theorem}
+
+\begin{proof}
+The lattice consists of \(P\) and \(w+P\). The latter first
+appears at weight \(mh\), which proves the first two assertions.
+Before \(2p\) no measured relation links the last coordinate
+to another coordinate. Indeed a mixed term from \(P\) costs
+\(2p\) or more, and one from \(w+P\) involving the last coordinate
+costs at least \(mh+p\). At \(2p\) all projected axes are
+connected. Theorem~\ref{thm:generic} gives the third order.
+
+In the indicated range all \(u_i\) are determined up to a common
+inversion by their real parts and pair sums. Fix one orientation.
+The only remaining choice is the square root \(z\). Equality of
+the real parts of \(z\) and \(-z\) requires \(z=\pm\mathrm i\).
+Since each \(w-v_i\), \(i\le m\), also has weight \(mh\), one
+needs \(\re(z/u_i)=0\) for every \(i\le m\). This forces all
+those \(u_i\) to be real. Conversely every measured member of
+\(w+P\) then has purely imaginary value, because it involves
+only the first \(m\) coordinates. The two square roots give
+inequivalent answers precisely when some remaining \(u_j\)
+is nonreal. This proves \eqref{eq:exception}. The \(u_i\)
+are independent parameters on a finite cover, giving codimension
+\(m\). At \(mh+p\) the relation \(w+v_j\) for any such \(j\)
+distinguishes the two choices.
+\end{proof}
+
+For \(m=3,\ s=1,\ p=4\), the annihilator of \eqref{eq:half}
+is the group \(G\) in Example~\ref{ex:first}. Its order is 128.
+Table~\ref{tab:128} gives the counts. At orders six and seven
+the first three axes and \(w\) constitute one component while
+the fourth axis is isolated. At order four the generic count
+attains \eqref{eq:finite}.
+
+\begin{table}[ht]
+\centering
+\caption{The 128-point support. The last two columns count orbits
+after finiteness. At orders two and three both fibres have one
+connected component of dimension four.}\label{tab:128}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Order & \(d\) & \(\tau\) & \(c\) & Generic & \eqref{eq:positive}\\
+\midrule
+2--3 & 4 & 1 & 0 & infinite & infinite\\
+4--5 & 0 & 2 & 4 & 16 & 2\\
+6--7 & 0 & 1 & 2 & 2 & 2\\
+8--9 & 0 & 1 & 1 & 1 & 2\\
+10 and above & 0 & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An explicit spatial measurement}
+
+For \(m\ge3\) put
+\[
+ G_m=\{x\in(\ZZ/4\ZZ)^{m+1}:x_1+\cdots+x_m\equiv0\pmod2\}.
+\]
+This is the case \(p=4,\ s=1\) in \eqref{eq:half}. Define
+the two signals on \(G_m\) by
+\begin{equation}\label{eq:family}
+ f_\sigma(x)=2m+7+
+ 2\re\left((1-\sigma\mathrm i)\mathrm i^{x_1}
+       +\sum_{j=2}^m\mathrm i^{x_j}
+       +(2+\mathrm i)\mathrm i^{x_{m+1}}\right),
+ \quad \sigma=\pm1 .
+\end{equation}
+Write \(d_0=e_1+e_3+e_{m+1}\in G_m\), \(q=2m+4\) and
+\[
+ M_j(f)=\frac1{2|G_m|}\sum_{x\in G_m}
+ f(x)^{j-2}\big(f(x+d_0)^2+f(x-d_0)^2\big),\qquad j\ge2 .
+\]
+
+\begin{theorem}[Positive integer witnesses]\label{thm:integer}
+The signals \eqref{eq:family} are positive integers with the
+same histogram. They are inequivalent under translation and
+inversion, agree in all averaged arrays through \(q-1\), and
+satisfy the exact identity
+\begin{equation}\label{eq:factorial}
+ \boxed{\ M_q(f_{-1})-M_q(f_1)=128(2m+2)!\ } .
+\end{equation}
+The oriented data first distinguish them at \(2m\). For each
+\(m\), the first finite order is four.
+\end{theorem}
+
+\begin{proof}
+The first \(m\) variable terms contribute at least \(-2\)
+each and the last at least \(-4\). All values are odd and at
+least three. Negating \(x_1\) permutes \(G_m\) and interchanges
+the histograms. The normalized readings on \(v_i=4e_i\) are
+\[
+ u_1=-1,\qquad u_2=\cdots=u_m=1,\qquad
+ u_{m+1}=(-7+24\mathrm i)/25 .
+\]
+On \(w\) they are \(z=-\sigma\mathrm i\). These give two
+different extensions, unrelated by inversion. Every relation
+in \(P\) has identical value for both signals. Members of
+\(w+P\) below \(q\) have purely imaginary and opposite values.
+The first such relation has weight \(2m\), proving the claims
+about lower orders. Theorem~\ref{thm:half} gives the finite order.
+
+For the exact difference, the only frequency tuples with distinct
+averaged Fourier coefficients at length \(q\) consist of two copies
+of \(s_j e_j\) for each \(1\le j\le m\) and four copies of
+\(s_{m+1}e_{m+1}\), where \(s_j=\pm1\). Indeed the projected
+relation must be in \(w+P\) and use the last coordinate, which
+already requires \(q\) terms. Its real coefficient for \(f_\sigma\)
+is
+\[
+ \re\big((1-\sigma s_1\mathrm i)^2(2+s_{m+1}\mathrm i)^4\big)
+ =48\sigma s_1s_{m+1}.
+\]
+Use Fourier inversion with \(q-2\) offsets zero and the last two
+equal to \(d_0\). Summing the difference over signs cancels unless
+one shifted position has index 1 and the other index \(m+1\).
+For these placements their offset factor is
+\(\mathrm i^{s_1}\mathrm i^{s_{m+1}}=-s_1s_{m+1}\).
+For each of the \(2^{m+1}\) sign vectors there are
+\[
+ \frac{2(q-2)!}{(2!)^{m-1}3!}
+\]
+such ordered tuples, each contributing 96 to the difference.
+Their product gives \eqref{eq:factorial}.
+\end{proof}
+
+For \(m=3\) one recovers \eqref{eq:positive}. With
+\(d_0=(1,0,1,1)\), the two tenth-order measurements are
+\[
+ M_{10}(f_1)=1\,030\,660\,096\,659,\qquad
+ M_{10}(f_{-1})=1\,030\,665\,257\,619 .
+\]
+Their difference is \(5\,160\,960\). At order four only \(u_4\)
+is nonreal and \([A:P]=2\), so the two answers already exhaust
+the fibre. This proves the last column of Table~\ref{tab:128}
+by monotonicity. In the whole family the ratio of the first
+distinguishing order to the first finite order is unbounded,
+even for positive integer witnesses. The alphabet here grows
+with \(m\).
+
+\subsection{The cyclic example and the role of signs}
+
+\begin{example}[A cyclic support of size seven]\label{ex:27}
+Let \(\GG=\ZZ/27\ZZ\) with \(a_i=1,4,10\) and no involutions.
+Up to sign the only nonzero relations through order five are
+\[
+ r_1=(1,-2,-2),\quad r_2=(1,-1,3),\quad
+ r_3=(2,2,-1),\quad r_4=(4,-1,0).
+\]
+One can check this by taking \(|y|+|z|\le5\) and retaining the
+least absolute residue of \(-4y-10z\) when its length plus
+\(|y|+|z|\) is at most five. The first three have absolute
+determinant 27 and \(r_4=r_1+r_2+r_3\). Hence
+\(\kf=\ko=\kg=5\). The phases
+\((19,-5,1)\) in units of \(2\pi/108\) give values
+\((\mathrm i,\mathrm i,\mathrm i,-\mathrm i)\). Choosing either
+imaginary sign on the first three automatically gives real part
+zero on the fourth, yielding four orbits. The split
+\(\{r_1,r_2\},\{r_3,r_4\}\) gives codimension one.
+All three pair sums of the basis have length six, so \(\ku=6\).
+This recovers the example of \cite{W} and locates its exceptional set.
+\end{example}
+
+\begin{example}[Projection alone misses a sign]\label{ex:signs}
+Let \(F=\ZZ\oplus\FF_2^6\) and take
+\[
+ u=(2\,;111000),\qquad v=(2\,;000111),\qquad A=\gen{u,v}.
+\]
+Here \(T=\gen{u-v}\) has order two and \(2u=2v=(4\,;000000)\).
+There are no nonzero short relations below four. At four only
+\(2u\) occurs up to sign. At five both \(u,v\) are added and
+at six also \(u-v\). This gives \((\kf,\ko,\kg,\ku)=(4,5,5,6)\).
+Indeed the answers \((\chi(u),\chi(v))=(\mathrm i,\mathrm i)\)
+and \((\mathrm i,-\mathrm i)\) are inequivalent at five.
+Projection of either \(u\) or \(v\) generates \(L=2\ZZ\),
+so a test using only generation of the projected lattice would
+incorrectly predict uniform recovery. At six the missing sign
+is measured directly.
+\end{example}
+
+\section{Binary signals can require the full factor of two}\label{sec:binary}
+
+This section keeps the alphabet \(\{0,1\}\) fixed. For indicators
+the correlation at a tuple counts copies of the tuple's set of
+distinct offsets inside the support, up to normalization. Thus
+repeated offsets can be deleted. This relates the problem to
+set reconstruction under group actions \cite{AC,Pe}. Pebody's
+construction in \cite[Section~2]{Pe} uses distinct cosets to
+keep local choices apart. We use a binary group of labels to
+isolate coordinates, together with parity constraints on
+order-four coordinates. Inversion then couples several independent
+orientation choices.
+
+Fix an odd integer \(m\ge3\) and an integer \(b\ge2\).
+Write \(D=bm\) and partition the coordinates \(1,\ldots,D\)
+into \(b\) consecutive blocks \(I_\nu\) of size \(m\). Put
+\begin{align}
+ K&=\{x\in(\ZZ/4\ZZ)^m:\ \textstyle\sum_i x_i\equiv0\pmod2\},
+ \qquad H=\FF_2^{\lceil\log_2 D\rceil},\label{eq:bits}\\
+ G&=K^b\times H .\nonumber
+\end{align}
+Choose distinct labels \(h_i\in H\) for the \(D\) coordinates.
+A sign vector \(\sigma\in\{1,-1\}^b\) assigns a sign \(s_i\)
+to each coordinate. The first coordinate of \(I_\nu\) receives
+\(\sigma_\nu\) and every other coordinate receives \(1\).
+Define an indicator by
+\begin{equation}\label{eq:selector}
+ F_\sigma(x,y)=
+ \begin{cases}
+  \ind_{\{0,s_i\}}(x_i),& y=h_i,\\
+  0,&y\notin\{h_1,\ldots,h_D\}.
+ \end{cases}
+\end{equation}
+Coordinates and the entry \(-1\) in this formula are taken
+modulo four.
+
+\begin{theorem}[Binary fibres]\label{thm:binary}
+All \(F_\sigma\) have the same Fourier support and moduli.
+For this support in the full real signal model,
+\begin{equation}\label{eq:binaryorders}
+ \boxed{(\kf,\ko,\kg,\ku)=(4,\,2m,\,2m,\,4m).}
+\end{equation}
+For \(4\le k<4m\) they have identical averaged data and exhaust
+the fibre. There are exactly \(2^{b-1}\) orbits, with sign vectors
+identified precisely by simultaneous reversal. The generic counts
+are \(2^b\) for \(4\le k<2m\) and one thereafter.
+For \(2m+4\le k<4m\) all exceptional characters are isolated.
+\end{theorem}
+
+\begin{proof}
+\emph{Fourier support.}
+Identify \(H\) with its dual by the binary dot product.
+In one coordinate the indicator of \(\{0,s_i\}\) has mean
+\(1/2\), coefficient \((1-s_i\mathrm i)/4\) at frequency one,
+zero at frequency two and the conjugate at frequency minus one.
+Restricting to \(K^b\) keeps all displayed ordinary frequencies
+distinct up to the intended pairs, since the extra annihilator
+in each block is generated by the vector of all twos.
+Thus for each \(i\) and \(\lambda\in H\) there is an ordinary
+frequency \((e_i,\lambda)\) with coefficient
+\[
+ \frac{(-1)^{\lambda\cdot h_i}}{4|H|}(1-s_i\mathrm i).
+\]
+The remaining coefficients are at \((0,\lambda)\), with values
+\((2|H|)^{-1}\sum_i(-1)^{\lambda\cdot h_i}\), independent of
+\(\sigma\). Some of the latter may vanish.
+
+\emph{The relation group.}
+Use \(c_{i,\lambda}\) for the formal ordinary generators in
+\(F\) and \(d_\lambda\) for the nonzero binary frequencies
+present. Before imposing the parity constraint, map these
+generators to \((e_i,\lambda)\) and \((0,\lambda)\) in
+\((\ZZ/4\ZZ)^D\oplus H\), and call the kernel \(P\).
+This map is onto. Put \(g_\lambda=c_{1,\lambda}-c_{1,0}\).
+The following elements generate \(P\), each of weight at most four,
+\begin{align*}
+ &4c_{i,0},\qquad c_{i,\lambda}-c_{i,0}-g_\lambda,\qquad
+ d_\lambda-g_\lambda\quad\text{when }d_\lambda\text{ is present},\\
+ &g_\lambda+g_\mu-g_{\lambda+\mu}
+   =c_{1,\lambda}+c_{1,\mu}-c_{1,\lambda+\mu}-c_{1,0}.
+\end{align*}
+Indeed, after imposing these relations the quotient is generated
+by \(D\) elements of order dividing four and a homomorphic image
+of \(H\), and it maps onto the indicated group. The actual
+relation group is
+\[
+ A=P+\sum_{\nu=1}^b\ZZ w_\nu,\qquad
+ w_\nu=2\sum_{i\in I_\nu}c_{i,0},\qquad A/P\simeq\FF_2^b .
+\]
+A class with \(j\) nonzero block entries costs at least \(2mj\),
+by summing absolute values of the aggregate ordinary coefficients
+in each coordinate. Equality follows by adding the corresponding
+\(w_\nu\).
+
+No relation of weight below four has a nonzero aggregate
+ordinary coefficient in any coordinate. At four every
+\(4c_{i,\lambda}\) is measured. Hence \(\kf=4\), \(B_4=P\) and
+\(\ko=2m\). The projected configuration is connected at four.
+In fact the vectors \(4c_{i,\lambda}\) form a projected basis.
+The relations \(2c_{i,\lambda}-2c_{i,0}\) link all labels within
+each coordinate. For \(i\ne j\) and \(\lambda\ne0\) the relations
+\[
+ c_{i,\lambda}-c_{i,0}+c_{j,\lambda}-c_{j,0}
+\]
+link the two coordinates by a fundamental circuit. The generic
+claims follow from Theorem~\ref{thm:generic}.
+
+\emph{Counting the special orbits.}
+All characters provided by \eqref{eq:selector} have the same
+real restriction to \(P\). Each aggregate exponent there is
+divisible by four, and the fourth power of the normalized
+\(1-s_i\mathrm i\) is \(-1\). All remaining factors are signs
+independent of \(\sigma\). On the missing generators their values are
+\[
+ \chi_\sigma(w_\nu)=(-\mathrm i)^m\sigma_\nu\in\{\mathrm i,-\mathrm i\}.
+\]
+The data at four already fix the restriction to \(P\) because
+its generating readings are real. The \(2^b\) extensions just
+listed are all extensions. Below \(4m\) any measured relation
+outside \(P\) is in one \(w_\nu+P\), where its real part vanishes.
+Inversion reverses all signs together. This proves the orbit
+count up to \(4m-1\), and \(\ku=4m\) follows from
+Corollary~\ref{cor:orders}.
+
+\emph{The exceptional set.}
+At \(k\ge2m+4\) pair sums of the generators of \(P\) displayed
+above are measured, as are their sums with each \(w_\nu\).
+If any generating value on \(P\) is nonreal, it fixes the
+orientation of all the others and all \(w_\nu\) up to a common
+inversion. Otherwise \(\chi|_P\) is real. Each \(\chi(w_\nu)\)
+is then a fourth root of unity, since \(2w_\nu\in P\).
+Let \(j\) count the imaginary values. For \(k<4m\) the same
+argument as above gives exactly \(2^{\max(j-1,0)}\) answers.
+The ambiguous characters therefore have \(j\ge2\) and take
+only fourth-root values on a finite generating set. They form
+a finite set.
+\end{proof}
+
+The theorem counts orbits among \emph{all} real signals with
+the given data. Finiteness at four concerns that larger model.
+For a binary alphabet alone the candidate set is finite even
+before making observations.
+
+For later use, a signal taking \(r\) distinct real values
+\(v_1,\ldots,v_r\) forces \(\kf\le 2r\) for its support.
+Indeed the mean of the nonnegative polynomial
+\(\prod_{j=1}^r(f-v_j)^2\) is known from the repeated offsets
+through \(2r\) and is zero. Every competing real signal has
+values in the same finite set, so this fibre is finite.
+The dimension in Theorem~\ref{thm:fibre} depends only on the
+support, giving the assertion for all choices of phases.
+
+\begin{proposition}[A distinguishing set of distinct offsets]\label{prop:binary}
+For two selected blocks \(I_\nu,I_\mu\), use the following
+\(4m\) offsets, with \(i^+\) the cyclic successor of \(i\)
+in its block,
+\begin{equation}\label{eq:offsetbit}
+ (0,h_i),\quad(e_i+e_{i^+},h_i)
+ \qquad (i\in I_\nu\cup I_\mu).
+\end{equation}
+The averaged reading for equal signs on the selected blocks
+exceeds that for unequal signs by exactly
+\[
+ \frac{1}{2|K|^2|H|}.
+\]
+For a single selected block the corresponding \(2m\) offsets
+give an oriented difference of \(1/(|K||H|)\) between its plus
+and minus choices.
+\end{proposition}
+\begin{proof}
+Fix a starting label \(y\). At \(y=0\) and positive direction,
+each pair requires \(x_i,x_i+1\in\{0,s_i\}\). Thus \(x_i=0\)
+for \(s_i=1\), and \(x_i=-1\) for \(s_i=-1\). The block parity
+condition is satisfied precisely for the plus block. In negative
+direction each forced value switches parity. As \(m\) is odd,
+precisely the minus block then works. For two equal signs one
+direction works with one choice of the two blocks. Opposite
+signs cannot work together. Unselected blocks are unrestricted.
+
+If \(y\ne0\), an unused label makes the entire product zero.
+Otherwise each selected pair at \(h_i\) is tested in a distinct
+coordinate \(j\) with \(h_j=h_i+y\). This coordinate differs
+from \(i\). It sees a nonzero change only if \(j=i^+\).
+No entire block can see nonzero changes, since that would
+make translation by \(y\) cycle its \(m\) labels, although this
+translation has order two. In each block at least one coordinate
+is therefore unrestricted or allowed two consecutive values.
+It has equally many choices of either parity. All other individual
+counts are independent of the signs, so the parity-constrained
+total is independent of them as well. Only the contribution at
+\(y=0\) survives subtraction, giving the stated differences.
+\end{proof}
+
+For \(b=2,m=3\) the group has 8,192 points. The two inequivalent
+indicators agree through order eleven and the twelve distinct
+offsets in \eqref{eq:offsetbit} give a difference of \(1/16384\).
+For labels \(0,\ldots,5\) in binary order the plus--plus signal
+has five forward hits and four backward hits. The minus--plus
+signal has four of each. The common contributions at nonzero
+starting labels cancel.
+
+\paragraph{Size of the binary examples.}
+For \(b=2\) and \(q=4m\) the construction gives
+\[
+ \log_2|G|=q-2+\lceil\log_2(2m)\rceil,\qquad
+ q=\log_2|G|-\log_2\log_2|G|+O(1).
+\]
+For comparison, a simple counting bound in the spirit of
+\cite{AC} gives \(q\le\log_2|G|+2\) for the first averaged
+discrepancy of any two indicators on \(G\). Indeed, on \(q\)
+distinguishing positions count all binary patterns over the
+\(2|G|\) choices of starting point and direction. The lower
+marginals agree by inclusion-exclusion. Thus the difference
+of the two count tables changes sign on flipping any one bit,
+and has nonzero integer magnitude everywhere. Each table must
+have mass at least \(2^{q-1}\). In particular the leading
+logarithmic rate is attained here while averaging doubles the
+oriented order. The comparison does not assert a sharp additive
+term for arbitrary groups.
+
+\section{How large must a binary example be?}\label{sec:size}
+
+This section gives a converse to the preceding construction when
+\(4G=0\). The additional hypothesis on the distinguishing order
+is essential to the proof. We use the binary alphabet to bound
+integer multiplicities after projection, an idea that also appears
+in the hypercube argument of \cite[Theorems~12--14]{Pe}. Here
+there are two relations with competing orientations. Coordinates
+that occur only once in their words require a separate argument.
+
+\begin{theorem}[Size bound at the factor of two]\label{thm:size}
+Suppose \(4G=0\), a support has \(\ko=k\ge5\), and two
+inequivalent indicators on this support agree in averaged data
+through \(2k-1\). Then
+\begin{equation}\label{eq:size}
+ |G|\ \ge\ \frac{k}{192}\,2^{2k}.
+\end{equation}
+In particular if \(q=2k\), the largest possible such \(q\)
+among groups with \(4G=0\) and \(|G|\le X\) is
+\[
+ \log_2 X-\log_2\log_2 X+O(1)\qquad(X\to\infty).
+\]
+\end{theorem}
+
+The numerical constant in \eqref{eq:size} is convenient for the
+proof. We will also obtain an exact minimum in a special case.
+
+\subsection{Two relations and their subgroups}
+
+Let the unit Fourier phases of the two indicators define
+characters \(\xi,\eta\) on \(F\) as in
+Proposition~\ref{prop:reduction}. Put
+\(a=\eta/\xi,\ b=\eta\xi\), now on \(F\).
+Every relation of weight below \(2k\) is in \(\ker a\cup\ker b\).
+Since the two answers are inequivalent and \(R_k\) generates
+\(A\), each character is nontrivial on some member of \(R_k\).
+In fact both are trivial on every relation of weight less than
+\(k\). Otherwise adding a member of \(R_k\) on which the other
+character is nontrivial would escape both kernels below \(2k\).
+
+In particular \(a,b\) are trivial on \(4e_i\) for ordinary
+coordinates. We may reduce those coordinates modulo four.
+All values of \(a,b\) are fourth roots of unity. Choose relations
+\(U,V\) of weight \(k\) so that \(a(U)\) generates \(a(A)\) and
+\(b(V)\) generates \(b(A)\). This is possible because each
+image is cyclic of order two or four and \(R_k\) generates \(A\).
+We have \(a(V)=b(U)=1\). Use shortest representatives modulo
+four, with signs chosen so that the nonzero entries are positive.
+The weights are still \(k\). Their supports are disjoint, since
+otherwise \(U-V\) would escape both kernels below \(2k\).
+
+Use the group \(D\) on the coordinates in these two words,
+one cyclic factor of order four per ordinary frequency and of
+order two per involution. Its length is the sum of the distances
+from zero in these cyclic factors. Write
+\[
+ D\xrightarrow{\ \rho\ }\Theta\le\GG,\qquad
+ C=\ker\rho,\qquad C_0=C\cap\ker a\cap\ker b ,
+\]
+where \(\Theta\) is generated by the chosen frequencies.
+We use the induced characters \(a,b\) on \(D\).
+Since \(U,V\) separately generate the two images,
+\begin{equation}\label{eq:kernelC}
+ C=C_0+\gen{U,V},\qquad [C:C_0]\le16 .
+\end{equation}
+
+Call a coordinate \emph{full} when its entry in its word is
+half the order of its cyclic factor. All other coordinates are
+order-four coordinates occurring once. Call them \emph{single}
+and denote their number by \(l\). The two words give two blocks
+of coordinates. Write \(J_1,J_2\) for the sets of single
+coordinates in the respective blocks. For \(z\in D\) put
+\[
+ d_F(z)=\text{length on the full coordinates},\qquad
+ L_j(z)=\sum_{i\in J_j}\operatorname{Im}(\mathrm i^{z_i})
+ \quad(j=1,2).
+\]
+Thus \(|D|=2^{2k+l}\). Adding half the order in a full
+coordinate replaces its length by the complementary length.
+In a single coordinate adding \(1\) or \(-1\) gives length
+\(1\pm\operatorname{Im}(\mathrm i^{z_i})\), respectively.
+
+\begin{lemma}[A length inequality]\label{lem:charge}
+For each \(s\in S\cap\Theta\) choose a lift \(z_s\in D\)
+with \(\rho(z_s)=s\) and
+\(a(z_s)=a(e_s),\ b(z_s)=b(e_s)\), where \(e_s\) denotes the
+formal signed coordinate for \(s\) and \(e_0=0\).
+Such lifts exist. For any \(u\) of these lifts with repetitions
+and signs, let \(z\) be their signed sum plus any element of
+\(C_0\). Then
+\begin{equation}\label{eq:charge}
+ d_F(z)+|L_1(z)|+|L_2(z)|\le u .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From an arbitrary lift, the discrepancies from \(e_s\) under
+\(a,b\) belong to \(a(A),b(A)\), respectively. Adjust by
+multiples of \(U,V\) to remove them. Subtract the corresponding
+signed sum of \(u\) formal coordinates from \(z\). The result
+is a relation on which \(a,b\) are both trivial. Adding
+\(\pm U\pm V\) with any independent signs yields a relation
+escaping both kernels, of weight at least \(2k\).
+In the reduced coordinates the minimum of the four lengths
+of \(z\pm U\pm V\) is
+\(2k-d_F(z)-|L_1(z)|-|L_2(z)|\).
+The subtracted formal coordinates cost at most \(u\) more.
+This proves \eqref{eq:charge}.
+\end{proof}
+
+Apply the lemma with \(u=0\). Every \(c\in C_0\) vanishes on
+full coordinates, and both \(L_j(c)\) vanish. In each block
+group the single coordinates by their characters
+\(\lambda_i(c)=\mathrm i^{c_i}\) on \(C_0\), identifying a
+character with its inverse. In each nonreal class the two
+conjugate characters occur equally often. Indeed,
+\(\sum_{i\in J_j}\lambda_i=\sum_{i\in J_j}\bar\lambda_i\)
+as functions, and distinct characters are linearly independent.
+
+Take a product \(E\) with one factor per class, of order two
+for a real class and four for a nonreal class. Evaluation of
+one representative character per class embeds \(C_0\) into
+\(E\). Set
+\[
+ t_0=\log_2|E|,\quad d=l-\log_2|C_0|,\quad
+ \delta=t_0-\log_2|C_0|.
+\]
+In particular \(0\le\delta\le d\), since a nonreal class uses
+at least two coordinates. We have
+\begin{equation}\label{eq:theta}
+ |\Theta|\ge 2^{2k+d}/16 .
+\end{equation}
+If \(d\ge k/4\), this already gives \eqref{eq:size}, using
+\(2^{k/4}\ge k/12\). Assume henceforth \(d<k/4\).
+
+\subsection{Selecting independent coordinates}
+
+Call a real class of size one or a nonreal class of size two
+a \emph{minimal class}. In a nonreal minimal class the two
+characters are conjugates. Represent each minimal class by an
+axis, of order two with coordinate \(z_i\bmod 2\) for a real
+class and of order four with coordinate \(z_i+z_j\bmod4\)
+for a conjugate pair. Each full coordinate is also an axis,
+unchanged. These choices are made separately in the two blocks.
+
+\begin{lemma}\label{lem:axes}
+One can retain all full axes and a selection of minimal classes
+with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item At most \(2d\) of the original single coordinates are
+discarded. The representative characters on the selected minimal
+classes can be prescribed independently by an element of \(C_0\)
+that is trivial on all nonminimal classes.
+\item Let \(D'\) be the product of retained axes, \(P:D\to D'\)
+the coordinate map and \(L=D'/\gen{P(U),P(V)}\).
+There is an induced surjection \(\Phi:\Theta\to L\).
+All members of \(S\cap\Theta\) map to zero or to a signed
+coordinate unit. These units are distinct in \(L\) except for
+the expected sign identifications on order-two axes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Nonminimal classes use at most \(2(l-t_0)\) original coordinates,
+since a real class of size \(r\ge2\) has \(r\le2(r-1)\) and a
+nonreal class of size \(r\ge4\) has \(r\le2(r-2)\).
+Restrict \(C_0\subseteq E\) to elements trivial in the nonminimal
+factors. Its image in the product of the minimal factors has
+index at most \(2^\delta\). Reduction modulo twice that product
+therefore loses at most \(\delta\) binary dimensions.
+Choose pivot coordinates where the projection is onto modulo
+two. It is onto the corresponding product itself, since
+\(J+2B=B\) for a subgroup \(J\le B\) with \(4B=0\) implies
+\(J+4B=B\). This discards at most \(2\delta\) more original
+coordinates, for a total at most \(2d\).
+
+Now \(P(C_0)=0\), so \eqref{eq:kernelC} gives the induced
+surjection. For \(s\in S\cap\Theta\) use \eqref{eq:charge}
+with \(u=1\) and average the inequality
+\[
+ d_F(z_s)+L_1(z_s+c)^2+L_2(z_s+c)^2\le1
+ \qquad(c\in C_0).
+\]
+In each block different classes are orthogonal under this
+average. A minimal real class contributes the residue of
+\(z_i\bmod2\) in \(\{0,1\}\). A minimal conjugate pair contributes
+\[
+ \tfrac12|\mathrm i^{z_i}-\mathrm i^{-z_j}|^2 ,
+\]
+which equals the length of \(z_i+z_j\bmod4\).
+Thus even before discarding minimal classes, the total length
+on all these axes is at most one. In particular \(Pz_s\)
+is zero or a signed unit. Finally the two disjoint vectors
+\(P(U),P(V)\) each have length at least \(k-2d>k/2>2\).
+Every entry on their respective blocks is half the axis order.
+Their subgroup creates no further identifications of units.
+\end{proof}
+
+\subsection{Counting frequencies above an axis}
+
+\begin{lemma}\label{lem:axiscount}
+For all but at most \(d\) retained axes, at most \(2^d\)
+members of \(S\cap\Theta\) project to the positive unit of that
+axis in \(L\).
+\end{lemma}
+
+\begin{proof}
+For an axis \(j\) choose a single original coordinate unit
+\(p_j\) representing its positive unit. For every \(s\) above
+that unit let \(y=z_s-p_j\). Include all translates of each
+such \(y\) by \(C_0\) in a set \(Y_j\). Choose the obvious lift
+\(p_j\) for its own frequency, so \(C_0\subseteq Y_j\).
+By the length estimate in Lemma~\ref{lem:axes}, each \(y\)
+vanishes on the full coordinates, has even entries on every
+minimal real class, and has opposite entries on each minimal
+conjugate pair. This includes discarded minimal classes. In
+particular adding any such residual term to a minimal class
+with zero axis coordinate leaves its contribution to \(L_1,L_2\)
+equal to zero.
+
+We claim that for distinct retained axes \(j,t\),
+\begin{equation}\label{eq:orthog}
+ L_1(y-y')=L_2(y-y')=0
+ \quad(y\in Y_j,\ y'\in Y_t).
+\end{equation}
+Apply \eqref{eq:charge} with \(u=2\) to
+\(y-y'+p_j-p_t+c\), where \(c\in C_0\) can be chosen trivial
+on the nonminimal classes. Each of the selected axes \(j,t\)
+that is full contributes one to \(d_F\). Each that is minimal
+contributes \(+1\) or \(-1\) to the sum \(L_i\) of its block.
+For a real class this follows by changing the even entry by
+two. For a conjugate pair whose sum is \(\pm1\bmod4\), one
+entry is odd and the other even. Adding \((2,2)\) reverses
+the imaginary contribution. These signs can be prescribed
+independently by Lemma~\ref{lem:axes}(i). Choose them to reinforce
+the contribution of the nonminimal classes in each block.
+The two axes already account for two units, so the latter
+contribution must vanish in both blocks. This proves
+\eqref{eq:orthog}.
+
+Map the single coordinates of \(y\) to
+\(v(y)=(\mathrm i^{y_i})_{i=1}^l\), in some fixed order.
+View \(\CC^l\) as a real vector space with the nondegenerate
+alternating form
+\[
+ \omega(x,z)=\operatorname{Im}\sum_i x_i\bar z_i .
+\]
+By \eqref{eq:orthog} the real spans \(V_j\) of \(v(Y_j)\) are
+pairwise orthogonal for this form. They contain the common
+isotropic space \(V_0=\spann_{\RR}v(C_0)\), and are contained
+in \(V_0^\perp\). For the last assertion one can also apply
+\eqref{eq:charge} with \(u=1\) and the same sign choice as above.
+
+A real subspace of dimension \(r\) contains at most \(2^r\)
+vectors from \(\{1,-1,\mathrm i,-\mathrm i\}^l\).
+Multiplication by \(1+\mathrm i\) turns these into vertices of
+the real sign cube in \(2l\) coordinates, and some \(r\)
+coordinates are injective on the transformed subspace.
+Consequently \(\dim V_0\ge l-d\). The quotient
+\(V_0^\perp/V_0\) has dimension at most \(2d\). Every nonisotropic
+\(V_j\) supplies a nondegenerate plane in this quotient by
+choosing two vectors with nonzero pairing. Such planes are
+pairwise orthogonal and hence independent. There are at most
+\(d\) of them.
+
+For any remaining \(j\), isotropy gives \(\dim V_j\le l\).
+Thus \(|Y_j|\le2^l\) by the same cube bound, since the full
+coordinates of every \(y\) vanish. Different frequencies have
+disjoint translates by \(C_0\), each of size \(2^{l-d}\).
+The claim follows.
+\end{proof}
+
+\subsection{Returning to integer values}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:size}]
+The retained axes have total length capacity at least \(2k-2d\),
+counting an axis of order four twice and an axis of order two
+once. Thus there are at least \(k-d\) axes. At least \(k-2d\)
+of them satisfy Lemma~\ref{lem:axiscount}.
+
+Push one indicator forward by the quotient map
+\(G\to\widehat\Theta\), summing along each fibre. The resulting
+function \(M\) takes integer values between 0 and
+\(N=|G|/|\Theta|\), and its Fourier support is exactly
+\(S\cap\Theta\). On any translate of the subgroup
+\(\widehat L\subseteq\widehat\Theta\) dual to \(\Phi\), its
+spectrum consists only of the origin and signed axes.
+For an axis covered by Lemma~\ref{lem:axiscount}, the coefficient
+of its positive unit on the translate by \(x\) has the form
+\[
+ B_j(x)=\sum_{\Phi(s)=\bar e_j}\widehat M(s)s(x),
+\]
+where only nonzero coefficients are included and \(\bar e_j\)
+is the corresponding unit in \(L\). There are between one and
+\(2^d\) terms. Orthogonality and Cauchy--Schwarz give
+\(\max |B_j|^2\le2^d\,\mathbb E|B_j|^2\), so the coefficient is
+nonzero on at least a fraction \(2^{-d}\) of translates.
+Some translate therefore has at least
+\(r=(k-2d)2^{-d}\) active axes.
+
+On that translate \(M\) is a constant plus a sum of functions
+of one coordinate each. The domain \(\widehat L\) consists of
+the products of cyclic coordinates of orders two or four with
+one even-parity constraint in each block. We show that \(r\le6N\).
+In each block with \(r_j>0\) active axes, reserve one of them
+and pair off the others, leaving at most one further unpaired.
+Within each pair of nonconstant functions some simultaneous
+increment by one changes their sum. Otherwise their two first
+differences would be opposite constants and hence zero by
+periodicity. For each pair choose the two assignments giving
+this change and order them by increasing sum. They have the same
+combined parity. Use the reserved coordinate to set the block
+parity, independently of these choices. Each positive change
+is at least one because \(M\) is integer-valued. Taking all
+changes gives
+\[
+ N\ge\sum_{j:r_j>0}\left\lfloor\frac{r_j-1}{2}\right\rfloor
+ \ \ge\ \frac{r-4}{2}.
+\]
+Since \(N\ge1\), this implies \(r\le6N\). Now
+\eqref{eq:theta} yields
+\[
+ |G|\ge\frac{2^{2k+d}}{16}\frac{k-2d}{6\cdot2^d}
+ \ \ge\ \frac{k\,2^{2k}}{192}.
+\]
+
+For the asymptotic assertion, \eqref{eq:size} gives
+\(q+\log_2 q\le\log_2 X+\log_2 384\).
+For the reverse bound take \(b=2\) in Theorem~\ref{thm:binary}.
+Its group orders have logarithms \(4m-2+\lceil\log_2(2m)\rceil\),
+with successive odd \(m\) giving gaps at most nine. Choosing
+the largest one below \(\log_2 X\) proves the stated asymptotic.
+\end{proof}
+
+\begin{corollary}[Exact minimum for two doubled words]\label{cor:minimum}
+Under the assumptions of Theorem~\ref{thm:size}, suppose there
+are two length-\(k\) relations, one with \(a\ne1\), the other
+with \(b\ne1\), both using only ordinary coordinates with each
+used exactly twice. Then \(k=2m\) and
+\[
+ |G|\ge 2^{4m-2+\lceil\log_2(2m)\rceil}.
+\]
+For every odd \(m\ge3\) equality is attained. In particular
+the example on 8,192 points has minimum size in this class.
+\end{corollary}
+
+\begin{proof}
+Here we can use the two given words without requiring their
+values to generate the images. In the notation above
+\(D=(\ZZ/4\ZZ)^{2m}\) and every coordinate is full.
+For any \(c\in C\), at least one of \(c,c+U,c+V,c+U+V\)
+escapes both kernels, since each toggle changes exactly one
+character by a nontrivial factor. The only element of length
+at least \(4m\) is \(U+V\). Hence \(C=\gen{U,V}\).
+Similarly for any \(s\in S\cap\Theta\) apply the same toggles
+to an arbitrary lift of \(s\) minus \(e_s\). Some toggled lift
+has length at least \(4m-1\), so \(s\) is zero or a signed axis.
+
+The pushforward \(M\) on \(\widehat\Theta=K^2\), with \(K\)
+as in \eqref{eq:bits}, is therefore a constant plus \(2m\)
+nonzero functions of the form \((A_i,B_i,-A_i,-B_i)\).
+Both \(2A_i,2B_i\) are integers by changing a coordinate by
+two. In each block at least one axis has both entries \(A_i,B_i\)
+nonzero. Otherwise all its Fourier phases are real or purely
+imaginary, making the doubled word real and forcing both
+characters \(a,b\) to be trivial on it, a contradiction.
+Choose a parity on each coordinate where its entry is nonzero,
+using this flexible axis to enforce each block parity. Changing
+by two now allows independent choices of signs. The range of
+\(M\) has width at least \(2m\), hence \(N\ge2m\).
+Since \(4G=0\), the integer \(N\) is a power of two. Multiplying
+by \(|\Theta|=2^{4m-2}\) proves the bound.
+The two zero-label words \(w_\nu\) in Theorem~\ref{thm:binary}
+meet these hypotheses when one block sign changes and the
+other stays fixed, and the construction has the stated size.
+\end{proof}
+
+\section{Reproducibility and limits}\label{sec:checks}
+
+The proofs are independent of exhaustive search. The accompanying
+code uses only integer and rational arithmetic for the checks.
+Here is a description of the calculation to make its conventions
+explicit.
+
+\paragraph{Lifts and indices.}
+The program \texttt{phase\_lattice.py} works in \(\ZZ^{n+t}\),
+adding twice each of the last \(t\) coordinate vectors to every
+lifted subgroup. This makes equality tests into comparisons of
+row Hermite forms. It expresses a basis of the lifted \(B\)
+in a basis of the lifted \(A\). The quotient is \(A/B\).
+The torsion order is the index of the column lattice of this
+coordinate matrix in its full row-coordinate space, equivalently
+the product of the nonzero Smith factors. Fundamental circuits
+give the components of the projected configuration. Indeed, each
+nonbasis vector connects the members of its basis expansion, and
+the resulting groups have independent spans.
+
+\paragraph{Search over partitions.}
+At a pair of current subgroups, branch on any remaining relation
+outside their union, adjoining it to one side or the other.
+Relations already covered can be assigned at the end without
+changing the subgroups. For any failing partition, every pair
+of subgroups contained in its respective sides still fails both
+equalities in \eqref{eq:partition}. Thus the search can stop a
+branch as soon as either equality holds. At a leaf the codimension
+is \(\rank U+\rank V-n\) when \(B=A\). The same expression for
+partial subgroups is a lower bound. The search can take exponential
+time. If \(B\ne A\), or generic uniqueness already fails, the
+ambiguity set has codimension zero.
+
+\paragraph{Specified phases.}
+For phases in units of \(2\pi/D\), append to a relation its
+chosen signed residue modulo \(D\). The resulting graph of a
+partial assignment, lifted to integers, must have vertical
+intersection exactly \(D\ZZ\). A smaller vertical period means
+the assignment gives conflicting values on a relation, exactly
+the obstruction in \eqref{eq:compatible}. Distinct graphs are
+counted once. Row reduction modulo two tests real extension in
+Theorem~\ref{thm:fibre}. This computation allows solutions
+outside the original phase grid.
+
+\paragraph{Checks.}
+The checks directory contains input files for the three
+supports in Section~\ref{sec:examples}. For the 128-point
+support the rational phase file
+uses fourth angle \(\pi/8\), whereas the positive integer
+signals use \(\arg(2+\mathrm i)\). Both give the same orbit
+counts in Table~\ref{tab:128}. The integer calculation operates
+on \eqref{eq:positive} itself.
+\begin{itemize}[leftmargin=1.6em,itemsep=.35em]
+\item The support census uses the cyclic groups of orders two
+through ten and the products of cyclic groups of orders
+\((2,2),(2,4),(2,2,2),(3,3),(2,6)\). With at most two ordinary
+pairs and three involutions it gives 277 supports, including the
+constant support once in each group. There are 39 cases with
+\(\ko<\kg\) and 32 with \(\kg<\ku\).
+\item A separate root-of-unity enumeration covers 3,121 input
+characters, with multiplicity, over 227 support--order cases.
+At finite order every extension of a fourth-root list has order
+dividing \(4\tau\), because \(\tau A\subseteq B\).
+This makes each such numerical comparison exhaustive in its fibre.
+\item For \eqref{eq:positive}, enumeration of 92,377 frequency
+multisets of sizes one through ten finds the first oriented
+discrepancy at six and exactly 16 averaged discrepancies at ten,
+with none earlier. All 256 translations and reflected translations
+are tested in spatial coordinates. Independent convolution of
+two shifted signal values verifies 468 pairs of spatial moments
+from \eqref{eq:family} for \(3\le m\le20\).
+\item For the binary example with \(b=2,m=3\) the code takes
+an exact Gaussian integer Fourier transform of the four arrays.
+A shortest-path search over 32,768 reachable frequency and phase
+states gives first discrepancies at six and twelve. It also
+counts the spatial hits in Proposition~\ref{prop:binary} directly
+and compares all 4,095 proper subsets of the twelve offsets.
+\item For Lemmas~\ref{lem:axes} and~\ref{lem:axiscount},
+direct enumeration with at most four single coordinates gives
+687 subgroups counted with their block splits. It checks the
+one-letter estimate on 58,017 vectors and the orthogonality
+argument on 130,608 admissible pairs on distinct selected axes.
+\item For 79 parameter triples the code builds finite groups from
+the extremal subgroups and tests all three maxima separately,
+including the preceding order whenever it is at least two.
+\item The signed path identity is checked 2,608 times. The
+odd-dimensional lemma is checked on 1,857 classes of order a
+power of two, including zero, over 891 independent triples of
+length-three columns.
+\end{itemize}
+
+\paragraph{Scope.}
+The observations here are full correlation arrays with repeated
+offsets. No extraction of these data from anonymous vertex
+exposures of general graphs is assumed or proved. The results
+concern real signals of prescribed support. The integer and binary
+examples witness failure within restricted alphabets as well.
+The size bound in Theorem~\ref{thm:size} uses \(4G=0\) and a
+binary pair witnessing failure at \(2\ko-1\). It remains to
+determine how far the size bound extends beyond these hypotheses.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB}
+A.~Agulnick and T.~Busick-Warner.
+\emph{Higher-order autocorrelations on finite abelian groups}.
+\href{https://arxiv.org/abs/2604.13310}{arXiv:2604.13310}, 2026.
+
+\bibitem{AC}
+N.~Alon, Y.~Caro, I.~Krasikov and Y.~Roditty.
+\emph{Combinatorial reconstruction problems}.
+\href{https://www.sciencedirect.com/science/article/pii/0095895689900166}{Journal
+of Combinatorial Theory, Series B \textbf{47} (1989), 153--161}.
+
+\bibitem{Ba}
+O.~Babanskyy.
+\emph{Autocorrelation phase lattices on cyclic groups: unit supports,
+\(2pq\) orbit profiles, and binary reconstruction}.
+\href{https://hexagonmath.org/pdf/2611.00241v1}{Hexagon 2611.00241v1},
+2026.
+
+\bibitem{BCE}
+R.~Balan, P.~G.~Casazza and D.~Edidin.
+\emph{On signal reconstruction without phase}.
+\href{https://math.umd.edu/~rvbalan/PAPERS/MyPapers/AbsValFrame_ACHAarticle.pdf}{Applied
+and Computational Harmonic Analysis \textbf{20} (2006), 345--356}.
+
+\bibitem{BCMN}
+A.~S.~Bandeira, J.~Cahill, D.~G.~Mixon and A.~A.~Nelson.
+\emph{Saving phase: injectivity and stability for phase retrieval}.
+\href{https://arxiv.org/abs/1302.4618}{arXiv:1302.4618}, 2013.
+
+\bibitem{BCGMS}
+B.~Blum-Smith, S.~Crane, K.~Guzman, A.~Menenses and
+M.~Song-Hurewitz.
+\emph{Geometry of numbers and degree bounds for rational invariants}.
+\href{https://arxiv.org/abs/2604.18876}{arXiv:2604.18876}, 2026.
+
+\bibitem{BS}
+B.~Blum-Smith, T.~Garcia, R.~Hidalgo and C.~Rodriguez.
+\emph{Degree bounds for fields of rational invariants of
+\(\ZZ/p\ZZ\) and other finite groups}.
+\href{https://arxiv.org/abs/2303.05626}{arXiv:2303.05626}, 2023.
+
+\bibitem{CO}
+W.~R.~Casper and B.~Orozco.
+\emph{Reconstructing rational functions on finite abelian groups with
+higher autocorrelations}.
+\href{https://arxiv.org/abs/2503.21022}{arXiv:2503.21022}, 2025.
+
+\bibitem{EK}
+D.~Edidin and J.~Katz.
+\emph{The reflection invariant bispectrum: signal recovery in the
+dihedral model}.
+\href{https://arxiv.org/abs/2408.09599}{arXiv:2408.09599}, 2024.
+
+\bibitem{Pe}
+L.~Pebody.
+\emph{Set reconstruction on the hypercube}.
+\href{https://arxiv.org/abs/1607.05675}{Discrete Analysis
+\textbf{2017}:17 (2017), 10 pp.}
+
+\bibitem{W}
+Y.~Wang.
+\emph{Continuous phase ambiguity in higher correlations and short relations in integer lattices}. Selected Papers,
+no.~29, 2026.
+\end{thebibliography}
+\end{document}

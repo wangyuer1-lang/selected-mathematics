@@ -1,0 +1,55 @@
+-- rectangles.py
+16 rows, 9 queries: 12 patterns, 19508428800 permutations, projected Smith (6, [2])
+12 weights: 34 zero sums, Smith (11, [2]) minors [30, 46, 8, 4, 64, 92, 60, 72, 36, 14, 40, 62]
+  star construction: 288 rows, 276 pair queries
+binary presentation, base 4 order 30 Smith (30, [2, 6])
+binary presentation, base 8 order 62 Smith (62, [7, 49])
+binary presentation, base 16 order 76 Smith (76, [15, 255])
+binary presentation, base 8 order 56 Smith (56, [2, 2, 4, 20])
+binary graph d = 3 coordinates 24 solutions 7 Smith (6, [2])
+  balanced board n = 96 independent queries 88 patterns 14 answer 24 Smith (7, [2])
+binary graph d = 4 coordinates 36 solutions 9 Smith (8, [3])
+binary graph d = 5 coordinates 50 solutions 11 Smith (10, [4])
+binary graph d = 6 coordinates 33 solutions 13 Smith (12, [2, 2])
+binary graph d = 7 coordinates 45 solutions 15 Smith (14, [6])
+Codimension reduction from 15 coordinates, 10 equations, Smith (5, [2])
+  rank 10 to 9 (k,c) (0, 0) columns 16 binary solutions 8
+  rank 9 to 8 (k,c) (0, 0) columns 17 binary solutions 10
+  rank 8 to 7 (k,c) (0, 0) columns 18 binary solutions 12
+  rank 7 to 6 (k,c) (0, 0) columns 19 binary solutions 14
+  rank 6 to 5 (k,c) (0, 0) columns 20 binary solutions 16
+  rank 5 to 4 (k,c) (0, 0) columns 21 binary solutions 18
+  rank 4 to 3 (k,c) (1, 0) columns 23 binary solutions 21
+  rank 3 to 2 (k,c) (0, 0) columns 24 binary solutions 23
+  rank 2 to 1 (k,c) (0, 0) columns 25 binary solutions 25
+  final list checked independently by meet in the middle
+  w = [1367101, -21596, -575408, -867470, 14494, 470383, 69887, -218815, -16112, -133136, -86463, 43808, 217567, -471921, 680769, -236544, -118272, -59136, -29568, -14784, -7392, -2464, -2464, -1232, -616]
+  Smith (24, [2]) solutions 25
+  complemented solutions 50 Smith (25, [2])
+-- triples.py
+Python 3.13.14 SymPy 1.14.0
+cyclic 1 vars 3 clauses 1 states 3 SNF []
+cyclic 2 vars 15 clauses 13 states 6 SNF [2]
+cyclic 3 vars 36 clauses 36 states 9 SNF [3]
+cyclic 4 vars 57 clauses 57 states 12 SNF [4]
+cyclic 5 vars 78 clauses 78 states 15 SNF [5]
+cyclic 7 vars 120 clauses 120 states 21 SNF [7]
+cyclic 11 vars 204 clauses 204 states 33 SNF [11]
+cyclic 13 vars 246 clauses 246 states 39 SNF [13]
+two blocks 144 141 18 SNF [2, 4]
+two blocks 102 99 15 SNF [6]
+geometric C1 M 425 N 852 states 3 peak 7
+  reconstructed from pairs: 852 triangles, 3 binary components, 6 three-way positions, 3 solutions
+geometric C2 M 2717 N 5460 states 6 peak 7
+  reconstructed from pairs: 5460 triangles, 15 binary components, 78 three-way positions, 6 solutions
+  half-sum witness: rank = 5, coordinates [(-2, 923), (-1, 1794), (1, 1846), (2, 897)]
+geometric C3 M 7524 N 15120 states 9 peak 7
+  reconstructed from pairs: 15120 triangles, 36 binary components, 216 three-way positions, 9 solutions
+geometric signed M 705 N 1412 states 3 peak 7
+  reconstructed from pairs: 1412 triangles, 3 binary components, 6 three-way positions, 3 solutions
+coding illustration n 18 codewords 2048 minimum distance 2 variables 1332 clauses 1089
+equidistant k 3 solutions 8 variables 63 clauses 56 distance 15904800 target cost 2
+equidistant k 4 solutions 16 variables 301 clauses 286 distance 1342511712 target cost 3
+equidistant k 5 solutions 32 variables 1291 clauses 1260 distance 100194089184 target cost 3
+equidistant k 6 solutions 64 variables 5321 clauses 5258 distance 6908782525920 target cost 4
+All checks passed.

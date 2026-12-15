@@ -1,0 +1,14 @@
+-- minor.py
+PASS: exact 16 by 16 minor 23887872
+PASS: 4500 exact evaluations certify the polynomial null identity
+-- identities.py
+Triple rank with and without short cycles (7, 31, 59) 16 12
+Triple rank with and without short cycles (2, 11, 13) 16 12
+Triple rank with and without short cycles (5, 8, 21) 16 12
+PASS: cleared four-position factors on 2401 integer inputs
+-- triples.py
+Degree histogram [(1, 322), (2, 51), (3, 156), (4, 40), (5, 28)]
+Common ordered pair profile on interacting pairs 3270
+PASS: connected triple profile differences exactly X and Y 60 42
+Delta for mixed paths at (5,4,3) -1
+PASS: suffix 2144, counts divided by 593! [25821630, 25821616] gap 14

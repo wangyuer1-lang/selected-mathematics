@@ -1,0 +1,595 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C69, 11C08, 30C10}
+% End of shared layout definitions.
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lo}[1]{\left\lVert #1\right\rVert_1}
+\newcommand{\su}[1]{\left\lVert #1\right\rVert_\infty}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Joint neighbourhood profiles from the vertex deck}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Joint neighbourhood profiles from the vertex deck},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Choose an ordered tuple in a graph and record the edges inside
+it and the numbers of outside vertices of every adjacency type
+to it. We show that the unlabelled vertex deck determines the
+multiset of these records for tuple sizes at most
+$c\sqrt{n/\log n}$, for each $c<1/2$ and all sufficiently large
+orders $n$. For pairs an explicit sufficient condition is $n\ge28$.
+In connected graphs an inversion applies at every size to each
+induced pattern with no dominating occurrence. We prove the
+uniform bound by estimating the coefficient norm of an integral
+homogeneous polynomial invariant under simultaneous translation.
+Two estimates along a common sequence of leading coefficients
+give the logarithmic factor. A separate estimate keeps track of
+the number of variables.
+\end{abstract}
+
+\section{The information to be reconstructed}
+The vertex deck of a finite simple graph $G$ is the multiset of
+unlabelled graphs $G-x$ for $x\in V(G)$. Put $n=|V(G)|\ge3$.
+For an ordered tuple $\mathbf v=(v_1,\ldots,v_t)$ of distinct
+vertices, $1\le t<n$, let $F$ be the graph it induces on $[t]$
+in the given order. Each outside vertex gives a binary word
+$a\in\{0,1\}^t$, with $a_i=1$ exactly when it is adjacent to
+$v_i$. Let $c_a$ count occurrences of $a$. Define
+\[
+ \Hh_t(G)=\{\!\{\, (F,(c_a)_{a\in\{0,1\}^t}):
+                 \mathbf v\text{ an ordered }t\text{-tuple}\,\}\!\}.
+\]
+The counts at one tuple are kept together. Names identifying
+the same vertex across different tuples are absent.
+
+\begin{theorem}\label{t:graph}
+The following quantities are determined by the vertex deck.
+\begin{enumerate}
+\item For every fixed $0<c<1/2$ and all sufficiently large $n$,
+the records $\Hh_t(G)$ simultaneously for
+$t\le c\sqrt{n/\log n}$.
+\item The records $\Hh_2(G)$ whenever $n\ge28$.
+\item In a connected graph, for any $t<n$ and any fixed $F$
+with no dominating occurrence, the entire part of $\Hh_t(G)$
+belonging to $F$. The condition itself is recognizable from
+the deck. In particular all records are determined for
+$t<\gamma(G)$, where $\gamma$ is the domination number.
+\end{enumerate}
+\end{theorem}
+
+A dominating occurrence has $c_{0^t}=0$. For pairs the four
+entries count vertices adjacent to neither, just one, or both
+members of the pair. Aravind and Monikandan~\cite{AM} studied
+the corresponding parameters for edges and nonedges under a
+domination hypothesis. The two methods used here separate the
+role of that hypothesis from the role of the order. The first
+method imposes no connectivity condition. The second gives an
+explicit recovery procedure extending to arbitrary pattern size.
+No efficiency of the first procedure is asserted.
+
+Throughout the paper logarithms are natural. For each $F$ on
+$[t]$ put $N=n-t$ and define
+\[
+ A_{G,F}(X)=\sum_{\mathbf v:\,G[\mathbf v]=F}\prod_a X_a^{c_a},
+ \qquad D=\sum_a\partial_{X_a}.
+\]
+This is a homogeneous polynomial of degree $N$ or zero. It
+encodes the desired record at $F$. A direct deletion count gives
+\begin{equation}\label{e:der}
+             DA_{G,F}=\sum_{x\in V(G)} A_{G-x,F}.
+\end{equation}
+Indeed an occurrence survives exactly those deletions made
+outside its tuple, and deletion at a vertex with word $a$
+reduces $c_a$ by one in $c_a$ possible ways. The right side is
+readable from the deck. Its value at the all-ones vector is
+$NM_F$, where $M_F$ is the number of ordered occurrences of $F$.
+This is the same double counting that recovers counts of proper
+induced subgraphs in Kelly's counting argument~\cite{Kelly}.
+
+If $G,H$ have equal decks, their difference polynomial
+$P=A_{G,F}-A_{H,F}$ satisfies
+\begin{equation}\label{e:bound}
+       DP=0,\qquad \lo{P}\le 2M_F\le 2(n)_t\le 2n^t,
+\end{equation}
+where $\lo{P}$ denotes the sum of absolute coefficients and
+$(n)_t=n(n-1)\cdots(n-t+1)$. The first equation says that
+$P(X+z\mathbf1)=P(X)$, as follows by differentiating in $z$.
+We next work with arbitrary finite sets of variables.
+
+\section{A translation-invariant polynomial}
+
+\begin{theorem}\label{t:norm}
+Let $P$ be a nonzero homogeneous polynomial over $\Z$ of
+degree $N\ge1$ with $DP=0$. Let $s$ count the variables on
+which it depends and put $L=\log\lo{P}$. Then $s\ge2$ and
+\begin{align}
+ L&\ge N\log\frac{s}{s-1},\label{e:few}\\
+ L&\ge \tfrac12\sqrt{N\log 2},\label{e:finite}\\
+ L&\ge (1/2-o(1))\sqrt{N\log N}.\label{e:many}
+\end{align}
+The error term in \eqref{e:many} is uniform in the number
+of variables.
+\end{theorem}
+
+Write $d_i=\deg_{X_i} P$, omitting inactive variables, and
+$Q_i=[X_i^{d_i}]P$. Each $Q_i$ is nonzero and homogeneous, with
+degree $N-d_i$. Extracting the leading coefficient in $DP=0$
+gives the same differential equation in the remaining variables.
+Let $p_i=\lo{Q_i}/\lo{P}$. We use two norms. The second one,
+$\su{P}$, is the maximum of $|P|$ on the closed complex unit
+polydisc. By coefficient extraction on the torus and integrality,
+\[
+                        1\le\su{P}\le\lo{P}.
+\]
+
+\begin{lemma}\label{l:degrees}
+We have $\sum_i d_i\ge 2N$ and $\sum_i p_i d_i\le N$.
+\end{lemma}
+\begin{proof}
+Use the space spanned by monomials $X^\alpha$ with
+$0\le\alpha_i\le d_i$. Make them orthogonal with squared norms
+$\prod_i\binom{d_i}{\alpha_i}^{-1}$. The operator
+\[
+                U=\sum_i(d_i X_i-X_i^2\partial_{X_i})
+\]
+is adjoint to $D$. This follows from
+$(d_i-r)/\binom{d_i}{r+1}=(r+1)/\binom{d_i}{r}$ for $r<d_i$.
+Directly $DU-UD=(\sum_i d_i)I-2\sum_i X_i\partial_{X_i}$.
+Taking the inner product against $P$ gives
+$(\sum_i d_i-2N)\|P\|^2=\|UP\|^2\ge0$.
+For the second assertion sample a monomial with probability
+proportional to its absolute coefficient. The probability of
+attaining degree $d_i$ is $p_i$. The sum of the degrees attained
+at their maxima in any one monomial is at most $N$.
+\end{proof}
+
+\begin{lemma}\label{l:disk}
+Suppose $I$ is nonempty and
+$Q=[\prod_{i\in I}X_i^{d_i}]P\ne0$. Put $R=\sum_{i\in I}d_i$.
+Then for $0\le a<1$,
+\begin{equation}\label{e:disk}
+    \su{P}\ge(1+a)^R(1-a^2)^{N-R}\su{Q}.
+\end{equation}
+In particular
+$\log\su{P}-\log\su{Q}\ge R^2/(4N)$.
+\end{lemma}
+\begin{proof}
+Set $X_i=-1$ for $i\in I$. For each remaining coordinate set
+$X_j=(a+zY_j)/(1+azY_j)$ with $|Y_j|\le1$ and $|z|\le1$.
+These arguments lie in the polydisc since
+$|1+aw|^2-|a+w|^2=(1-a^2)(1-|w|^2)$.
+Translate all arguments by $-a$. They become $-1-a$ and
+$(1-a^2)zY_j/(1+azY_j)$ respectively. The smallest possible
+total degree in the outside variables is $N-R$. Only terms
+attaining every maximum in $I$ can contribute to $z^{N-R}$.
+Its coefficient is $(-1-a)^R(1-a^2)^{N-R}Q(Y)$. Cauchy's
+coefficient bound and maximization over $Y$ give \eqref{e:disk}.
+
+For $u=R/N$, take $a=u/(2-u)$, using a limit if $u=1$.
+The logarithm of the factor in \eqref{e:disk} is $Ng(u)$, where
+\[
+             g(u)=(1-u)\log(1-u)-(2-u)\log(1-u/2).
+\]
+Since $g(0)=0$ and $g'(u)=\int_{u/2}^u(1-x)^{-1}\,dx\ge u/2$
+for $u<1$, the stated estimate follows by continuity.
+\end{proof}
+
+\subsection{A bound with the number of variables retained}
+We prove the stronger estimate $\su{P}\ge(s/(s-1))^N$ by
+induction. A positive-degree polynomial in one variable cannot
+have zero derivative. For two variables translation invariance
+and homogeneity give $P=c(X_1-X_2)^N$ for a nonzero integer $c$.
+Suppose $s\ge3$. Apply \eqref{e:disk} with one variable, say
+$i$, and $a=1/(s-1)$. If $Q_i$ is nonconstant it depends on at
+most $s-1$ variables. By induction
+\[
+       \su{Q_i}\ge\left(\frac{s-1}{s-2}\right)^{N-d_i},
+\]
+which holds also for a constant by integrality. Now
+\[
+        1+a=\frac{s}{s-1}
+              =(1-a^2)\frac{s-1}{s-2}.
+\]
+The dependence on $d_i$ cancels. This proves \eqref{e:few}.
+
+\subsection{Two bounds along one sequence of coefficients}
+For a monomial of nonzero coefficient, take the indices $I$
+where its degrees attain $d_i$. If this set is nonempty then the
+joint leading coefficient is nonzero. Its norm on the polydisc
+is at least one by integrality. Lemma~\ref{l:disk} gives
+$\sum_{i\in I}d_i\le2\sqrt{NL}$, also valid for $I$ empty.
+Average as in Lemma~\ref{l:degrees}. We obtain
+\[
+        \sum_i p_i d_i\le\min\{N,2\sqrt{NL}\}.
+\]
+Since $\sum_i d_i\ge2N$, we can choose one variable such that
+\begin{equation}\label{e:ratio}
+              p_i\le\min\{1/2,\sqrt{L/N}\}.
+\end{equation}
+In particular $L>0$.
+
+Start with $P_0=P$, successively taking a leading coefficient
+as in \eqref{e:ratio} until a nonzero integer is reached at step
+$b$. Let $N_j$ be the current degree and $r_j=N_j-N_{j+1}$.
+The coefficient norm decreases. At every step we can use the
+original value of $L$ in the numerator of \eqref{e:ratio}.
+On the same sequence Lemma~\ref{l:disk} gives the decrease in
+the log of the maximum modulus. Telescoping separately yields
+\begin{align}
+ L&\ge\sum_{j<b}\max\{\log 2,\tfrac12\log(N_j/L)\},\label{e:first}\\
+ L&\ge\sum_{j<b}\frac{r_j^2}{4N_j}.\label{e:second}
+\end{align}
+In particular $L\ge b\log2$ and, by Cauchy--Schwarz,
+$L\ge N/(4b)$. Multiplication proves \eqref{e:finite}.
+If all individual degrees are at most $d$ then also
+$L\ge(N/d)\log 2$, since no step removes more than $d$.
+
+\subsection{Stopping while the degree is large}
+Let $4L\le M<N$ and put $\eta=2\sqrt{L/M}$. While $N_j>M$
+we have $r_j/N_j\le\eta$ by \eqref{e:second}. Thus
+\begin{align*}
+ \sum_{N_j>M}\frac{r_j}{\sqrt{N_j}}
+ &=\sum_{N_j>M}(\sqrt{N_j}-\sqrt{N_{j+1}})
+                   (1+\sqrt{N_{j+1}/N_j})\\
+ &\ge(1+\sqrt{1-\eta})(\sqrt N-\sqrt M).
+\end{align*}
+If $b_0$ steps are used in this sum, \eqref{e:first} gives
+$L\ge (b_0/2)\log(M/L)$. The square of the sum in the preceding
+display is bounded by $4Lb_0$
+by \eqref{e:second} and Cauchy--Schwarz. Consequently
+\begin{equation}\label{e:stop}
+ L\ge \frac{1+\sqrt{1-\eta}}2(\sqrt N-\sqrt M)
+                             \sqrt{\tfrac12\log(M/L)}.
+\end{equation}
+We may assume $L<\sqrt{N\log N}$, since otherwise
+\eqref{e:many} is immediate. Take $M=N/\log N$. For large $N$
+this satisfies $M\ge4L$ and $\eta=o(1)$ uniformly. Now
+$\log(M/L)\ge\tfrac12\log N-\tfrac32\log\log N$.
+Substitution proves \eqref{e:many}, completing the proof of
+Theorem~\ref{t:norm}.
+
+\section{Unconditional recovery and its limits}
+\begin{proof}[Proof of Theorem~\ref{t:graph}, parts 1 and 2]
+For $t\le c\sqrt{n/\log n}$, a nonzero difference in
+\eqref{e:bound} would have $L\le\log2+t\log n\le
+(c+o(1))\sqrt{n\log n}$. As $N=n-t\sim n$, this contradicts
+\eqref{e:many} uniformly over all such patterns.
+For pairs there are at most four active variables. It suffices
+by \eqref{e:few} that
+\[
+                       (4/3)^{n-2}>2n(n-1).
+\]
+This holds at $n=28$ by integer arithmetic. On increasing $n$
+by one the left side is multiplied by $4/3$ and the right side
+by $(n+1)/(n-1)<4/3$ for $n>7$.
+\end{proof}
+
+\begin{corollary}\label{cor:rare}
+Fix a pattern $F$ with $M_F>0$ and put $L_0=\log(2M_F)$.
+Its record is determined if $L_0<\tfrac12\sqrt{N\log2}$,
+or if for some $4L_0\le M<N$ the bound \eqref{e:stop} fails
+with $L_0$ in place of $L$. If $N\ge2$, let $s_F$ be the
+number of distinct outside words that occur at least once
+over all occurrences of $F$. For $s_F=1$ recovery holds, and
+for $s_F\ge2$ another sufficient condition is
+\[
+                 L_0<N\log\frac{s_F}{s_F-1}.
+\]
+All these tests can be made using the deck.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{t:norm} and note that decreasing $L$ can
+only increase the right side of \eqref{e:stop}. When $N\ge2$
+a word occurs if and only if its variable appears in
+$DA_{G,F}$. Indeed a deletion can spare the vertex giving that
+word and all coefficients are nonnegative. In the difference
+polynomial at most $s_F$ variables occur.
+\end{proof}
+
+In each successful test, enumerate nonnegative integer solutions
+of \eqref{e:der} of degree $N$ with coefficient sum $M_F$.
+Any two would have a difference subject to the same bounds.
+For $N\ge2$ the variable test also holds for arbitrary such
+solutions. The enumeration is finite. It recovers the record
+without first constructing graphs realizing the deck.
+
+\paragraph{A limitation of the polynomial method.}
+For $b\ge2$ the Vandermonde determinant
+\[
+        V_b=\det(X_i^{j-1})_{i,j=1}^b
+             =\prod_{1\le i<j\le b}(X_j-X_i)
+\]
+is translation invariant of degree $N=b(b-1)/2$.
+The $b!$ monomials have distinct exponent vectors, whence
+$\log\lo{V_b}=\log(b!)=(1/\sqrt2+o(1))\sqrt N\log N$.
+No lower bound with a fixed exponent greater than $1/2$ in
+$N$ can hold for this entire class. The positive and negative
+parts are disjoint multisets of count vectors giving identical
+multisets after one deletion, with all deletion choices counted.
+There is no assertion that these multisets arise from two graphs.
+
+
+\section{Reconstruction at an empty layer}
+Select one word $a$. Use $z$ for its variable and $X$ for the
+others. Write $D'$ for the derivative sum in $X$ alone. Put
+\[
+ A_{G,F}=\sum_{r=0}^N z^r A_r(X),\qquad
+ DA_{G,F}=\sum_{r=0}^{N-1} z^r B_r(X).
+\]
+Each $B_r$ is known. From \eqref{e:der},
+\begin{equation}\label{e:layers}
+             B_r=(r+1)A_{r+1}+D'A_r\quad(0\le r<N).
+\end{equation}
+For the difference of two candidates, with layers $P_r$, this
+recurrence becomes $P_r=(-1)^r(D')^rP_0/r!$.
+Thus equality on the layer $c_a=0$ already implies equality
+everywhere. We record the information from a one-sided condition.
+
+\begin{proposition}\label{prop:missing}
+Suppose $G,H$ have the same deck. Assume that every occurrence
+of $F$ in $G$ has $c_a\ge1$. If their records at $F$ differ,
+there is a positive integer $q$ such that
+\[
+          \lo{P_r}=q\binom Nr \qquad(0\le r\le N).
+\]
+Every nonzero coefficient of $P_r$ is positive for odd $r$ and
+negative for even $r$. If $U_F$ is the number of unordered
+induced copies and $h$ is the size of the orbit of $a$ under
+$\Aut F$, then $U_F h\ge2^{N-1}$.
+\end{proposition}
+\begin{proof}
+All coefficients of $P_0$ are nonpositive. Equality to zero
+would force equality in every layer, so $q=-P_0(\mathbf1)>0$.
+The recurrence gives the signs. Each monomial of degree $N$
+evaluates after $r$ applications of $D'$ at $\mathbf1$ to
+$(N)_r$. This proves the norm formula.
+
+The integer $q$ counts ordered occurrences in $H$ with $c_a=0$.
+The stabilizer $K$ of $a$ in $\Aut F$ acts freely on them by
+permuting positions. Thus $q\ge |K|$. The sum of the positive
+differences on the odd layers is bounded by $M_F$. Hence
+$U_F|\Aut F|=M_F\ge q2^{N-1}\ge |K|2^{N-1}$, as required.
+\end{proof}
+
+In particular if every occurrence in $G$ has $c_a\ge2$, the
+first layer is impossible and the records agree. If every
+occurrence has $1\le c_a\le N-2$, the highest odd layer is
+impossible. Also $h\le\binom{t}{|a|}$, with $|a|$ the number of
+ones, so $\binom nt\binom{t}{|a|}<2^{n-t-1}$ suffices under
+the one-sided condition.
+
+\begin{proof}[Proof of Theorem~\ref{t:graph}, part 3]
+Connectivity is recognized from the deck. A spanning tree of
+a connected graph has two leaves whose separate deletions leave
+connected cards. A disconnected graph on at least three vertices
+has at most one connected card, as its deletion must remove a
+singleton component and leave just one component.
+
+Take $a=0^t$. In a connected graph $c_a=N$ is impossible because
+it would leave no edge across a nontrivial partition. Put
+$u_r=A_r(\mathbf1)$ and $v_r=B_r(\mathbf1)$. Homogeneity in
+\eqref{e:layers} gives a downward recursion
+\[
+    u_N=0,\qquad u_r=\frac{v_r-(r+1)u_{r+1}}{N-r}
+                               \quad(r=N-1,\ldots,0).
+\]
+In particular $u_0$ counts ordered dominating occurrences of
+$F$. If $u_0=0$, nonnegativity gives $A_0=0$. Now use
+\eqref{e:layers} in the other direction to obtain all layers
+by $A_{r+1}=(B_r-D'A_r)/(r+1)$. For $t<\gamma(G)$ this applies
+to every $F$.
+\end{proof}
+
+The scalar recursion also determines $\gamma(G)$ for connected
+graphs because a dominating set of size at most $n-1$ always exists.
+For maximum degree $\Delta$ the condition $t(\Delta+1)<n$
+suffices for joint recovery. Taking complements of all cards
+gives the dual statement when the complement is connected and
+every occurrence has a common outside neighbour.
+
+\section{Examples and finite checks}
+In a seven-cycle, ordered nonadjacent pairs have distance two
+or three. In word order $00,01,10,11$ the count vectors are
+$(2,1,1,1)$ and $(1,2,2,0)$, with fourteen occurrences each.
+Neither distance gives a dominating pair, so the two recursions
+recover this record directly.
+
+The accompanying program enumerates the unlabelled graphs of
+orders three through six from the NetworkX graph atlas~\cite{atlas}, at every
+allowed tuple size, and tests the seven-cycle separately.
+It builds the right side of \eqref{e:der} on the cards and
+compares with direct differentiation, then checks the scalar
+recursion and every available empty-layer inversion in connected
+graphs. It also checks the two signs in the Vandermonde example.
+The estimates themselves do not rely on these computations.
+
+Even knowing the records at many sizes leaves the problem of
+aligning different occurrences. The record at one tuple does
+not specify individual edges among outside vertices. The
+reconstruction of arbitrary graphs remains a separate question.
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AM} J.~Antony Aravind and S.~Monikandan.
+\href{https://arxiv.org/abs/2601.00620}{A reduction of the reconstruction
+conjecture using domination and vertex pair parameters}.
+arXiv:2601.00620, 2026.
+\bibitem{Kelly} P.~J.~Kelly.
+\href{https://msp.org/pjm/1957/7-1/pjm-v7-n1-p14-p.pdf}{A congruence theorem for trees}.
+\emph{Pacific J. Math.} \textbf{7} (1957), 961--968.
+\bibitem{atlas} NetworkX developers.
+\href{https://networkx.org/documentation/stable/reference/generated/networkx.generators.atlas.graph_atlas_g.html}{Graph atlas generator}.
+Data from R.~C.~Read and R.~J.~Wilson, \emph{An Atlas of Graphs},
+Oxford University Press, 1998.
+\end{thebibliography}
+\end{document}

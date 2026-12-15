@@ -1,0 +1,119 @@
+-- switch/verify.py
+G OhotAaOW?W?X?NB?_X?@g degrees [(3, 3), (4, 8), (5, 5)] signature (2, 0, 1)
+H OpotAaOW?W?X?NB?_X?@g degrees [(3, 3), (4, 8), (5, 5)] signature (2, 1, 0)
+Base lifts agree exactly with the twelve even permutations.
+  pair (0, 1) -> (0, 1)  lift (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)  prefixes 28672
+  pair (0, 2) -> (1, 2)  lift (2, 0, 1, 3, 6, 7, 9, 8, 5, 4, 11, 12, 10, 14, 15, 13)  prefixes 28672
+  pair (0, 3) -> (1, 3)  lift (3, 0, 2, 1, 8, 9, 5, 4, 7, 6, 12, 10, 11, 15, 13, 14)  prefixes 28672
+  pair (1, 2) -> (0, 2)  lift (1, 2, 0, 3, 9, 8, 4, 5, 7, 6, 12, 10, 11, 15, 13, 14)  prefixes 28672
+  pair (1, 3) -> (0, 3)  lift (1, 3, 2, 0, 7, 6, 9, 8, 4, 5, 11, 12, 10, 14, 15, 13)  prefixes 28672
+  pair (2, 3) -> (2, 3)  lift (1, 0, 3, 2, 4, 5, 7, 6, 9, 8, 10, 11, 12, 13, 14, 15)  prefixes 28672
+Legal prefix comparisons: 172032
+Orderings covered on each graph: 20922789888000
+PASS. The graphs are nonisomorphic and the full word counts are identical.
+-- switch/regular.py
+R connected, n=26, m=104, degree=8, terminal cycle in recovered family: True
+S connected, n=26, m=104, degree=8, terminal cycle in recovered family: False
+All 60 even lifts and 110 legal terminal-prefix checks passed.
+Orderings covered on each graph: 403291461126605635584000000
+PASS. The regular graphs are nonisomorphic with equal full word counts.
+-- switch/check_bipartite.py
+Connected bipartite graphs, 26 vertices and 62 edges.
+Any isomorphism would require opposite parities on the five terminals.
+Equal even/odd counts in 1260 relative position classes.
+All 3628800 incidence orders covered. PASS.
+-- switch/audit_graphs.py
+Python 3.13.14 NetworkX 3.6.1
+G n 16 m 33 degree counts [(3, 3), (4, 8), (5, 5)]
+H n 16 m 33 degree counts [(3, 3), (4, 8), (5, 5)]
+R n 26 m 104 degree counts [(8, 26)]
+S n 26 m 104 degree counts [(8, 26)]
+U n 26 m 62 degree counts [(2, 1), (3, 4), (5, 16), (6, 5)]
+V n 26 m 62 degree counts [(2, 1), (3, 4), (5, 16), (6, 5)]
+VF2++ nonisomorphism passed. Automorphism counts: 2 2
+VF2++ nonisomorphism passed. Automorphism counts: 120 120
+VF2++ nonisomorphism passed. Automorphism counts: 4 4
+G cards having at least one H match: 4 of 16 vertex
+G cards having at least one H match: 3 of 33 edge
+Exact subset-DP specialization 0 20922789888000
+Exact subset-DP specialization 1 385883020435618495647020492074488620460
+Exact subset-DP specialization 2 604393843537196854234628254943427725056
+PASS. Finite specializations alone do not certify equality of all coefficients.
+-- planar/checks/verify.py
+Python 3.13.14 NetworkX 3.6.1
+Terminal orders (input -> output, then the common contribution of the three extra edges)
+1234 -> 1234 (0, 1, 1, 1)
+1243 -> 1243 (0, 1, 0, 2)
+1324 -> 3214 (0, 0, 2, 1)
+1342 -> 3241 (0, 0, 1, 2)
+1423 -> 4213 (0, 0, 1, 2)
+1432 -> 4231 (0, 0, 1, 2)
+2134 -> 2134 (0, 1, 1, 1)
+2143 -> 2143 (0, 1, 0, 2)
+2314 -> 3124 (0, 1, 1, 1)
+2341 -> 3142 (0, 1, 1, 1)
+2413 -> 4123 (0, 0, 1, 2)
+2431 -> 4132 (0, 0, 2, 1)
+3124 -> 2314 (0, 0, 2, 1)
+3142 -> 2341 (0, 0, 1, 2)
+3214 -> 1324 (0, 1, 1, 1)
+3241 -> 1342 (0, 1, 1, 1)
+3412 -> 4321 (0, 1, 0, 2)
+3421 -> 4312 (0, 1, 1, 1)
+4123 -> 2413 (0, 0, 1, 2)
+4132 -> 2431 (0, 0, 1, 2)
+4213 -> 1423 (0, 0, 1, 2)
+4231 -> 1432 (0, 0, 2, 1)
+4312 -> 3421 (0, 1, 0, 2)
+4321 -> 3412 (0, 1, 1, 1)
+A   n,m,Delta,beta,girth,kappa = (32, 51, 8, 20, 4, 2).  Planar, nonisomorphic.  tw = 3.
+    K4 branch sets: [[1, 5, 9, 10, 11, 21, 22, 23], [2, 8, 18, 19, 20, 30, 31, 32], [3, 7, 15, 16, 17, 27, 28, 29], [4, 6, 12, 13, 14, 24, 25, 26]]
+    elimination order: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 5, 6, 7, 8, 1, 2, 3, 4]
+    verified all even lifts. Number of orders per graph: 263130836933693530167218012160000000
+B   n,m,Delta,beta,girth,kappa = (32, 87, 14, 56, 3, 3).  Planar, nonisomorphic.  tw = 3.
+    K4 branch sets: [[1, 5, 9, 10, 11, 21, 22, 23], [2, 8, 18, 19, 20, 30, 31, 32], [3, 7, 15, 16, 17, 27, 28, 29], [4, 6, 12, 13, 14, 24, 25, 26]]
+    elimination order: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 5, 6, 7, 8, 1, 2, 3, 4]
+    verified all even lifts. Number of orders per graph: 263130836933693530167218012160000000
+C   n,m,Delta,beta,girth,kappa = (40, 63, 5, 24, 3, 2).  Planar, nonisomorphic.  tw = 3.
+    K4 branch sets: [[1, 5, 6, 7, 17, 18, 19, 29, 30, 31], [2, 14, 15, 16, 26, 27, 28, 38, 39, 40], [3, 11, 12, 13, 23, 24, 25, 35, 36, 37], [4, 8, 9, 10, 20, 21, 22, 32, 33, 34]]
+    elimination order: [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1, 2, 3, 4]
+    verified all even lifts. Number of orders per graph: 815915283247897734345611269596115894272000000000
+D   n,m,Delta,beta,girth,kappa = (44, 63, 5, 20, 5, 2).  Planar, nonisomorphic.  tw = 3.
+    K4 branch sets: [[1, 5, 9, 10, 11, 21, 22, 23, 33, 34, 35], [2, 8, 18, 19, 20, 30, 31, 32, 42, 43, 44], [3, 7, 15, 16, 17, 27, 28, 29, 39, 40, 41], [4, 6, 12, 13, 14, 24, 25, 26, 36, 37, 38]]
+    elimination order: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 5, 6, 7, 8, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 1, 2, 3, 4]
+    verified all even lifts. Number of orders per graph: 2658271574788448768043625811014615890319638528000000000
+E   n,m,Delta,beta,girth,kappa = (52, 63, 5, 12, 6, 1).  Planar, nonisomorphic.  tw = 3.
+    K4 branch sets: [[1, 5, 6, 7, 17, 18, 19, 29, 30, 31, 41, 42, 43], [2, 14, 15, 16, 26, 27, 28, 38, 39, 40, 50, 51, 52], [3, 11, 12, 13, 23, 24, 25, 35, 36, 37, 47, 48, 49], [4, 8, 9, 10, 20, 21, 22, 32, 33, 34, 44, 45, 46]]
+    elimination order: [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1, 2, 3, 4]
+    verified all even lifts. Number of orders per graph: 80658175170943878571660636856403766975289505440883277824000000000000
+    the 40-vertex 2-cores are isomorphic.
+Stretch A, length 1: n=32, m=51, girth=4. Checked via chain compression.
+Stretch A, length 2: n=80, m=99, girth=7. Checked via chain compression.
+Stretch A, length 3: n=128, m=147, girth=10. Checked via chain compression.
+Stretch A, length 4: n=176, m=195, girth=13. Checked via chain compression.
+Stretch D, length 1: n=44, m=63, girth=5. Checked via chain compression.
+Stretch D, length 2: n=104, m=123, girth=10. Checked via chain compression.
+Stretch D, length 3: n=164, m=183, girth=15. Checked via chain compression.
+Stretch D, length 4: n=224, m=243, girth=20. Checked via chain compression.
+PASS. Finite checks only. The proof for all orderings is the bijection.
+-- colours.py
+4 terminals, 15 equality patterns
+5 terminals, 52 equality patterns
+840 colour groups, 1065720 incidence assignments, all parity differences zero
+-- obstruction.py
+k=0: 45 word coordinates, all zero; proper counts [0, 2, 0, 0, 0]; weighted sum -2
+k=1: 218 word coordinates, all zero; proper counts [0, 6, 0, 0, 0]; weighted sum -6
+k=2: 657 word coordinates, all zero; proper counts [0, 24, 0, 0, 0]; weighted sum -24
+-- small_orders.py
+n 1 evaluated 1 distinct values 1 orbit count 1
+n 2 evaluated 2 distinct values 2 orbit count 2
+n 3 evaluated 5 distinct values 4 orbit count 4
+n 4 evaluated 16 distinct values 11 orbit count 11
+n 5 evaluated 70 distinct values 34 orbit count 34
+n 6 evaluated 348 distinct values 156 orbit count 156
+n 7 evaluated 2690 distinct values 1044 orbit count 1044
+n 8 evaluated 29755 distinct values 12346 orbit count 12346
+n 9 evaluated 605107 distinct values 274668 orbit count 274668
+n 10 evaluated 11380523 distinct keys up to 22 edges 6002584 including complements 12005168
+PASS through 10: 12293434 unlabelled graphs over all positive orders, 12018517 evaluations
+16 graph-pair evaluations agree at order 16 (diagnostic only)

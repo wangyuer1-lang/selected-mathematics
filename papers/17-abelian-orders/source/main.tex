@@ -1,0 +1,686 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{43A75, 20K01, 05E18}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\title{Reconstruction orders for rational signals under translation and inversion}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Reconstruction orders for rational signals under translation and inversion},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a signal on a finite abelian group, retain the correlations
+for every tuple of offsets, averaging the two orientations.
+The group acts by translations and a single simultaneous reversal.
+For rational signals on groups of rank $r\ge1$ we prove that the
+largest necessary order is $5(r+1)$, or $4(r+1)$ on groups of odd
+order. We also give exact orders for each abelian prime-power
+group. All extremal examples may be taken to be integer multisets.
+The proof tests whether one of two systems of phase ratios
+extends to a character. Arithmetic closes the nonzero Fourier
+support under generators of each cyclic subgroup. The two tests
+can then be combined at a common primary component.
+\end{abstract}
+
+\section{How much does forgetting orientation cost?}
+
+Moving the origin of a signal does not change a correlation.
+If every configuration and its reversal are added together,
+the origin and a common direction become invisible. A separate
+choice of reversal for every Fourier product does not in general
+come from a single reversal of the signal. We determine the
+order at which the data enforce a common choice.
+Let $G$ be a finite abelian group written additively, and $F\subseteq\RR$ a subfield. A signal is $f:G\to F_{\ge0}$. At order $\ell\ge1$ retain, for every ordered list of offsets in $G$, the number
+\begin{equation}\label{eq:M}
+ M_f(j_1,\dots,j_\ell)
+   =\sum_{b\in G}\ \sum_{\epsilon\in\{1,-1\}}
+             \prod_{i=1}^{\ell} f(b+\epsilon j_i).
+\end{equation}
+Offsets may repeat. The two terms are included even if inversion acts trivially. Define $K_F(G)$ to be the least positive $k$ for which the data for all $\ell\le k$ recover $f$ up to $f(x)\mapsto f(b\pm x)$. In the directed problem retain only $\epsilon=1$ and recover up to translation. Denote its threshold by $D_F(G)$. All the order bounds here concern exact data for all offsets.
+
+The restriction to nonnegative values is harmless for comparisons of all orders through $k$. A common constant shift changes the degree-$\ell$ data by expressions in lower orders. A common nonzero scaling preserves all equalities. In particular, rational signals and integer multisets have the same thresholds under these conventions. On binary signals, repeated offsets may be deleted. For integer multisets one can change powers to falling factorials and conversely by a triangular change of basis at each site, using all lower orders.
+
+
+We use $C_m$ for a cyclic group of order $m$ and $\rank G$ for
+the least number of generators of $G$.
+\begin{theorem}[Rank thresholds]\label{thm:rank}
+For each $r\ge1$ the maxima over finite abelian groups of rank $r$ are
+\[
+\begin{array}{c|cc}
+ &\max D_{\QQ}(G)&\max K_{\QQ}(G)\\ \hline
+ |G|\text{ odd}& 2(r+1)&4(r+1)\\
+ \text{all orders}&3(r+1)&5(r+1).
+\end{array}
+\]
+Every displayed maximum has integer witnesses. The directed column is included to distinguish the cost of a single common orientation. 
+\end{theorem}
+
+
+For example, in rank one the worst order for an unknown direction
+is ten among all cyclic groups and eight among odd cyclic groups.
+These are maxima over groups. A cyclic group of odd prime order
+itself needs just three. Theorem~\ref{thm:primary} gives the full
+prime-power formulas.
+
+\paragraph{Relation to earlier work.}
+The directed multiset reconstruction problem for finite abelian
+groups was studied and evaluated by Pebody~\cite{Pebody}.
+We include a proof of the directed bounds as a comparison.
+The main issue here is the second column of thresholds, with
+one unknown orientation. For group-action decks see Radcliffe
+and Scott~\cite{RS06}. Sets are a separate restriction on inputs,
+as in~\cite{KK,PebCube}. In particular, lower bounds obtained
+from arbitrary integer multisets need not hold for binary signals.
+
+We first translate the observations into tests on zero-sum
+lists and explain why real and rational coefficients behave
+differently. We then prove Theorem~\ref{thm:rank}, separating
+the cyclic case where a shared factor of even order matters.
+The last part refines the argument for groups supported at one
+prime.
+
+\section{The two phase tests}\label{sec:fourier}
+\paragraph{Fourier convention.}
+Let $\widehat G$ be the complex character group, written additively, with $\chi_{a+b}=\chi_a\chi_b$. Set
+\[
+ z_a=|G|^{-1}\sum_{x\in G} f(x)\overline{\chi_a(x)},
+ \qquad
+ f(x)=\sum_{a\in\widehat G} z_a\chi_a(x).
+\]
+Write $w_a$ for a second signal $g$. At a tuple of frequencies $a_1,\ldots,a_\ell$, the normalized Fourier coefficient of \eqref{eq:M} as a function of the offsets is zero unless $\sum_i a_i=0$, in which case it is
+\[
+                     2|G|\,\Rea\prod_i z_{a_i}.
+\]
+Indeed the sum over $b$ kills all other terms and inversion conjugates the product. In the directed version the surviving coefficient is $|G|\prod_i z_{a_i}$. This is the finite correlation identity used in the deck literature~\cite{KK,PebCube}.
+
+If the first two orders agree, $z_0=w_0$ and $|z_a|=|w_a|$ for every $a$. On the common nonzero support $S=\{a\ne0:z_a\ne0\}$ put
+\[
+       A=\ang{S}\leq\widehat G,\qquad
+       u(a)=w_a/z_a,\qquad v(a)=w_a/\overline{z_a}.
+\]
+The empty support gives equal constant signals. Both maps take values in the unit circle $\TT$, and $h(-a)=h(a)^{-1}$ for $h=u,v$. At an element of order two, $u=v\in\{1,-1\}$. An occurrence of the zero frequency can always be deleted when testing a first difference.
+
+A \emph{word} is a list of elements of $S$ with repetitions. Use $|W|$ for its length, $\sigma W$ for its sum and $h(W)$ for the product of its $h$-values. Concatenation adds sums and multiplies products. The empty word has sum zero and product one. A zero-sum word fails $h$ if $h(W)\ne1$.
+\begin{lemma}[Two tests for one orientation]\label{lem:uv}
+For a zero-sum word $W$, equality of the real parts of the two Fourier products is equivalent to
+\begin{equation}\label{eq:or}
+                     u(W)=1\quad\text{or}\quad v(W)=1 .
+\end{equation}
+The two signals are equivalent precisely when at least one of $u,v$ is the restriction of a character on $A$. In the directed problem only $u$ is used. If one has a word failing $u$ and a word failing $v$, there is a word failing both of length at most the sum of their lengths.
+\end{lemma}
+\begin{proof}
+Two complex numbers of equal modulus and equal real part are equal or conjugate. A map $h$ as above extends to a character of $A$ exactly when it passes every zero-sum word. Indeed two words for the same element can be compared by negating one of them, so their products then give a well-defined homomorphism. Any character extends from $A$ to $\widehat G$. To adjoin a generator $a$, take the least positive $m$ with $ma$ in the current subgroup and give $a$ an $m$th root of the prescribed value at $ma$. By the finite double dual these characters are evaluations at elements of $G$. Multiplying $z$ or $\bar z$ by such a character is the required motion. Finally, if neither witness fails both tests, their concatenation does.
+\end{proof}
+
+We can divide either phase by a character independently in arguments concerning zero-sum words. On an arbitrary fixed total this multiplies all products by the same constant. When the identity $u=v$ on involutions is needed we will specify a common normalization.
+
+\subsection{A bound independent of arithmetic}
+\begin{theorem}[Real signals]\label{thm:real}
+If two signals of equal mean and Fourier magnitudes are inequivalent, some word of length at most $|A|$ fails both tests. In particular $K_{\RR}(G)\le |G|$ and $K_{\RR}(C_n)=n$ for every $n\ge1$.
+\end{theorem}
+\begin{proof}
+Take a shortest simultaneous failure $W$. If it has no nonempty proper zero-sum subword, the partial sums before its successive letters are distinct, giving $|W|\le |A|$. Otherwise split it into nonempty zero-sum words $X,Y$. No decomposition into three or more nonempty zero-sum words is possible. No proper block fails both, and some block fails each test, so two blocks would suffice by Lemma~\ref{lem:uv}. Hence $X,Y$ are minimal zero-sum words. Exchange their names so that
+\[
+ u(X)\ne1,\quad v(X)=1,\qquad u(Y)=1,\quad v(Y)\ne1 .
+\]
+
+Let $\Sigma^*(X)$ denote all sums of nonempty proper subwords. It contains at least $|X|-1$ elements, by partial sums in any ordering. The analogous sets for $X$ and $Y$ are disjoint. To see this, suppose $P\subset X$ and $Q\subset Y$ are nonempty proper subwords of common sum $a$. The two words $P,-(X\setminus P)$ have that sum, different $u$-products and equal $v$-products. The pair from $Y$ has equal $u$-products and different $v$-products. Choose one word from each pair so that both products differ. Subtracting the second word by negating its letters gives a shorter simultaneous failure.
+
+It follows that $|W|\le |A|+1$. Equality would force each of $X,Y$ to have the minimum number of nonempty proper subsums. In every ordering the proper partial sums then exhaust the same set. Swapping adjacent letters changes only one partial sum, so that sum must stay fixed. All letters in each word are therefore equal. The two subsum sets would be cyclic subgroups with their zero removed, partitioning $A\setminus\{0\}$. Two proper subgroups cannot cover a group, as is seen by adding elements that lie in just one of the two subgroups each. This rules out equality.
+
+For $C_n$ with $n\ge3$, compare $2+\cos(2\pi j/n+\theta)$ for $\theta=0,\pi/n$. A zero-sum word of length below $n$ on frequencies $\pm1$ has equal counts of the two signs. At length $n$ the all-positive word distinguishes the signals. For $n=2$ the mean and second moment determine the unordered pair and the mean alone does not. The trivial group needs one order.
+\end{proof}
+
+\subsection{A way to prove lower bounds}\label{sub:chiral}
+For a mean-zero real signal $X$ define $d(X)$ as the shortest zero-sum word on its Fourier support whose Fourier product is nonreal, with $d(X)=\infty$ if no such word exists. Thus $d(X)=\infty$ exactly when $X$ is a translate of its inversion, by the directed character test. Any finite value is at least three.
+\begin{lemma}[Independent components]\label{lem:sumd}
+Let $X,Y$ have mean zero on groups $G_1,G_2$ and finite $d(X),d(Y)$. On $G_1\times G_2$ the signals
+\[
+          f(x,y)=c+X(x)+Y(y),\qquad
+          g(x,y)=c+X(x)+Y(-y)
+\]
+first differ in \eqref{eq:M} at exactly $d(X)+d(Y)$. A sufficiently large $c$ makes both nonnegative.
+\end{lemma}
+\begin{proof}
+The nonconstant support is the disjoint union of the two coordinate supports. A zero-sum word splits into a zero-sum word on each. With respective products $P,Q$, the change of real part is
+$\Rea(PQ)-\Rea(P\bar Q)=-2\Ima(P)\Ima(Q)$.
+This is zero until both factors can have nonreal products. Concatenating shortest such words attains the bound. Constant letters do not decrease it.
+\end{proof}
+
+\paragraph{Embedding smaller examples.}
+If a signal is pulled back through a surjection $G\to H$, each offset count on $H$ is multiplied by the size of the kernel, with every tuple on $H$ obtainable. A distinguishing order, or the lack of one, transfers exactly. Specifying a construction on a subgroup of the dual amounts to this pullback.
+
+\subsection{Why the coefficient field enters}
+Let $C\leq A$ be cyclic of order $m$ generated by some $a\in S$. Write $U_C=\{x\in S:\ang{x}=C\}$ for its supported generators. The value $z_a$ belongs to $F(\zeta_m)$, with $\zeta_m=\exp(2\pi\ii/m)$. An automorphism fixing $F$ and sending $\zeta_m$ to $\zeta_m^j$ sends $z_a$ to $z_{ja}$. The same holds for $w_a$ and the two phase ratios, since complex conjugation commutes with these automorphisms on $F(\zeta_m)$.
+
+For $F=\QQ$, $U_C$ consists of every generator. On each such
+class the phase values are Galois conjugates.
+For rational coefficients one can construct integer signals by prescribing algebraic-integer Fourier coefficients equivariantly on the full classes. Fourier inversion then gives rational algebraic integers. In the examples below equivariance is verified on each class. The identity
+\[
+             R_p(j)=\sum_{a=1}^{p-1}\zeta_p^{aj}
+                   =p\,\one_{\{p\mid j\}}-1
+\]
+for a prime $p$ makes the integer values explicit. The prime factors arise from the decomposition of characters and their arithmetic conjugates. No assumption of randomness is involved.
+
+
+\section{Sharp bounds for each rank}\label{sec:rank}
+By the elementary divisor theorem this is the maximum of the dimensions of $G_p/pG_p$ over $\FF_p$, where $G_p$ denotes the $p$-primary part. Subgroups and quotients have rank at most $\rank G$. For subgroups this follows also by counting the dimension of the elements killed by $p$. A family generating a quotient modulo $pG_p$ generates $G_p$: iterate $G_p=B+pG_p$ until the power of $p$ kills $G_p$. Identify $\widehat G$ abstractly with a group of the same type.
+
+\subsection{Local tests on a cyclic subgroup}
+In this section $S$ is a union of full generator classes, $A=\ang{S}$, and $h:S\to\TT$ satisfies $h(-a)=h(a)^{-1}$. Say $h$ is \emph{locally a character} if for each represented cyclic subgroup $C$ there is a character $\eta_C$ on $C$ agreeing with $h$ on $U_C$. These characters are unique. Unless otherwise stated, we do not assume the values themselves are Galois conjugates.
+
+\begin{lemma}[Short local tests]\label{lem:short}
+Let $U$ consist of the generators of a nontrivial cyclic group $C$.
+\begin{enumerate}
+\item For odd order, every element is the sum of two generators. Passing every zero-sum word of length at most four on $U$ forces $h$ to be a character there.
+\item For even order, every element in $2C$ is a sum of two generators and every element outside $2C$ is a sum of three. Passing all zero-sum words of length at most six on $U$ forces a character there.
+\item In the even case, if $h$ is not a character on $U$, then for any prescribed total $x\notin 2C$ there exist two words on $U$ of that total and length at most five with different products. For $x\in2C$ the same holds with length at most six.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Identify generators with units modulo $|C|$. To realize a sum of two units avoid zero and the target residue for the first summand modulo each odd prime, then lift by the Chinese remainder theorem. The only extra condition at two is even parity of the target. An odd target in the even case can first use one unit.
+
+Passing length four makes $D(x-y)=h(x)/h(y)$ well defined on the set of differences of units. In odd order this is $C$. On $3C$ the map $D$ is a character. For $a,b\in3C$ choose $y$ with $y,y+a,y+a+b$ all units. At three the three forbidden residues coincide and at every other prime there are at most three forbidden residues. The ratios multiply. Extend this character to $C$ and divide it out. The remaining $h$ is constant on each unit residue class modulo $3C$. If $3\nmid |C|$ it is constant, and $h(2x)=h(x)^2$ forces that constant to be one. Otherwise the two constants are inverses, and the same equation forces their cubes to be one. They give a character on $C/3C$.
+
+In even order $D$ is defined on $2C$. Three differences representing $a,b,a+b$ and the six-letter test imply $D(a)D(b)=D(a+b)$. Extend and divide out. The resulting phase is constant on the units and equals its inverse, so it extends by the trivial character or the sign of $C/2C$.
+
+For the last part take a failing word of length at most six. Its length is even. Pad it to length six by opposite pairs. Compare three letters to the negatives of the remaining three, or two to the negatives of the remaining four. Each comparison gives different products of the same total, odd in the first comparison and even in the second. Add the same two generators to both sides to obtain any total of that parity.
+\end{proof}
+
+\subsection{Combining cyclic subgroups at one prime}
+\begin{lemma}[A relation at a single prime]\label{lem:primary}
+Suppose $h$ is locally a character but has no character extension to $A$. For some prime $p$ there is a relation
+\[
+  \sum_{i=1}^{s} x_i=0,\qquad x_i\in (C_i)_p,\qquad
+  \prod_{i=1}^{s}\eta_{C_i}(x_i)\ne1,\qquad
+  s\le \rank A_p+1 .
+\]
+For each prime, the first at most $\rank A_p$ subgroups may be chosen in advance, the same for all phases, by choosing supported generators whose projections form a basis modulo $pA_p$. At most one extra cyclic subgroup is needed.
+\end{lemma}
+\begin{proof}
+For each $p$ choose the indicated basis and project the full cyclic subgroups onto $A_p$. Each projection is the actual subgroup $(C_i)_p$ inside $C_i$, by primary decomposition. They generate $A_p$. If the prescribed characters on these subgroups fail a relation, that relation suffices. Otherwise they prescribe one character on $A_p$, by the presentation as a sum of the subgroups. Test each remaining $(C)_p$ against that character. A discrepancy gives a relation using the basis subgroups and $C$. If there are no discrepancies at any prime then the product of the primary characters extends $h$ on every $U_C$, a contradiction.
+\end{proof}
+
+For a relation in the lemma, implement each $x_i$ by a word of generators in the \emph{original} cyclic subgroup. If $p$ is odd its binary component is zero, so two letters suffice. At two, three suffice. The prescribed products are unchanged. Including the local failures of Lemma~\ref{lem:short}, a directed witness therefore has length at most $2(r+1)$ for odd order, at most $3(r+1)$ in general. For odd groups Lemma~\ref{lem:uv} now gives the desired undirected upper bound.
+
+\paragraph{Even groups of rank at least two.}
+If either phase has a local failure of length at most six or a relation at an odd prime, its cost is at most $2(r+1)$. Add a directed witness for the other phase. In the remaining case both phases are locally characters and both have binary obstructions. Use the same basis in Lemma~\ref{lem:primary}. If neither word fails both, concatenate the two. For each cyclic subgroup combine the two binary contributions into one and re-express that sum by at most three generators. This preserves both products by local compatibility. At most $r+2$ cyclic subgroups occur, so the length is at most $3(r+2)\le5(r+1)$.
+
+\subsection{The shared primary component in rank one}\label{sub:rankone}
+The argument for cyclic $A$ of even order uses the following elementary fact. For a family of words of a fixed total and lengths at most $L$, suppose there is no simultaneous failure through degree $2L$. Any two members then have equal $u$-products or equal $v$-products, by subtracting the words. In a set of ordered pairs with this property one coordinate is constant on the whole set. Indeed two different first coordinates force equal second coordinates, and any third pair must agree with that common second coordinate.
+
+Choose a represented cyclic subgroup $E$ containing the entire binary part of $A$, possible since $A$ is cyclic. The quotient $A/E$ is odd cyclic. We record the quotient argument so that it can be reused.
+\begin{lemma}[Testing a phase modulo $E$]\label{lem:quot}
+Suppose $A$ is cyclic, $A/E$ has odd order, $h=1$ on the supported generators of $E$, and the image of $S$ in $A/E$ contains all generators of every nonzero cyclic subgroup it meets. Assume the image contains zero. If $h$ has no extension to $A$, there is a word of length at most four with sum in $E$ and product different from one.
+
+Suppose also $A$ has even order, $E$ contains its full binary part, and for every nonzero cyclic class of the quotient there is a single represented cyclic subgroup upstairs whose supported generators project onto all generators of that class. Then a witness of length four, if needed, may be chosen to have sum in $2E$.
+\end{lemma}
+\begin{proof}
+If two lifts in one fibre have different products, subtract them. Otherwise $h$ descends to a well-defined phase on the image, with value one at zero. A character extension on the quotient would lift. Lemmas~\ref{lem:short} and~\ref{lem:primary} applied in the odd cyclic quotient give a failing word of length at most four. In the four-letter case it can be chosen within one generator class or as two pairs, each from one class. Lift each class from its chosen subgroup. Within a single original generator class the images modulo $2A$ are identical, so the sum belongs to $E\cap 2A=2E$.
+\end{proof}
+The hypotheses on images are automatic for full generator classes, by surjectivity of reduction of units onto units of a divisor.
+
+Suppose \eqref{eq:or} holds through degree ten. For an odd target in $E$, compare all words on its generators of length at most five. The constant-coordinate observation and Lemma~\ref{lem:short} imply that at least one phase, say $v$, is a character there. Normalize it to one there by dividing by an extension. If $v$ is not globally a character, take the word of Lemma~\ref{lem:quot}. If $u$ is not a character on the generators of $E$, complete this word to zero by either of two words of length at most six varying $u$. The result fails $v$ in both cases and $u$ in at least one, a contradiction.
+
+Thus we may assume that both phases are characters on the generators of $E$, and normalize both there. If neither extends, choose one quotient witness for each. If one already has both products different from one, complete it in at most three letters. Otherwise concatenate the two. If the length is at most seven, completion costs at most three. At length eight the sum belongs to $2E$ by the lemma, so two suffice. This proves the upper bound ten and completes the upper-bound proof of Theorem~\ref{thm:rank}.
+
+\subsection{Constructions attaining the bounds}\label{sub:Z}
+Let $p$ be prime. Choose distinct odd primes $q_0,\ldots,q_r$ different from $p$ and form
+\[
+      H_{p,r}=\FF_p^r\times\prod_{i=0}^r C_{q_i}.
+\]
+Use coordinate characters to identify its dual. Put $a_i=e_i$ for $1\le i\le r$ and $a_0=e_1+\cdots+e_r$. Define a mean-zero signal $Z_{p,r}$ by its nonzero Fourier coefficients. For $0\le i\le r$ its $i$th class has frequencies $(c a_i,t e'_i)$, where $c\in\FF_p^\times$ and $t$ is a nonzero entry in the $i$th private cyclic factor, with zeros elsewhere. Set
+\[
+ z_{(c a_i,t e'_i)}=
+ \begin{cases}
+     1&i>0,\\
+     \zeta_p^c&i=0,\quad p\text{ odd},\\
+     \zeta_{q_0}^t-\zeta_{q_0}^{-t}&i=0,\quad p=2 .
+ \end{cases}
+\]
+These are equivariant algebraic integers. In particular $Z_{p,r}$ is integer valued. The private factors keep the classes distinct even for $r=1$.
+
+\begin{lemma}\label{lem:Z}
+The first nonreal products occur at
+\[
+      d(Z_{p,r})=\begin{cases}2(r+1)&p\text{ odd},\\
+                            3(r+1)&p=2.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For odd $p$ a nonreal product requires that the sum of the $c$'s in class zero be nonzero modulo $p$. At two the coefficients in class zero are purely imaginary and nonzero, so an odd number of them is needed, giving the same condition. The relation in $\FF_p^r$ forces every other class to carry the opposite nonzero sum. Each private component must sum to zero, so at least two letters are needed per class, and at two the number must be odd, hence at least three. For odd $p$ choose class totals $1,-1,\ldots,-1$ and in each class use two copies of half its total with private coordinates $1,-1$. At two use three letters in each class with private coordinates $1,1,-2$. These are valid and attain the asserted lengths.
+\end{proof}
+
+To attain the directed bounds, compare $Z_{p,r}$ with its inversion, adding a common constant. For the odd undirected bound combine two such signals for distinct odd $p$ on groups of relatively prime orders, using Lemma~\ref{lem:sumd}. For the unrestricted bound combine $p=2$ with an odd prime, again choosing all prime sets disjoint. The rank of a direct product of these coprime groups is the maximum of their ranks, exactly $r$. This finishes the proof of Theorem~\ref{thm:rank}.
+
+
+\subsection{An explicit cyclic example}
+
+For a small example on $C_{15}$ write
+$\Delta_p(j)=\one_{\{j=-1\bmod p\}}-\one_{\{j=1\bmod p\}}$.
+Compare
+\[
+ f(j)=2+\Delta_3(j)+\Delta_5(j),\qquad
+ g(j)=2+\Delta_3(j)-\Delta_5(j).
+\]
+Each individual difference signal has first nonreal order three:
+the nonzero coefficients are nonzero purely imaginary numbers,
+and $1,1,-2$ gives a zero-sum triple on either factor. The
+Chinese remainder theorem and Lemma~\ref{lem:sumd} give agreement
+through order five. At offsets $(0,0,0,0,1,2)$ the original
+sums~\eqref{eq:M} are $2496$ and $2520$.
+
+For an odd prime $p$, the private factors in the construction
+let us write the signal without using complex numbers. With
+$u\in\FF_p^r$ and $v_i\in C_{q_i}$ the signal is
+\[
+  R_p\left(1+\sum_j u_j\right)R_{q_0}(v_0)
+        +\sum_{i=1}^r R_p(u_i)R_{q_i}(v_i).
+\]
+For $p=2$ replace the first term by
+\[
+ (-1)^{\sum_j u_j}\big(R_{q_0}(v_0+1)-R_{q_0}(v_0-1)\big).
+\]
+These formulas follow directly by summing the characters of
+each class. At rank one take $(p,q_0,q_1)=(2,3,5)$ and
+$(7,11,13)$. Their groups have coprime orders $30$ and $1001$.
+On the resulting cyclic group of order $30\,030$, keep the first
+summand signal fixed and reverse the second as in
+Lemma~\ref{lem:sumd}. One may add $200$ to each signal after
+combining the factors, since the absolute values of the two
+signals before combination are bounded by $3+4$ and
+$6(10+12)$, respectively. The first nonreal orders are six
+and four. The two nonnegative integer signals therefore agree in
+the averaged observations through nine and differ at ten.
+
+\section{Exact orders for individual primary groups}\label{sec:primary}
+
+The rank alone gives only the maximum over groups. For a
+prime-power group a second parameter is the number of factors
+surviving multiplication by the prime. At two, the exponent
+of a single surviving factor matters as well.
+Let $G=\prod_{i=1}^r C_{p^{\lambda_i}}$ with $\lambda_1\ge\cdots\ge\lambda_r\ge1$ and $r\ge1$. Write $t=\#\{i:\lambda_i\ge2\}$, so $\rank(pG)=t$.
+\begin{theorem}[Individual primary thresholds]\label{thm:primary}
+For the directed problem the answers are
+\[
+ D_{\QQ}(G)=
+ \begin{cases}
+ \max\{3,r+t+1\} & p\text{ odd},\\
+ r+1 & p=2,\ t=0,\\
+ \max\{4,r+t+1\} & p=2,\ t\ge1.
+ \end{cases}
+\]
+For a common unknown orientation and odd $p$,
+\begin{equation}\label{eq:oddprim}
+ K_{\QQ}(G)=
+ \begin{cases}
+  3+t&r=1,\\
+  \max\{6,\min(2r+2,r+t+3)\}&r\ge2 .
+ \end{cases}
+\end{equation}
+At $p=2$,
+\begin{equation}\label{eq:twoprim}
+ K_{\QQ}(G)=
+ \begin{cases}
+   r+1 &t=0,\\
+   r+3 &t=1,\ \lambda_1=2,\\
+   r+4 &t=1,\ \lambda_1\ge3,\\
+   \max\{8,r+t+3\} &t\ge2 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\subsection{Local arithmetic and a choice of generators}
+\begin{lemma}[A single local relation]\label{lem:gallocal}
+For a phase $h=u$ or $v$ on the generators of a cyclic subgroup of order $p^a$, the following identities at any one generator $b$ are sufficient for the restriction to be a character:
+\[
+   h(2b)=h(b)^2\quad (p\text{ odd}),\qquad
+   h(3b)=h(b)^3\quad (p=2).
+\]
+In particular a noncharacter fails the corresponding identity at every generator. At order two the phase is always a character.
+\end{lemma}
+\begin{proof}
+Let $m=p^a$ and $j=2$ or $3$ as appropriate. The equality says that $\sigma_j(h(b))=h(b)^j$ in $\QQ(\zeta_m)$, where $\sigma_j(\zeta_m)=\zeta_m^j$. Iteration through the finite order $l$ of $\sigma_j$ yields $h(b)^{j^l-1}=1$. A root of unity of order $a'$ in $\QQ(\zeta_m)$ has $\varphi(\lcm(a',m))=\varphi(m)$, by taking the compositum. Thus $a'\mid m$ when $m$ is even, and $a'\mid 2m$ otherwise. In the odd case $j^l-1$ is odd, so $a'\mid m$ there as well. The other generator values are its Galois conjugates and hence precisely its corresponding powers.
+\end{proof}
+
+Work in the group $A$ generated by the support, and temporarily write $d=\rank A$, $h=\rank(pA)$, $m=d-h$ and
+\[
+                              L=d+h+1=2h+m+1 .
+\]
+Here $h$ is a number. Use $\alpha,\beta$ for phases. One has $d\le r$ and $h\le t$. We may suppose $d\ge1$. Choose $b_1,\ldots,b_d\in S$ lifting a basis modulo $pA$. Among the $pb_i$ choose $h$ lifting a basis of $pA/p^2A$, and put those $b_i$ first. Call the first $h$ generators high and the last $m$ low. The high ones need not form a direct sum. The $pb_i$ for $i\le h$ generate $pA$, so any element has a presentation in the $b_i$ with coefficients at low positions reduced to $0,\ldots,p-1$.
+
+In a cyclic $p$-group a nonzero unit coefficient uses a single generator of that class. A nonzero multiple of $p$ uses two, by writing $c=1+(c-1)$. Zero costs nothing. Character products within the class are unchanged by such rewriting.
+\begin{lemma}[Three forms of obstruction]\label{lem:forms}
+A locally character phase without extension has a failing relation of one of the following forms, using this fixed choice of generators.
+\begin{enumerate}[label=\Roman*.]
+\item A relation among high positions, of cost at most $2h$.
+\item A relation for $pb_j$ at one low position $j$, expressed in the $pb_i$ at high positions, of cost at most $2h+2$.
+\item A relation expressing one extra supported generator $a$ by the basis, with low coefficients reduced modulo $p$, of cost at most $L$.
+\end{enumerate}
+Use the first applicable form. Two locally character phases without extensions have a simultaneous failure of cost at most $L+1$.
+\end{lemma}
+\begin{proof}
+If I passes, the local characters give a consistent character on the high subgroup. Fix one expression for each $pb_j$ as in II. When these relations also pass, every relation on the chosen $b_i$ passes. Indeed any relation has all coefficients zero modulo $p$ by independence in $A/pA$. Eliminate the low multiples by II, leaving I. This defines a character on $A$. If it disagrees with the phase, an extra generator gives III. Type II occurs only when $m\ge1$, so its cost is at most $L$.
+
+For two phases take one witness each, stopping if one already fails both. Otherwise concatenate and combine contributions in each cyclic class. Two witnesses from I or II use at most $2h+2\min(2,m)\le L+1$ letters. With exactly one III, at most one low position might now need a second letter, so the cost is at most $2h+m+2$. With two of type III, both phases pass II. Reduce all low coefficients modulo $p$ using II, without changing either product, and keep the two extra letters. This again costs at most $2h+m+2$.
+\end{proof}
+
+The directed upper bounds follow from Lemmas~\ref{lem:gallocal} and~\ref{lem:forms}. At exponent two every local phase is a sign and inversion is the identity, so both upper bounds there equal $d+1$. In the arguments below a displayed local noncharacter test always refers to the original rational phases, prior to any normalization, or to multiplication by a character which preserves that test.
+
+\subsection{Odd primes}
+First suppose $d\ge2$. If neither phase extends and both are locally noncharacters somewhere, the two local triples give a simultaneous failure through order six. If both are locally characters use Lemma~\ref{lem:forms}. Otherwise let $\alpha$ have a bad cyclic class and $\beta$ be locally a character. Take a witness $W$ for $\beta$ as in Lemma~\ref{lem:forms}.
+
+Suppose a bad generator for $\alpha$ lies outside $pA$. Choose the basis above to include it, and choose $W$ using that basis. If a letter $x$ in $W$ belongs to this class, replace it by $x/2,x/2$. This changes the $\alpha$-product by Lemma~\ref{lem:gallocal} and preserves the $\beta$-product. One of the two words works. If that class is omitted, the cost of $W$ is at most $d+h$ for $h<d$ and at most $2d-1$ for $h=d$. For I this follows from the high positions available. For II an omitted high position saves two, and if a low position is omitted there must be at least two low positions. For III at least one of the basis positions is unused, and it saves two when all positions are high. Append a failing $\alpha$-triple from the omitted class if $W$ itself passes $\alpha$. This costs at most $\min(2d+2,d+h+3)$.
+
+It remains possible that every bad class for $\alpha$ lies in $pA$. Choose a generator $a$ of one of them and write $a$ using the $pb_i$ at high positions. Let $R$ be the resulting zero-sum relation with letter $a$. If it fails $\beta$, compare it to the split version using $a/2,a/2$. The cost is at most $2h+2$. Otherwise compare $W$, $W+R$ and $W+2R$ (addition denotes concatenation), combining the high contributions in their cyclic classes. In the last word replace the two displayed $a$ letters by $2a$. All three words still fail $\beta$. The contributions from the high positions for $\alpha$ multiply as characters, so if all three passed $\alpha$ we would have $\alpha(2a)=\alpha(a)^2$. The cost is at most $L+1$, since at most one displayed extra letter was needed in addition to the non-high part of $W$. This proves the stated upper bound for $d\ge2$.
+
+For $d=1$, some supported generator $b$ generates $A$. The triple test orients its generator class, meaning that one phase is a character there unless a joint failure has already occurred. Normalize that phase to one there. If $A$ has order $p$, this is sufficient. Otherwise, if the other phase is bad at $b$, complete a single lower letter with nontrivial normalized phase to zero using two top generators. Splitting one of them into halves varies the other product, so length four suffices. If both phases are characters on top, normalize both. Take a letter for each nontrivial normalized phase, using just one when it fails both. Their combined products can thus be taken different from one for both phases. Complete to zero by two top generators. This proves \eqref{eq:oddprim} as an upper bound, including supports of smaller rank.
+
+\subsection{The binary case with at least two long factors}
+When both phases have bad classes, length eight suffices by the two four-letter tests. When both are locally characters use Lemma~\ref{lem:forms}. In the remaining case take $a$ with $\alpha(3a)\ne\alpha(a)^3$, and let $\beta$ be locally a character with witness $W$ as in that lemma. Compare
+\[
+                               (a,a)\qquad(3a,-a).
+\]
+Their total is $2a$. Their $\beta$-products agree and their $\alpha$-products differ. Complete them identically with high letters representing $-2a\in 2A$. If this fails $\beta$, one choice fails both at cost at most $2h+2$. Otherwise append $W$, combining its high contributions with the completion, keeping the two displayed letters separate. This rewriting preserves $\beta$. Even if it changes $\alpha$ on the common part, the two displayed products still differ. The total cost is at most $L+2$. This proves an upper bound of $\max(8,d+h+3)$ for any binary support with $h\ge1$. We sharpen it when $h=1$.
+
+\subsection{The binary case with just one long factor}
+Suppose $A$ is of type $C_{2^a}\times\FF_2^{m}$ with $a\ge2$, $m=d-1$. Choose $e\in S$ of maximum order, $E=\ang e$. Then $2A=2E$ and $A/E$ is elementary of rank $m$. Choose supported lifts $b_1,\ldots,b_m$ of a basis in this quotient.
+
+\begin{lemma}[Words with total in $E$]\label{lem:f2quot}
+Let a phase be one on the generators of $E$ and have no global character extension. Some word with total in $E$ fails that phase in length at most $m+1$ for $m\ge1$, or one for $m=0$. For two such phases, some word with total in $E$ fails both in length at most $m+2$.
+\end{lemma}
+\begin{proof}
+If a basis lift has value of square different from one, take two copies. Otherwise the values on the basis define a sign character on the quotient. A disagreement uses one extra letter and the subset of basis lifts representing its image, with signs freely chosen on those lifts.
+
+For two phases, a common bad square suffices. Two distinct bad squares cost at most four, then $m\ge2$. If neither has a bad square on the basis, concatenate the two disagreement witnesses when necessary, and cancel duplicate basis indices, preserving both products. If just one has a bad square, use the disagreement witness for the other. If it contains the affected basis lift, changing its sign varies the first product and preserves the second. If it omits that lift, append the bad square when necessary. The cost is at most $1+(m-1)+2$. These arguments include $m=0$ in the no-bad-square case.
+\end{proof}
+
+If both phases are characters on the generators of $E$, normalize both there. Use the last lemma and complete any total in $E$ by at most two generators of $E$, for a bound $m+4=d+3$. If both are bad on the top class, the single test at $e$ already witnesses both. Otherwise suppose $\alpha$ is bad there and $\beta$ is a character there. Divide both by the same extension of $\beta|_{U_E}$. This makes $\beta$ one there and preserves $\alpha=\beta$ at elements killed by two. Take a $\beta$-witness of length at most $m+1$ with sum in $E$. Any odd completion in $E$ can be made with one top generator or three copies of its third. Any even completion can be made with two top generators, then one of these can be split into three. In each case the choices vary $\alpha$ by Lemma~\ref{lem:gallocal}. Thus $m+5=d+4$ suffices.
+
+If $a=2$, each letter $x$ of order four has $2x=2e$. A failure of $\beta(x)^2=1$ is detected jointly by appending $e,e$ or $-e,-e$ to $x,x$, since $\alpha(e)^4\ne1$. We can now assume all $\beta(x)$ are signs. A witness with sum $2e$ has the same two completions of length two, and one with odd total has the choices of lengths one and three above. If the total is zero and the witness contains a letter of order four, negate that letter. The $\beta$-product is unchanged and the total is now $2e$. With only involutions, $\alpha=\beta$ on every letter. Hence $m+4=d+3$ suffices in this case. Since $d\le r$, $h\le t$, and the exponent cannot increase on a subgroup, these bounds also give all the upper bounds for $G$.
+
+\subsection{Lower bounds for odd primes}
+All signals specified by spectra below have zero mean unless another mean is indicated. Omitted coefficients vanish. Their spectra are conjugate on generator classes with algebraic-integer entries, and therefore the inverse transforms are integer valued. We may add constants, as in Section~\ref{sec:fourier}.
+
+\paragraph{A single axis.}
+For $C_p$ take $X$ with $z_j=\zeta_p^j-\zeta_p^{-j}$ at all $j\ne0$. Then $d(X)=3$, using $1,1,-2$. For the undirected threshold three, two noncongruent signals with the same magnitudes are needed. Take the cyclic convolutions
+\[
+ (\delta_0+2\delta_1)*(\delta_0+3\delta_1),\qquad
+ (\delta_0+2\delta_1)*(\delta_0+3\delta_{-1}).
+\]
+Their nonzero values are respectively $1,5,6$ and $7,2,3$ at distinct sites, even when $p=3$. The magnitudes agree by conjugating the second factor. For $C_{p^2}$ set $z_j=\zeta_{p^2}^j-\zeta_{p^2}^{-j}$ for every nonzero $j$, and negate the coefficients on the nonzero multiples of $p$ to obtain $w$. Every triple product is purely imaginary. The word $(1,1,p-2,-p)$ has a nonzero real product and changes its sign. Thus four is needed.
+
+\paragraph{A relation involving several axes.}
+Take $d'\ge1$ axes, the first $h'\le d'$ of order $p^2$ and the others of order $p$. Prescribe $z=1$ on generators of the axes and add the order-$p$ class generated by
+\[
+              b=p\sum_{i\le h'} e_i+\sum_{i>h'} e_i,\qquad
+              z_{cb}=\zeta_p^c\quad(c\not\equiv0\bmod p).
+\]
+Exclude the duplicate case $(d',h')=(1,0)$. A nonreal product requires a nonzero total coefficient at $b$ modulo $p$. Cancellation then needs two letters at each long axis and one at each short one. These suffice with one $b$, so $d(X)=d'+h'+1$. For the directed lower bound use $(d',h')=(r,t)$ and compare to inversion, also using the three-letter example when needed. For the common orientation, two separate order-$p$ examples with nonreal triples give six by Lemma~\ref{lem:sumd}. To reach the other term in \eqref{eq:oddprim}, reserve one order-$p$ axis for such a triple, reducing a long axis if necessary. Use $d'=r-1$, $h'=\min(t,r-1)$ on the rest. The sum of the two first nonreal orders is $r+h'+3$. In the excluded duplicate case six already suffices as a lower bound.
+
+\subsection{Lower bounds at two}
+At exponent two with $r\ge2$ use the frequencies $e_1,\ldots,e_r,\sum_i e_i$, all coefficients one, and flip the sign of the last. A zero-sum word with an odd number of the last frequency must use every axis, and these $r+1$ letters suffice. At $r=1$ two signals of equal mean but different magnitudes suffice for the lower bound two.
+
+On $C_4$ use $z_1=Z=1+2\ii$, $z_{-1}=\bar Z$, giving $d(X)=4$ since $Z^4=-7-24\ii$. For two independent such axes Lemma~\ref{lem:sumd} gives eight. For the directed problem with $h'\ge1$ use $d'$ axes of which $h'$ have order four and the rest order two. Add
+\[
+                       b=2\sum_{i\le h'}e_i+\sum_{i>h'}e_i .
+\]
+Set $z_{e_1}=1+\ii$, its reverse $1-\ii$, and all other axis generator coefficients and $z_b$ equal to one. Without an odd number of $b$ letters the net exponent on $e_1$ is a multiple of four and its product is real. With an odd number, its net exponent is two modulo four and the product is nonreal. As before $d(X)=d'+h'+1$. This proves the directed lower bound with $(d',h')=(r,t)$, together with the $C_4$ example. When $t\ge2$, reserve a $C_4$ axis with first nonreal order four, and use $(d',h')=(r-1,t-1)$ on the rest. The total is $r+t+3$.
+
+\paragraph{One order-four axis.}
+On $C_4$ alone take two pairs of conjugate coefficients at $\pm e$ with positive-frequency values $5$ and $3+4\ii$. The equal moduli and absence of zero-sum triples suffice through three. The real parts of the fourth powers differ. For $C_4\times\FF_2^m$ with $m=r-1\ge1$ take $z_e=Z$, $z_b=\ii Z$ at $b=e+\sum_{i=1}^m e'_i$, conjugates at their negatives, and coefficients one at each $e'_i$. Negate just the pair at $\pm b$. A distinguishing word must use an odd number of letters from $\pm b$ and at least one of each $e'_i$. The total number of order-four letters is even. With just two, the product is purely imaginary. With three $e$ and one $b$ and all short axes, the real part of $\ii Z^4$ is nonzero. This gives first difference $m+4=r+3$.
+
+\paragraph{One axis of order at least eight.}
+Use $C_8\times\FF_2^m$ with $m=r-1\ge0$. At the odd multiples $j e$ prescribe
+\[
+              z_{je}=(1+\zeta_8^j)(1+2\ii^j).
+\]
+Give coefficient one to every $e'_i$ and to $b=4e+\sum e'_i$. Negate only the coefficient at $b$. An odd number of $b$ letters requires all the short axes and a sum of $4e$ from the odd multiples. A pair with this sum has purely imaginary product, since $z_e z_{3e}=5\ii\sqrt2$ and the other case is its conjugate. Four copies of $e$ suffice, since $(1+\zeta_8)^4$ is nonzero purely imaginary and $(1+2\ii)^4$ is nonreal. The first difference is $m+5=r+4$. All reductions of exponent in these constructions are legitimate by pullback. This proves Theorem~\ref{thm:primary}.
+
+
+\section{Checks and scope}
+The program \texttt{checks/verify.py} computes the private-factor
+orders by residue sums at several ranks. It also verifies the
+examples with one long binary axis directly in the ring of
+eighth roots of unity. Finally, it forms two explicit signals on
+a group of order fifteen and compares the original position
+sums through the first difference. These tests use integer
+arithmetic and illustrate the constructions. The upper bounds
+do not depend on finite enumeration.
+
+The product in~\eqref{eq:M} may contain repeated offsets.
+A restriction to subsets, a restriction to distinct offsets,
+or a group action allowing different orientations in different
+coordinates changes the problem. The maxima proved here are for
+the stated unrestricted lists and one common orientation.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Pebody}
+L.~Pebody.
+\href{https://doi.org/10.1017/S0963548303005807}{The reconstructibility of finite Abelian groups}.
+\emph{Combinatorics, Probability and Computing} \textbf{13} (2004), 867--892.
+\bibitem{RS06}
+A. J. Radcliffe and A. D. Scott.
+\href{https://people.maths.ox.ac.uk/scott/Papers/actions.pdf}{Reconstructing under group actions}.
+Graphs and Combinatorics (2006). See especially the normal subgroup argument and Conjecture 1.
+\bibitem{PebCube}
+L. Pebody.
+\href{https://arxiv.org/abs/1607.05675}{Set reconstruction on the hypercube}.
+The exact subset threshold for elementary binary groups shows that no universal constant bounds it.
+\bibitem{KK}
+T. Keleti and M. N. Kolountzakis.
+\href{https://arxiv.org/abs/math/0603415}{On the determination of sets by their triple correlation in finite cyclic groups}.
+See Corollary 1.1 and Theorem 2.22 for the even cyclic obstruction.
+\end{thebibliography}
+\end{document}

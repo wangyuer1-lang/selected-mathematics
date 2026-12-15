@@ -1,0 +1,1005 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{15A15, 05E40, 13A02, 05C70}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\newtheorem{example}[theorem]{Example}
+\setlength{\emergencystretch}{2.5em}
+\title{Permanent rank and the loss of injectivity in squarefree products}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Permanent rank and the loss of injectivity in squarefree products},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a commutative algebra with square-zero variables, the
+coefficient of a squarefree monomial in a product counts
+allocations of its variables with weights. We give four
+counterexamples to conjectures of Y.~Yu. A matrix of term rank
+six and ordinary rank three has permanent rank four. The gap
+between term rank and permanent rank can approach the full
+ordinary rank in a fixed field of characteristic zero.
+Complementing a family of nine four-sets can turn an invertible
+multiplication map into a singular one. This extends to binary
+examples in every higher degree. Finally, two real linear forms
+on five sites admit a common nonzero projected ambiguity after
+every one-site extension. They yield an eleven-site example in
+which every one-site deletion fails. We classify the first
+extension failures and give infinite families using shifted
+Legendre polynomials.
+\end{abstract}
+
+\section{Products that retain only the union}
+
+Let $E$ be a finite set of sites, let $K$ be a field of
+characteristic zero and write
+\[
+ A(E)=K[x_i:i\in E]/(x_i^2:i\in E),\quad
+ x_I=\prod_{i\in I}x_i,\quad
+ A_j(E)=\operatorname{span}_K\{x_I:|I|=j\}.
+\]
+In this algebra the report on a set $T$ in the product $fg$
+is $\sum_{I\sqcup J=T} f_I g_J$. The union of the assigned
+sites is retained. Individual assignments can cancel.
+Write $\ker_j f$ for the kernel of multiplication by $f$ on
+degree $j$. If $g$ is unknown, this kernel measures exactly the
+ambiguity in recovering it from the reports.
+
+A matrix provides a second instance of the same operation.
+Make one linear form per column with the rows indexing the
+variables. Applying the rule repeatedly, the coefficient on a
+set of rows is the permanent of the selected square submatrix.
+Thus the size of the largest nonzero subproduct measures what
+survives after summing the assignments.
+
+We address four questions as stated in version one of
+Yu~\cite{NRYu}. The labels in the table are those of that version.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.35\textwidth}p{.52\textwidth}@{}}
+\toprule
+& Proposed guarantee & Obstruction\\
+\midrule
+L5 & A lower bound in terms of two ranks &
+Three row types already suffice to violate it.\\[3pt]
+S4 & Injectivity survives complementation &
+Two inputs become equal in the output after complementing the known sets.\\[3pt]
+R6 & Some extension removes the projected kernel &
+One old vector lifts to a kernel vector for every choice of new coefficients.\\[3pt]
+S5 & Some deletion restores injectivity &
+Every site can be deleted while leaving a nonzero kernel.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The small witnesses have direct proofs. We give these before
+the refinements on size, field and degree. The minimum binary
+support and the all-degree binary nullity in the complement
+problem use finite integer calculations. An additional
+leading-term proof removes these calculations for nonnegative
+integer weights.
+
+\section{Permanent rank and the coefficient field}
+\subsection{A six by six counterexample}
+
+\label{sec:yumain}
+For a matrix $M$ over a field $K$ write $t(M)$ for its term rank, the largest number of nonzero entries in distinct rows and distinct columns. Write $p(M)$ for its permanent rank, the maximum order of a square submatrix with nonzero permanent, and $r(M)$ for its usual rank. The permanent of a $d$ by $d$ matrix $B$ is the unsigned sum
+\[
+            \operatorname{per} B=\sum_{\pi\in S_d}\prod_{i=1}^{d}B_{i,\pi(i)} .
+\]
+In Section L of~\cite[pp.~2--3]{NRYu}, Y. Yu assumes characteristic zero and proposes in Conjecture L5 that
+\[
+                    p(M)\ \ge\ t(M)-\tfrac12 r(M).
+\]
+Let $\omega$ be a primitive cube root of unity. Consider
+\[
+ M=\begin{pmatrix}
+  1&1&1&0&0&0\\
+  1&1&1&0&0&0\\
+  0&0&0&1&1&1\\
+  0&0&0&1&1&1\\
+  1&\omega&\omega^2&1&\omega&\omega^2\\
+  1&\omega&\omega^2&1&\omega&\omega^2
+ \end{pmatrix}.
+\]
+\begin{theorem}\label{thm:yucounter}
+Over $\QQ(\omega)$ the displayed matrix has $(t,r,p)=(6,3,4)$. Thus Conjecture L5 is false.
+\end{theorem}
+\begin{proof}
+The column choices $1,2,4,5,3,6$ in row order give term rank six. The three different rows are linearly independent. Rows $1,2,3,4$ and columns $1,2,4,5$ give permanent four.
+
+For the upper bound use commuting variables $z_i$ with $z_i^2=0$. Represent each column $j$ by $\sum_i M_{ij}z_i$. In the product for a set of columns, the coefficient on a row set of the same size is the corresponding permanent, by expansion. Put $X=z_1+z_2$, $Y=z_3+z_4$, $Z=z_5+z_6$. The first three columns have product
+\[
+             (X+Z)(X+\omega Z)(X+\omega^2 Z)=X^3+Z^3=0.
+\]
+The last three have product $Y^3+Z^3=0$. Every selection of at least five columns contains an entire triple. Thus $p=4<6-3/2$.
+\end{proof}
+
+The weaker inequality $p\ge t/2$, Conjecture L4.2 in the same source, is consistent with this example.
+
+\subsection{No fixed coefficient below one suffices}
+
+\label{sec:yustar}
+Fix integers $b\ge2$ and $q>b$. Use $b$ groups of $q$ columns each. For each group assign $q-1$ private rows, with ones throughout that group and zeros elsewhere. Append $b$ shared rows, each having the same list $(a_1,\ldots,a_q)$ repeated in every group. Denote this $bq$ by $bq$ matrix by $M(b,a)$. Assume all $a_j$ are nonzero. Write $e_k(a)$ for their elementary symmetric sums.
+
+\begin{theorem}\label{thm:yustar}
+If $e_1(a)=\cdots=e_b(a)=0$ over a field of characteristic zero, then
+\[
+       t(M)=bq,\qquad r(M)=b+1,\qquad p(M)=b(q-1).
+\]
+Conversely $p(M)=b(q-1)$ requires all these sums to vanish.
+\end{theorem}
+\begin{proof}
+Use one column per group for a different shared row, and match all the remaining columns to the private rows. The shared row is outside the span of the $b$ private row types, since a nonzero constant list cannot have zero sum. Taking $q-1$ columns per group and all the private rows gives permanent $((q-1)!)^b$.
+
+Let $X$ be the sum of the private variables of one group and $Z$ the sum of the shared ones. The product for all its columns is
+\[
+        \prod_{j=1}^q (X+a_j Z)
+                 =\sum_{k=1}^{b} e_k(a) X^{q-k}Z^k .
+\]
+The term with $k=0$ vanishes by $X^q=0$ and the terms with $k>b$ by $Z^{b+1}=0$. If the displayed sum vanishes, no full group can occur, proving the upper bound.
+
+For the converse let $k$ be the first index in $[1,b]$ with $e_k(a)\ne0$. Take this full group and $q-1$ columns from each other group. In the terms of least shared degree, the other groups contribute only their private powers. On any $k$ shared rows, $q-k$ private rows of the full group and every private row of the other groups the coefficient is
+\[
+                 k!(q-k)!\,e_k(a)\,((q-1)!)^{b-1}\ne0 .
+\]
+This gives a permanent of order $b(q-1)+1$.
+\end{proof}
+
+Over $\CC$ take $q=b+1$ and all $q$th roots of unity. Their symmetric sums satisfy the theorem by the factorization of $x^q-1$. Hence $(t-p)/r=b/(b+1)\to1$. Any uniform inequality $p\ge t-\lambda r-C$ with fixed $\lambda<1$ and fixed $C$ fails.
+
+\subsection{The construction over a fixed field}
+
+\label{sec:yufield}
+A field is formally real if $-1$ is not a sum of squares. Equivalently a sum of squares can be zero only when all summands are zero.
+
+\begin{theorem}\label{thm:yufield}
+Let $K$ have characteristic zero. The lists in Theorem~\ref{thm:yustar} exist for every $b\ge2$, allowing $q$ to depend on $b$, if and only if $K$ is not formally real. In particular the failure for all $\lambda<1$ already occurs over the fixed field $\QQ(\omega)$.
+\end{theorem}
+\begin{proof}
+If such a list exists even for $b=2$ or larger, then $\sum_j a_j^2=e_1^2-2e_2=0$, a nontrivial zero sum of squares. Conversely suppose $w_1^2+\cdots+w_s^2=0$ for a nonzero vector $w$ over $K$. We first produce, for each $d\ge1$, a nonempty list of nonzero elements whose $d$th powers sum to zero. For odd $d$ use $1,-1$.
+
+For $d=2j$, use the rational identity
+\[
+           (x_1^2+\cdots+x_s^2)^j
+                 =\sum_\nu c_\nu (v_\nu\cdot x)^{2j}
+\]
+with $c_\nu$ positive rational numbers and rational vectors $v_\nu$ spanning $\QQ^s$. Here is an elementary justification. In the real vector space of forms of degree $2j$, the even powers of real linear forms span by polarization. The cone generated by those powers is closed, since the generators from the unit sphere form a compact set in an affine hyperplane separated from zero, using integration on the sphere. Their spherical average is a positive multiple of the left side by rotation invariance. It lies in the interior of the cone, since a supporting functional vanishing on the average would vanish on all generators by continuity. The cone generated by rational vectors is dense in this cone and contains its interior. Indeed take a small full-dimensional simplex around the target in the cone and approximate its vertices by rational-generator combinations. Now the coefficient equations for a finite list of rational generators have rational data and a strictly positive real solution after zero coefficients are dropped. Rational solutions are dense by elimination. The vectors must span, since the left side is positive on nonzero real vectors.
+
+Substitute $w$ into the identity over $K$, clear the positive denominators and use repetitions to encode integer coefficients. At least one $v_\nu\cdot w$ is nonzero. Remove zero entries. Finally take all products obtained by independently selecting one entry from each of the lists for $d=1,\ldots,b$. For every $d$ in this range the power sum factors, with one factor zero. Newton's identities imply the required vanishing of $e_1,\dots,e_b$. The list has length greater than $b$ since the last elementary symmetric sum of nonzero entries cannot vanish. In $\QQ(\omega)$ one has $1+\omega^2+(\omega^2)^2=0$.
+\end{proof}
+
+\subsection{Rank two cannot give a counterexample}
+
+\label{sec:yulow}
+\begin{theorem}\label{thm:yulow}
+For every matrix in characteristic zero with ordinary rank at most two, $p\ge t-r/2$. Thus ordinary rank three is minimal for failure of Conjecture L5.
+\end{theorem}
+\begin{proof}
+Restrict to a $t$ by $t$ submatrix admitting a perfect matching of nonzero entries. This preserves $t$ and cannot increase either other rank. The zero matrix is trivial, and in rank one the permanent of this square is $t!$ times a nonzero product. We may therefore assume ordinary rank two and write
+\[
+                     M_{ij}=v_j(u_i),\qquad u_i\in V,\quad v_j\in V^*,
+                     \qquad \dim V=2 .
+\]
+Assume $k=t-p\ge2$. Among nonzero permanents $c$ of order $p$ on rows $I$ and columns $J$, choose one maximizing $\dim U+\dim W$, where
+\[
+            U=\spn\{u_i:i\notin I\},\qquad W=\spn\{v_j:j\notin J\}.
+\]
+Neither subspace is zero. Write $c_{ij}$ for the permanent on deleting row $i$ and column $j$ from this chosen submatrix. Define $A:V\to V$ by
+\[
+                     A x=c^{-1}\sum_{i\in I,j\in J}c_{ij}v_j(x)u_i .
+\]
+Then $\tr A=p$ by expansion along each row. Bordering the submatrix by an omitted row $u$ and an omitted column $v$ gives permanent $c\,v((1+A)u)$. Therefore
+\[
+                      W((1+A)U)=0 .
+\]
+If both spans have dimension two this forces $A=-1$, contradicting its trace.
+
+Suppose $U$ is a line with generator $u$ chosen among the omitted rows. Replacing any selected row outside this line by $u$ gives permanent zero, since among the $k$ omitted rows at least one other proportional row remains, and their span would grow. The coefficient of $u_i$ in the defining sum for $Au$ is the permanent of this replacement divided by $c$. For $u_i$ on the line the resulting vector contribution is exactly $u$. Thus
+\[
+             A u=(m-k)u,\quad
+             m=\#\{i:u_i\in U\}.
+\]
+It follows that $W$ annihilates $U$, so $W$ also has dimension one. The transposed argument applies if we started with a line $W$.
+
+Write $s=\#\{j:v_j\in W\}$. The same replacement argument gives $A^*v=(s-k)v$ for $v\in W$. Since $W=U^\perp$, this is the eigenvalue on the one-dimensional quotient $V/U$. Hence
+\[
+                  t-k=p=\tr A=m+s-2k .
+\]
+But the $m$ rows and $s$ columns form a zero rectangle, so a perfect matching requires $m+s\le t$. This contradiction proves the theorem.
+\end{proof}
+
+\subsection{Why the same blocks behave differently over the reals}
+
+\label{sec:yureal}
+There is a useful constraint even if one permits different shared rows in each block. Keep the same $b$ groups with $q-1$ private rows per group and $b$ shared rows. Write $D_i$ for the $b$ by $q$ shared part in group $i$. Suppose each shared row is used and the product of all columns of each single group is zero in the squarefree algebra.
+\begin{proposition}\label{prop:yureal}
+Over a formally real field the resulting matrix has rank $2b$ and permanent rank $b(q-1)$. In particular it satisfies $p\ge t-r/2$.
+\end{proposition}
+\begin{proof}
+In each group take the coefficients with one shared row. Each row sum of $D_i$ is zero. Taking two distinct shared rows $u,v$ and $q-2$ private rows now gives the sum over ordered pairs of different columns of $(D_i)_{uj}(D_i)_{vk}$ times $(q-2)!$. It is zero, so the dot product of the two rows is zero as well. Thus the $b$ shared rows of the full matrix are pairwise orthogonal and orthogonal to all private row types. All these $2b$ nonzero vectors are independent over a formally real field. The private minor and the full-group obstruction give the same permanent rank as before, and $t\le bq$.
+\end{proof}
+
+This proposition only applies to the indicated block construction under the local vanishing assumption. It does not establish Conjecture L5 over $\RR$.
+
+\paragraph{Exact enumeration.}
+For the six by six example the table counts square submatrices, including those with zero permanent. Arithmetic uses $\omega^2=-1-\omega$. A second computation works in $\FF_7$ with $\omega$ mapped to $2$. The proof over $\QQ(\omega)$ uses the exact values before reduction.
+\[
+\begin{array}{c|rrrrrr}
+ \text{order}&1&2&3&4&5&6\\\hline
+ \text{all}&36&225&400&225&36&1\\
+ \text{nonzero over }\QQ(\omega)&24&153&288&135&0&0
+\end{array}
+\]
+The script \pkg{checks/counter.py} checks all $923$ nonempty square submatrices by permutation sums and by a squarefree recurrence. The general family does not depend on enumeration.
+
+\paragraph{Scope.}
+The counterexample concerns the inequality labelled L5 in version one of~\cite{NRYu}. It does not contradict the weaker L4.2, the doubled-matrix question L6, or the support conditions of L7. The first triple of the example uses four rows, below the five required by L7.2 for three factors.
+
+\section{Complementing a known family of sets}
+A nonzero product of many factors was the issue in the previous
+section. Now one factor is given and we require its product with
+\emph{every} nonzero input of a prescribed degree to be nonzero.
+Complementing all monomials is an involution of vector spaces.
+Its effect on multiplication is more delicate.
+\subsection{A complement conjecture for anonymous subset sums}
+
+\label{sec:flip}
+Write $D_E x_I=x_{E\setminus I}$, extended linearly. For $|E|=4n$ and known $f\in A_{2n}$ we want to recover $g\in A_n$ from all coefficients of $fg$. Each report on a $3n$-set is the sum over all ways to assign $2n$ of its members to $f$ and the others to $g$, with no record of the assignment. Yu~\cite[Section S, Conjecture S4]{NRYu} asks whether
+\[
+                    \ker_n f=0\quad\Longleftrightarrow\quad\ker_n D_E f=0 ,
+\]
+where $\ker_n f=\{g\in A_n:fg=0\}$. This is the assertion in the first version of the cited preprint.
+
+\begin{theorem}\label{thm:flipmain}
+The equivalence holds for $n=1$ and fails for every $n\ge2$. In each failing degree one can take a family of sets with all weights zero or one. There is such a family with $\ker_n f=0$ and
+\begin{equation}\label{eq:fliploss}
+       \dim\ker_n D_E f=\binom{4n-8}{n-2}-\binom{4n-8}{n-4},
+\end{equation}
+using zero for out-of-range binomial coefficients. The nullity divided by the input dimension tends to $81/8192$.
+\end{theorem}
+The eight-site counterexample has a short hand proof. The binary extension in all degrees uses a fixed-size exact calculation over the integers, described below. For nonnegative integer weights we also give a second proof in all degrees using only the eight-site example and leading terms.
+
+Index the observations by the complements of the reporting sets. The square symmetric matrix is
+\begin{equation}\label{eq:flipmatrix}
+        M_f(I,J)=
+        \begin{cases}
+          f_{E\setminus(I\cup J)},& I\cap J=\varnothing,\\
+          0,&\text{otherwise},
+        \end{cases}
+                    \qquad |I|=|J|=n .
+\end{equation}
+For $n=1$ this is a hollow symmetric four by four matrix. Each term of its determinant uses two opposite pairs twice or the edges of a four-cycle. Replacing each off-diagonal entry by the one on the opposite pair preserves the determinant. This proves the first assertion.
+
+\subsection{Nine four-sets on eight sites}
+
+\label{sec:flipseed}
+Write $ij$ for a pair and concatenate four labels for a four-set. On $B=[8]$ take the indicator $f_*$ of
+\begin{equation}\label{eq:flip9}
+ \boxed{\quad 1257,\ 1357,\ 1457,\ 1458,\ 1468,\ 2348,\ 2356,\ 2678,\ 3467 .\quad}
+\end{equation}
+Only $1257$ contains $12$, and only $1357$ contains $13$. Hence $M_{D_B f_*}$ has identical columns $12$ and $13$, supported just at $57$. Equivalently
+\[
+                        (D_B f_*) (x_{12}-x_{13})=0 .
+\]
+Thus even the two nonnegative inputs $x_{12}$ and $x_{13}$ are indistinguishable. They were distinguishable before complementation.
+
+\begin{proposition}\label{prop:flipseed}
+In the ordering~\eqref{eq:flipmatrix}, $\det M_{f_*}=4$, whereas $M_{D_B f_*}$ has rank $27$ and kernel spanned by $x_{12}-x_{13}$.
+\end{proposition}
+\begin{proof}
+Each matrix is the adjacency matrix of a graph on the $28$ pairs. For the first, every complement of a four-set in~\eqref{eq:flip9} gives three edges, pairing each partition into two pairs. For the second, use the nine four-sets directly.
+
+If a vertex $a$ has only neighbor $b$, removing $a,b$ multiplies the determinant by $-1$ and reduces the rank by two. Indeed the leading two by two block is a transposition matrix with zero Schur correction. The following lists give leaf and neighbor at each step, reading left to right and continuing on the next line:
+\[
+\begin{array}{c|llllll}
+ M_{f_*}&12/58&13/45&16/57&24/68&23/67&34/15\\
+        &47/18&25/37&56/17&78/14&35/27&\\[2pt]\hline
+ M_{D_B f_*}&12/57&16/48&23/56&24/38&58/14&68/27\\
+        &78/26&35/17&25/36&45/18&46/37&15/47
+\end{array}
+\]
+The first remainder is the cycle $26,48,36,28,46,38,26$. Its adjacency determinant is $-4$, from two perfect matchings and two directed cycles, all of negative sign. Eleven deletions give determinant four. The second remainder is an isolated $13$ and the triangle on $28,34,67$, of rank three. Twelve deletions give rank $27$.
+\end{proof}
+
+Thus the negative answer to S4 does not rely on any computer enumeration, on complex weights or on a large parameter.
+
+\subsection{A minimum-support certificate on eight sites}
+
+\label{sec:flipmin}
+\begin{proposition}[Finite enumeration]\label{prop:flipmin}
+No family of fewer than nine distinct four-sets on eight sites, all of weight one, gives a counterexample to S4. Thus~\eqref{eq:flip9} has minimum support among binary examples at $n=2$.
+\end{proposition}
+\begin{proof}
+Orient a hypothetical counterexample so that its nonsingular adjacency matrix uses a block family $\mathcal B$, where each block supplies the three edges obtained by splitting it into pairs. Every pair must be covered by a block or its matrix row would vanish. Hence each point occurs in at least three blocks, because each incident block covers just three of the seven pairs through the point. For $b\le8$ blocks the minimum point degree $d$ satisfies
+\[
+                       3\le d\le b/2\le4 .
+\]
+Relabel a minimum degree point as $8$. Its $d$ incident blocks give $d$ distinct triples on the other seven sites, covering them. Encode each of the seven sites by its nonempty subset of the $d$ triples containing it. Sort the seven masks and minimize the resulting tuple over all permutations of the $d$ triples. This is complete up to both kinds of relabelling. Enumerating the $\binom{35}d$ choices gives three patterns at $d=3$ and seventeen at $d=4$.
+
+For each representative, append each choice of $b-d$ other four-sets from the $35$ not containing $8$. Retain covers, and for $d=4$ require every point degree to be four. At $d=3$ the covering condition itself forces all other degrees to be at least three. The table counts retained completions, without a further quotient by isomorphism.
+\[
+\begin{array}{ccrrrr}
+ d& b&\text{patterns}&\text{covers}&\text{invertible}&
+                                     \text{invertible with singular complement}\\\hline
+ 3&6&3&20&8&0\\
+ 3&7&3&2801&328&0\\
+ 3&8&3&82372&6098&0\\
+ 4&8&17&720&62&0
+\end{array}
+\]
+The exact enumeration in \pkg{checks/flip.py}, function \pkg{minimum_support}, uses the same leaf rule as above, returns zero on an isolated vertex, and uses fraction-free determinant elimination on the remaining graph. It checks the complement whenever the original determinant is nonzero. These cases cover every putative smaller example.
+\end{proof}
+
+The restriction to indicator weights is material to the search. No minimality for arbitrary coefficients is assumed in the extension to larger sets.
+
+\subsection{A fixed set of distinguished positions}
+
+\label{sec:flipblock}
+The following reduction applies beyond the particular example. Let $E=B\sqcup Z$, $|B|=b$, $|Z|=m=4n-b$, and fix numbers $w_A$ for $A\subseteq B$. Let $e_i(Z)$ be the sum of the squarefree monomials of degree $i$ on $Z$, zero outside $0\le i\le m$. Define
+\[
+       f_n=\sum_{A\subseteq B}w_A x_A e_{2n-|A|}(Z),\qquad
+       W(z)=\sum_{A\subseteq B}(z)_{|A|}\,w_A x_A,\qquad
+       (z)_j=\prod_{i=0}^{j-1}(z-i).
+\]
+Complementation simply changes $w_A$ to $w_{B\setminus A}$. Let $C(W)$ be the matrix on \emph{all} subsets of $B$ with entry zero for intersecting $I,J$ and otherwise the coefficient of $x_{B\setminus(I\cup J)}$ in $W$. Equivalently it pairs $x_I,x_J$ by the top coefficient of $W x_I x_J$. For integers $a,k$, let $C_{[a,k]}$ mean the principal submatrix on levels $a$ through $k$ intersected with $[0,b]$. Write $C_{\le k}=C_{[0,k]}$.
+
+\begin{theorem}\label{thm:flipblocks}
+For $0\le p\le\min(n,\lfloor m/2\rfloor)$ set
+\[
+         k=n-p,\qquad l=m-2p,\qquad \mu_p=\binom mp-\binom m{p-1}.
+\]
+The nullity of multiplication by $f_n$ on $A_n(E)$ equals
+\begin{equation}\label{eq:flipgeneral}
+ \sum_p\mu_p\,\operatorname{nullity}
+           C_{[\max(0,k-l),k]}\big(W(2n)\big).
+\end{equation}
+If $2n\ge b$ the lower endpoint in every block is zero. For $w_\varnothing\ne0$ the levels $k\ge b$ then contribute nothing.
+\end{theorem}
+\begin{proof}
+Let $L=\sum_{i\in Z}x_i$. The Boolean algebra on $Z$ splits into chains $v,Lv,\ldots,L^l v$ starting in degree $p$ with multiplicity $\mu_p$~\cite{FGsl}. Indeed the lowering operator removing one variable is adjoint to $L$ in the squarefree basis over $\RR$, with commutator $m-2j$ on level $j$. On a vector $v$ in its kernel at level $p$, lowering $L^a v$ gives $a(m-2p-a+1)L^{a-1}v$. The norm recursion gives a chain of the indicated length. Taking orthogonal complements successively gives the decomposition, and counting level dimensions gives $\mu_p$. The ranks needed here transfer from the rationals in characteristic zero. Equivalently one may choose rational primitive bases and extend scalars.
+
+Multiplication by $f_n$ preserves each chain tensored with $A(B)$ since $e_j(Z)=L^j/j!$. Identify $L$ in that chain with $t$ modulo $t^{l+1}$. After removing the starting degree $p$, source degree $k$ maps to complementary degree $b+l-k$, since $2k+2n=b+l$. Pair the target with the source by taking the coefficient of $x_Bt^l$. The source basis is $x_I t^{k-|I|}$ on the specified levels. For disjoint indices, the corresponding bilinear entry is $w_A/(2n-|A|)!$ with $A=B\setminus(I\cup J)$, understood as zero for negative factorial input. Multiplying by $(2n)!$ gives exactly the matrix in~\eqref{eq:flipgeneral}.
+
+Finally $l=2n-b+2k$, and the full $C(W)$ is invertible if $W$ has nonzero constant term, by invertibility of multiplication and of the top pairing.
+\end{proof}
+
+\subsection{Limiting ambiguity and inverse blocks}
+
+\label{sec:flipinverse}
+\begin{corollary}\label{cor:flipstable}
+Fix $B$ and the weights with $w_\varnothing\ne0$. Put $d_k=\operatorname{nullity}_{K(z)}C_{\le k}(W(z))$ for $0\le k<b$. For all sufficiently large $n$ the nullity in~\eqref{eq:flipgeneral} is
+\[
+                  \sum_{k=0}^{b-1}
+                     d_k\left(\binom{4n-b}{n-k}-\binom{4n-b}{n-k-1}\right).
+\]
+Its ratio to $\binom{4n}{n}$ tends to
+\[
+                     \frac23\sum_{k=0}^{b-1}d_k
+                            (1/4)^k(3/4)^{b-k}.
+\]
+\end{corollary}
+\begin{proof}
+Only finitely many integer values of $2n$ can annihilate a fixed nonzero maximal minor of each polynomial matrix. Apply Theorem~\ref{thm:flipblocks} with $p=n-k$. The first binomial divided by $\binom{4n}{n}$ counts the probability of a prescribed intersection of size $k$ with the fixed $b$-set, tending to $(1/4)^k(3/4)^{b-k}$. The second divided by the first tends to $1/3$.
+\end{proof}
+
+\begin{lemma}\label{lem:flipinverse}
+For any unit $W\in A(B)$ and $0\le k<b$,
+\[
+        \operatorname{nullity} C_{\le k}(W)
+             =\operatorname{nullity} C_{\le b-k-1}(W^{-1}) .
+\]
+\end{lemma}
+\begin{proof}
+For an invertible matrix $C$, the nullity of a principal submatrix equals that of the complementary principal submatrix of $C^{-1}$. Indeed $C$ bijects the vectors supported in the first index set and mapping into the second with the vectors in the second mapping back into the first. If $D$ permutes all subset labels by complementation, then $C(W)=D\,M(W)$ for the full multiplication matrix $M(W)$. Thus $C(W)^{-1}=D\,C(W^{-1})D$, proving the claim.
+\end{proof}
+
+We now take $b=8$ and specialize to the indicator weights
+\[
+ w_A=
+ \begin{cases}
+   1,& |A|\in\{0,2,6,8\},\\
+   1,& |A|=4\text{ and }A\text{ is in~\eqref{eq:flip9}},\\
+   0,&\text{otherwise}.
+ \end{cases}
+\]
+So $f_n$ accepts a $2n$-set according to its trace on eight fixed positions. Let $W_0(z)=W(z)$ for these weights, $W_2(z)$ for their complements, $W_1=W_0^{-1}$ and $W_3=W_2^{-1}$. All four matrices split by parity. Write $T_j(W)$ for the block of $C_{\le j}(W)$ indexed by levels of the parity of $j$, $0\le j\le3$. These block orders are $1,8,29,64$. For $k\le3$, $C_{\le k}$ consists of $T_k$ and $T_{k-1}$ with an empty negative block. Higher $k<8$ reduce to these same sizes by Lemma~\ref{lem:flipinverse}.
+
+\subsection{Uniform certification of the binary family}
+
+\label{sec:flipcert}
+We give reproducible details of the fixed integer calculation. Let $P_{vj}(z)$ denote $\det T_j(W_v(z))$ except that for $(v,j)=(2,2)$ we take the principal minor deleting $12$. In that full block the rows $12,13$ coincide, by~\eqref{eq:flip9} and equality of the two entries at the empty set. Hence the nonvanishing of the specified minor proves nullity exactly one.
+
+Every coefficient of $x_A$ in any $W_v$ has degree at most $|A|$. For inverses this follows from the recursion $u_\varnothing=1$,
+\[
+                           u_A=-\sum_{\varnothing\ne I\subseteq A} w_I' u_{A\setminus I}
+\]
+for the inverse of $\sum w_I' x_I$ with constant term one. A degree bound for the tested determinant is $D=\sum_I(8-2|I|)$ over its indices. For each entry of the table we evaluated the polynomial at $c,c+1,\ldots,c+D$ and checked the signs of \emph{all} $D+1$ forward differences at $c$, including the value itself.
+\[
+\begin{array}{c|r|c|c|rrrr}
+ j&\text{order}&D&c&v=0&v=1&v=2&v=3\\\hline
+ 0&1&8&8&+&+&+&+\\
+ 1&8&48&8&-&-&-&-\\
+ 2&29&120&8&-&+&-&+\\
+ 3&64&160&28&-&-&+&+
+\end{array}
+\]
+At $(2,2)$ use order $28$ and degree $116$. Each sign in the table is strict. For $j=3$ the ten earlier arguments $8,10,\ldots,26$ also give nonzero values, with the following residues modulo $1009$:
+\[
+\begin{array}{c|rrrrrrrrrr}
+ v=0,1&413&538&354&891&557&976&199&248&279&26\\
+ v=2,3&646&873&475&145&740&825&940&851&149&380
+\end{array}
+\]
+These finite statements are verified by \pkg{checks/flip.py}, function \pkg{polynomial_audit}. The record includes the base value and final difference. For each polynomial use the identity
+\[
+                    P(c+t)=\sum_{j=0}^D \binom tj \Delta^jP(c)
+                      \qquad(t\text{ a nonnegative integer}).
+\]
+This proves nonvanishing for all the required even arguments. The bound on $D$ makes this a finite certificate for unbounded $n$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:flipmain}]
+For $n\ge4$ the original blocks are invertible. In the complemented case only $k=2,3$ have nullity one, since both contain the singular parity block and the higher blocks reduce to nonsingular inverse blocks. For $n=3$ we have $m=4$ and the possible $k$ are $1,2,3$. At $k=1$ only level one occurs. The other two start at level zero. The residues for $j=1,2,3$ at $z=6$ are respectively $339,726,171$ for $v=0$ and $339,937,815$ for $v=2$. The same conclusion follows. At $n=2$ use Proposition~\ref{prop:flipseed}. Adding $\mu_{n-2}$ and $\mu_{n-3}$ gives~\eqref{eq:fliploss}, with a missing summand taken as zero. For the limiting ratio, the terms
+$\binom{4n-8}{n-2}$ and $\binom{4n-8}{n-4}$ divided by
+$\binom{4n}n$ tend to $3^6/4^8$ and $3^4/4^8$ respectively,
+whose difference is $81/8192$.
+\end{proof}
+
+\subsection{An explicit description of the lost subspace}
+
+\label{sec:flipkernel}
+\begin{corollary}\label{cor:flipspace}
+With $q=n-2$, $|Z|=4q$, $L=\sum_{i\in Z}x_i$, the kernel of the complemented binary example is
+\[
+                  (x_{12}-x_{13})\,
+                        \ker\big(L^{2q+2}:A_q(Z)\to A_{3q+2}(Z)\big).
+\]
+A degree beyond the number of sites denotes the zero space.
+\end{corollary}
+\begin{proof}
+On the eight distinguished sites the degree-four part of the complemented rule kills $x_{12}-x_{13}$ by Proposition~\ref{prop:flipseed}. A degree-six all-ones coefficient also kills it, and degree eight is too large. For degrees zero and two the remaining factor on $Z$ is either zero or a multiple of $L^{2q+2}$. This proves containment. The kernel on $Z$ comprises the chains at level $q$ starting in degrees $q$ or $q-1$, by their lengths. These give exactly~\eqref{eq:fliploss}. Multiplication by the displayed difference on disjoint positions is injective.
+\end{proof}
+
+\paragraph{A shorter integer construction.}
+For $n\ge4$ multiply the binary weight $w_A$ by $(2n-|A|)!$. In the block formula the common scalar $(2n)!$ can then be removed. Thus the original blocks and their inverse tests use the \emph{same} eight-site element $U=\sum w_A x_A$ for every $n$. The four determinants for $U$ and $U^{-1}$ reduce modulo $1009$ to
+\[
+\begin{array}{c|rrrr}
+ &0&1&2&3\\\hline
+ U&1&1002&957&414\\
+ U^{-1}&395&176&495&414
+\end{array}
+\]
+by the inverse recursion and ordinary elimination. The original operator is invertible. In its complement the scalar multipliers depend only on the trace size, so the containment in Corollary~\ref{cor:flipspace} still gives a nonzero kernel. This variant only asserts a lower bound for the loss. For $n=2,3$ one can keep the preceding binary examples.
+
+\paragraph{Verification boundary.}
+Proposition~\ref{prop:flipseed} needs only its displayed list. The minimum-support claim and the exact all-degree binary nullities use the finite computations described above. Run \pkg{python -B checks/flip.py} to redo them, or append \pkg{--quick} to check the small graph, the $n=3$ tests and the constant-size integer construction without the search or polynomial sign table. The modular tests certify nonzero integer determinants in characteristic zero. No claim is made about all characteristics.
+
+
+\subsection{An all-degree construction by leading terms}
+
+\label{sec:fliphand}
+\begin{proposition}\label{prop:fliphand}
+For every $n\ge2$ the failure of S4 over nonnegative integer weights also has a proof independent of any exhaustive search, determinant sign table or modular calculation.
+\end{proposition}
+\begin{proof}
+Use the eight-site example for $n=2$. For $n\ge3$ multiply every nonzero binary weight $w_A$ by $t^{|A|^2}$, where $t$ will be a sufficiently large positive integer. The kernel containment from Corollary~\ref{cor:flipspace} used only the degree-four example and constancy on the other even levels. The complemented operator is therefore singular.
+
+Suppose first $n\ge4$. Put $c_a=(2n)_a t^{a^2}$. In the original block calculation each allowed trace $A$ of size $a$ has coefficient $c_a$. For its algebra inverse the highest $t$-term at each such nonempty $A$ is $-c_a$. Every contribution from splitting $A$ into two or more nonempty parts has strictly lower degree, by strict superadditivity of the square on positive integers. The same upper bound is strict at a nonempty disallowed trace.
+
+Consider any of the low parity blocks for this element or its inverse. An entry between levels $i,j$ has $t$-degree at most $(8-i-j)^2$. For any permutation of the indices the sum of these upper bounds is maximized only by matching equal levels, because
+\[
+            (8-i-j)^2=\tfrac12(8-2i)^2+\tfrac12(8-2j)^2-(i-j)^2 .
+\]
+Thus the highest possible coefficient of the determinant is the product of the leading diagonal-level determinants. For level two the matrix is a nonzero scalar multiple of $M_{f_*}$, invertible by the leaf proof. For levels zero, one and three the matrices are nonzero multiples of the disjointness matrices on subsets of the specified size. These are invertible by the same Boolean chains as in Theorem~\ref{thm:flipblocks}, using the complementary-level power of the raising operator. Hence all required determinant polynomials are nonzero. The inverse-block lemma takes care of every higher level.
+
+For $n=3$ only $T_1,T_2,T_3$ of the original element are needed. The argument for odd blocks is unchanged. At the even block the upper left entry would use an eight-set and is zero. We obtain
+\[
+     \begin{pmatrix}0&c_6\mathbf1^t\\ c_6\mathbf1&c_4 M_{f_*}\end{pmatrix}.
+\]
+Its Schur complement is nonzero since $\mathbf1^t M_{f_*}^{-1}\mathbf1=14$. A hand check is to multiply $M_{f_*}$ by the following vector in lexicographic pair order and get $2\mathbf1$:
+\[
+       (2,2,2,0,0,2,2,2,-3,2,0,0,1,3,2,0,0,1,2,2,0,1,1,2,2,-2,2,0)^t .
+\]
+Choose $t$ beyond the finitely many roots at the given $n$. This proves the proposition.
+\end{proof}
+
+\section{Adding and deleting sites}
+In the complement example a kernel appeared when the coefficients
+of the known factor were permuted. We now vary the ground set,
+keeping the factor a product of two linear forms. When adding
+a site we ask for a single old ambiguity surviving all extensions.
+When deleting sites the ambiguity may depend on which sites have
+been removed.
+\subsection{Two questions and a five-site witness}
+
+\label{sec:as1}
+In this section take $K=\CC$. Write $E_y$ for setting a variable $y$ to zero and $\ker_j w$ for the kernel in degree $j$ of multiplication by $w$. A linear form has full support if all its coefficients are nonzero. If $u=\sum u_i x_i$ and $v=\sum v_i x_i$, each coefficient of $uvg$ sums over allocations of two distinct sites to $u,v$ and the remaining sites to $g$. Only the union is reported.
+
+Yu's R6 and the case $i=j=1$ of S5 in~\cite[pp.~5--6]{NRYu} ask the following.
+\begin{itemize}
+\item On $2k+1$ sites with $u,v$ of full support, does some $[a:b]\in\mathbb{CP}^1$ satisfy
+\[
+ K(a,b):=E_y\ker_k((u+ay)(v+by))=0
+\]
+after adjoining one square-zero variable $y$?
+\item On $2k+3$ sites with $u,v$ of full support, can one delete a site $x$ so that multiplication by $E_x(uv)$ is injective on degree $k$ in the remaining variables?
+\end{itemize}
+
+\begin{theorem}\label{thm:asmain}
+R6 holds for $k=0,1$ and fails for every $k\ge2$. At $k=2$ it fails exactly when, up to a common nonzero factor and permutation, the five ratios $v_i/u_i$ are
+\[
+           1,\ 1,\ 1,\ q,\ r,\qquad q=-2+\sqrt3,\quad r=-2-\sqrt3 .
+\]
+In this case $\bigcap_{[a:b]} K(a,b)\ne0$. S5 fails already with real coefficients, $i=j=1$, and every $k\ge4$.
+\end{theorem}
+
+\paragraph{The witness.}
+Set $X=x_1+x_2+x_3$, $Y=x_4$, $Z=x_5$, and
+\[
+ u=X+Y+Z,\quad v=X+qY+rZ,\quad B=Y+Z+ay,\quad C=qY+rZ+by .
+\]
+The polynomial
+\[
+            G=X^2-X(B+C)+B^2+BC+C^2
+\]
+satisfies $(X+B)(X+C)G=0$. Indeed $X^4=0$ and any product of four factors from $B,C$ vanishes. The sole remaining term is
+\[
+ X(B+C)(B^2+C^2)=
+ 2XY Z y\big((3+q+r+qr)a+(1+q+r+3qr)b\big)=0
+\]
+by $q+r=-4$ and $qr=1$. The projection $E_yG$ is independent of $a,b$ and has coefficient $2$ at $x_1x_2$. This verifies R6's failure even at $a=0$ and $b=0$ separately. The lift $G$ may change with the new coefficients.
+
+\subsection{How an extension forces every deletion to fail}
+
+\label{sec:asdel}
+A diagonal change of variables normalizes $u_i=1$ and leaves the ratios $v_i/u_i$ as the coefficients of $v$. We call these ratios the labels. Rescaling all labels changes neither the deletion question nor the extension question, since in the latter we may also reparametrize the second new coefficient.
+
+\begin{lemma}[Equal pairs]\label{lem:aspair}
+If two sites $i,j$ have the same label, a kernel vector on the remaining sites extends to a kernel vector one degree higher by multiplying by $x_i-x_j$. A nonzero vector stays nonzero.
+\end{lemma}
+\begin{proof}
+Both added parts of the linear forms are multiples of $x_i+x_j$, and $(x_i+x_j)(x_i-x_j)=0$. Multiplication by a nonzero polynomial in disjoint variables preserves nonvanishing, by the tensor product description of the algebra.
+\end{proof}
+
+This proves the assertion about all $k\ge2$ in R6 by adding $k-2$ equal pairs to the five-site example. Their differences also preserve nonvanishing after projection. More generally one can pass from an obstruction under addition to one under deletion.
+
+\begin{proposition}\label{prop:astransfer}
+Suppose $N_0=2k_0+2-h$ sites have $c$ distinct nonzero labels and that every extension by $h\ge1$ sites with arbitrary labels has a nonzero kernel in degree $k_0$. Add $2s_i$ copies of the $i$th label, where $2s_i\ge h$ for each $i$. If $\sum_i s_i\ge h$, then every deletion of $h$ sites leaves a nonzero kernel in degree
+\[
+                         k=k_0+\sum_i s_i-h.
+\]
+The resulting restriction always has $2k+2$ sites.
+\end{proposition}
+\begin{proof}
+If $d_i$ copies of label $i$ were deleted, the remaining set contains a copy of the original list and $2s_i-d_i\ge0$ additional sites in each class. Choose one site from each odd surplus. There are at most $h$ such choices, since each uses at least one deletion, and their number has the parity of $h$. The remaining surplus is a union of equal pairs. There are enough sites to complete the chosen list to length $h$ using whole pairs, because the total surplus is at least $h$. Apply the extension hypothesis and then Lemma~\ref{lem:aspair} to the unused pairs.
+\end{proof}
+
+\begin{example}[Eleven sites]\label{ex:aseleven}
+Take five copies of $1$, three of $q$, and three of $r$. After deleting any one site, set aside a site of the deleted label. Select $1,1,1,q,r$ from the rest. The set-aside site supplies the sixth variable with $a=1$ and $b$ equal to its label. The four sites left over form two equal pairs. Multiply the quadratic witness by their two differences. This is a nonzero vector of degree four for each deletion. Increasing any multiplicity by an even number gives every larger $k$ by Proposition~\ref{prop:astransfer}.
+\end{example}
+The witnesses for different deletions can differ. This does not assert a kernel for the product on the undeleted set.
+
+\subsection{The obstruction is an orthogonality condition}
+
+\label{sec:asmom}
+Separate $L=k_0+1$ identical sites, with sum $X$, from $L$ other sites $z_1,\ldots,z_L$. Put
+\[
+ B=\sum_{i=1}^L b_i z_i,\qquad C=\sum_{i=1}^L c_i z_i,\qquad
+ h_j(B,C)=\sum_{\ell=0}^j B^{j-\ell}C^\ell .
+\]
+Here $h_j$ denotes a complete homogeneous polynomial in just two arguments. In the subspace invariant under permutations of the $X$-sites the algebra is a truncated polynomial algebra in $X$, with $X^{L+1}=0$, tensored with the squarefree algebra on the $z_i$. Indeed each orbit sum in degree $i$ on the first group is $X^i/i!$.
+
+\begin{lemma}\label{lem:asmom}
+In this invariant subspace the degree $L-1$ kernel of $(X+B)(X+C)$ has dimension at most one. It is nonzero exactly when
+\begin{equation}\label{eq:asmoment}
+                    \int_0^1\prod_{i=1}^L((1-t)b_i+t c_i)\,dt=0.
+\end{equation}
+A generator in that case is
+\[
+                 G=\sum_{j=0}^{L-1}(-1)^j X^{L-1-j}h_j(B,C).
+\]
+\end{lemma}
+\begin{proof}
+Reading the coefficients of $X^L,X^{L-1},\ldots,X^2$ in the product successively forces all coefficients of the input from that of $X^{L-1}$, by
+$h_j=(B+C)h_{j-1}-BC h_{j-2}$ with $h_0=1$, $h_{-1}=0$. The constant term of the product has degree $L+1$ on the $z_i$ and vanishes. The coefficient of $X$ is $(-1)^{L-1}h_L$. Integration of monomials gives
+\[
+ h_L=(L+1)\int_0^1 ((1-t)B+t C)^L\,dt
+     =(L+1)!\,z_1\cdots z_L\int_0^1\prod_i((1-t)b_i+t c_i)\,dt.
+\]
+All integrations of polynomials here are rational identities.
+\end{proof}
+
+Now let $L=d+h$. On the first $d$ of the $z_i$ take $(b_i,c_i)=(1,\rho_i)$, with $\rho_i\ne0$. Allow all coefficients on the last $h$ sites to vary independently. Define
+\[
+                   F(t)=\prod_{i=1}^d(1-t+\rho_i t).
+\]
+The product is singular on the invariant subspace for every choice precisely if $\int_0^1 t^j F(t)\,dt=0$ for $0\le j\le h$. Indeed the remaining $h$ factors span all polynomials of degree at most $h$ by choosing $t$ or $1$ for each. In this case projection setting all new sites to zero gives the same nonzero vector for every choice, since the coefficient of $X^{L-1}$ is one.
+
+\subsection{Real examples for any number of additions or deletions}
+
+\label{sec:asleg}
+\begin{theorem}\label{thm:asleg}
+In the invariant subspace of Subsection~\ref{sec:asmom}, robustness to $h$ additions requires $d\ge h+1$. At equality there is a unique multiset of normalized labels. They are distinct negative real numbers. In particular:
+\begin{enumerate}
+\item For every $h\ge1$ and $k\ge 2h$, there are real full-support forms on $2k+2-h$ sites with a fixed nonzero degree $k$ vector that is the projection of a kernel vector after \emph{every} assignment of both coefficients on $h$ new sites, even complex assignments.
+\item For $h\ge1$ and $k\ge h+(h+2)\lceil h/2\rceil$, there are real full-support forms on $2k+2+h$ sites for which all deletions of $h$ sites fail to restore injectivity in degree $k$.
+\end{enumerate}
+The bounds in these existence statements need not be optimal for unrestricted inputs.
+\end{theorem}
+\begin{proof}
+When $d\le h$ the moment identities force the integral of $F\overline F$ to vanish, impossible since $F(0)=1$. At $d=h+1$ the normalized shifted Legendre polynomial
+\[
+              F_d(t)=\frac{1}{d!}\frac{d^d}{dt^d}\big[t^d(1-t)^d\big]
+\]
+has constant term one and is orthogonal to every polynomial of degree below $d$, by $d$ integrations by parts. For the classical formulas see~\cite{ASLegendre}. This orthogonal subspace in degree at most $d$ is one-dimensional, by positivity of the integral inner product. The $d$ roots are simple and in $(0,1)$. Indeed, multiplying the polynomial by the product of the linear factors at its interior sign changes gives a function of one sign with nonzero integral. Fewer than $d$ such changes would contradict orthogonality. For a root $\xi_i$ put $\rho_i=1-1/\xi_i$. The product of $1-t+\rho_i t$ then equals $F_d(t)$, proving uniqueness.
+
+Take $L=2h+1$ and $d=h+1$. The previous section proves the first claim at $k=2h$. Additional equal pairs preserve the projected witness. For the second claim use Proposition~\ref{prop:astransfer} with $c=h+2$ classes, including the $X$-sites, and $s_i=\lceil h/2\rceil$ or larger.
+\end{proof}
+For $h=1$ the polynomial is $1-6t+6t^2$, giving exactly $q,r$ above. For $h=2$ it is $1-12t+30t^2-20t^3$. Its labels are $-1,-4+\sqrt{15},-4-\sqrt{15}$. The two-deletion example has sixteen sites with label multiplicities $7,3,3,3$. The first claim concerns a fixed \emph{projection}. It allows the coefficients of input monomials involving the new sites to vary.
+
+\subsection{A determinant on perfect matchings}
+
+\label{sec:asgram}
+We now prove that the five-site witness is the first failure and is essentially unique. We include the rank reduction to make the small determinants checkable.
+
+On $2m$ sites write $e=\sum x_i$, $w=\sum z_i x_i$, with all $z_i$ nonzero. For an $m$-set $I$ put $z_I=\prod_{i\in I}z_i$. Use the bilinear pairing $[fg]_{\rm top}$ given by the coefficient of the product of all variables. This identifies complementary degrees as dual spaces.
+
+\begin{lemma}\label{lem:asGram}
+For each noncrossing perfect matching $M$ on the ordered sites let
+\[
+                 p_M=\prod_{(i,j)\in M,\ i<j}(x_i-x_j).
+\]
+Let $T$ have rows the monomial coefficient vectors of the $p_M$. Then
+\[
+ \dim\ker_{m-1}(ew)=\operatorname{nullity}
+              \big(T\,\operatorname{diag}(z_I)\,T^{\mathsf T}\big).
+\]
+\end{lemma}
+\begin{proof}
+Multiplication by $e$ is injective below degree $m$ and surjective from degree $m$ onward. To see this, in the real monomial basis let $D$ be its transpose. The commutator $De-eD$ on degree $j$ is $(2m-2j)$ times the identity. Thus $\|ef\|^2=\|Df\|^2+(2m-2j)\|f\|^2$ below the middle, and duality gives surjectivity. The ranks persist over $\CC$ and for $w$ by scaling.
+
+The middle kernel $H=\ker_m e$ therefore has dimension $\binom{2m}m-\binom{2m}{m-1}$. Each $p_M$ belongs to it. Their leading terms in lexicographic order are distinct, since the left endpoints recover a noncrossing matching by a stack. These endpoint words are balanced parenthesis words. Reflecting up to the first excess closing parenthesis counts the excluded words by $\binom{2m}{m-1}$. Thus the $p_M$ form a basis. Complementing monomials multiplies every $p_M$ by $(-1)^m$.
+
+Multiplication by $w$ identifies the desired kernel with $H\cap w A_{m-1}$. The orthogonal complement of $w A_{m-1}$ in the top pairing is $\ker_m w$, which is spanned by the scaled $p_M(z_i x_i)$. The pairing between these two bases is the stated matrix times $(-1)^m$, by the complement identity on the unscaled basis.
+\end{proof}
+
+For the extension problem, the projection of the product kernel is injective on that kernel. Indeed, an element projecting to zero is $yR$, with $uvR=0$ in the old variables. In degree $k-1$ on $2k+1$ sites multiplication by $u$ and then $v$ is injective by the same commutator argument. This works also when one new coefficient vanishes.
+
+\subsection{The small determinants and the complete classification}
+
+\label{sec:asclass}
+Let $E_j$ denote the elementary symmetric functions of the $2m$ labels. In the matching basis of Lemma~\ref{lem:asGram}, the determinants for $m=1,2,3$ are respectively
+\begin{align}
+ &E_1,\qquad E_1E_3-4E_4,\notag\\[-4pt]
+ &12E_1^3 E_6^2-4E_1^2 E_2 E_5 E_6+E_1^2 E_3 E_5^2
+               -4E_1 E_4 E_5^2+12E_5^3. \label{eq:asdet}
+\end{align}
+
+These are small polynomial expansions. For clarity, for $m=3$ the rows correspond to
+\[
+       12|34|56,\quad 12|36|45,\quad 14|23|56,\quad
+       16|23|45,\quad16|25|34.
+\]
+An explicit expansion procedure starts at $P_\varnothing=1$. For each nonempty subset $J$ of row indices in increasing order $j_1,\dots,j_s$ form
+\[
+       P_J=\sum_{r=1}^s(-1)^{s+r} P_{J\setminus\{j_r\}}
+                      \sum_{|I|=m}T_{sI}T_{j_r I}z_I.
+\]
+Collecting the $32$ polynomials, including $P_\varnothing$, gives~\eqref{eq:asdet} at $J=[5]$. The program accompanying this paper compares all monomial coefficients, without evaluations at sample points.
+
+Adjoin a variable of label $t$ by setting $a=1,b=t$ in the extension. R6 can fail only if the determinant vanishes identically in $t$, since every nonzero $t$ is allowed. For $m=1$ this is impossible. For $m=2$, write $A,B,C$ for the elementary functions of the first three labels. The determinant is
+\[
+             (A+t)(C+Bt)-4Ct.
+\]
+Vanishing of the constant and quadratic coefficients forces $A=B=0$ since $C\ne0$, leaving $-3Ct$.
+
+For $m=3$ write $A,B,C,D,F$ for the elementary functions of the five old labels, with $F\ne0$. Substitute
+\[
+ (E_1,\ldots,E_6)=(A+t,B+At,C+Bt,D+Ct,F+Dt,Ft).
+\]
+The coefficients of $1$ and $t^5$ give
+\[
+             A^2 C-4AD+12F=0,\qquad B D^2-4ADF+12F^2=0.
+\]
+In particular $A,D\ne0$. Normalize $A=1$ by common scaling, put $x=D/F$, and substitute $C=4(D-3F)$, $B=4F(D-3F)/D^2$. The coefficients of $t$ and $t^3$ now equal respectively
+\[
+ \frac{12F^2}{x^2}(2Fx^2-x+3),\qquad
+ \frac{36F^2}{x^2}(2Fx^3+x+1).
+\]
+Subtracting $x$ times the first parenthesis from the second gives $(x-1)^2$. Thus $x=1$, $F=D=-1$, $B=-8$, $C=8$. The monic polynomial of the normalized labels is
+\[
+                (T+1)^3(T^2-4T+1).
+\]
+Undo the scaling. The witness of Subsection~\ref{sec:as1} proves sufficiency and completes the proof of Theorem~\ref{thm:asmain}.
+
+\subsection{A sharp deletion theorem for two labels}
+
+\label{sec:astwo}
+There is also a two-label obstruction over $\CC$. In this case one can find the exact threshold for all deletions of a given size.
+
+\begin{theorem}\label{thm:astwo}
+Let $m=k+1$. On $N>2m$ sites suppose the ratios take exactly two nonzero values $p,q$ with multiplicities $n_1,n_2$. Multiplication by the restricted product fails to be injective in degree $k$ on \emph{every} $2m$-site restriction if and only if $p/q$ has finite odd order $\ell\ge3$ and
+\[
+                        \max(n_1,n_2)\le 2m-2\ell+2.
+\]
+In particular, with two labels there are no such lists for $k\le3$. For $k\ge4$ the largest possible $N$ is $4k-4$. Equality requires equally many copies of two labels whose ratio is a primitive cube root of unity.
+\end{theorem}
+\begin{proof}
+On a restriction with $r$ sites of the first label and $2m-r$ of the second, decompose each class into Boolean chains under multiplication by the sum of its variables~\cite{FGsl}. In a class of size $n$ the chains start at $j$, $0\le j\le n/2$, with length $n-2j+1$ and multiplicity $\binom nj-\binom n{j-1}$. Indeed for the lowering operator $D$ and raising operator $E$, a starting vector $v$ of degree $j$ killed by $D$ satisfies
+$DE^i v=i(n-2j-i+1)E^{i-1}v$. This gives the length by adjointness over the reals. The orthogonal complement of a chain is stable, and subtraction of adjacent dimensions gives the multiplicities.
+
+A pair of chains is a degree shift of $\CC[X,Y]/(X^{b+1},Y^{c+1})$ with $b=r-2j$, $c=2m-r-2j'$. Put $s=(b+c)/2$. We need the kernel from degree $s-1$ of $(X+Y)(pX+qY)$. Each factor is injective below the middle by embedding $X,Y$ as sums of $b,c$ disjoint square-zero variables. By duality the middle kernel of $X+Y$ has dimension the difference of the middle and preceding dimensions. Counting monomials gives zero unless $b=c=s$, when it is spanned by
+\[
+                   \sum_{i=0}^s(-1)^i X^iY^{s-i}.
+\]
+This vector is in the image of $pX+qY$ precisely if substitution $X=-(q/p)Y$ makes it zero. Indeed the quotient then equals $\CC[Y]/(Y^{s+1})$. This requires $\sum_{i=0}^s(q/p)^i=0$. Thus a restriction fails exactly when $p/q$ has finite order $\ell>1$ and some integer $s$ satisfies
+\begin{equation}\label{eq:ascap}
+            0\le s\le\min(r,2m-r),\qquad s\equiv r\pmod2,\qquad \ell\mid s+1.
+\end{equation}
+
+No homogeneous restriction can fail. Hence both $n_i<2m$ and the possible counts $r$ range from $2m-n_2$ to $n_1$, an interval with at least two consecutive integers. Both parities must occur, so $\ell$ must be odd. The smallest admissible even and odd $s$ are then $\ell-1$ and $2\ell-1$. Each odd count of either label must be at least $2\ell-1$. On a consecutive interval of length at least two this is equivalent to its minimum being at least $2\ell-2$. This bound also suffices for every even count. Applying it to both labels proves the criterion. The largest upper bound on $N$ occurs at $\ell=3$, giving $2(2m-4)=4k-4$. It exceeds $2m$ precisely for $k\ge4$.
+\end{proof}
+
+\subsection{What the examples distinguish}
+
+\label{sec:asend}
+For $k=4$ and eleven sites there are now two proofs of failure of S5. With five labels $1$ and six labels $\omega$ for a primitive cube root $\omega$, a deletion leaves either counts $(4,6)$ or $(5,5)$. In~\eqref{eq:ascap} take $s=2$ and $s=5$, respectively. The real example in Subsection~\ref{sec:asdel} requires three labels. For a pair of distinct real labels, the only possible nontrivial finite order is two, so at least one deletion must work.
+
+For the two-label restriction one can also read off exactly how many dimensions are lost. Write $\delta_n(j)=\binom nj-\binom n{j-1}$ for $0\le j\le n/2$. When the order is finite and nontrivial the loss is
+\[
+        \sum_{\text{\rm\scriptsize $s$ satisfying \eqref{eq:ascap}}}
+          \delta_r\big((r-s)/2\big)\,
+          \delta_{2m-r}\big((2m-r-s)/2\big).
+\]
+Each admissible pair of chains contributes one independent dimension. In the preceding complex example the losses are $3\cdot9=27$ for $(4,6)$ and $1$ for $(5,5)$.
+
+\paragraph{What is proved.}
+The five-site classification in Subsection~\ref{sec:asclass} concerns arbitrary full-support forms. The threshold $d=h+1$ in Subsection~\ref{sec:asleg} is specific to inputs invariant on the designated $L$ sites. Theorem~\ref{thm:astwo} determines the extremum with two distinct labels. It does not give an upper bound for more labels. The eleven-site witnesses do not require a minimality assertion for S5. Both use $i=j=1$, which suffices to refute its universal formulation.
+
+\paragraph{Verification.}
+Run \pkg{python -B checks/sites.py}. The tests use exact polynomial expansion for the three determinants and the five-site projective identity, check all $11\binom{10}{6}=2310$ output coordinates of the real deletion witnesses, and check the moment identities for the shifted Legendre polynomials in a finite range. The two-label check compares direct ranks with the dimension formula and the finite interval calculation with the extremal criterion. Numerical approximations to roots are unnecessary.
+
+\section{Scope and reproducibility}
+
+The four negative answers have different logical strengths.
+For L5 ordinary rank three is minimal for failure in characteristic
+zero. The fixed-field construction requires a field that is not
+formally real. For S4 the minimum refers to binary weights on
+eight sites. The five-site classification for R6 is up to scaling
+and permutation, whereas the general two-label restriction theorem
+for S5 is specific to two labels. In particular, it places no size
+bound on the real families with more labels.
+
+Run \pkg{python -B verify.py} inside \pkg{checks/}. The three
+programs check the matrix example, the site constructions and the
+complement calculations, respectively. Their exact output data
+are compared with the records in \pkg{checks/expected/}. No
+random choice or floating-point rank test enters these checks.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{NRYu}
+Y. Yu.
+\href{https://doi.org/10.20944/preprints202603.0035.v1}{The Permanent Rank of a Matrix (Part Two)}.
+Preprints.org, version 1, 2 March 2026, sections on support, Hodge--Riemann relations and minimum support.
+
+\bibitem{FGsl}
+P. Feinsilver.
+\href{https://arxiv.org/abs/1102.0368}{Representations of sl(2) in the Boolean lattice, and the Hamming and Johnson schemes}.
+See the raising and lowering operators and their chains.
+
+\bibitem{ASLegendre}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/18.3}{Classical orthogonal polynomials, Table 18.3.1},
+and \href{https://dlmf.nist.gov/18.5\#ii}{Rodrigues formulas, Section 18.5(ii)}.
+\end{thebibliography}
+\end{document}

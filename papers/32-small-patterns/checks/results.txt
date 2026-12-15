@@ -1,0 +1,121 @@
+Cross-check: seven-vertex projection agrees on 61 rows.
+-- six/check.py
+Python 3.13.14 NumPy 2.4.2 NetworkX 3.6.1
+order 1 full rank blocks checked, total 1
+order 2 full rank blocks checked, total 2
+order 3 full rank blocks checked, total 4
+order 4 full rank blocks checked, total 11
+order 5 full rank blocks checked, total 34
+order 6 full rank blocks checked, total 33
+edges 1 orders 2 through 2 columns 1 nullities [0]
+edges 2 orders 3 through 3 columns 1 nullities [0]
+edges 3 orders 3 through 4 columns 3 nullities [0, 0]
+edges 4 orders 4 through 5 columns 5 nullities [0, 0]
+edges 5 orders 4 through 6 columns 12 nullities [0, 0, 0]
+edges 6 orders 4 through 7 columns 30 nullities [0, 0, 0, 0]
+edges 7 orders 5 through 8 columns 79 nullities [0, 1, 2, 0]
+edges 8 orders 5 through 10 columns 227 nullities [0, 1, 13, 19, 1, 0]
+Tree relation at length 9 checked.
+edges 9 orders 5 through 11 columns 710 nullities [0, 1, 29, 104, 125, 48, 9]
+max 16 sizes [400, 296, 203, 212, 257, 257, 140, 61, 60]
+verify 5 graphs 1 nonzero terms 0 bound 0 fails 0
+verify 6 graphs 20 nonzero terms 0 bound 0 fails 0
+verify 7 graphs 110 nonzero terms 61 bound 715680 fails 0
+verify 8 graphs 271 nonzero terms 178 bound 36933120 fails 0
+verify 9 graphs 369 nonzero terms 218 bound 748258560 fails 0
+verify 10 graphs 332 nonzero terms 129 bound 6604416000 fails 0
+verify 11 graphs 202 nonzero terms 24 bound 5748019200 fails 0
+All connected six-vertex rank bounds checked.
+Weighted eleven-step gap -141592320
+Nonzero signed terms 30 orders [(6, 9), (7, 21)]
+Uncancelled vertex count per graph 63488
+Summands per graph 9216
+Induced six-cycle difference 1
+length 6 expansion terms 9 graphs after grouping 9 words checked 72 failures 0
+length 7 expansion terms 34 graphs after grouping 23 words checked 202 failures 0
+Nonzero signed terms 217 orders [(6, 9), (7, 24), (8, 184)]
+Uncancelled vertex count per graph 5766144
+Summands per graph 722432
+Induced six-cycle difference 1
+length 6 expansion terms 9 graphs after grouping 9 words checked 72 failures 0
+length 7 expansion terms 28 graphs after grouping 24 words checked 599 failures 0
+length 8 expansion terms 441 graphs after grouping 211 words checked 2190 failures 0
+Nonzero signed terms 6114 orders [(6, 5), (7, 65), (8, 518), (9, 5526)]
+Uncancelled vertex count per graph 6538269696
+Summands per graph 730032128
+Induced six-cycle difference 4
+length 6 expansion terms 5 graphs after grouping 5 words checked 45 failures 0
+length 7 expansion terms 65 graphs after grouping 65 words checked 312 failures 0
+length 8 expansion terms 685 graphs after grouping 541 words checked 4516 failures 0
+length 9 expansion terms 9033 graphs after grouping 5788 words checked 28037 failures 0
+length 10 expansion terms 47784 graphs after grouping 1737 words checked 68596 failures 0
+total 8075 gcd 1 counts Counter({9: 6537, 8: 1247, 7: 222, 6: 53, 5: 13, 4: 3}) parts 1564905 1564689 sizes 13515090 13515090 largest 8023
+side 1 types / components / vertices / edges / induced six-cycles (4056, 1564905, 13515090, 16186062, 319052)
+side -1 types / components / vertices / edges / induced six-cycles (4019, 1564689, 13515090, 16186062, 319048)
+All checks passed.
+-- seven/check.py
+Python 3.13.14
+Core classes [1, 5, 22]
+Four labelled vertices. Nullities by edge count 0 0 0 1 0 0 0
+Unmarked rank 38 verified direct exterior triples on each selected pair
+One mark. All 55 columns checked, rank 41
+Two marks. All 132 columns lie in the same rank 41 space
+Bare projections in subgraph coordinates, m=9..14 [4, 7, 11, 10, 5, 1]
+Cumulative ranks for all switches, m=9..14 [4, 12, 24, 35, 40, 41]
+m total E-nullity fixed lost open projected-switch-rank
+0 1 0 1 0 0 0
+1 1 0 1 0 0 0
+2 2 0 2 0 0 0
+3 5 0 5 0 0 0
+4 10 0 10 0 0 0
+5 21 0 21 0 0 0
+6 41 1 36 0 5 0
+7 65 4 32 12 21 1
+8 97 14 29 39 29 5
+9 131 30 28 80 23 14
+10 148 37 29 97 22 17
+11 148 37 29 97 22 17
+12 131 30 28 80 23 14
+13 97 14 29 39 29 5
+14 65 4 32 12 21 1
+15 41 1 36 0 5 0
+16 21 0 21 0 0 0
+17 10 0 10 0 0 0
+18 5 0 5 0 0 0
+19 2 0 2 0 0 0
+20 1 0 1 0 0 0
+21 1 0 1 0 0 0
+Total {'READ7': 388, 'OPEN': 200, 'LOST': 456}
+ACR-C00 nine-edge projection rank 6 sum of remaining upper bounds 123
+Uniformly recoverable dimension at cost <= 12 and length <= 11 at least 1124
+At cost <= 11 at least 1123
+Full-record dimension at most 1212
+Pair 16 edges 51 degrees {7: 2, 8: 2, 6: 12} connectivity 6
+Different induced counts 64 different subgraph counts 67
+motif 1530432 N 4 6 s 2788 2796
+motif 1796192 N 0 0 s 2712 2704
+Pair 18 edges 72 degrees {8: 18} connectivity 8
+Different induced counts 213 different subgraph counts 104
+motif 1657128 N 44 46 s 90036 90036
+Pair 20 edges 55 degrees {8: 2, 9: 2, 7: 4, 4: 12} connectivity 4
+Different induced counts 46 different subgraph counts 12
+motif 1225344 N 718 720 s 32442 32442
+motif 1657128 N 90 88 s 2160 2160
+motif 1530432 N 56 58 s 580 582
+motif 1796192 N 26 24 s 376 374
+Checked pairs.csv rows excluding header 82
+Checked differences.csv rows excluding header 456
+Checked induced7.csv rows excluding header 1044
+Checked counts.csv rows excluding header 22
+Checked examples.csv rows excluding header 6
+Checked example-counts.csv rows excluding header 399
+-- seven/formulas.py
+388 formulas with 2122 terms.
+Checked read7.csv rows excluding header 2122
+-- seven/audit.py
+Independent search: all 2^21 labelled graphs and all 5040 orders on each of 1044 representatives.
+examples.csv direct signed counts checked on 3 pairs, 323 nonzero entries.
+pairs.csv direct signed counts checked on 41 pairs, 2058 nonzero entries.
+Injective counts [5576, 5592] automorphisms 2
+Independent checks passed.
+All finite checks passed.

@@ -1,0 +1,712 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05B35, 14F40, 52C35, 11T06}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\title{Free extensions of represented matroids over prime fields}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Free extensions of represented matroids over prime fields},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a point in the span of a list of vectors needs a full basis to express it. Over $\FF_p$, each connected component of the list has rank at most $p-1$. This is sharp, and over every other field the ranks are unbounded. We give two proofs using logarithmic forms in characteristic $p$. One uses rational primitives on successive boundary strata. The other computes a Cartier coefficient and proves that its nonvanishing is equivalent to connectivity after removing coloops. In rank $2\le c\le p$ we obtain a linear map killing all $(p-c)$th powers of free points while detecting every product of $p-c$ members of the list. For lists of size at most $p$, its rank equals Crapo's beta invariant. No lifting or finite search is required.
+\end{abstract}
+\section{How large can one connected component be?}
+
+\label{sec:prresult}
+Let $A$ be a finite list of nonzero vectors over a field $K$, of rank $k\ge1$. Call $w\in\spn A$ \emph{free for $A$} if no sublist of fewer than $k$ members spans $w$. Equivalently, the represented matroid on $A$ with $w$ adjoined is a free extension. Components are taken on $A$ alone. They are the factors in its finest direct sum decomposition.
+
+\begin{theorem}\label{thm:prrank}
+Let $p$ be prime. If $A$ is represented over $\FF_p$ and admits a free point, then every component of $A$ has rank at most $p-1$. This is best possible for every $p$. Over a field other than a finite prime field there is no bound on the rank of a connected list admitting a free point.
+\end{theorem}
+
+An equivalent statement over $\FF_p$ is that the hyperplanes spanned by any connected configuration of rank at least $p$ cover its span. We include the affine formulation in Section~\ref{sec:praffine}. A restriction on the full set of free points is given in Section~\ref{sec:prsep} by explicit polynomial equations in degree $p-k$ when there are at most $p$ different directions and $2\le k<p$.
+
+
+For the two smallest fields compare the descriptions of free
+elements by Oxley and Singh~\cite[Lemma 3.1]{PROS}. Here the
+rank refers to a component of the original list, before the
+free element is adjoined. A direct sum may have arbitrarily
+large total rank. We also study a stronger question. How much
+can the coefficients vary independently if every resulting
+point is still free? Section~\ref{sec:prscope} gives a sharp
+bound at each rank.
+
+\paragraph{Proof outline.}
+In a minimal counterexample the repeated normal directions span the parameter dual. The matrix of relations among their directions converts the constants into a Cartesian product of choices. Interpolation would then express a particular product of linear forms as a combination of powers from free points. We construct a linear map which kills every such power and detects the product. This first proof uses Liu's Theorem A~\cite{PRLiu}. A second proof using the Cartier operator establishes a stronger coefficient theorem and gives computable separating equations, even when the list has more than $p$ directions.
+
+\subsection{Sharpness and the other fields}
+
+Choose a basis from $A$. Join two basis indices if both occur with nonzero coefficient in an element of $A$. The connected components of this graph give a direct sum decomposition, and any direct splitting of the list must split the basis without cutting these edges. This verifies the component description. The minimum number of terms needed for $w$ is the sum of the minimum numbers for its projections. Thus it suffices to bound the rank for connected lists.
+
+\paragraph{Equality over $\FF_p$.}
+Take the $p-1$ coordinate vectors, the extra column $(1,2,\ldots,p-1)^{\mathsf T}$ and the target consisting of ones. Every nonzero multiple of the extra column agrees with the target in exactly one position. Using the column costs one term and saves just one coordinate. The list is connected. At two a single coordinate also suffices.
+
+\paragraph{Arbitrarily large rank over the other fields.}
+In rank $k$ take the axes $e_0,\ldots,e_{k-1}$ and all $e_i+\lambda e_0$ for $1\le i<k$. Take the target of all ones. Choose $\lambda\ne0$ so that
+\[
+                j\lambda\ne1\qquad(0\le j\le k-1).
+\]
+In a proper extension of $\FF_p$ take $\lambda$ outside the prime field. In characteristic zero take $\lambda=-1$. The incidence graph is connected. Each coordinate other than the zeroth requires at least one term. With only $k-1$ terms one must use exactly one term at each such coordinate, with coefficient one. The zeroth coordinate would then be $j\lambda$, a contradiction. This proves the assertions about sharpness and the field.
+
+The same examples separate the number of ground field elements from its characteristic. In particular the bound does not extend to $q-1$ over $\FF_q$ for nonprime $q$.
+
+\section{The affine version and reduction of the excess}
+
+\label{sec:praffine}
+Work now over $\FF_p$. Write $A$ also for the $k$ by $n$ matrix of the list and put $h=n-k$. We may assume $A$ connected with $n>1$, so that there is no coloop. Parametrize all solutions of $Ax=w$ as
+\[
+              x_i=\ell_i(t)-a_i,\qquad t\in\FF_p^h .
+\]
+The $\ell_i$ span the dual of the parameter space and are nonzero. They represent the dual matroid, which is connected. Indeed the kernel matrix for $[I\ B]$ can be taken to be $[-B^{\mathsf T}\ I]$, with the same bipartite incidence graph between basis and nonbasis columns after interchanging the two parts.
+
+Call a family of affine equations $\ell_i(t)=a_i$ \emph{in semigeneral position} if every consistent subfamily has independent normals. Write its \emph{excess} as the number of equations minus their normal rank.
+\begin{lemma}\label{lem:praffine}
+The point $w$ is free exactly when the affine equations are in semigeneral position. Conversely, every family of equations of full normal rank in its parameter space arises this way.
+\end{lemma}
+\begin{proof}
+A shorter expression gives more than $h$ zero coordinates. Conversely, in a consistent dependent subfamily take a basis of the normals and extend it to a basis of all normals. The corresponding affine basis equations have a solution. The remaining equations of the original subfamily hold there by consistency. This gives more than $h$ zeros. For the converse construction, take the quotient by the image of $t\mapsto(\ell_i(t))_i$ and the target represented by $(-a_i)_i$.
+\end{proof}
+
+We must show that a connected normal list in semigeneral position has excess less than $p$. A larger excess reduces to exactly $p$. Fix a basis of normals and join two nonbasis elements when their basis supports intersect. This graph is connected. Starting from one vertex, grow a connected set of $p$ vertices. Keep these and precisely the basis elements they use. The resulting family is connected with excess $p$ and inherits the intersection property. Delete unused parameter coordinates.
+
+\subsection{Directions that can be contracted}
+
+\label{sec:prrepeat}
+Call the simplification of a list the result of keeping one member of each projective direction. We shall use the following elementary observation twice.
+
+\begin{lemma}\label{lem:prcontract}
+In a simple connected list of rank $h\ge2$, the elements whose contraction leaves a connected list span the whole space. Parallel elements created by contraction are allowed.
+\end{lemma}
+\begin{proof}
+Fix a hyperplane $H$ in the span. Suppose that contracting any $e$ outside $H$ disconnects the list. Among all such $e$ choose a smallest component $C$ of a contraction $M/e$, minimizing over both $e$ and the component.
+
+Each block of $M/e$ spans $e$ in the original list. Otherwise projection modulo $e$ shows that its span meets the span of the other blocks together with $e$ trivially. Each block together with $e$ is connected, since its contraction is connected, $e$ is spanned, and simplicity excludes a rank-one component containing $e$ and other elements. Thus the list $R$ complementary to $C$ in $M$, including $e$, is connected, as it is a union of connected lists sharing $e$.
+
+The span of $C$ meets the span of $R$ in exactly the line of $e$, by projection. Choose $f$ in $C$ outside $H$, possible since $C$ spans $e$. Simplicity gives $f\notin\spn R$, so $R$ remains connected upon contracting $f$. Any other component is contained in $C-\{f\}$, contradicting minimality. This proves the assertion for every hyperplane.
+\end{proof}
+
+Assume now a connected affine counterexample of excess $p$, minimizing the normal rank $h$. Rank one is impossible since an affine line has only $p$ points. A direction occurring once cannot have connected contraction in the simplification. Indeed restrict the other equations to the unique hyperplane in that direction. No normal vanishes, and the rank and size both drop by one. Semigeneral position is inherited by adjoining the selected equation. A connected contraction would contradict minimality. Lemma~\ref{lem:prcontract} therefore shows that the directions occurring at least twice span all normals.
+
+\subsection{A box of free points}
+
+\label{sec:prbox}
+Let $s$ be the number of distinct directions and put $c=s-h$. The simplification is connected of rank at least two, so $c\ge1$. Keep one normal in each direction and use the same scale for all equations in its class. The constants in class $i$ form a set $U_i$ of size $m_i\ge1$. Coincident equations are forbidden. Let $P$ be a $c$ by $s$ matrix whose kernel is the image of the parameter map for these $s$ normals. Denote its columns by $v_i$, regarded as linear forms on a vector space $V$ of dimension $c$ via $V^\vee=\FF_p^c$. They are nonzero and connected by duality. Write
+\[
+       b_i=m_i-1,\qquad \sum_i b_i=(p+h)-s=p-c=:N .
+\]
+At least $h$ of the $b_i$ are positive by Section~\ref{sec:prrepeat}, so $1\le c<p$. The columns $v_i$ with $b_i=0$ are independent. Indeed the positive indices contain a basis of normals, and its complement is a basis of the dual.
+
+\begin{lemma}\label{lem:prbox}
+Every sum $u=\sum_i t_i v_i$ with $t_i\in U_i$ is free for the list $(v_i)$. Consequently the polynomial $\prod_i v_i^{b_i}$ in $\operatorname{Sym}^N V^\vee$ belongs to the linear span of the $u^N$ for free $u$.
+\end{lemma}
+\begin{proof}
+Choose one equation from each class using the prescribed constants. This transversal is in semigeneral position, so its target $-u$ is free by Lemma~\ref{lem:praffine}. The sign is immaterial.
+
+Apply grid interpolation to the degree-$N$ polynomial $(\sum_i T_i v_i)^N$ in the scalar variables $T_i$. It gives
+\begin{equation}\label{eq:prgrid}
+ \frac{N!}{\prod_i b_i!}\prod_i v_i^{b_i}
+ =
+ \sum_{t\in\prod_i U_i}
+ \frac{(\sum_i t_i v_i)^N}{\prod_i\prod_{z\in U_i-\{t_i\}}(t_i-z)} .
+\end{equation}
+Indeed the univariate leading-coefficient functionals on the right kill any monomial having some exponent below $b_i$. At total degree $N$ only $\prod_i T_i^{b_i}$ survives. The displayed factorials are units because $N<p$.
+\end{proof}
+We will contradict the last conclusion. For $c=1$ there is a direct argument. Every $u$ must be nonzero, so $u^{p-1}=1$ after identifying the line with $\FF_p$. The right side of~\eqref{eq:prgrid} is zero by interpolation on constants, whereas the left side is nonzero. For the rest of the proof take $c\ge2$.
+
+\section{First proof by separating products from powers}
+
+\label{sec:prsep}
+Hereafter $2\le c<p$, $d=c-1$, $N=p-c$, and $v_i\in V^\vee$ are a connected spanning list of nonzero linear forms over $\FF_p$. Put
+\[
+      \mathcal P=\spn_{\FF_p}\{u^N:u\in V^\vee
+       \text{ is free for }(v_i)\}\subseteq\operatorname{Sym}^N V^\vee.
+\]
+Let $M$ be the simplification of the list, with ground set $E$ consisting of its directions. Its beta invariant is $\beta(M)=(-1)^{c-1}\chi'_M(1)$, where $\chi_M(z)$ is its characteristic polynomial.
+
+\begin{theorem}\label{thm:prsep}
+Suppose $b_i$ are nonnegative integers of sum $N$. Assume that some basis $B$ of the list meets every direction in which all the $b_i$ are zero. Then
+\[
+                     \prod_i v_i^{b_i}\ \notin\ \mathcal P.
+\]
+Moreover, whenever $|E|\le p$, the codimension of $\mathcal P$ is at least $\beta(M)$.
+\end{theorem}
+
+The condition on zero exponents means only that those distinct directions form an independent set. Section~\ref{sec:prbox} ensures this condition. We will remove it in Theorem~\ref{thm:prpoly}. Parallel factors can be combined by adding their exponents, at the cost of a nonzero scalar. We write $v_e$ for one form in direction $e$ and now index the exponents by $e\in E$.
+
+The next five subsections construct a linear map $\Psi$ out of $\operatorname{Sym}^N V^\vee$, show $\Psi(u^N)=0$ for each free $u$, and prove nonvanishing for the product. We work over an algebraic closure $k$ of $\FF_p$ when taking cohomology. Freeness in the definition of $\mathcal P$ concerns the rational forms $u$ only. This distinction will enter at the final primitive on a line.
+
+\subsection{The map to relative hypercohomology}
+
+\label{sec:prcomplex}
+Take the arrangement $v_e=0$ on $\mathbf P(V)$. Let $\pi:Y\to\mathbf P(V)$ be its maximal wonderful model and $D$ its reduced boundary. We recall the geometric facts used below~\cite[Sections 2 and 4]{PRLiu}. Blow up the nonempty intersections of codimension at least two in order of increasing dimension. The resulting smooth projective variety has a simple normal crossings boundary. Its components $D_F$ are indexed by the nonempty proper flats of $M$. A nonempty intersection of $r$ components corresponds to a chain $F_1\subsetneq\cdots\subsetneq F_r$ and maps into $\mathbf P(V_{F_r})$, where
+\[
+                   V_F=\bigcap_{e\in F}\ker v_e .
+\]
+In particular $\dim V_{F_r}\le c-r$. These facts also follow from the blowup charts. Incomparable centers separate after their intersection is blown up. All subspaces and maps here are defined over $\FF_p$.
+
+Write $H$ for the hyperplane pullback. The twist $\mathcal O(pH)$ has a canonical flat connection, since transition functions in pulled-back homogeneous frames are $p$th powers. Differentiation in these frames is ordinary differentiation. Consider the complex
+\[
+ \mathcal K^\bullet=\Omega^\bullet_Y(\log D)(-D)\otimes\mathcal O(pH)
+\]
+with this differential. The negative boundary twist is preserved since $dz=z\,d\log z$ in a boundary coordinate. The top term is $\Omega_Y^d(pH)$.
+
+Fix a nonzero constant $c$-form $\tau$ on $V$ over $\FF_p$. Write $R$ for the radial vector field and $\Omega=\iota_R\tau$. For $f$ homogeneous of degree $N$, $f\Omega$ is horizontal and homogeneous of total degree $p$, counting each differential as degree one. It therefore defines a regular section of $\Omega^d_{\mathbf P(V)}(p)$. Our map is
+\[
+     \Psi(f)=[\pi^*(f\Omega)]\in\mathbb H^d(Y,\mathcal K^\bullet).
+\]
+We use the same notation after extending the coefficient field.
+
+\subsection{Why a free power maps to zero}
+
+\label{sec:prprimitive}
+Let $u$ be free. Then $u|_{V_F}$ is nonzero on every $V_F$ above, including $V_\varnothing=V$. Indeed a vanishing restriction would place $u$ in a span of rank less than $c$.
+
+Resolve the relative complex by ordinary differential forms on $Y$, then on the boundary components, then on their successive intersections, with alternating restrictions $\delta$. Each term carries the same twist $pH$. This resolution is exact in each form degree before taking the total complex. In boundary coordinates the kernel of restriction consists of forms whose coefficient at a wedge is divisible by every boundary parameter missing from the wedge. This is precisely $\Omega^j_Y(\log D)(-D)$. The higher exactness is the ordinary alternating complex of coordinate faces, applied separately to each wedge. For example in completed local coordinates each monomial gives the augmented complex of a simplex on its available faces.
+
+On any of the linear spaces $W=V_F$ consider, for a constant $(q+1)$-form $\alpha$,
+\[
+           B_q(\alpha)=u^{p-q-1}\iota_R\alpha .
+\]
+This descends to a regular twisted form on $\mathbf P(W)$ and is compatible with restriction. For $1\le q\le d$ and a constant $q$-form $\gamma$, direct differentiation gives
+\[
+          dB_{q-1}(\gamma)=q B_q(du\wedge\gamma).
+\]
+Indeed $d\iota_R\gamma=q\gamma$ and the exponent $p-q$ is $-q$ in the field. When $\dim W=q+1$, every $B_q(\alpha)$ has a primitive of this type. Solve $q\,du\wedge\gamma=\alpha$ over $\FF_p$, using freeness and $q<p$. When $\dim W<q+1$ the form is zero.
+
+For $q=1$, write the constant one-form $\gamma$ as $d\ell$ with $\ell$ linear over $\FF_p$. Choose instead the primitive
+\begin{equation}\label{eq:prlast}
+                 u^{p-1}\ell-\ell^p .
+\end{equation}
+Its derivative is unchanged. It vanishes on every rational projective point of the line at which $u$ is nonzero, by evaluating on a rational representative.
+
+\subsection{Descent through the boundary strata}
+
+\label{sec:prflags}
+\begin{lemma}\label{lem:przero}
+For every free rational form $u$, one has $\Psi(u^N)=0$.
+\end{lemma}
+\begin{proof}
+Use total differential $\delta+(-1)^r d$ in boundary degree $r$, starting with $Y$ itself in degree zero. Start from $B_d(\tau)=u^N\Omega$ on projective space. Choose a primitive there and pull it back to get a global form $g_0$ on $Y$. Use~\eqref{eq:prlast} immediately if $d=1$.
+
+Inductively, for $1\le r\le d-1$, solve
+\[
+                      d g_r=(-1)^{r+1}\delta g_{r-1}
+\]
+on each $r$-fold intersection, with $g_r$ of form degree $d-r-1$. Write $q=d-r$. Before the last primitive the right side comes by pullback from a sum of forms $B_q$ on $\mathbf P(V_{F_r})$. This follows from compatibility with restriction, also when a chain is formed by adding a larger last flat. Since $\dim V_{F_r}\le q+1$, the construction of Section~\ref{sec:prprimitive} applies, with zero primitive if the dimension is too small. All the constant forms can be chosen over $\FF_p$.
+
+The last functions $g_{d-1}$ use~\eqref{eq:prlast}. Each $d$-fold boundary intersection maps to a rational projective point on which $u$ is nonzero. Thus $\delta g_{d-1}=0$. The sum of the $g_r$ is a global cochain with total differential $\pi^*(u^N\Omega)$ in the resolution. This proves the asserted hypercohomology vanishing without requiring the resolution terms to be acyclic for global sections.
+\end{proof}
+
+In dimension one the whole construction is just a primitive that vanishes at all the marked points. The higher-dimensional proof applies that same correction on the last lines. Replacing $p$ by the size of a proper extension would lose the ability to divide by every $q$ encountered in the descent.
+
+\subsection{A logarithmic differential of total weight zero}
+
+\label{sec:prlog}
+Fix positive integers $a_e$ with sum $p$ and put
+\[
+       \Phi=\prod_{e\in E}v_e^{a_e},\qquad
+       \theta=d\log\Phi=\sum_{e\in E}a_e\,d\log v_e .
+\]
+The sum of the weights vanishes in the field, so $\theta$ is a well-defined logarithmic one-form on projective space and pulls back to $Y$. Equivalently write all the logarithms using ratios to one fixed form. We use the same symbols for the pullbacks. The divisor of $\Phi$ as a section of $\mathcal O(pH)$ is $\sum_F a_F D_F$, with
+\[
+                   a_F=\sum_{e\in F}a_e,\qquad 1\le a_F\le p-1 .
+\]
+This follows at the generic point of each center since the corresponding linear forms vanish there to order one. The logarithmic residue of $\theta$ on $D_F$ is $a_F$.
+
+\begin{lemma}\label{lem:prmult}
+Multiplication by $\Phi$ gives a quasi-isomorphism
+\[
+       (\Omega_Y^\bullet(\log D), d+\theta\wedge)
+               \longrightarrow \mathcal K^\bullet .
+\]
+\end{lemma}
+\begin{proof}
+The product rule gives a map of complexes. Its image is the subcomplex with twist $-\sum_F a_F D_F+pH$ in place of $-D+pH$. The map is injective termwise. Decrease a boundary multiplicity from $b+1$ to $b$ one step at a time, with $1\le b<a_F$. In a local boundary parameter $z$ the new quotient has factor $z^b$ modulo $z^{b+1}$. In logarithmic coordinates contraction with $z\partial_z$ anticommutes with the differential up to the scalar $b$. Indeed the Lie derivative acts by $b$ on this quotient, leaving the other coordinates unchanged. In the flat frame for $pH$ this is the usual formula. Division by $b$ gives a contracting homotopy. This proves the quasi-isomorphism.
+\end{proof}
+
+The lower bound on each residue is essential here. It explains the condition on zero exponents in Theorem~\ref{thm:prsep}.
+
+\subsection{Why the product survives}
+
+\label{sec:prdetect}
+By Liu's Theorem A~\cite{PRLiu}, the logarithmic bundles on $Y$ have no higher cohomology, and their global sections are the reduced Orlik--Solomon algebra via logarithmic forms. In particular the global sections are closed. Lemma~\ref{lem:prmult} therefore computes the target of $\Psi$ by the complex
+\[
+       H^0(Y,\Omega_Y^\bullet(\log D)),\qquad \theta\wedge .
+\]
+The alternating sum of the dimensions is $\chi'_M(1)=(-1)^d\beta(M)$, by the reduced Orlik--Solomon dimension formula. This integer is nonzero by connectedness~\cite{PRBeta}. It is an Euler characteristic of vector spaces, so no reduction of this integer modulo $p$ is involved.
+
+If $\theta$ had no zero as a section of $\Omega^1_Y(\log D)$, the sheaf Koszul complex with differential $\theta\wedge$ would be locally exact. Since its terms have no higher cohomology, the same would hold for the complex of global sections, contradicting that Euler characteristic. There is thus a zero $z$. All boundary residues are nonzero, so $z\notin D$.
+
+For any basis $B$ of $M$ put $\omega_B=\Omega/\prod_{e\in B}v_e$. This is a nonzero scalar times the wedge of the $d$ logarithmic differentials of basis ratios, using one basis form as denominator. Hence it is a global logarithmic top form and is nonzero everywhere off $D$. In particular it cannot belong to the image of $\theta\wedge$ on global sections, as such an image vanishes at $z$.
+
+For the exponents in Theorem~\ref{thm:prsep} take $a_e=b_e+\mathbf 1_{e\in B}$. These are positive with sum $p$. Under multiplication by $\Phi$, the nonzero top class of $\omega_B$ maps to
+\[
+                [\Phi\omega_B]=\Psi\left(\prod_e v_e^{b_e}\right).
+\]
+Together with Lemma~\ref{lem:przero} this proves separation. Lemma~\ref{lem:prbox} is impossible, completing the proof of Theorem~\ref{thm:prrank}.
+
+\subsection{The rank of the separating map}
+
+\label{sec:prdimension}
+Suppose $|E|\le p$, so at least one positive weighting of total $p$ exists. Fix any such weighting. The zero scheme of $\theta$ is projective and contained in the affine complement of all the hyperplanes. A closed projective subscheme of this affine open is finite. Since $Y$ is smooth of dimension $d$, the $d$ entries of $\theta$ at each zero form a system of parameters, hence a regular sequence. Therefore the Koszul complex with differential $\theta\wedge$ has cohomology sheaves only in degree $d$, supported on this finite scheme. Its hypercohomology is concentrated in degree $d$ and has dimension $\beta(M)$ by the same Euler characteristic computation.
+
+The forms $\omega_B$ span the global top logarithmic forms. Indeed the reduced Orlik--Solomon algebra is generated by logarithmic differentials of ratios to a fixed form. A wedge of $d$ generators is zero for dependent underlying forms and a multiple of $\omega_B$ otherwise. For the fixed weighting, $\Phi\omega_B$ is the image of the polynomial with exponents $a_e-\mathbf 1_{e\in B}$. It follows that $\Psi$ is onto, with rank exactly $\beta(M)$. After extending scalars the rational free powers still lie in its kernel. This proves the codimension assertion of Theorem~\ref{thm:prsep}.
+
+\begin{corollary}\label{cor:preq}
+There are $\beta(M)$ linearly independent homogeneous equations of degree $N$ over $\FF_p$ vanishing on all rational free points. The separation in Theorem~\ref{thm:prsep} can be witnessed by an equation defined over $\FF_p$.
+\end{corollary}
+\begin{proof}
+A linear functional on degree-$N$ forms gives a polynomial in the coordinates of $u$ by evaluation on $u^N$. This is an isomorphism onto the space of homogeneous degree-$N$ polynomials in those coordinates, since the multinomial coefficients are units. Use linear algebra over $\FF_p$ on $\mathcal P$ and the specified product. The rank and nonmembership conclusions descend because the matrices defining the span have coefficients in the ground field.
+\end{proof}
+The codimension need not be inferred from the number of free points. It measures their span after taking powers.
+
+\section{Second proof by a Cartier coefficient}
+
+\label{sec:prct}
+We return to the normal space of rank $h$ and now allow an arbitrary field of characteristic $p$ for the coefficient statement. We work after extending to an algebraic closure. Define $\mathcal C_h$ on polynomials in $t_1,\ldots,t_h$ by
+\[
+ \mathcal C_h(\lambda t^u)=
+ \begin{cases}
+       \lambda^{1/p}t^v,&u=pv+(p-1)\mathbf1,\\
+       0,&\text{otherwise},
+ \end{cases}
+\]
+extended additively. Thus $\mathcal C_h(g^p f)=g\,\mathcal C_h(f)$. Its kernel is the sum of the images of the ordinary partial derivatives, as is seen monomial by monomial. In particular vanishing is unchanged under invertible linear changes of variables by the chain rule.
+
+\begin{theorem}\label{thm:prct}
+Let $F$ be a product of $h+p$ nonzero linear forms of rank $h$ in characteristic $p$, with repetitions allowed. Then
+\[
+                    \mathcal C_h(F^{p-1})\ne0
+\]
+if and only if the list left after removing the coloops is connected.
+\end{theorem}
+The coefficient statement does not require a lifting of the representation.
+
+Split into components and use separate variables on each. A coloop contributes $\mathcal C_1(t^{p-1})=1$ after scaling. A component of positive excess $e$ can contribute only if $p$ divides $e$, by comparing total degrees with the sum of the required exponent residues. The excesses sum to $p$, so at most one such component is possible for nonvanishing. There is at least one. It remains to prove nonvanishing for connected lists.
+
+Rank one follows from the single monomial. For $h\ge2$, if the repeated directions do not span, Lemma~\ref{lem:prcontract} gives a direction occurring once with connected contraction. Take it as $t_h$, so $F=t_h G$. The specialization of $\mathcal C_h(F^{p-1})$ at $t_h=0$ is
+$\mathcal C_{h-1}(G(t_1,\ldots,t_{h-1},0)^{p-1})$, which is nonzero by induction. The remaining case has a basis of repeated directions.
+
+\subsection{Detecting a twisted class at the generic point}
+
+\label{sec:prslice}
+Use the maximal wonderful model $Y$ of the distinct normal directions in $\mathbf P^{h-1}$, with reduced boundary $D$ and hyperplane pullback $H$. For this section write $d=h-1$ and $\Omega^j_{\log}=\Omega^j_Y(\log D)$.
+\begin{lemma}\label{lem:prslice}
+For $j<d$ the sheaf $\Omega^j_{\log}(-H)$ has zero cohomology in all degrees.
+\end{lemma}
+\begin{proof}
+The assertion is empty for $d=0$. In the induction we allow arrangements with several components, since a hyperplane restriction is also used. Cut by a general hyperplane $Z$, pulled back from projective space. It is transverse to the original strata where it meets them. Restricting the blowup construction identifies it with the maximal model of the induced arrangement, with reduced boundary $D_Z=D|_Z$. The restricted forms realize the rank-$d$ truncation, since all originally independent sublists of size at most $d$ retain their ranks.
+
+By Liu~\cite[Theorem A]{PRLiu}, the log bundles on both models have zero higher cohomology. Global log sections restrict isomorphically in degrees $j<d$. In the reduced Orlik--Solomon descriptions the generators restrict to the corresponding ratios, and circuit relations in these degrees involve only sets of size at most $j+1\le d$.
+
+Put $G_j=\Omega_Y^j(\log(D+Z))(-Z)$. In coordinates with $Z$ given by a parameter we obtain the two exact sequences
+\[
+\begin{aligned}
+0&\longrightarrow G_j\longrightarrow\Omega^j_{\log}
+ \longrightarrow\Omega_Z^j(\log D_Z)\longrightarrow0,\\
+0&\longrightarrow\Omega^j_{\log}(-Z)\longrightarrow G_j
+ \longrightarrow\Omega_Z^{j-1}(\log D_Z)(-Z)\longrightarrow0 .
+\end{aligned}
+\]
+The first gives acyclicity of $G_j$ in every degree, and the second concludes by induction, with the term of degree $-1$ interpreted as zero.
+\end{proof}
+
+By the logarithmic Cartier isomorphism~\cite[Section 4.2.1]{PRDI} and the projection formula, the cohomology sheaves of the Frobenius pushforward of $\Omega^\bullet_{\log}(-pH)$ are $\Omega^j_{\log}(-H)$ on the Frobenius twist. Lemma~\ref{lem:prslice} makes the edge map from degree-$d$ hypercohomology to global sections of the top cohomology sheaf an isomorphism. In particular every nonzero class has nonzero rational Cartier image at the generic point. No decomposition of the full complex is used.
+
+\subsection{Nonvanishing after a change of logarithmic weights}
+
+\label{sec:prctfinish}
+Complete the proof of Theorem~\ref{thm:prct} in the case where some basis $B$ consists entirely of directions of multiplicity at least two. Removing one occurrence of each basis direction gives
+\[
+              F=\Phi\prod_{e\in B}\ell_e,\qquad
+              \deg\Phi=p .
+\]
+Every direction still occurs in $\Phi$. Its orders on the boundary of $Y$ again lie between $1$ and $p-1$, as in Section~\ref{sec:prlog}. Write $A=\operatorname{div}\Phi$ as a section of $\mathcal O(pH)$. Division by $\Phi$ identifies
+\[
+  (\Omega^\bullet_{\log},d-d\log\Phi\wedge)
+       \simeq
+  \big(\Omega^\bullet_{\log}(-pH+A),d\big).
+\]
+Here the right side is viewed inside meromorphic twisted forms. The inclusion of the complex with $A=0$ into the right side is a quasi-isomorphism. The proof of Lemma~\ref{lem:prmult} applies with pole order $b$ in place of zero order, giving the nonzero scalar $-b$ for $1\le b\le p-1$.
+
+The argument of Section~\ref{sec:prdetect}, with the sign of the logarithmic one-form reversed, proves that the basis top form $\omega_B$ gives a nonzero class. In particular the meromorphic form $\Omega/F$ gives a nonzero class on the right. Section~\ref{sec:prslice} detects it at the generic point because the inclusion above is an isomorphism there.
+
+For clarity, set $t_h=1$ on an affine chart and use the resulting frame of the twist. Up to a scalar the form is $dt_1\wedge\cdots\wedge dt_{h-1}/F(t_1,\ldots,t_{h-1},1)$. Its rational Cartier image is computed by writing the reciprocal as $F^{p-1}/F^p$ and extracting the exponents $p-1$ modulo $p$ in the first $h-1$ variables of the numerator. Homogeneity of degree $(h+p)(p-1)$ before dehomogenization forces the last exponent to have the same residue. Thus the nonzero rational image implies $\mathcal C_h(F^{p-1})\ne0$. This completes the proof.
+
+\subsection{Why affine data force the same coefficient to vanish}
+
+\label{sec:praffid}
+We return to $\FF_p$. For a family in semigeneral position with normal rank $h$ write $\Lambda=\prod_i(\ell_i-a_i)$ and let $\Lambda_B$ denote the product on a basis.
+
+\begin{lemma}\label{lem:prone}
+One has $\mathcal C_h(\Lambda^{p-1})=1$.
+\end{lemma}
+\begin{proof}
+For a circuit of normals, the dependence among them gives a nonzero constant when applied to the affine factors. Otherwise the corresponding affine equations would have a solution. Dividing by this constant gives a partial fraction step that cancels one factor in the circuit in each summand while retaining the normal span. Iteration gives
+\[
+                 1/\Lambda=\sum_B d_B/\Lambda_B
+\]
+with $d_B\in\FF_p$.
+
+For a basis $\mathcal C_h(\Lambda_B^{p-1})=1$. Only the coefficient at $(p-1,\ldots,p-1)$ can contribute. In the truncated ring modulo $(t_1^p,\ldots,t_h^p)$ an invertible linear change over $\FF_p$ fixes the top monomial. This follows for permutations, elementary shears and nonzero coordinate scalings. Constant terms of the affine factors do not enter the top degree. Consequently
+\[
+    \mathcal C_h(\Lambda^{p-1})
+      =\mathcal C_h\left(\sum_B d_B(\Lambda/\Lambda_B)^p
+                \Lambda_B^{p-1}\right)
+      =\sum_B d_B\Lambda/\Lambda_B=1 .
+\]
+\end{proof}
+
+If the number of equations is $h+p$, the homogeneous part of degree $p-1$ in this output is exactly $\mathcal C_h(F^{p-1})$ for the product of the normals. This contradicts Theorem~\ref{thm:prct} for connected normals. Section~\ref{sec:praffine} now proves the rank bound a second way, without the interpolation or relative primitive construction.
+
+\section{An explicit separating map with unrestricted exponents}
+
+\label{sec:prpoly}
+Let $v_1,\ldots,v_s$ be a connected spanning list of nonzero elements of $V^\vee$ of rank $2\le c\le p$ over $\FF_p$. Put $h=s-c\ge1$, $N=p-c$. Take a parametrization $(\ell_i(t))_{i=1}^s$ of the kernel of $(x_i)\mapsto\sum_i x_i v_i$. Its nonzero linear forms constitute a connected list.
+\begin{theorem}\label{thm:prpoly}
+The linear map $T$ defined by
+\begin{equation}\label{eq:prT}
+  T\left(\prod_i v_i^{b_i}\right)=
+    \left(\prod_i b_i!\right)
+    \mathcal C_h\left(\prod_i\ell_i^{p-1-b_i}\right)
+       \qquad\left(b_i\ge0,\quad \sum b_i=N\right)
+\end{equation}
+from $\operatorname{Sym}^N V^\vee$ to forms of degree $c-1$ in $t$ kills $u^N$ for all rational free $u$ and is nonzero on every displayed product.
+\end{theorem}
+\begin{proof}
+To see that it is well defined, the relations to check are the linear relations $\sum_i(\partial_j\ell_i)v_i=0$ multiplied by products of degree $N-1$. They generate all relations since the symmetric algebra of a quotient is given by the ideal of the linear kernel. For exponents $b$ of sum $N-1$, differentiate $\prod_i\ell_i^{p-1-b_i}$ in $t_j$. Applying $\mathcal C_h$ gives zero, and the factors $p-1-b_i=-(b_i+1)$ give exactly the required factorials, after multiplication by $-\prod_i b_i!$. When $N=0$ no relation is required.
+
+For nonvanishing, the product $F=\prod_i\ell_i^{1+b_i}$ has connected normal list and degree $h+p$. The coefficient in Theorem~\ref{thm:prct} equals
+\[
+       \mathcal C_h(F^{p-1})=
+           \left(\prod_i\ell_i^{b_i}\right)
+           \mathcal C_h\left(\prod_i\ell_i^{p-1-b_i}\right)
+\]
+and all factorials are units.
+
+Finally write $u=\sum_i x_i v_i$. If it is free, the equations $\ell_i=x_i$ are in semigeneral position by Lemma~\ref{lem:praffine}. In Lemma~\ref{lem:prone} the output of degree $c-1>0$ must be zero. It comes from the terms of degree $s(p-1)-N$ before extraction. Using $\binom{p-1}b(-1)^b=1$ in the field, that part of the output is exactly $T(u^N)/N!$.
+\end{proof}
+
+\subsection{The number of independent coefficient tests}
+
+\label{sec:prmatrix}
+For $s\le p$ the map $T$ in Theorem~\ref{thm:prpoly} has rank precisely $\beta(M)$, where $M$ is the matroid of the $v_i$. Here the size $s$ counts entries including repetitions.
+
+To see this, use the model in Section~\ref{sec:prslice} for the $\ell_i$. First suppose $h\ge2$. Let $F_b=\prod_i\ell_i^{1+b_i}$. Along every nonempty proper flat $J$ of the distinct normals the excess
+\[
+                       e_J=\sum_{i:\ell_i\in J}(1+b_i)-r_J
+\]
+is between $0$ and $p-1$, by connectedness of the repeated normal list. Indeed the complement has rank greater than $h-r_J$. Here and below membership in a flat means membership of the corresponding direction. The volume form divided by $F_b$, twisted by $-pH$, has log pole order $e_J$ at this boundary, because the blowup Jacobian contributes $r_J-1$. Allowing these additional poles is a quasi-isomorphism as in Section~\ref{sec:prctfinish}. Its Cartier image therefore lies in the space of top logarithmic sections twisted by $-H$. Up to the indicated factorials, in a common chart the image has numerator~\eqref{eq:prT} and denominator $\prod_i\ell_i$. Dehomogenization is injective in fixed degree.
+
+Now fix positive $a_i$ summing to $p$ and put $\Phi=\prod_i\ell_i^{a_i}$. For every normal basis $B$ choose $b_i=a_i-1+\mathbf1_{i\in B}$. The forms with these exponents are precisely $\omega_B/\Phi$. As in Sections~\ref{sec:prdimension} and~\ref{sec:prctfinish} the basis forms span the top cohomology of the negative logarithmic connection. Its dimension is the beta invariant of the dual matroid, equal to $\beta(M)$ by matroid duality. The Cartier edge is an isomorphism, so these particular numerators already span the full target space of logarithmic sections. This proves the assertion. If $h=1$ the output space in one variable has dimension one and the dual matroid has rank one and no loops, giving the same answer.
+
+For implementation it suffices to use products of the forms in any one basis of the $v_i$ as inputs. Each monomial coefficient of the output is a separate scalar test. Theorem~\ref{thm:prpoly} gives a test detecting each individual product also when $s>p$, without a rank formula in that range.
+
+\subsection{Six directions over the field with seventeen elements}
+
+\label{sec:prsix}
+Consider the six linear forms in three variables
+\[
+              x,\ y,\ z,\ x-y,\ x-z,\ y-z
+\]
+and $p=17$, $N=14$. The list is connected. A form $u$ with coordinates $(u_1,u_2,u_3)$ is free exactly when all seven nonempty subset sums of its coordinates are nonzero. Indeed each pair spans a plane with normal the indicator of a nonempty subset, and every such normal occurs.
+
+For a permutation $(i,j,k)$ of $(1,2,3)$ use the functional on monomials
+\[
+       L_{ij}(x_1^{a_1}x_2^{a_2}x_3^{a_3})
+         =\frac{1}{(a_i+1)(a_i+a_j+2)},\qquad \sum a_l=14 .
+\]
+This is formal integration in $0\le x_i\le x_j\le1$ with $x_k=1$. The notation means integrate monomials by dividing by the new exponent. All these divisions make sense modulo seventeen. For $u^N$, integrate first in $x_i$, then in $x_j$. The result is
+\[
+ \frac{1}{(N+1)(N+2)u_i}
+ \left(
+ \frac{(u_i+u_j+u_k)^{16}-u_k^{16}}{u_i+u_j}
+ -\frac{(u_j+u_k)^{16}-u_k^{16}}{u_j}
+ \right)=0
+\]
+for every free $u$. The two functionals $L_{12},L_{13}$ are independent, as is seen on $x^{14}$ and $y^{14}$.
+
+There are $196$ rational projective free points. The accompanying computation finds that their fourteenth powers have rank $118$ in dimension $120$. Thus these two equations give the entire annihilator, of dimension $\beta(M)=2$. Of the $1{,}287$ positive exponent lists on the six forms summing to $14$, exactly $109$ give zero under $L_{12}$. None gives zero under both tests. For example, the exponents $(1,1,1,1,9,1)$ give $0$ and $15$ respectively. The calculation extends to all $11{,}628$ nonnegative exponent lists. For the relation parametrization
+\[
+                   (-a-b,\ a-g,\ b+g,\ a,\ b,\ g)
+\]
+the coefficients of $T$ at $ab,ag,bg$ are respectively $-L_{12}-L_{13},-L_{12},L_{13}$, with all square coefficients zero. This last identity can be checked on just the $120$ monomials in the first three variables. The example is independent of the general proof.
+
+\section{Independent variation of the coefficients}
+
+\label{sec:prscope}
+\begin{corollary}\label{cor:prsets}
+Let $v_i$ be a connected list of nonzero vectors of rank $c$ over $\FF_p$. Let $U_i\subseteq\FF_p$ be nonempty, and let $z$ be a fixed vector in the span. If every $z+\sum_i t_i v_i$ with $t_i\in U_i$ is free for this list, then
+\[
+                         c+\sum_i(|U_i|-1)\le p-1.
+\]
+\end{corollary}
+\begin{proof}
+Translate the sets by coefficients expressing $z$. For a one-element list the assertion just excludes zero from its translated coefficient set. Otherwise take a kernel representation of the matrix of the $v_i$ to get the dual normal list of rank $s-c$, where $s$ is the number of columns. For each normal use all the equations with right sides in the corresponding $U_i$. The normals are nonzero and connected. Every transversal is in semigeneral position by Lemma~\ref{lem:praffine}, and a consistent subfamily contains at most one equation per index. Thus the full family is in semigeneral position. Its excess is the displayed left side. Apply Theorem~\ref{thm:prrank} in affine form.
+\end{proof}
+
+
+\begin{proposition}\label{prop:sharpbox}
+The bound in Corollary~\ref{cor:prsets} is attained for each
+prime $p$ and every $1\le c\le p-1$. With $c$ fixed, a single
+coefficient can account for all $p-1-c$ units of variation.
+\end{proposition}
+\begin{proof}
+For $c=1$ use one vector and all nonzero coefficients.
+Otherwise use the coordinate vectors and
+$v=(1,\ldots,c)^{\mathsf T}$. The list is connected since
+$v$ has every coordinate nonzero. Keep coefficient one on the
+axes and let $t$ range over
+\[
+ U=\FF_p\setminus\{-1/i:1\le i\le c\}
+\]
+on the last vector. Every coordinate of $w=\mathbf1+tv$ is
+nonzero. Thus the axes alone require $c$ terms.
+For any coefficient $a$ on $v$, the vector
+$w-av$ has at most one zero coordinate, because the ratios
+$1/i+t$ are pairwise distinct. Using $v$ cannot give a shorter
+expression either. Each $w$ is free and
+$c+(|U|-1)=p-1$.
+\end{proof}
+
+For a list with several components the inequality applies
+separately in each summand, with the projection of $z$ in the
+role of the fixed vector. In particular if the total rank is
+$k$ and there are $b$ components then
+\[
+ k+\sum_i(|U_i|-1)\le b(p-1).
+\]
+Taking independent copies of the preceding construction shows
+that equality is possible for every prescribed collection of
+component ranks in the allowed range.
+
+\paragraph{Verification.}
+The command \pkg{python -B checks/prime_rank.py} computes the two tests of Section~\ref{sec:prsix}, expands the products, and checks ranks directly. It also tests sharp examples, a proper extension and smaller arrangements. The record is in the \pkg{checks/expected} directory. An independent check in \pkg{checks/boxes.py} enumerates the admissible coefficients in Proposition~\ref{prop:sharpbox} through $p=19$ and verifies freeness by minimizing the number of terms directly. The mathematical proof of the general theorem uses no experimental inputs.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{PROS}
+J. Oxley and J. Singh.
+\href{https://www.math.lsu.edu/~oxley/main_10.pdf}{The smallest classes of binary and ternary matroids closed under direct sums and complements}. See Lemma 3.1.
+\bibitem{PRLiu}
+R. Liu.
+\href{https://arxiv.org/abs/2511.00696v1}{Vanishing theorems on wonderful varieties}. Preprint (2025).
+See Theorem A, Section 2 and the dimension computation in Section 4.
+\bibitem{PRBeta}
+J. G. Oxley.
+\href{https://www.math.lsu.edu/~oxley/Crapos-beta-invariant.pdf}{On Crapo's beta invariant for matroids}. Stud. Appl. Math. 66 (1982), 267--277. See the discussion of Crapo's positivity theorem on p.~268.
+\bibitem{PRDI}
+P. Deligne and L. Illusie.
+\href{https://math.uchicago.edu/~emerton/prismatic/Deligne-Illusie.pdf}{Rel\`evements modulo $p^2$ et d\'ecomposition du complexe de de Rham}. Invent. Math. 89 (1987), 247--270. We use the logarithmic Cartier isomorphism in Section 4.2.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+-- check.py
+4 {'switches': 1, 'adjacent': 1, 'nonpalindromic': 1}
+5 {'switches': 5, 'nonpalindromic': 5, 'adjacent': 4}
+6 {'switches': 22, 'nonpalindromic': 22, 'adjacent': 16}
+7 {'switches': 81, 'nonpalindromic': 79, 'adjacent': 52, 'sharp full': 2, 'sharp marks': 2, 'first loss': 2}
+8 {'switches': 283, 'nonpalindromic': 277, 'first loss': 6, 'adjacent': 166}
+9 {'switches': 937, 'nonpalindromic': 905, 'first loss': 20, 'adjacent': 500, 'large row': 12}
+10 {'switches': 3021, 'nonpalindromic': 2930, 'first loss': 54, 'large row': 36, 'adjacent': 1486, 'equal sizes': 1}
+11 {'switches': 9516, 'nonpalindromic': 9163, 'first loss': 166, 'large row': 186, 'adjacent': 4322, 'equal sizes': 1}
+Direct subset checks for distinct rooted inputs: 284
+Additional examples {'switches': 9, 'adjacent': 5, 'sharp full': 7, 'sharp marks': 7, 'first loss': 9, 'interior first': 1, 'short middle': 1}
+Linear rooted difference 3 2 1
+Linear rooted difference 6 20 1
+Linear rooted difference 12 4766 1
+Rooted orders through 12 total pairs 3
+Nonadjacent hosts 4 checked 1 symmetric 1
+Nonadjacent hosts 5 checked 4 symmetric 1
+Nonadjacent hosts 6 checked 13 symmetric 2
+Nonadjacent hosts 7 checked 40 symmetric 1
+Nonadjacent hosts 8 checked 119 symmetric 4
+Nonadjacent hosts 9 checked 350 symmetric 1
+Nonadjacent hosts 10 checked 1020 symmetric 6
+Nonadjacent hosts 11 checked 2962 symmetric 3
+34 vertices, largest differing part 12, cases 11
+-- counts.py
+Orders 4 to 31. All 28 totals confirmed by an independent count.
+Order 31: 40330829030 unrooted trees.

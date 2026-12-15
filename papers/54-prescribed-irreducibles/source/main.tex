@@ -1,0 +1,602 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{11T06, 11T24, 12Y05}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Constructing irreducible polynomials with prescribed initial coefficients and residues}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Constructing irreducible polynomials with prescribed initial coefficients and residues},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over any fixed finite field we construct a monic irreducible polynomial with any prescribed list of $\ell$ initial coefficients after the leading one. We can also prescribe its residue in any unit class modulo a polynomial of degree $O(\log(\ell+2))$. The algorithm is deterministic, runs in polynomial time and chooses a degree $O_q(\ell^2\log(\ell+2))$. In particular we can construct self-reciprocal irreducibles with prescribed initial coefficients. The proof uses a family of conjugates in a binomial extension. Early coefficients depend triangularly on the parameters. One remaining parameter distributes the polynomials among residue classes by a character estimate, including for moduli with repeated roots.
+\end{abstract}
+\section{A deterministic construction with a free degree}
+
+\label{sec:pcmain}
+Write a monic polynomial of degree $D$ over $\FF_q$ as
+\[
+                  g(X)=X^D+a_1X^{D-1}+\cdots+a_D.
+\]
+Call $a_1,\ldots,a_\ell$ its initial coefficients. Throughout, the field $\FF_q$ is fixed and $\ell\ge1$. Let $B$ be a monic polynomial of degree $u\ge1$ and let $R$ be a unit modulo $B$.
+
+\begin{theorem}\label{thm:pcmain}
+There is a deterministic algorithm that, for any prescribed $\ell$ initial coefficients and $R$ modulo $B$, constructs a monic irreducible $g$ with those coefficients and $g\equiv R\bmod B$. Its time is polynomial in $\ell+q^u$. Its chosen degree is
+\[
+            D=O_q\big((\ell+1)(\ell+u^2+1)(u+\log(\ell+2))\big).
+\]
+For $u=O(\log(\ell+2))$ the algorithm is polynomial in $\ell$ and $D=O_q(\ell^2\log(\ell+2))$.
+\end{theorem}
+
+\begin{corollary}\label{cor:pcself}
+A deterministic algorithm polynomial in $\ell$ constructs a monic self-reciprocal irreducible with arbitrary $\ell$ initial coefficients, of degree $O_q(\ell^2\log(\ell+2))$.
+\end{corollary}
+
+The degree is chosen by the construction. Counting results such as Gao's~\cite{PCGao} imply existence at considerably smaller degrees and address prescribed degrees. Here the issue is finding a polynomial deterministically when the list of prescribed symbols is long. Sampling unrestricted irreducibles and waiting for one specified initial string need not be efficient.
+
+One motivation is completing a polynomial when its highest coefficients have already been used to impose constraints on a product. The construction preserves that specified block. Bounds on the weight of the whole product would require additional control of the remaining coefficients.
+
+\section{The field and the parameters}
+
+\label{sec:pcfamily}
+Let $s>\ell$ be the smallest power of the characteristic $p$. Choose $N=q^b-1$ with $b\ge1$ minimal subject to
+\begin{equation}\label{eq:pcN}
+                 N>\max\{\ell(s-1),s u^2\}.
+\end{equation}
+In particular $\gcd(s,N)=1$. Take the smallest multiple $d$ of $b$ with
+\begin{equation}\label{eq:pcQ}
+               d\ge8,\qquad Q=q^d,\qquad \sqrt Q>4Nuq^u .
+\end{equation}
+Then $N\mid Q-1$. Let $E=\FF_Q$ and choose $c$ generating $E^\times$. For $\alpha^N=c$ we have
+\[
+         \alpha^Q=\omega\alpha,\qquad \omega=c^{(Q-1)/N}.
+\]
+The element $\omega$ is a primitive $N$th root of unity in $E$. Iterating gives all the conjugates $\xi_i=\omega^i\alpha$ for $0\le i<N$. Thus $K=E(\alpha)$ has degree $N$ over $E$. Set $D=Nd$.
+
+For parameters $b_1,\ldots,b_\ell,t$ in $E$ define
+\[
+ A(Z)=Z+\sum_{j=1}^{\ell} b_j Z^{1-j},
+            \qquad \beta_t=A(\alpha)+t\alpha^{1-s}.
+\]
+Let
+\begin{equation}\label{eq:pcfamily}
+ \begin{split}
+ h_t(T)&=\prod_{i=0}^{N-1}\bigl(1-T(A(\xi_i)+t\xi_i^{1-s})\bigr),\\
+ g_t(X)&=X^D\prod_{j=0}^{d-1} h_t^{[j]}(X^{-1}),
+ \end{split}
+\end{equation}
+where $[j]$ raises coefficients to their $q^j$th powers. Then $h_t\in E[T]$ and $g_t$ is the monic polynomial of all $D$ conjugates with multiplicity over $\FF_q$. We will arrange that $g_t$ is irreducible for every $t$ and that its initial coefficients are independent of $t$.
+
+\section{Why the first coefficients can be prescribed}
+
+\label{sec:pctriangle}
+\begin{lemma}\label{lem:pctriangle}
+For $1\le j\le\ell$, the coefficient $h_j=[T^j]h_t(T)$ has the form
+\[
+                      h_j=-N b_j+F_j(b_1,\ldots,b_{j-1}).
+\]
+In particular $t$ is still free.
+\end{lemma}
+
+\begin{proof}
+Work with indeterminates for all the parameters. A monomial in the coefficient of $T^j$ using $b_i$ with multiplicity $n_i$ and $t$ with multiplicity $n_s$ has total exponent on the conjugates equal to
+\[
+                        e=j-\sum_{i=1}^\ell i n_i-s n_s.
+\]
+Multiplication of all conjugates by $\omega$ permutes the factors. The coefficient of this monomial is therefore multiplied by $\omega^e$ without changing. We have $-N<-j(s-1)\le e\le j<N$ by~\eqref{eq:pcN}. Nonzero terms must have $e=0$. This forbids $t$ and all $b_i$ with $i>j$, and $b_j$ can only appear by itself.
+
+To compute its coefficient, use $\prod_i(1-\xi_i T)=1-c T^N$. Choosing $b_j$ at the factor indexed by $i$ contributes
+\[
+             -\xi_i^{1-j}[T^{j-1}]\frac{1-c T^N}{1-\xi_i T}
+                         =-1.
+\]
+There are $N$ choices. This proves the lemma without division by $j$, including when the characteristic divides $j$.
+\end{proof}
+
+For the product of the $d$ coefficient conjugates in~\eqref{eq:pcfamily}, the coefficient of $T^j$ before reversal is
+\[
+                  \mathrm{Tr}_{E/\FF_q}(h_j)+
+                              G_j(h_1,\ldots,h_{j-1}).
+\]
+The trace is onto and $N$ is invertible in $E$. We may thus solve for the $b_j$ one at a time. Computing $F_j,G_j$ requires only polynomial arithmetic, by setting the unassigned parameters to zero and truncating at $j$.
+
+\section{Irreducibility of every member}
+
+\label{sec:pcdegree}
+When choosing $h_1$, impose one further condition. Require it to have degree $d$ over $\FF_q$. This is possible in every trace class. There are $q^{d-1}$ elements of the prescribed trace. The union of all proper subfields containing $\FF_q$ has size at most
+\[
+                      \sum_{i=1}^{\lfloor d/2\rfloor}q^i
+                              <q^{d-1}\quad(d\ge8).
+\]
+In particular $b_1\ne0$.
+
+\begin{lemma}\label{lem:pcdegree}
+With this choice, all the polynomials $g_t(X)$ in~\eqref{eq:pcfamily} are irreducible of degree $D$ over $\FF_q$.
+\end{lemma}
+\begin{proof}
+Powers $\alpha^{1-s},\ldots,\alpha$ are linearly independent over $E$, since their number is at most $N$ and $\alpha$ has degree $N$. In the expansion of $A(\xi_i)+t\xi_i^{1-s}$ the coefficient of $\alpha$ is $\omega^i$. Hence the $N$ values are nonzero and distinct. They are one orbit over $E$. The monic polynomial $X^N h_t(X^{-1})$ is irreducible over $E$.
+
+Its $d$ coefficient conjugates are different because their first coefficients are the conjugates of $h_1$. Being distinct monic irreducibles, they have disjoint root sets. The $q$-power Frobenius permutes the sets transitively, and its $d$th power is transitive on each. The roots therefore form one orbit over $\FF_q$.
+\end{proof}
+
+Without any residue requirement the construction can stop at $t=0$. For the rest of the proof, the field $K$ and all coefficients in $A$ are fixed, and only $t$ will vary. The step choosing $h_1$ uses the trace onto the ground field. It does not require the integer $d$ to be nonzero in that field.
+
+\section{A single generator for the residue algebra}
+
+\label{sec:pcalgebra}
+Put $C=K[X]/(B)$ and regard it as an algebra over $E$. The residue class of $X$ is denoted by $X$ as well. Define
+\[
+                        y=\alpha^{s-1}(X-A(\alpha))\in C .
+\]
+Then $X-\beta_t=\alpha^{1-s}(y-t)$.
+
+\begin{lemma}\label{lem:pcalgebra}
+Evaluation at $y$ gives an isomorphism
+\[
+             E[Y]/(D_B(Y))\longrightarrow C
+\]
+for some monic polynomial $D_B$ of degree $Nu$. This holds for arbitrary multiplicities of the factors of $B$.
+\end{lemma}
+\begin{proof}
+Extend scalars to an algebraic closure of $E$. The resulting algebra splits over all pairs $(i,\lambda)$, where $0\le i<N$ and $\lambda$ ranges over distinct roots of $B$. The factor for a root of multiplicity $e_\lambda$ is a truncated polynomial ring in $X-\lambda$ with $(X-\lambda)^{e_\lambda}=0$. In this factor $y$ has residue
+\[
+         y_{i,\lambda}=\xi_i^{s-1}(\lambda-A(\xi_i))
+            =-\xi_i^s+(\lambda-b_1)\xi_i^{s-1}
+                           -\sum_{j=2}^{\ell} b_j\xi_i^{s-j}.
+\]
+
+These residues are distinct. For two of them compare the expansions in powers of $\alpha$ over $E(\lambda,\mu)$. This field has degree at most $u^2$ over $E$. Hence the degree of $\alpha$ over it is at least $N/u^2>s$. Equality forces equality of the leading coefficients $-\omega^{is}$, so the indices coincide by $\gcd(s,N)=1$. Then the roots are equal.
+
+In each factor $y-y_{i,\lambda}$ equals $\xi_i^{s-1}(X-\lambda)$. Thus $y$ generates each local factor, with minimal polynomial $(Y-y_{i,\lambda})^{e_\lambda}$. The distinct residues make these polynomials pairwise coprime. The Chinese remainder theorem shows that $y$ generates the entire extended algebra. Since the rank of $1,y,\ldots,y^{Nu-1}$ is unchanged by scalar extension, the conclusion follows over $E$.
+\end{proof}
+
+\section{Norms modulo prime powers}
+
+\label{sec:pcnorm}
+For $C_0=\FF_q[X]/(B)$, use the norm $\mathcal N:C^\times\to C_0^\times$ defined by multiplying all the coefficient conjugates over $\FF_q$. This makes sense since $B$ is over $\FF_q$. Equivalently it is the norm for the finite free extension $C=C_0\otimes_{\FF_q}K$.
+
+\begin{lemma}\label{lem:pcnorm}
+The homomorphism $\mathcal N$ is surjective.
+\end{lemma}
+\begin{proof}
+By the Chinese remainder theorem it suffices to use $B=P^e$ for an irreducible $P$. Modulo $P$ the upper algebra is a product of finite fields over $\FF_q[X]/(P)$, since finite fields are perfect. Its norm is the product of the corresponding finite-field norms. In particular it is onto the nonzero elements. The norm description follows also by extending scalars to a splitting field of $K/\FF_q$, where multiplication is diagonal and the determinant is the product of the conjugates.
+
+Lift a preimage of the desired residue to a unit modulo $P^e$. Assume that its norm is correct modulo $P^j$ for some $1\le j<e$. A correction of the form $1+P^j w$ has norm
+\[
+            \mathcal N(1+P^j w)
+             \equiv 1+P^j\sum_{\sigma\in\mathrm{Gal}(K/\FF_q)}
+                                 w^\sigma \pmod {P^{j+1}} .
+\]
+The sum modulo $P$ is the field trace $K\to\FF_q$ applied coefficientwise, and it is onto. Thus one can correct the multiplicative error modulo $P^{j+1}$ without changing earlier levels. Induction completes the proof.
+\end{proof}
+
+This is the step that allows repeated roots in $B$. In particular the modulus $X^2$ can record both a constant and a linear coefficient in characteristic two. Simply counting points in a product of fields would miss the second entry.
+
+\section{Distribution among unit classes}
+
+\label{sec:pcchars}
+We use the following consequence of the Riemann hypothesis for function fields. For a nonprincipal Dirichlet character $\psi$ modulo a degree-$v$ polynomial over $\FF_Q$, extended by zero off the units,
+\begin{equation}\label{eq:pcweil}
+                  \left|\sum_{t\in\FF_Q}\psi(Y-t)\right|
+                                \le (v-1)\sqrt Q.
+\end{equation}
+This is the degree-one case of the character estimate in~\cite{PCKR}, equation (3.33). Indeed the monic linear polynomials all have von Mangoldt weight one. The estimate applies to imprimitive characters as well.
+
+\begin{proposition}\label{prop:pcprogression}
+For each $R\in C_0^\times$, writing $\Phi(B)=|C_0^\times|$, one has
+\[
+      \left|\#\{t\in E:g_t\equiv R\bmod B\}
+                   -\frac Q{\Phi(B)}\right|\le (Nu-1)\sqrt Q .
+\]
+\end{proposition}
+\begin{proof}
+Since $D>u$ and $g_t$ is irreducible, $g_t$ is a unit modulo $B$. In $C_0$ the formula for $g_t$ gives
+\begin{equation}\label{eq:pceval}
+           g_t\bmod B=\mathcal N(X-\beta_t)
+               =\mathcal N(\alpha^{1-s})\mathcal N(y-t).
+\end{equation}
+For a nontrivial character $\chi$ of $C_0^\times$, the pullback by $\mathcal N$ is nontrivial by Lemma~\ref{lem:pcnorm}. Under the isomorphism of Lemma~\ref{lem:pcalgebra} this gives a nonprincipal Dirichlet character modulo $D_B$. Apply~\eqref{eq:pcweil} with $v=Nu$. The constant factor in~\eqref{eq:pceval} contributes a scalar of modulus one to the character. Orthogonality on $C_0^\times$ now gives the assertion.
+\end{proof}
+
+The map from the full unit group is onto. The estimate does the extra work of showing that even the one-parameter list $y-t$ meets every required class.
+
+\section{Finding a member of the family}
+
+\label{sec:pccost}
+\begin{proof}[Proof of Theorem~\ref{thm:pcmain}]
+Compute $s,N,d$ and the fields of Section~\ref{sec:pcfamily}. Choose $h_1$ and then the $b_j$ as in Sections~\ref{sec:pctriangle} and~\ref{sec:pcdegree}. Enumerate $t\in E$, testing the polynomial $g_t$ modulo $B$. By~\eqref{eq:pcQ} and $\Phi(B)\le q^u$, Proposition~\ref{prop:pcprogression} supplies more than $3Q/(4\Phi(B))$ successful parameters. Return the first such $g_t$.
+
+Since $s\le p(\ell+1)$, minimality in~\eqref{eq:pcN} gives
+\[
+                   N=O_q((\ell+1)(\ell+u^2+1)).
+\]
+Rounding the lower bounds for $d$ up to a multiple of $b=O_q(\log(N+1))$ gives $d=O_q(u+\log(\ell+2))$. Thus $D=Nd$ has the stated size. The cardinality $Q$ itself is polynomial in $\ell+q^u$.
+
+For explicit determinism, enumerate monic polynomials of degree $d$ over $\FF_q$ and test divisibility by all lower degree monic candidates through degree $\lfloor d/2\rfloor$. Use the first irreducible one for $E$. A generator of $E^\times$ can be found by testing powers of its elements, in time polynomial in $Q$. For $K$, use the basis from $Z^N-c$. All products in~\eqref{eq:pcfamily} have polynomially many factors, and the trace and subfield tests use ordinary Frobenius powers. We enumerate only $E$ in the parameter search, even though $K$ may be exponentially larger. This proves the time bound.
+\end{proof}
+
+For an arbitrary polynomial $B$ of growing degree, the $q^u$ in the bound matters. A short prescription at the beginning and an equally long independent prescription at the end do not in general give a polynomial runtime by this method.
+
+\section{Using a residue class to double the degree}
+
+\label{sec:pcself}
+\begin{proof}[Proof of Corollary~\ref{cor:pcself}]
+Take $u=2$. Use the classical transform~\cite{PCMeyn}
+\[
+                         F(Z)=Z^D g(Z+Z^{-1}).
+\]
+It is monic and self-reciprocal of degree $2D$. For the initial coefficients we have
+\[
+                 F(Z)=\sum_{j=0}^D a_j Z^{2D-j}
+                      (1+Z^{-2})^{D-j},\qquad a_0=1.
+\]
+The coefficient at $2D-j$ is $a_j$ plus a combination of earlier $a_i$. Since $D$ is fixed before the coefficients are chosen, solve this triangular system for the required initial coefficients of $g$.
+
+If $\beta$ is a root of $g$, it suffices that $Z^2-\beta Z+1$ be irreducible over $K$. Indeed a root $\gamma$ generates $\beta=\gamma+\gamma^{-1}$ and thus has degree $2D$ over $\FF_q$.
+
+For odd characteristic take $B=X^2-4$ and prescribe $g(2)=1$ and $g(-2)$ equal to a nonsquare in $\FF_q^\times$. Then
+\[
+              \mathrm{N}_{K/\FF_q}(\beta^2-4)=g(2)g(-2)
+\]
+is nonsquare. Hence the quadratic has nonsquare discriminant in $K$.
+
+In characteristic two use $B=X^2$, with $g(0)=1$ and $g'(0)=a$ of absolute trace one in $\FF_q$. The logarithmic derivative gives $\mathrm{Tr}_{K/\FF_q}(1/\beta)=a$. The absolute trace of $1/\beta^2$ is also one, since squaring preserves absolute trace. Dividing the quadratic by $\beta^2$ gives the equation $Y^2+Y=1/\beta^2$, which has no solution in $K$. Indeed the image of $Y\mapsto Y^2+Y$ is the trace-zero hyperplane, by inclusion and cardinality.
+
+Both choices use a unit class. Theorem~\ref{thm:pcmain} therefore gives the required $g$ in deterministic polynomial time, and the transform completes the proof.
+\end{proof}
+
+\section{A smaller degree for initial coefficients alone}
+
+\label{sec:pcshort}
+\begin{theorem}\label{thm:pcshort}
+With only the initial $\ell$ coefficients prescribed, one can deterministically construct an irreducible of degree $O_q(\ell^2)$ in polynomial time. More generally, for $v\ge0$ one can use a degree $D=O_q(\ell(\ell+v+1))$ and obtain a family with $q^v$ distinct roots having the prescribed initial coefficients. A given root and its polynomial can be computed in time polynomial in $\ell+v$.
+\end{theorem}
+\begin{proof}
+Here take $d=8$, $Q=q^8$, $E=\FF_Q$ and $c$ primitive in $E$. Choose any prime $r\mid Q-1$ and take $N$ to be the least power of $r$ strictly exceeding $(\ell+1)(\ell+v+1)$. If $r=2$ then $4\mid Q-1$.
+
+A root $\alpha$ of $Z^N-c$ has order $N(Q-1)$. Indeed its $N$th power has order $Q-1$, which already has a factor $r$. Its degree over $E$ is $N$, because for each $j\ge1$
+\[
+                  \nu_r(Q^j-1)=\nu_r(Q-1)+\nu_r(j).
+\]
+To check this identity, an exponent prime to $r$ leaves the valuation unchanged by the geometric sum, and raising to $r$ increases it by one by the binomial expansion. For $r=2$ the condition modulo four ensures the same conclusion. Hence $N(Q-1)\mid Q^j-1$ first at $j=N$.
+
+Use $\beta=\alpha+\sum_{j=1}^{\ell+v} b_j\alpha^{1-j}$. The argument of Lemma~\ref{lem:pctriangle} uses only that multiplication by a primitive $N$th root of unity permutes the roots over the algebraic closure. All exponent sums in the first $\ell$ positions have absolute value below $N$. Choose the first $\ell$ parameters as before, including the generating first trace coefficient $h_1$. The last $v$ parameters may be arbitrary elements of $\FF_q$.
+
+The automorphism over $E$ raising elements to $Q^{N/r}$ sends $\alpha$ to $\zeta\alpha$ for an $r$th root of unity $\zeta\ne1$ in $E$, by the order calculation. It moves $\beta$ by independence of the indicated powers, since the term $\alpha$ has coefficient one. Every proper subfield over $E$ lies in the fixed field of this automorphism because $N$ is an $r$-power. Thus $\beta$ has full degree over $E$, and $h_1$ again ensures full degree $D=8N$ over $\FF_q$. Distinct choices of the final parameters give distinct roots by independence.
+\end{proof}
+
+\section{Controlling the roots as well as their polynomials}
+
+\label{sec:pcgroup}
+We return to the family in Section~\ref{sec:pcfamily}. In parameter bounds~\eqref{eq:pcN} and~\eqref{eq:pcQ} use $u+1$ in place of $u$. Let
+\[
+            \mathcal T_R=\{t\in E:g_t\equiv R\bmod B\},\qquad
+                  L=N(u+1).
+\]
+Write $\mathrm N$ for the field norm $K^\times\to\FF_q^\times$.
+
+\begin{theorem}\label{thm:pccharacters}
+For a nontrivial multiplicative character $\lambda$ of $K^\times$,
+\[
+             \left|\sum_{t\in\mathcal T_R}\lambda(\beta_t)\right|
+                        \le (L-1)\sqrt Q
+\]
+provided either $X\nmid B$ or $\lambda$ is nontrivial on $\ker\mathrm N$.
+\end{theorem}
+\begin{proof}
+Impose the residue condition by character orthogonality as before. In addition to the pullback of $\chi$ along the norm modulo $B$, insert the character obtained by evaluating the upper algebra at $X=0$ and applying $\lambda$. Use the modulus $\mathrm{lcm}(X,B)$ for Lemma~\ref{lem:pcalgebra}. The sign change at $X=0$ in $X-\beta_t$ and the factor $\alpha^{1-s}$ only introduce constant phases.
+
+If $X\nmid B$ the two characters use different factors in the Chinese remainder theorem, so their product is nontrivial. If $X\mid B$, restrict to units which are constant elements of $\ker\mathrm N$ on the $X$-primary factor and one elsewhere. Their norms modulo $B$ are one. On them the additional character is nontrivial by hypothesis. Thus in both cases~\eqref{eq:pcweil} applies, with modulus of degree at most $L$. Average over the characters of $C_0^\times$ to finish.
+\end{proof}
+
+In the second case all the roots have a fixed norm, namely $(-1)^D R(0)$. A nontrivial character factoring through that norm cannot satisfy a bound smaller than $|\mathcal T_R|$.
+
+\section{A uniform generating set}
+
+\label{sec:pcproducts}
+\begin{corollary}\label{cor:pcgenerate}
+Let $H=K^\times$ if $X\nmid B$ and $H=\ker\mathrm N$ otherwise. Fix $t_0\in\mathcal T_R$. The ratios
+\[
+                     \beta_t/\beta_{t_0}\quad(t\in\mathcal T_R)
+\]
+generate $H$. Every element of $H$ is a product of at most $\lceil\log_2|H|\rceil+1$ of them, allowing repetition.
+\end{corollary}
+\begin{proof}
+The ratios lie in $H$. A nontrivial character of $H$ extends to a character of $K^\times$ because this is a finite cyclic group. By Theorem~\ref{thm:pccharacters}, Proposition~\ref{prop:pcprogression} and the choice of $Q$, its average on the ratios has modulus less than $1/2$. Indeed $|\mathcal T_R|>3Q/(4\Phi(B))$ whereas $L\sqrt Q<Q/(4q^{u+1})$.
+
+Take $j$ independent uniform ratios. Orthogonality bounds the deviation of the probability of each product value from $1/|H|$ by $2^{-j}$, since the character averages are raised to the $j$th power. The indicated choice of $j$ makes every probability positive.
+\end{proof}
+
+The list is explicitly computable in the time bound of Theorem~\ref{thm:pcmain}. This is a statement about generation by a list. A single element in a generating set of a cyclic group need not itself be a generator. Nor does the counting argument find a short product for an individually specified target.
+
+This consequence connects the coefficient problem with constructions of sets of field generators~\cite{PCWan}. The residue conditions may constrain the norm of a root, which is why the group $H$ appears in the statement.
+
+
+\section{Eight choices that keep the same beginning}
+
+\label{sec:pctoy}
+A binary example uses $E=\FF_2[c]$ with $c^3+c+1=0$, $N=7$ and $\alpha^7=c$. The element $c$ has order seven. In $K$ of degree $21$ over $\FF_2$, put
+\[
+                        \beta_t=\alpha+c+\alpha^{-1}+t\alpha^{-2},
+                                 \quad t\in E .
+\]
+Here $\ell=2$ and $s=3$. These small choices use the coprimality of $s$ and $N$ and the inequality $N>\ell(s-1)$. They need not satisfy the general sufficient bounds of Section~\ref{sec:pcfamily}. We check the finite example directly.
+
+For the values of $t$ shown below, the monic irreducible polynomial of $\beta_t$ has the displayed coefficient string in descending order, starting with the leading one. The last column records whether $Z^{21}g_t(Z+Z^{-1})$ is irreducible.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+ t&g_t&\text{reciprocal transform}\\
+\midrule
+ 0&1001110101010011000011&\text{yes}\\
+ 1&1000001011100000100001&\text{no}\\
+ c&1001100000011001011111&\text{yes}\\
+ 1+c&1000111000010101001001&\text{no}\\
+ c^2&1001101001110001111101&\text{no}\\
+ 1+c^2&1000110010001010111011&\text{yes}\\
+ c+c^2&1001010100101010100001&\text{no}\\
+ 1+c+c^2&1000101001110101111011&\text{yes}\\
+\bottomrule
+\end{array}
+\]
+All eight strings start with $100$. The second symbol from the end is the derivative at zero, and the constant term is one. Thus the last column can be read directly from the strings. At degree $42$ the initial pair after transformation is $01$ because $21$ is odd.
+
+
+\section{Verification and limitations}
+
+\label{sec:pcchecks}
+The standard-library program \pkg{python -B checks/prescribed.py} constructs the examples and compares the output with the saved record in \path{checks/expected/prescribed.json}.
+
+For the small binary field of Section~\ref{sec:pctoy} it varies the first two parameters to realize all four possible two-symbol beginnings. For a ternary example take $E=\FF_3[i]$ with $i^2=-1$, $c=1+i$, $N=8$ and $s=3$. Here there are nine beginnings and nine parameter values each. The program multiplies the conjugate factors, descends the coefficients to the ground field and checks all $32+81$ polynomials and their reciprocal transforms by modular powering.
+
+Specifically a monic $f$ of degree $m$ is irreducible exactly when
+\[
+    X^{q^m}\equiv X\bmod f,\qquad
+    \gcd(X^{q^{m/r}}-X,f)=1\quad
+                    \text{for every prime }r\mid m.
+\]
+The first condition gives squarefreeness with factor degrees dividing $m$. The others exclude every proper divisor. Thus the binary and ternary checks of the transforms are independent of the trace and discriminant predictions.
+
+The program also uses the full bounds for $q=2$, $\ell=2$, $u=2$, with
+\[
+             s=4,\quad N=31,\quad d=20,\quad Q=2^{20}.
+\]
+It represents $E$ by $Y^{20}+Y^3+1$ and verifies that $Y$ has multiplicative order $Q-1$ there. For each of the four beginnings it finds a degree-$620$ polynomial congruent to $1+X\bmod X^2$ and explicitly checks its degree-$1240$ transform.
+
+The computations test concrete searches. They do not certify the character-sum argument. The stated algorithm chooses the degree and makes no density claim about arbitrary irreducibles in a specified Hamming ball. Neither the relaxed-degree construction nor the generating set alone gives an algorithm for selecting a single primitive root without additional information.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{PCGao}
+Z. Gao.
+\href{https://arxiv.org/abs/2109.14154}{Improved error bounds for the number of irreducible polynomials and self-reciprocal irreducible monic polynomials with prescribed coefficients over a finite field}.
+arXiv:2109.14154. See Theorems 1 and 2.
+\bibitem{PCKR}
+J. P. Keating and Z. Rudnick.
+\href{https://arxiv.org/abs/1204.0708}{The variance of the number of prime polynomials in short intervals and in residue classes}.
+See equations (3.30)--(3.33) for the Weil estimate for Dirichlet characters.
+\bibitem{PCMeyn}
+H. Meyn and W. G{\"o}tz.
+\href{https://www.mat.univie.ac.at/~slc/s/s21meyn.pdf}{Self-reciprocal polynomials}.
+See the quadratic transform and its binary criterion.
+\bibitem{PCWan}
+D. Wan.
+\href{https://doi.org/10.1090/S0025-5718-97-00835-1}{Generators and irreducible polynomials over finite fields}.
+Mathematics of Computation 66 (1997).
+\end{thebibliography}
+\end{document}

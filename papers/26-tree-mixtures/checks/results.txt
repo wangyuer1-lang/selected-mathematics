@@ -1,0 +1,35 @@
+-- check.py
+n 1 types 1 word support 1 rank 1
+n 2 types 1 word support 1 rank 1
+n 3 types 1 word support 2 rank 1
+n 4 types 2 word support 5 rank 2
+n 5 types 3 word support 14 rank 3
+n 6 types 6 word support 42 rank 6
+n 7 types 11 word support 132 rank 11
+n 8 types 23 word support 429 rank 23
+n 9 types 47 word support 1430 rank 46
+A [6, 15, 17, 24, 29, 37] B [7, 11, 20, 21, 22, 33]
+Integer relation verified on 1430 words. Multiplicity per side 2177280
+Twelve path assignments agree with the kernel signs.
+Cut check, orders 2 to 13. 2287 trees and 26 ambiguous residual types below half. Max pieces there 2
+Balanced length 1 spanning rank 1 tests 1
+Balanced length 2 spanning rank 2 tests 3
+Balanced length 3 spanning rank 5 tests 13
+Balanced length 4 spanning rank 14 tests 53
+Balanced length 5 spanning rank 42 tests 221
+Repeated mark lift, exact contractions 9912
+-- audit.py
+Direct order enumeration A 6 distinct words 827
+Direct order enumeration A 15 distinct words 770
+Direct order enumeration A 17 distinct words 983
+Direct order enumeration A 24 distinct words 908
+Direct order enumeration A 29 distinct words 1096
+Direct order enumeration A 37 distinct words 842
+Direct order enumeration B 7 distinct words 889
+Direct order enumeration B 11 distinct words 846
+Direct order enumeration B 20 distinct words 827
+Direct order enumeration B 21 distinct words 1015
+Direct order enumeration B 22 distinct words 908
+Direct order enumeration B 33 distinct words 854
+Verified 12 distinct records. Both sums agree on 1205 words in their union.
+Total orders enumerated 4354560

@@ -1,0 +1,5 @@
+Symbolic 7 by 7 determinants: -18432*m**2*(3*m**2 - 8*m - 8)*(31*m**2 - 40*m - 8) 6144*(4*t**2 + 4*t - 39)*(4*t**2 + 20*t + 17) -387072
+All 17 pairs of card polynomials agree.
+Walk rank: 7 distinct rows: 17
+Degree-seven vertices on the distinguished cards: 3 2
+Six-vertex seed and three five-vertex restrictions verified.

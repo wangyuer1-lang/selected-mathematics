@@ -1,0 +1,1691 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05A05, 05B15, 05B20, 11H06, 15B36}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\bb}{\mathbf 1}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\defect}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\spanR}{\operatorname{span}_{\R}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Integer obstructions in permutation and three-column reconstruction}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Integer obstructions in permutation and three-column reconstruction},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A system of counts defines a finite set of binary solutions.
+The lattice generated by their differences can miss integer
+points in its real span. We realize every finite abelian group
+as the resulting quotient in two models. For permutation matrices
+we can use one fixed half of the columns, half-row queries and
+uniform cell marginals. The board order is optimal up to absolute
+factors. Alternatively each query uses just two rows. For
+three-column tables all pair counts are zero or one and each
+used pair has at most three possible completions. The construction
+also gives families with linear separation and many indistinguishable
+solutions after partial revelation. We describe which parts of
+the obstruction are visible over a prime field.
+\end{abstract}
+
+\section{What is lost by passing to the real span?}
+Suppose a nonempty finite family \(F\subset\{0,1\}^N\) has the
+same integer observations \(Ay=b\). Fix \(x\in F\) and put
+\[
+ K=\ker_{\ZZ} A,\quad L=\sum_{y\in F}\ZZ(y-x),\quad
+ L^{\mathrm{sat}}=(\RR L)\cap\ZZ^N .
+\]
+There are two separate questions. Do differences of feasible
+solutions span the real nullspace? Which integer combinations
+can be made within that span? Their answers are the free rank
+and the torsion subgroup of \(K/L\). More explicitly,
+\[
+ 0\longrightarrow L^{\mathrm{sat}}/L\longrightarrow K/L
+      \longrightarrow K/L^{\mathrm{sat}}\longrightarrow 0 .
+\]
+Indeed every integer point in \(\RR L\) has a rational expression
+in an independent sublist of the differences by elimination.
+Clearing denominators gives a multiple in \(L\). Conversely any
+vector with such a multiple lies in \(L^{\mathrm{sat}}\).
+The last quotient is torsion-free.
+
+\begin{proposition}\label{prop:prime}
+Let \(B\) have columns \(y-x\) for \(y\in F\). For every prime \(p\),
+the drop from its rational rank to its rank over \(\mathbb F_p\)
+is the minimum number of generators of the \(p\)-primary part
+of \(L^{\mathrm{sat}}/L\).
+\end{proposition}
+\begin{proof}
+Integer row and column operations with determinant \(\pm1\) give
+Smith normal form with positive entries \(d_1,\ldots,d_r\)
+and zeroes elsewhere. These operations stay invertible modulo
+\(p\). In the new coordinates the saturation has the first \(r\)
+unit vectors as a basis and \(L\) has the corresponding multiples
+by \(d_i\). The rank drop counts the \(d_i\) divisible by \(p\).
+Each contributes one cyclic summand to the primary part. Upon
+reduction of this group modulo \(p\) their images form a basis,
+proving minimality.
+\end{proof}
+
+In the permutation construction we prescribe the entire quotient
+\(K/L\), including the condition that its free rank vanish.
+In Section~\ref{sec:triples} we prescribe just its torsion under
+a sparsity condition. Consequently either model can realize an
+arbitrary finite list of rank drops at distinct primes with no
+drop elsewhere. Take a direct sum of the prescribed numbers of
+copies of \(\ZZ/p\ZZ\) and apply Theorems~\ref{th:half} and
+\ref{th:group}. Ranks over fields alone cannot distinguish, for
+instance, the two groups \(\ZZ/p\ZZ\) and \(\ZZ/p^2\ZZ\).
+The final sections use the table construction to study a second
+question. How many positive rows must be disclosed to remove
+all ambiguity?
+
+\section{Two versions of a realization problem}\label{sec:problem}
+Fix an \(n\times n\) array and a nonempty family \(\cF\)
+of all permutation matrices with given counts in specified
+rectangles \(A_\nu\times B_\nu\). Let \(X\in\cF\). Write
+\begin{align*}
+\cK&=\{Z\in\ZZ^{n\times n}: Z\bb=Z^\top\bb=0,\
+             \bb_{A_\nu}^{\top} Z\bb_{B_\nu}=0\text{ for every }\nu\},\\
+\cL&=\sum_{Y\in\cF}\ZZ(Y-X),\qquad
+     D=\cK/\cL.
+\end{align*}
+Changing \(X\) does not affect \(\cL\). Finiteness of \(D\)
+means that the measured equations and the margins account for
+all common real affine equalities. Triviality of \(D\) means
+that the same differences suffice over the integers.
+Here the constraints are designed in advance. No estimate of the
+probability of an obstruction for random measurements is intended.
+
+All logarithms are to base two. For a finite abelian group
+\(G\ne0\), let
+\[
+ k=d(G),\qquad Q=\log |G|,\qquad
+ R(G)=k+\frac{Q}{\log(2+Q)}.
+\]
+A \emph{common column set} means that \(B_\nu=H\) for all
+queries. A \emph{uniform marginal} means that a permutation
+chosen uniformly in \(\cF\) has probability \(1/n\) of using
+each cell.
+
+\begin{theorem}[Order of the smallest board]\label{th:half}
+Among systems with a common column set and \(D\simeq G\), the
+least possible \(n\) lies between \(cR(G)\) and \(CR(G)\)
+for absolute positive constants \(c,C\).
+For the upper bound one can impose all of the following conditions
+simultaneously:
+\[
+ 4\mid n,\qquad |A_\nu|=|H|=n/2,\qquad
+ \bb_{A_\nu}^{\top}X\bb_H=n/4,\qquad m<n ,
+\]
+where \(m\) is the number of queries. The marginals are uniform.
+\end{theorem}
+
+\begin{theorem}[Two rows]\label{th:two}
+Every finite abelian group occurs as \(D\) with a common column set
+of size \(n/2\), uniform marginals, and fewer than \(n\) queries.
+Every query can have exactly two rows and answer one. The pairs
+of rows can form a disjoint union of stars. With singleton rows
+alone and a common column set, finiteness forces \(D=0\).
+\end{theorem}
+
+No order bound as in Theorem~\ref{th:half} is asserted for
+Theorem~\ref{th:two}. For each even row size \(h\ge4\),
+Theorem~\ref{th:height} gives a quantitative interpolation.
+The two constructions have a common
+intermediate step. We realize \(G\) in a system of binary
+variables with signed linear equations. For large row sets we
+balance the equations individually. For pairs of rows we instead
+reduce the number of equations to one.
+
+\begin{theorem}[Equal bipartitions]\label{th:partition}
+For every finite abelian group \(G\) there is a list of
+positive integers \(a=(a_1,\ldots,a_s)\) whose subsets of weight
+\(\tfrac12\sum_i a_i\) have incidence vectors forming a nonempty
+set \(\cB\) with
+\[
+ \frac{\{z\in\ZZ^s:a\cdot z=0\}}
+ {\sum_{x,y\in\cB}\ZZ(x-y)}
+ \ \simeq\ G .
+\]
+In particular the vectors in \(\cB\) have affine dimension
+\(s-1\). The list may be taken primitive.
+\end{theorem}
+
+The index of the lattice spanned by a lattice polytope is
+a familiar invariant, see e.g.\ \cite{blanco}.
+Here the vertices must include \emph{every} binary point of
+the specified affine subspace. The last theorem permits just
+one defining equality in the cube. Section~\ref{sec:presentation}
+also gives a binary matrix construction with a prescribed
+Smith group. Its purpose is to control both the invariant
+factors and a row colouring. For results about consecutive
+determinant values see Shah~\cite{shah} and
+Shitov~\cite{shitov}. We use none of those bounds.
+
+\section{Projection to one bit per row}\label{sec:project}
+Assume \(0<|H|<n\), and write \(p(Y)=Y\bb_H\).
+The possible \(p(Y)\) are exactly the binary vectors with total
+\(|H|\) and the given sums on the \(A_\nu\). Call these vectors
+the \emph{patterns}. Each has exactly
+\(|H|!(n-|H|)!\) completions. Put
+\[
+ K_0=\{z\in\ZZ^n:\bb^\top z=0,\ \bb_{A_\nu}^\top z=0\
+                      \text{ for every }\nu\},
+ \qquad L_0=\sum_{Y\in\cF}\ZZ(p(Y)-p(X)).
+\]
+For \(i\in\{0,1\}\), join two rows in a graph \(J_i\)
+if some pattern has entry \(i\) in both rows. Use all \(n\)
+vertices, including isolated ones. Let \(H_1=H\), \(H_0=H^c\).
+
+\begin{lemma}\label{lem:project}
+If \(D\) is finite, \(J_i\) is connected whenever \(|H_i|\ge2\).
+Conversely, if these connectivity conditions hold, projection
+induces an isomorphism
+\[
+                      D\simeq K_0/L_0 .
+\]
+In particular the isomorphism holds whenever \(D\) is finite.
+\end{lemma}
+\begin{proof}
+The map \(p:\cK\to K_0\) is onto. Put \(z\) in one column in
+\(H\), \(-z\) in one outside, and zeros elsewhere.
+
+Suppose \(J_i\) is disconnected and choose \(j,k\in H_i\)
+distinct. The rows directed into \(H_i\) by a given permutation
+form a clique. For any component \(S\) of \(J_i\), the functional
+\(\sum_{r\in S}(Y_{rj}-Y_{rk})\) is therefore zero on
+\(\cF\). On the kernel element
+\((\ee_r-\ee_s)(\ee_j-\ee_k)^\top\), with \(r\in S\),
+\(s\notin S\), it is two. This gives an infinite quotient.
+
+Under connectivity, every edge \(rs\) of \(J_i\) permits an
+exchange between any specified distinct columns \(j,k\in H_i\).
+Indeed realize the witnessing pattern and assign \(r,s\) to
+\(j,k\) in either order. This gives the displayed kernel element
+in \(\cL\). Summing along paths gives it for every \(r,s\).
+The kernel of \(p\) on \(\cK\) is a pair of integer tables with
+zero margins, one in each column group. Within a group these
+exchanges generate all such tables, by using one fixed reference
+row and column to clear the other entries. A group of size one
+contributes zero. Thus \(\ker p\subseteq\cL\) and
+\(p(\cL)=L_0\), as desired.
+\end{proof}
+
+If \(|H|=n/2\) and the patterns are closed under complementation,
+every bit has probability \(1/2\) of being one. Uniform
+completion then gives uniform marginals. In particular this
+property requires no estimate of the number of patterns.
+
+\begin{proof}[Lower bound in Theorem~\ref{th:half}]
+A trivial column set gives no restrictions. In this case
+all zero-margin moves are generated by exchanges, so the
+quotient is zero. Otherwise put \(r=\rank K_0\le n-1\).
+By Lemma~\ref{lem:project} we have \(k\le r\). Choose \(r\)
+independent pattern differences and then \(r\) coordinates
+on which their determinant is nonzero. Projection on these
+coordinates is injective on \(K_0\). The absolute determinant
+is at least \(|G|\) by the chain of sublattices in \(\ZZ^r\).
+Each column has length at most \(\sqrt r\), so
+\(Q\le(r/2)\log r\). If \(r\ge Q\) the desired logarithmic bound
+is immediate, and otherwise use \(\log r\le\log(2+Q)\).
+\end{proof}
+
+Singleton queries just fix bits of a pattern. The remaining
+bits run through a complete level of a cube. At an interior
+level their differences generate the full sum-zero lattice on
+the free bits. At an extreme level the difference lattice is
+zero, so finiteness forces the projected kernel to be zero.
+Lemma~\ref{lem:project} proves the singleton assertion.
+
+\section{A binary presentation with a row colouring}\label{sec:presentation}
+For a matrix \(C\) over the integers put
+\(\coker C=\ZZ^d/C\ZZ^d\) when \(C\) is \(d\) by \(d\).
+We need a colouring in which any two rows of the same colour
+have disjoint supports.
+
+\begin{proposition}\label{prop:present}
+Every nontrivial finite abelian group \(G\) admits a binary matrix \(C\) of order \(d=O(R(G))\)
+invertible over \(\QQ\), with \(\coker C\simeq G\), ones on the diagonal, and such
+a colouring with \(O(\sqrt{R(G)})\) colours.
+\end{proposition}
+
+The order bound on its own is optimal up to constants:
+any such matrix needs at least \(k\) rows and
+\(|G|=|\det C|\le d^{d/2}\). We first explain how to multiply
+many independent symbols by the same integer at once in a system
+of signed equations.
+
+\begin{lemma}\label{lem:weigh}
+Every \(a\ge1\) is a sum of one or two positive integers \(h\)
+each admitting a square matrix \(W_h\) with entries
+\(0,1,-1\), order at most \(4a\), and
+\(W_h^\top W_h=hI\).
+\end{lemma}
+\begin{proof}
+For the weight \(2^j\) take the \(j\)-fold tensor power
+of the order two sign matrix with rows \((1,1),(1,-1)\).
+This includes weight one. For an odd prime power \(q\)
+use the conference construction of Paley~\cite{paley}.
+Index a matrix by \(\mathbb F_q\cup\{\infty\}\), use
+\(\chi(x-y)\) on the finite square with \(\chi\) the
+quadratic character extended by zero, use ones on the two
+off-diagonal strips, and put zero in the remaining corner.
+Every column has squared length \(q\). Distinct finite columns
+have inner product zero, since for \(y\ne z\)
+\[
+ \sum_x\chi(x-y)\chi(x-z)=-1
+\]
+by the substitution \((x-y)/(x-z)\) away from \(z\).
+The remaining orthogonalities follow by summing \(\chi\).
+
+Taking tensor products over the prime powers of \(h\) gives
+order at most \(h f(h)\), where
+\[
+ f(h)=\prod_{p\mid h}(1+1/p)\le\sum_{r\mid h}1/r .
+\]
+For every \(m\ge1\),
+\(\sum_{h\le m}f(h)\le m\sum_{r\ge1}r^{-2}<2m\).
+For \(a>1\), some \(1\le h<a\) therefore has
+\(f(h)+f(a-h)<4\). Use the two weights \(h,a-h\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:present}]
+Use the invariant factors \(q_1,\ldots,q_k>1\) of \(G\).
+Choose a power of two \(b\) with
+\[
+ \max(2,\sqrt{R(G)})\le b<2\max(2,\sqrt{R(G)}).
+\]
+Write \(q_i=\sum_{j=0}^{l_i-1} a_{ij}b^j\) in base \(b\).
+Then
+\[
+ L=\sum_i l_i\le k+Q/\log b=O(R(G)),\qquad b^2=O(R(G)).
+\]
+Indeed \(\log b\) is at least a constant times
+\(\log(2+Q)\) for large \(Q\), and is at least one.
+
+\paragraph{The presentation.}
+Use symbols \(x_{ij}\) and \(y_{ij}\) with the relations
+\begin{equation}\label{eq:digits}
+ x_{i,j+1}=b x_{ij}\ (j+1<l_i),\qquad
+ y_{ij}=a_{ij}x_{ij},\qquad \sum_j y_{ij}=0 .
+\end{equation}
+There are \(2L\) symbols and \(2L\) relations. Successively
+eliminating \(y_{ij}\) and \(x_{ij}\) for \(j>0\) leaves
+\(q_i x_{i0}=0\). We now implement all products using only
+coefficients in \(\{0,1,-1\}\).
+
+For a block of \(s\) inputs, take the first \(s\) columns
+of a weight \(h\) matrix of order \(w\ge s\), calling the
+result \(P\). Introduce \(w\) fresh symbols \(z\) and the
+defining relations \(z=P x\). In the equations for the
+outputs use \(P^\top z\) to supply the product \(h x\).
+This operation introduces only unit pivots. Partial blocks
+use all \(w\) rows, and there is no need for dummy inputs.
+
+For the first family of \eqref{eq:digits}, partition the
+inputs into blocks of size at most \(b\), using the matrix
+of order and weight \(b\). This costs at most \(L+b\)
+new symbols. Group the second family by the digit \(a\),
+using \(y=0\) for zero. If \(a>0\) occurs \(s_a\) times,
+use Lemma~\ref{lem:weigh}. For each summand separately
+divide the inputs into full blocks and at most one partial
+block. In the equation for each \(y\) add the contributions
+from its one or two blocks, whose auxiliary symbols are
+distinct. The cost for this digit is at most \(2s_a+8a\).
+All the costs sum to \(O(L+b^2)\), even for many short
+invariant factors.
+
+\paragraph{Colouring.}
+Use disjoint palettes in the following classes.
+For rows \(z=P x\) of a fixed family, use the position of
+the row within its block. Use separate families for the base,
+the first digit summand and the second digit summand. Within
+each family the blocks have disjoint sets of input symbols.
+For rows defining \(x_{i,j+1}\) use the position in their
+base block. For the \(y\)-rows two rows can conflict only
+when they use the same auxiliary block in at least one of the
+two digit families. Each row has fewer than \(8b\) such
+neighbours, so a greedy colouring suffices. Finally all the
+terminal sums have disjoint supports. This uses \(O(b)\)
+colours in total.
+
+\paragraph{Removing signs.}
+For each symbol \(x\) introduce a separate \(\bar x\)
+with relation \(x+\bar x=0\), and replace every negative
+occurrence of \(x\) by \(\bar x\) with a plus sign.
+The old colouring remains valid, and the new rows use a
+single fresh colour. The resulting square matrix \(C\)
+has entries zero or one. All the indicated eliminations
+are integral operations on presentations. Taking the
+relations as rows presents \(\coker C^\top\), which has
+the same Smith form as \(C\). Its group is \(G\).
+Since the determinant is nonzero, some permutation term
+is nonzero. Permute columns to put its ones on the diagonal.
+This preserves the row colouring.
+\end{proof}
+
+\section{An integral graph of linear equations}\label{sec:binary}
+For a rational linear subspace \(V\subseteq\RR^r\) put
+\[
+ \Lambda(V)=V\cap\ZZ^r,\qquad B(V)=V\cap\{0,1\}^r,\qquad
+ \defect(V)=\Lambda(V)/\spann_{\ZZ} B(V).
+\]
+Here and below an active coordinate is one that takes value one
+in at least one vector of \(B(V)\). We will also need a system
+whose free coordinates can be chosen over \(\ZZ\). We call a
+subspace an \emph{integral graph} if, in some order of coordinates,
+it is the graph of an integer matrix on a subset of its coordinates.
+
+\begin{lemma}\label{lem:graph}
+Let \(C\) be an invertible binary \(d\times d\) matrix with
+diagonal ones and a disjoint-support row colouring with \(l\)
+nonempty colours. There is an integral graph \(V\) of dimension
+\(2d\) on \(r=3d+2l+l^2\) active coordinates, defined by signed
+equations with coefficients \(0,\pm1\), such that
+\(\defect(V)\simeq\coker C\).
+\end{lemma}
+\begin{proof}
+Use parameters \(u,v\in\RR^d\) and coordinates
+\begin{equation}\label{eq:xyz}
+        X=Cu,\qquad Y=Cv,\qquad Z=X+v-u .
+\end{equation}
+These \(X,Y\) are local vectors in the construction.
+In the coordinate variables the only equations at this stage are
+\begin{equation}\label{eq:graph}
+               Y=CZ-(C-I)X .
+\end{equation}
+Thus \(X,Z\) are free integer coordinates, and all coefficients
+in the displayed equations are signed units or zero.
+For every colour class \(I_a\) add coordinates
+\[
+ T_a=\sum_{i\in I_a}X_i,\qquad S_a=\sum_{i\in I_a}Y_i ,
+ \qquad Q_{ab}=T_a+S_b\quad(1\le a,b\le l).
+\]
+The new coordinates are defined in succession. This gives
+the claimed integral graph.
+
+In a binary point there cannot be both a nonzero \(X\) and
+a nonzero \(Y\), since some \(Q_{ab}\) would be two.
+Thus \(u=0\) or \(v=0\), and \(v-u=Z-X\) is integral, so
+both parameters are integral. Conversely all the \(2d\)
+standard basis vectors in the parameter space give binary
+points. The diagonal ones ensure \(C\ee_j-\ee_j\) is binary,
+and the colouring ensures all colour sums are at most one.
+These witnesses also activate every coordinate, using a
+\(v\)-unit for \(Z\). Consequently the lattice generated
+by the binary points is exactly \(\ZZ^{2d}\) in parameter
+coordinates.
+
+The full integer lattice consists of parameters with
+\(Cu\) and \(v-u\) integral, since this also makes \(Cv\)
+integral. The map \((u,v)\mapsto Cu+C\ZZ^d\) is onto
+\(\coker C\) by taking \(v=u\). Its kernel there is exactly
+\(\ZZ^{2d}\). This proves the lemma.
+\end{proof}
+
+\subsection{Balancing the row sets}\label{sec:balance}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:half}]
+Use Proposition~\ref{prop:present} and Lemma~\ref{lem:graph}.
+Then \(r=O(R(G))\). Add \(r\) copies of a new coordinate
+\(t\), with equations that set them equal. For each old
+equation \(a\cdot x=0\) substitute
+\[
+                    a\cdot x-\Big(\sum_i a_i\Big)t=0 .
+\]
+Implement the last term by distinct copies of \(t\). All
+equations, including the copy equations, now have equal
+numbers of plus and minus signs and at most \(2r\) terms.
+Write \(\widetilde V\) for the resulting subspace on \(2r\)
+coordinates. The lattice identification
+\[
+  (x,t,\ldots,t)\longmapsto (x-t\bb,t)
+   \quad\text{gives}\quad
+  \Lambda(\widetilde V)\simeq\Lambda(V)\oplus\ZZ .
+\]
+For \(t=0\) the binary solutions are the old ones. For \(t=1\)
+they are their complements on all coordinates. In the displayed
+coordinates the points therefore have the form \((x,0)\)
+or \((-x,1)\) with \(x\in B(V)\). They generate the old
+lattice of binary points together with \((0,1)\).
+In particular \(\defect(\widetilde V)=\defect(V)\)
+up to the indicated isomorphism.
+
+Take \(n=4r\) and a column set \(H\) of size \(2r\). For each
+of the \(2r\) coordinates \(i\) take a pair of rows \(i^+,i^-\).
+Their two pattern bits will be \(p_i^+=x_i\) and
+\(p_i^-=1-x_i\), now including the copies of \(t\).
+To impose this pairing, ask for a sum of \(r\) on every union
+of \(r\) complete pairs. Comparing two such unions differing
+by one pair gives equality of the pair sums, and the total
+makes each pair sum one. These are equalities over the reals
+as well as on patterns.
+
+For any balanced signed equation with \(s\) terms of either
+sign, select row \(i^+\) at a plus sign and \(i^-\) at a
+minus sign. Pad by \(r-s\) full pairs not involved in the
+equation. There are \(2r-2s\) available pairs.
+The answer \(r\) on these \(2r\) rows is exactly the required
+equation after subtracting constants. Thus the integer
+projection kernel \(K_0\) is identified with
+\(\Lambda(\widetilde V)\) by taking the plus coordinates
+of a difference, and \(L_0\) is identified with its binary
+span by using the all-zero plus pattern as base.
+
+The all-zero plus pattern gives a clique of all minus rows
+in \(J_1\). Each old plus row occurs with a minus row of a
+copy of \(t\) in a unit witness. Each plus copy of \(t\)
+occurs with some old minus row in a complemented unit
+witness. This proves connectivity, and complementation
+interchanges the two graphs. Lemma~\ref{lem:project} now
+proves the quotient assertion. Uniform marginals follow
+from complementation and uniform completion.
+
+Finally one can discard redundant equations over \(\QQ\)
+modulo the known total. The system is consistent, so this
+preserves all patterns and the integer kernel. The dimension
+of the projected real direction space is \(2d+1\), giving
+\(m=n-2d-2\) retained queries. A large initial collection of
+pair unions is unnecessary even constructively. Start with
+one \(r\)-set of pairs and use the single replacements
+between it and its complement. The resulting pair comparisons
+already join all pairs.
+\end{proof}
+
+\subsection{A prescribed even row size}
+\begin{theorem}\label{th:height}
+For any even \(h\ge4\) and \(G\ne0\), one can use exactly
+\(h\) rows per query, a fixed half of the columns, answer
+\(h/2\), uniform marginals and \(m<n\), with \(D\simeq G\)
+and
+\[
+             n=O\left(h+k+\frac{Q}{\log(2+h)}\right).
+\]
+\end{theorem}
+\begin{proof}
+First suppose \(h\ge40\). In the presentation proof take
+\(b\) to be the largest power of two at most
+\(\min(h/20,\max(2,\sqrt{R(G)}))\).
+Then \(L+b^2=O(h+k+Q/\log(2+h))\).
+Indeed \(b^2=O(R(G))\), and \(R(G)\) is covered by this
+bound whether \(h\le 2+Q\) or \(h>2+Q\). If the first
+bound on \(b\) is active, use \(\log b\gg\log(2+h)\)
+in the digit count. Otherwise that count is \(O(R(G))\).
+
+Break each long terminal sum in \eqref{eq:digits} into a
+chain of partial sums using fresh symbols, followed by a
+relation setting the last sum to zero. This costs \(O(L)\)
+unit pivots. The chain rows can use a separate constant
+number of colours by alternating along each chain.
+After removing signs every row of \(C\) has at most
+\(8b+1\le h/2\) ones, by the block sizes. Hence every
+equation in \eqref{eq:graph} has at most \(h/2\) terms of
+each sign. For the sums defining \(T_a,S_a\) use successive
+binary additions of distinct entries, copying a singleton
+when necessary. Their intermediate sums are binary on all
+the unit witnesses because a colour class has pairwise
+disjoint supports. This uses \(O(d)\) further variables,
+all active. The integral graph and its quotient are unchanged:
+the intermediate coordinates are uniquely determined over
+the integers, and all the original witnesses are retained.
+
+For \(4\le h<40\), take \(b=2\) and use the same terminal
+chains. The row sizes are bounded by an absolute constant.
+We can implement \eqref{eq:graph} with at most two terms
+of each sign as follows. In row \(i\), start with
+\(W=X_i\) and pass through the support of the row of \(C\),
+one \(j\) at a time, imposing
+\[
+                 W_{\rm new}+X_j=W_{\rm old}+Z_j .
+\]
+Start with \(j=i\), for which one simply sets \(W=Z_i\)
+after the first step, and identify the final value with
+\(Y_i\) or use a copy equation. Each intermediate value
+after a subset \(J\) of the steps equals
+\[
+             X_i+\sum_{j\in J}(v_j-u_j).
+\]
+On a \(u\)-unit it records membership in the unprocessed
+part of the support, and on a \(v\)-unit membership in the
+processed part. Thus each added coordinate is binary on
+the witnesses and active. This replaces each old equation
+by \(O(1)\) equations and variables.
+
+In both cases balance the signed equations by copies of
+\(t\) as before, using enough copies to have at least
+\(h\) pairs in total and to implement every correction.
+The new copy equations themselves have one term of each
+sign. Impose pair sums by unions of \(h/2\) pairs and
+the known total. For a balanced equation with \(s\le h/2\)
+terms of each sign use \(h/2-s\) uninvolved complete
+pairs for padding. There are enough such pairs since
+\(h-2s\ge h/2-s\). The same connectivity, marginal and
+redundancy arguments apply. The number of pairs is
+\(O(h+L+b^2)\), which gives the assertion in both regimes.
+\end{proof}
+
+\section{Reducing the codimension to one}\label{sec:codim}
+The obstruction to simply packing several equations into one
+large integer is a loss of real rank. If the dimension of the
+real kernel grows while the old binary solutions stay fixed,
+the quotient becomes infinite. We add extremal binary solutions
+that account exactly for the new directions, also over \(\ZZ\).
+
+\begin{proposition}\label{prop:one}
+Let \(V\) be an integral graph on active coordinates, with
+\(\defect(V)\) finite. There is a primitive integer row \(w\)
+with no zero entries such that
+\[
+             \defect(\ker w)\simeq\defect(V).
+\]
+All coordinates of \(\ker w\) are active. The kernel here and
+below is the real kernel, with its induced integer lattice.
+\end{proposition}
+
+\subsection{Preparation}
+Replace each coordinate by three copies, constrained to be
+equal. This preserves the integral graph, the quotient and
+activity. A nonzero vector of the new space has support at
+least three. Write the new space as the kernel of a surjection
+\[
+        P:\ZZ^s\longrightarrow\ZZ^t,\quad
+        P=(p_1\ \cdots\ p_s),
+\]
+extended to the reals. We take the equations of the graph,
+so that the columns include a basis. There is no zero column
+or pair of parallel columns, by the support bound.
+The case of a zero-dimensional ambient space can be handled
+separately by \(w=(1,-1)\).
+
+At each subsequent step keep the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item \(P\) is onto, all columns are nonzero, and every
+coordinate is active in its kernel.
+\item \(t-1\) distinguished columns form part of an integral
+basis of \(\ZZ^t\), and no other column is parallel to any
+distinguished column.
+\end{enumerate}
+The initial matrix satisfies both conditions. A change of
+integral basis lets us take the distinguished columns to be
+\(\ee_1,\ldots,\ee_{t-1}\). We prove that \(t\ge2\) can be
+reduced by one while preserving (i), (ii) and the quotient.
+For \(t=1\), surjectivity gives the desired primitive row.
+
+\subsection{Two neighbouring maxima}
+For any real linear functional \(f\) nonzero on all columns
+of \(P\), consider the sums of subsets of columns. The unique
+maximizing subset for \(f\) consists of all its positive
+columns. The minimum uses the complementary subset. Both
+signs occur. Indeed the sum of a list of activity witnesses
+is strictly positive in all coordinates and is in the kernel.
+
+Let \(e=\ee_{t-1}\). Choose a functional \(f_0\) close to the
+last coordinate functional, vanishing on \(e\) but on no
+other column. This is possible by (ii) and avoidance of
+finitely many proper subspaces in the space of functionals
+vanishing on \(e\). Retain the signs of all nonzero last
+coordinates. Perturb \(f_0\) slightly to \(f_-,f_+\), giving
+\(e\) negative and positive evaluations, respectively,
+and leaving all other signs unchanged. Let
+\[
+ U=\sum_{f_-(p_j)>0}p_j,\qquad W=-\sum_{f_-(p_j)<0}p_j .
+\]
+The maxima for the two functionals are attained at the sums
+\(U\) and \(U+e\). These sums evaluate positively under
+\emph{both} functionals if the perturbations are small
+enough. Also \(U_t,W_t>0\). This follows by applying the
+positive kernel vector to the last coordinate and using
+surjectivity.
+
+For integers \(k\ge c\ge0\) adjoin \(k-c\) columns \(-U\)
+and \(c\) columns \(-(U+e)\), in any order.
+Every such column is strictly negative for both functionals.
+Each adjunction preserves the lattice quotient. To see this,
+if the new bit is zero the old binary solutions are unchanged.
+If it is one, the old subset must attain the corresponding
+maximum, and there is exactly one such subset. In the
+integer kernel the vector of this solution with last bit
+one splits off a free summand over the old kernel, by
+subtraction of an integral multiple. The binary span gains
+exactly the same summand. This also verifies activity.
+
+Write \(\widehat P\) for the enlarged matrix.
+The two extremal sums under \(f_-\) now are \(U\) and
+\(-W-kU-ce\). Their difference is
+\begin{equation}\label{eq:dir}
+                d=(k+1)U+W+ce.
+\end{equation}
+
+\subsection{Choosing a primitive direction}
+\begin{lemma}\label{lem:primitive}
+We can choose \(k\ge c\ge0\) so that \(d_{t-1},d_t\)
+are relatively prime, \(d\) belongs to none of the lines
+of the columns of \(\widehat P\) or \(-U\), and
+\[
+ d\notin\spann_{\RR}(\ee_i,p)
+ \quad (1\le i\le t-2)
+\]
+for every column \(p\) other than \(\ee_i\) of
+\((\widehat P\mid -U)\).
+\end{lemma}
+\begin{proof}
+For avoidance we can include both new column types regardless
+of multiplicities. The affine plane parametrized by
+\eqref{eq:dir} has independent directions \(U,e\), as \(U_t>0\).
+No forbidden line contains this plane. No listed two-dimensional
+span contains it either, since \(\ee_i\) for \(i\le t-2\)
+does not belong to \(\spann_{\RR}(U,e)\).
+Thus the excluded parameter pairs lie on a finite union of
+proper affine lines in the \((k,c)\)-plane.
+
+Put \(a=U_{t-1}\), \(b=U_t>0\), \(g=W_{t-1}\), \(h=W_t>0\).
+For every prime dividing \(a,b,h\) choose \(c\) to avoid
+\(-g\) modulo that prime. By the Chinese remainder theorem,
+there are arbitrarily large nonnegative choices also avoiding
+any excluded horizontal line \(c=\mathrm{constant}\) and
+satisfying
+\[
+                  \Delta=b(g+c)-ah\ne0 .
+\]
+Now any simultaneous prime divisor of
+\((k+1)a+g+c\) and \((k+1)b+h\) divides \(\Delta\).
+If the prime divides both \(a,b\), it has already been
+excluded or does not divide \(h\). Otherwise at most one
+residue of \(k\) is forbidden by that prime. A second
+application of the Chinese remainder theorem yields
+arbitrarily large \(k\) avoiding these residues, and hence
+also the finitely many remaining forbidden points at the
+chosen \(c\).
+\end{proof}
+
+\subsection{The added direction is generated over the integers}
+Adjoin one more column \(-U\), with bit denoted by \(z\),
+and pass to the quotient \(\ZZ^t/\ZZ d\). This is free of
+rank \(t-1\) by Lemma~\ref{lem:primitive}. Write \(P'\)
+for the resulting matrix in a basis of the quotient.
+It is onto. The images of
+\(\ee_1,\ldots,\ee_{t-2}\) still form part of a basis:
+modulo them the last two coordinates of \(d\) are primitive.
+The avoidance conditions give nonzero columns and the required
+nonparallelism.
+
+For an integer vector \((x,z)\) in the kernel of \(P'\)
+we have exactly one integer \(j\) satisfying
+\begin{equation}\label{eq:knew}
+                    \widehat P x=zU+jd .
+\end{equation}
+For a binary vector this is particularly restrictive.
+The evaluation of the left side under \(f_-\) lies in
+\([f_-(U-d),f_-(U)]\), with zero strictly inside and
+interval length \(f_-(d)>0\). For \(z=0\) this forces
+\(j=0\). For \(z=1\) the only possibilities are \(j=0,-1\),
+with the unique maximizing and minimizing subsets, respectively.
+Both possibilities occur, since the endpoint sums themselves
+are \(U,U-d\). The new coordinate is active.
+
+The map to \((z,j)\) from the new integer kernel has kernel
+the old integer kernel. The two endpoint solutions have
+images \((1,0),(1,-1)\), an integral basis. All other binary
+solutions are the old ones with \(z=0\). Subtracting these
+two lifts therefore identifies the new defect with the old
+one, with no residual finite factor. This completes the
+induction and the proof of Proposition~\ref{prop:one}.
+
+\section{One equation and two-row queries}\label{sec:stars}
+\begin{proof}[Proof of Theorem~\ref{th:partition}]
+For \(G\ne0\) use Proposition~\ref{prop:present},
+Lemma~\ref{lem:graph} and Proposition~\ref{prop:one}.
+For \(G=0\) one can start with \(w=(1,-1)\).
+Append a coordinate with coefficient \(-\sum_i w_i\),
+even if this coefficient is zero. With \(z\) the new
+coordinate, the equation is \(w\cdot(x-z\bb)=0\).
+The integer change \((x,z)\mapsto(x-z\bb,z)\) splits
+off one free direction, also in the binary span, since
+the binary points are the old ones at \(z=0\) and their
+complements at \(z=1\). Thus the new row \(w'\) has zero
+sum and the same defect. If the new coefficient was zero,
+we can omit it for the partition assertion, since the old
+row then already has zero sum.
+
+Replace every variable with a negative coefficient by its
+complement. This affine cube automorphism has unimodular
+linear part. The transformed equation has positive weights
+\(|w'_i|\) and right side the sum of the absolute negative
+weights, exactly half the total. Differences of solutions
+are carried by the linear part. The zero pattern before
+the change ensures nonemptiness. Primitivity follows
+from that of \(w\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+Use the zero-sum row \(w'\) above, retaining the final
+coordinate also when its coefficient is zero.
+For every \(i\) create a star with
+\[
+ n_i^+=1+\max(w'_i,0),\qquad n_i^-=1+\max(-w'_i,0)
+\]
+vertices in its two parts. At least one part is a singleton.
+There are \(n=\sum_i(n_i^++n_i^-)\) rows, half in each
+type of part by the zero sum. Fix \(|H|=n/2\). Query
+every edge of the stars against \(H\), with answer one.
+
+The bits of each plus part must equal some \(x_i\), and
+the bits of its minus part then equal \(1-x_i\). The
+remaining total equation is exactly \(w'\cdot x=0\).
+This parametrization also identifies the integer direction
+lattices, since in a homogeneous direction all plus rows in
+a star have the same integer entry, and the minus rows
+its negative. If the number of stars is \(s\), there are exactly
+\(n-s\) queries.
+
+All minus rows form a clique in \(J_1\) at \(x=0\).
+Each old plus row can occur with the last star's minus
+rows by activity in the old system. The last plus rows
+can occur with some old minus row by complementing an
+old nonzero pattern. Complementation gives \(J_0\)
+connected as well, and gives uniform marginals.
+Lemma~\ref{lem:project} proves the claim.
+\end{proof}
+
+\section{Two short certificates}\label{sec:small}
+\subsection{A half-row example on sixteen labels}
+Index the rows by \(x\in\mathbb F_2^4\), and put
+\(\chi_a(x)=(-1)^{a\cdot x}\). Let \(a_0=\ee_1+\ee_2\)
+and
+\[
+ A=a_0+\{0,\ee_1,\ee_2,\ee_3,\ee_4,\ee_1+\ee_2+\ee_3+\ee_4\}.
+\]
+This set avoids zero. Take any eight columns as \(H\), and for
+each of the nine nonzero \(r\notin A\) require answer four on
+the eight rows where \(\chi_r=1\). The centered row masks
+are pairwise orthogonal.
+
+For a pattern \(p\), the sign vector \(2p-\bb\) is a real
+linear combination of the six characters in \(A\), by the
+total and the nine equations. All fifteen sums of distinct
+unordered pairs from \(A\) are different, as one sees by
+sorting the sums by their weights \(1,2,3,4\). On squaring
+the combination, the nonconstant coefficients are therefore
+twice the individual pair products. They all vanish. The
+possible sign vectors are exactly \(\pm\chi_a\), \(a\in A\).
+Each graph in Lemma~\ref{lem:project} is connected, since
+both sides of a partition by one character are cliques and
+a different character cuts across them.
+
+Use \(p_0=(\bb+\chi_{a_0})/2\) as the base. The difference
+lattice is generated by \(\chi_{a_0}\) and the five vectors
+\((\chi_{a_0}-\chi_a)/2\) with \(a\ne a_0\) in \(A\).
+Multiplying each coordinate by the corresponding sign of
+\(\chi_{a_0}\) takes the generators to the columns
+\[
+            1,\quad x_1,x_2,x_3,x_4,\quad
+            x_1\oplus x_2\oplus x_3\oplus x_4 .
+\]
+The last column minus the sum of the middle four is even.
+After dividing that difference by two, the minor on
+\(0,\ee_1,\ldots,\ee_4,\ee_1+\ee_2\) has absolute value
+one. The projected direction space has dimension six,
+so the saturation index is exactly two. The original
+kernel has rank \(15^2-9=216\), there are \(12(8!)^2\)
+feasible permutations, and \(D\simeq\ZZ/2\ZZ\).
+
+\subsection{A single row of twelve weights}
+Consider the primitive row
+\begin{equation}\label{eq:w12}
+ w=(15,-23,-4,-2,32,-46,-30,36,18,-7,-20,31).
+\end{equation}
+Its entries sum to zero. For a subset use the code
+\(\sum_{i\in S}2^{i-1}\), in hexadecimal. The zero-sum
+subsets omitting position twelve have codes
+\begin{center}\small\ttfamily
+000\quad 058\quad 0CC\quad 134\quad 1A3\quad 1FB\quad
+21A\quad 28E\quad 2F1\\
+417\quad 4B8\quad 550\quad 5C4\quad 70D\quad 712\quad
+786\quad 7DE .
+\end{center}
+The other seventeen subsets are their complements. The list
+can be checked by matching the subset sums of the first six
+weights against the negatives of those of the next five.
+All solutions have even sum in positions
+\(1,2,3,4,6,7,8,11\). In contrast,
+\(\ee_3-2\ee_4\) lies in the integer kernel and has odd
+sum there. The eleven rows with decimal codes
+\[
+ 88,204,308,419,538,753,1047,1208,1360,1805,2081
+\]
+have maximal minors of absolute values \(2|w_i|\) on
+deleting column \(i\). Their gcd is two. Thus the binary
+span has rank eleven and index exactly two in the integer
+kernel. Equivalently one may take the positive weights
+\((|w_i|)_i\) and all subsets of sum \(132\).
+
+Applied directly to \eqref{eq:w12}, the stars of
+Section~\ref{sec:stars} use \(288\) rows and \(276\)
+queries. The displayed list activates every one of the
+first eleven coordinates with the last coordinate zero,
+so the connectivity proof applies without a further selector.
+Neither of these examples is asserted to be minimal.
+
+
+The checks for the first model reconstruct both small certificates
+and test the general constructions on finite inputs. A search over
+binary matrices gave the weights in~\eqref{eq:w12}. The general
+proofs do not depend on the search.
+
+\section{Three columns with unit pair counts}\label{sec:triples}
+We now pass from permutations to a different family of binary
+points. We retain every coordinate when computing the lattice.
+For this model the group measured is the torsion of the quotient
+by feasible differences. We do not require that all common real
+equations be consequences of the announced pair counts.
+
+A table is a set \(Y\subseteq A\times B\times C\) on three labelled
+columns. Its data are the three two-column projections with
+multiplicities. In this model every multiplicity is zero or one.
+Write \(\cF\) for the full family of solutions, all of size \(M\),
+and \(\cV=\bigcup_{Y\in\cF}Y\). A position is a pair with
+count one, including the names of its columns. Its degree is
+the number of rows in \(\cV\) covering it. All our constructions
+satisfy the following conditions:
+\begin{enumerate}[label=(\roman*)]
+\item There are no common rows. Every position has degree two or
+three, and some position has degree three.
+\item The graph on \(\cV\) joining rows that share a position is
+connected.
+\item Each label in each column occurs at most seven times per table.
+\end{enumerate}
+A possible row here must be used in some global solution.
+
+Identify a table with its indicator vector in \(\Z^{\cV}\).
+Fix \(Y_0\in\cF\) and put
+\[
+ \Lambda=\sum_{Y\in\cF}\Z(Y-Y_0),\qquad
+ \Lambda^{\sat}=(\spanR\Lambda)\cap\Z^{\cV}.
+\]
+We measure distance by \(|Y\setminus Z|=\tfrac12|Y\triangle Z|\).
+A positive certificate for \(Y\) is a set \(P\subseteq Y\)
+contained in no other solution. Write \(\tau(Y)\) for its minimum
+size. These definitions use all rows, including any introduced
+to implement logical or arithmetic constraints.
+
+\begin{theorem}[Prescribed integer obstruction]\label{th:group}
+Every finite abelian group occurs as \(\Lambda^{\sat}/\Lambda\).
+For \(G=\bigoplus_{j=1}^b\Z/m_j\Z\), \(b\ge1\), \(m_j\ge1\),
+one can take exactly \(3\sum_jm_j\) solutions and \(M=O(\sum_jm_j)\).
+\end{theorem}
+
+\begin{theorem}[Separation and residual uncertainty]\label{th:code}
+There is an absolute \(a>0\) and a sequence with \(M\to\infty\)
+such that distinct solutions satisfy \(|Y\setminus Z|\ge aM\).
+For every \(Y\in\cF\) and every \(P\subseteq Y\) with \(|P|\le aM\),
+at least \(2^{aM}\) solutions contain \(P\).
+\end{theorem}
+
+\begin{theorem}[Equidistant solutions]\label{th:equi}
+For every integer \(k\ge3\) there is an instance with \(L=2^k\)
+solutions, all at the same positive pairwise distance. Exactly
+\(L-1\) solutions have certificate size one. The remaining solution
+has certificate size
+\[
+       d_k=\min\{d\ge0:2^{k-d}-1\le d\}
+          \ \ge\ k-\log_2(k+1).
+\]
+The number \(M\) of rows is polynomial in \(L\).
+\end{theorem}
+
+\subsection{Relation to existing constructions}
+The universality of three-way line-sum transportation programs
+was established by De Loera and Onn~\cite{do}. The present
+requirements include unit margins and the behaviour of all
+auxiliary coordinates. The triangular torus used below is closely
+related to the parsimonious reduction from positive one-in-three
+satisfiability to tripartite triangle partition in
+\cite[Section 3, Figure 3]{mit}. We use signed clauses of size
+two or three, excise faces, and subdivide to control the full set
+of triangles. We give the details because the multiplicity of
+each literal determines the distances in Theorem~\ref{th:equi}.
+The coding ingredient in Theorem~\ref{th:code} is the classical
+regular low-density parity-check construction of
+Gallager~\cite{gallager}. A short existence proof is included.
+The three families in the theorems need not coincide.
+
+\section{Realization with control of every row}\label{sec:real}
+Use Boolean variables \(x_v\), with literals \(x_v\) and \(1-x_v\).
+A clause requires that exactly one of two or three literals on
+distinct variables is one. In particular \(x+y=z\) is allowed,
+as \(x+y+(1-z)=1\). Repeated clauses are permitted. Suppose
+the variable--clause incidence graph is connected, at least one
+clause has size three, and each variable takes both values among
+the satisfying assignments. Thus every literal in every clause
+can actually be chosen.
+
+\begin{lemma}[Realization]\label{lem:real}
+Let \(h_v\) count the occurrences of variable \(v\).
+For arbitrary integers \(s_v\ge\max(2,h_v)\) there is a table
+instance satisfying (i)--(iii) whose solutions are in bijection
+with the satisfying assignments. Every row indicator is a literal.
+Both signs of \(x_v\) occur among the rows associated to \(v\).
+Their combined number is
+\[
+                          n_v=4(36s_v-h_v).
+\]
+In particular two solutions for assignments \(x,x'\) have distance
+\begin{equation}\label{eq:dist}
+                 |Y(x)\setminus Y(x')|
+                    =\frac12\sum_{v:x_v\ne x_v'} n_v .
+\end{equation}
+With the minimum \(s_v\), the total size is linear in the number of
+literal occurrences. The quotient by the lattice of differences
+in the sense of Theorem~\ref{th:group} is the same as for the
+assignment vectors in their original variable coordinates.
+\end{lemma}
+
+\begin{proof}
+\textit{The surfaces.}
+For variable \(v\) take a triangular grid on
+\(\Z/6\Z\times\Z/(3s_v)\Z\). For each \((i,j)\) split its unit
+square into the two faces
+\[
+ \begin{array}{ll}
+  +:&(i,j),\ (i+1,j),\ (i,j+1),\\
+  -:&(i+1,j+1),\ (i+1,j),\ (i,j+1).
+ \end{array}
+\]
+All indices are periodic. Colour the vertices by \(i+2j\bmod3\).
+Each face has all three colours, neighbouring faces have opposite
+signs and there are \(36s_v\) faces. A positive face represents
+\(x_v\), a negative one \(1-x_v\).
+
+Use squares with lower corners \((0,3j)\) for
+\(0\le j<h_v\), one for each occurrence. Remove the interior
+of one face in each such square, leaving its three edges.
+Choose the removed sign opposite to the desired literal, so that
+the three surviving faces along this boundary all have that
+literal. Distinct holes have disjoint vertex sets and no edge
+joins vertices of different holes: the cyclic second-coordinate
+separation between the two-row strips is at least two.
+The remaining faces are connected through nonboundary edges.
+Indeed a torus with disjoint open triangular discs removed is
+connected, and an interior path between face interiors can be
+taken to avoid vertices and cross edges transversely.
+
+For a clause, identify its two or three triangular boundaries by
+matching colours, retaining the boundary edges. This is a simple
+triangulated complex. Each occurrence uses its own boundary, no
+two vertices in the same sheet are identified, and the only
+edges with both endpoints on holes are the edges of a single
+hole. No surviving face has all its vertices on holes. Thus
+there are no unintended face identifications. Each clause edge
+has one incident face from each of its sheets.
+
+\textit{Eliminating unintended triangles.}
+A triangular hole itself would be visible to the pair tests.
+Insert one midpoint on every edge, shared by all faces on that
+edge. Split each surviving triangle into its three corners
+and its central triangle. Give a midpoint the colour missing
+on its old edge. Give the corners their parent sign and the
+centre the opposite sign. Adjacent small triangles inside a
+parent have opposite signs, and both halves of a boundary edge
+see the prescribed literal.
+
+Every three-cycle of the resulting graph is a small triangle.
+No two original vertices are adjacent. A three-cycle with one
+original vertex uses midpoints of two incident edges in a common
+old face, hence is a corner. For a three-cycle of midpoints,
+the three old edges are pairwise in common faces and therefore
+pairwise intersect. They either form the three sides of one
+triangle or share a vertex. In the first case any two already
+force the common face, giving the central triangle. In the
+second, the three other endpoints would be pairwise adjacent,
+using only the two colours different from the common vertex.
+That is impossible.
+
+\textit{Exact coverage.}
+Use the three colour classes as the three labelled columns,
+and all graph edges as count-one positions. All other pairs
+have count zero. The three-cycle argument identifies every row
+passing the projection tests. At each ordinary edge exactly one
+of two incident triangles is required. Within a parent this
+forces all three corner indicators equal and the centre opposite.
+Across an ordinary old edge the two parent choices are opposite.
+The connectivity just proved gives exactly the two sign choices
+per sheet before imposing the clause boundaries. On each of
+the six half-edges of a clause boundary the equation is precisely
+its clause. This proves the bijection. Each small triangle is
+present and absent in some solutions because its variable takes
+both values. The row adjacency graph is connected through the
+sheets and their common boundaries.
+
+\textit{Sparsity, distances and lattices.}
+At an ordinary old vertex the six incident faces alternate, so
+three rows are selected. At a vertex shared on a clause of size
+\(q\), each sheet contributes an alternating path of five corners.
+It has three selected when its boundary literal is one and two
+otherwise. The total is \(2q+1\le7\). An ordinary midpoint has
+three selected triangles. A midpoint on a clause edge contributes
+two selected triangles from the sheet with true boundary literal
+and one from each other sheet, for \(q+1\le4\).
+
+Each surviving face contributes four possible rows, including
+both literal signs. Changing a variable reverses all their
+indicators. All solution sizes agree, giving~\eqref{eq:dist}.
+For differences, the assignment-to-table map repeats each
+coordinate with signs. Restricting to one positive copy of
+each variable is an integer left inverse. Thus an element of
+the real difference space maps to an integral vector exactly
+when it was integral, and both the lattice and its saturation
+are carried isomorphically to their table versions.
+\end{proof}
+
+\begin{corollary}[Arbitrary weights]\label{cor:weights}
+For prescribed positive integers \(w_v\) one can obtain
+\(n_v=144Qw_v\) with a common positive integer \(Q\).
+\end{corollary}
+\begin{proof}
+Repeat every clause \(36\) times. With \(h_v^0\) the original
+occurrence count, use \(s_v=Qw_v+h_v^0\) and
+\(Q=36\max_v h_v^0+2\). Then \(s_v\ge36h_v^0\) and
+Lemma~\ref{lem:real} gives the claim. Repetition changes no
+assignment.
+\end{proof}
+
+\section{A prescribed finite abelian group}\label{sec:group}
+We construct a system of partitions of a token set \(\Omega\).
+For a specified subset \(S\), a variable \(f(S)\) takes value
+one if the chosen token is in \(S\). We must enforce that these
+are the only possible assignments, retaining the integer span
+of all subset indicators.
+For a family of solutions indexed by tokens, use the matrix whose
+columns are the solution vectors with a top entry one adjoined.
+
+\begin{lemma}\label{lem:smith}
+Let \(L\subseteq\Z^\Omega\) be the row span over \(\Z\) of
+this augmented matrix. Then the saturation quotient of the
+solution-difference lattice is isomorphic to
+\(\Tor(\Z^\Omega/L)\).
+\end{lemma}
+\begin{proof}
+Subtract a fixed column from every other column. Clear the
+entries below its first entry by integer row operations. The
+result is a unit block and the matrix of differences. The
+torsion subgroup of the cokernel of the latter matrix is
+precisely the saturation quotient. Transposition preserves
+the nonzero Smith invariants, proving the row version.
+\end{proof}
+
+\subsection{A cyclic group with linearly many clauses}
+For \(m\ge1\), let \(\Omega=A\sqcup B\sqcup C\), with tokens
+\(a_i,b_i,c_i\), respectively, for \(1\le i\le m\). Here the
+three sets are auxiliary token blocks. Every named subset will
+have size \(m\), and a repeated name always uses the same
+variable. Each partition into three named sets imposes an
+exact-one clause. Include \((A,B,C)\).
+
+Take a path of triples starting at \((a_1,b_1,c_1)\).
+From \((a_i,b_i,c_i)\) pass to \((a_{i+1},b_{i+1},c_{i+1})\)
+by updating the three coordinates in order, one at a time.
+For every triple \((a,b,c)\) visited, include all six partitions
+formed by redistributing these three tokens, one to each block,
+and leaving everything else in place. Write \(A-a+b\) for
+\((A\setminus\{a\})\cup\{b\}\).
+
+There is one more set of clauses. For each cyclic ordering
+\((U,V,W)\) of \((A,B,C)\), let \(U_i,V_i\) be obtained by
+swapping the first \(i\) corresponding tokens of \(U,V\),
+starting with \(U_0=U,V_0=V\). For each \(1\le i\le m\) put
+\(T_i=V_{i-1}-v_i+w_i\), using small letters for the tokens
+of the corresponding blocks. Include the partitions
+\begin{equation}\label{eq:tel}
+ \begin{gathered}
+   (U_i,V_i,W),\\
+   (U_{i-1},T_i,W-w_i+v_i),\qquad
+   (U_i,T_i,W-w_i+u_i).
+ \end{gathered}
+\end{equation}
+Each of these is indeed a partition. The two single-token
+changes of \(W\) already occur on the path.
+
+\begin{lemma}\label{lem:states}
+There are precisely \(3m\) satisfying assignments, namely the
+point evaluations \(f(S)=\one_{\{\omega\in S\}}\),
+\(\omega\in\Omega\). Their augmented row lattice is
+\[
+                    \{z\in\Z^\Omega:\ \sum_\omega z_\omega
+                                                  \equiv0\pmod m\}.
+\]
+\end{lemma}
+\begin{proof}
+All the point evaluations work. Conversely, suppose first
+\(f(A)=1\). For a triple on the path the swap between \(B,C\)
+forces \(f(B-b+c)=f(C-c+b)=0\). Comparing the clauses
+\[
+ (A-a+b,B-b+a,C),\qquad
+ (A-a+c,B-b+a,C-c+b)
+\]
+gives \(f(A-a+b)=f(A-a+c)\). The other swap shows that
+\[
+             s_a:=1-f(A-a+b)=f(B-b+a)=f(C-c+a).
+\]
+Triples with a fixed \(a\) form an interval of the path, and
+consecutive ones share \(b\) or \(c\). Therefore \(s_a\) is
+independent of the choice of triple. The same argument works
+with any other chosen block by permuting names, since each
+token has the same interval property.
+
+Subtracting the last two equations in~\eqref{eq:tel} gives
+\[
+ f(U_i)-f(U_{i-1})
+                =f(W-w_i+v_i)-f(W-w_i+u_i).
+\]
+For \(U=A\) the right side is \(-s_{a_i}\). The telescoping
+sum is \(f(B)-f(A)=-1\). Thus exactly one \(s_{a_i}\) is one.
+All path variables are now determined as in evaluation at that
+token. In each of the three cyclic orders the displayed recurrence
+determines every \(f(U_i)\), and the clauses then determine
+\(f(V_i),f(T_i)\). This proves uniqueness. The cases \(f(B)=1\)
+and \(f(C)=1\) follow by the same calculation.
+
+Every row of the augmented matrix has sum divisible by \(m\).
+Differences of swapped and original indicators give
+\(e_b-e_a\), \(e_c-e_a\), and the other within-triple
+differences. The path of overlapping triples connects all
+tokens, so all zero-sum vectors belong to the row lattice.
+One block indicator has sum \(m\), proving the lattice formula.
+\end{proof}
+
+The incidence graph is connected. Each transposition clause
+shares an unchanged block with the base, and each three-cycle
+uses single swaps already present in transpositions. The
+partitions~\eqref{eq:tel} meet the base at \(W\) or connect to
+the path swaps. Every named set is nonempty and proper, so
+both values of every variable occur. The numbers of names
+and occurrences are \(O(m)\).
+
+\subsection{Combining cyclic groups}
+For \(b=1\), Lemmas~\ref{lem:smith}, \ref{lem:states}
+and~\ref{lem:real} give Theorem~\ref{th:group}, including
+the trivial group at \(m=1\).
+For \(b\ge2\) take disjoint copies of the token constructions
+on \(\Omega_j\). Introduce Boolean selectors \(z_j\) and impose
+\(\sum_j z_j=1\) by partial sums. Concretely, start with
+\(p_1=z_1\), impose \(p_i=p_{i-1}+z_i\) for \(2\le i<b\)
+and \(p_{b-1}+z_b=1\). Inside block \(j\), replace each
+constraint \(x+y+z=1\) by
+\[
+                        x+y=u,\qquad u+z=z_j,
+\]
+using a new variable \(u\) for this occurrence. Each is an
+allowed exact-one clause after complementing the right side.
+
+There is one selected block. In every other block all internal
+variables vanish. In the selected block the preceding proof
+applies. Thus solutions are again precisely the point evaluations
+on the disjoint union. Every auxiliary variable is determined
+and takes both values. The graph is connected through the selectors.
+The augmented row lattice contains the direct sum of the block
+lattices, since all original block indicators remain. Every new
+row has sum divisible by \(m_j\) on each \(\Omega_j\): the new
+rows indicate unions of whole blocks or of two disjoint local
+sets of size \(m_j\). Hence the lattice is exactly that direct
+sum, and its cokernel is \(\bigoplus_j\Z/m_j\Z\).
+Lemmas~\ref{lem:smith} and~\ref{lem:real} now give the asserted
+integer obstruction and the number of rows is \(O(\sum_j m_j)\).
+This proves Theorem~\ref{th:group}.
+
+\section{Linear separation despite arbitrary revelations}\label{sec:code}
+We give the coding and realization details for
+Theorem~\ref{th:code}. The number of true rows revealed is
+allowed to depend on the actual solution and so are their identities.
+
+\begin{lemma}\label{lem:ldpc}
+For all sufficiently large multiples \(n\) of six, there is a
+binary linear code of length \(n\), dimension at least \(n/2\)
+and minimum distance at least \(\delta n\) for an absolute
+\(\delta>0\). Its checks consist of three partitions into sets
+of six, each requiring even parity.
+\end{lemma}
+\begin{proof}
+Choose the partitions independently and uniformly. The
+\(n/2\) parity equations leave dimension at least \(n/2\).
+A fixed nonempty support of size \(u\le n/2\) satisfying one
+partition must have even \(u\) and admit a pairing within its
+groups of six. For a specified pairing, expose the random
+permutation of slots one pair at a time. Given the first slot
+in a pair, at most five available slots share its group, and
+at least \(n-u+1\) choices remain. The probability for all pairs
+is at most \((10/n)^{u/2}\). There are at most \(u^{u/2}\)
+pairings. Independence of the three partitions and a union bound
+give at most
+\[
+             \binom nu(10u/n)^{3u/2}
+                  \le \big(e\,10^{3/2}\sqrt{u/n}\big)^u
+\]
+for the probability of any such codeword of weight \(u\).
+Choose \(\delta\) making the base below \(1/2\) for \(u\le\delta n\).
+The sum tends to zero by geometric domination and convergence
+to zero at each fixed \(u\).
+\end{proof}
+
+\subsection{A local encoding with no frozen coordinates}
+Take the \(n\) bits as primary variables. Both the zero word
+and the all-one word belong to the code. At each six-bit check
+let \(P\) be the projection of the \emph{whole code} onto those
+six bits. It contains between two and 32 patterns. Use an
+indicator variable for each member of \(P\), with sum one
+imposed by the same partial-sum construction as above. For each
+of the six primaries require it to equal the sum of the indicators
+of the patterns having one at that coordinate. Use fresh partial
+sums of these indicators if necessary, with a two-literal equality
+for a single indicator. Only nonempty proper subsets of \(P\)
+are represented by new variables.
+
+All primaries and all auxiliary variables take both values by
+the definition of \(P\). A codeword determines all auxiliaries
+uniquely, while satisfying the encoded checks implies all the
+original parity equations. There are \(O(n)\) occurrences, and
+every coordinate of an assignment is a function of at most six
+primary bits. Only the existence of the representation is needed.
+
+If the incidence graph has several components, the assignments
+split as a Cartesian product. Each component contains primary
+variables, since the check circuitry is connected to them.
+The projected primary codes are linear and their dimensions
+add up to the dimension of the original code. Choose a component
+with \(n'\) primaries and dimension at least \(n'/2\).
+Changing a solution there while keeping the other components
+fixed gives distinct codewords. Thus \(n'\ge\delta n\), and
+the minimum primary distance in that component is at least
+\(\delta n\). For large \(n\) it has a three-literal clause,
+since a connected system of two-literal constraints alone has
+at most two solutions.
+
+\subsection{Passing to the table}
+Apply Lemma~\ref{lem:real} with its minimum sizes to the chosen
+component. There is an absolute \(K\) with \(M\le Kn'\), since
+the total circuit size is \(O(n)\) and \(n'\ge\delta n\).
+Two different tables differ on at least \(\delta n'\) primaries
+and thus have distance at least \(\delta n'\) by~\eqref{eq:dist}.
+This also gives \(M\to\infty\).
+
+For any solution \(Y\) and any \(p\) of its selected rows, fix
+the values in \(Y\) of all primary bits used by those row functions.
+At most \(6p\) bits are fixed, even if the rows were chosen
+after seeing \(Y\). A nonempty coordinate slice of the linear
+code has size at least \(2^{n'/2-6p}\). All these solutions
+contain the given rows. Choose, for example,
+\(a=\min(\delta,1/14)/K\). For \(p\le aM\) the lower bound is
+at least \(2^{aM}\), as required.
+
+\section{An equidistant family with one hard solution}\label{sec:equi}
+Set \(n=2^k-1,\ H=2^{k-1}\) and
+\(\Omega=\F_2^k\setminus\{0\}\), so \(n=2H-1\).
+There will be a solution for each point of \(\Omega\) and one
+more, denoted by \(\star\). The variables are \(x_S\) for certain
+nonempty sets \(S\subseteq\Omega\). On a point \(i\),
+\(x_S=\one_{\{i\in S\}}\), and at \(\star\) all variables are zero.
+
+\subsection{The allowed sets and equations}
+Use all singletons and pairs, with clauses
+\[
+                       x_{\{i\}}+x_{\{j\}}=x_{\{i,j\}}.
+\]
+They preclude two selected singletons. For each nonzero
+\(a\in\F_2^k\) include the half
+\[
+                       E_a=\{i\in\Omega:a\cdot i=1\}.
+\]
+Fix a total order on \(\Omega\) and include all nonempty initial
+segments of each \(E_a\) in that order. Build each such set of
+size at least three from its preceding segment and its last
+singleton, using one addition clause. Repeated sets share a
+variable. Finally include all enlarged halves
+\[
+                       B_{a,u}=E_a\cup\{u\},\qquad
+                            u\in\Omega\setminus E_a
+\]
+with \(x_{E_a}+x_{\{u\}}=x_{B_{a,u}}\).
+For \(a\ne b\) the sets \(E_a,E_b\) differ in \(H/2\ge2\)
+points in each direction. Thus the enlarged halves are distinct.
+
+Induction on set size shows that the only assignments are the
+\(n+1\) stated ones. Each variable takes both values, the system
+is connected through the pair clauses, and there are \(O(n^2)\)
+variables and occurrences. Every named set is contained in a
+half with at most one extra point. For a pair of distinct nonzero
+vectors this follows by solving the two independent equations
+\(a\cdot i=a\cdot j=1\).
+
+\subsection{Making every distance equal}
+We prescribe positive integer weights on \emph{all} named sets,
+including the intermediate ones. Let the weighted degree of
+a point be the sum of weights of sets containing it and the
+weighted codegree of a pair the sum for sets containing both.
+If all degrees equal \(W\) and all codegrees equal \(C\), then
+the weighted Hamming distances from \(\star\) are \(W\), and
+those between distinct ordinary points are \(2W-2C\). We need
+\(W=2C\).
+
+First give weight one to all sets of sizes three through \(H\).
+Let \(c_{ij}\) be their codegrees and take
+\(R=1+\max_{i\ne j}c_{ij}\). Assign to each pair the positive
+weight \(R-c_{ij}\). Codegrees now equal \(R\). Call the
+current point degrees \(A_i\).
+
+The enlarged halves alone, with unit weights, have constant
+degree \(\alpha\) and codegree \(\beta\). Indeed the invertible
+linear maps act transitively on ordered pairs of distinct
+nonzero vectors and preserve that family. Counting incidences
+and then pairs through a fixed point gives
+\[
+    \alpha=(H-1)(H+1),\qquad
+    \beta=\frac{\alpha H}{n-1},\qquad
+    2\beta-\alpha=H+1.
+\]
+Give each enlarged half weight \(B=1+\max_i A_i\). Give the
+singleton at \(i\) weight
+\[
+                     2R+B(H+1)-A_i>0 .
+\]
+The final degree is \(2R+2B\beta\) and the final codegree is
+\(R+B\beta\). These adjustments do not require any symmetry
+of the initial segments.
+
+Apply Corollary~\ref{cor:weights}. By~\eqref{eq:dist}, the common
+table distance is \(72Q(2R+2B\beta)\). The numbers \(R,B\)
+are respectively \(O(n^2),O(n^3)\), from the counts of variables
+and the at most \(n-1\) incident pairs per point. The sum of
+weights is \(O(n^5)\) and \(Q=O(n^2)\), so \(M=O(n^7)\).
+
+\subsection{The exact number of positive rows}
+A positive copy of \(x_{\{i\}}\) identifies solution \(i\).
+At \(\star\) all selected rows are copies of \(1-x_S\), and
+each such literal has at least one copy. Thus a certificate for
+\(\star\) is precisely a cover of \(\Omega\) by named sets,
+after repetitions are suppressed.
+
+Any \(d\) such sets are contained in \(d\) halves together
+with at most \(d\) extra points. The common kernel of their
+linear forms contains at least \(2^{k-d}-1\) nonzero points,
+all missed by the halves. Hence \(2^{k-d}-1\le d\) is necessary.
+For \(d=d_k\le k\) choose \(d\) independent forms. The uncovered
+nonzero points number exactly \(2^{k-d}-1\) and one can assign
+each to a different half as its extra point. Keep the remaining
+halves unchanged. This gives a cover, proving the exact formula.
+Since \(d_k\le k\), we have \(d_k\ge k-\log_2(k+1)\), and
+\(d_k\ge2\) for \(k\ge3\). This proves Theorem~\ref{th:equi}.
+
+\section{What the checks test}
+The accompanying verification includes a direct construction
+of the coloured graph, regeneration of candidate triangles from
+the pair data, and exact checks at the level of Boolean assignments.
+The cyclic examples test the Smith invariants of the augmented
+incidence matrices. The weighted examples compare all the pairwise
+distances including those to the all-zero assignment. The finite
+checks are separate from the existence arguments.
+
+For a reproducible test, take the cyclic construction and merge
+identical partition clauses before applying the minimum grid sizes.
+From just the pair projections of one solution we recover the
+triangles, propagate the binary equations and solve the remaining
+clauses. Here \(N=|\cV|\). The final column gives the nonunit
+Smith factors computed on all rows.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+ \(m\)&\(M\)&\(N\)&Three-way positions&Solutions&Factors\\
+\midrule
+1&425&852&6&3&none\\
+2&2,717&5,460&78&6&2\\
+3&7,524&15,120&216&9&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(m=2\) the accompanying file \texttt{C2\_table.csv} lists
+just one of the six solutions. There is a short way to see the
+obstruction once all six have been recovered. Each literal has
+two or four ones across the solutions. Thus the sum of the five
+differences from a fixed solution is even in every coordinate.
+The five differences are real-linearly independent by
+Lemma~\ref{lem:states} and the unit-copy embedding. Half their
+sum is integral and in the real span, but its unique coefficients
+are all \(1/2\). For the other constructions the log distinguishes
+tests on actual tables from tests on local checks or on exact
+integer weights before literal repetition.
+
+These constructions do not settle typical saturation under random
+queries. We make no optimality claim for the label bound seven
+or the size bound in Theorem~\ref{th:equi}.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{blanco}
+M. Blanco and F. Santos,
+\emph{Non-spanning lattice 3-polytopes}.
+\href{https://arxiv.org/abs/1711.07603}{arXiv:1711.07603}.
+\bibitem{paley}
+R. E. A. C. Paley,
+\emph{On orthogonal matrices}.
+J. Math. Phys. \textbf{12} (1933), 311--320.
+\href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{shah}
+R. Shah,
+\emph{Determinants of binary matrices achieve every integral
+value up to \(\Omega(2^n/n)\)}.
+\href{https://arxiv.org/abs/2006.04701}{arXiv:2006.04701}.
+\bibitem{shitov}
+Y. Shitov, \emph{The range of \(0\)-\(1\) determinants is large}.
+\href{https://doi.org/10.13140/RG.2.2.32216.35842}{Preprint, 2025}.
+\bibitem{do} J.~A. De Loera and S.~Onn.
+\href{https://doi.org/10.1137/040610623}{All linear and integer
+programs are slim 3-way transportation programs}.
+\emph{SIAM J. Optim.} 17 (2006), 806--821.
+\bibitem{mit} MIT Hardness Group, E.~D.~Demaine, H.~Hall
+and J.~Li.
+\href{https://doi.org/10.4230/LIPIcs.FUN.2024.24}{Tetris with
+few piece types}. \emph{FUN 2024}, LIPIcs 291, article 24.
+See the triangle partition reduction on pp.~24:6--24:7.
+\bibitem{gallager} R.~G.~Gallager.
+\href{https://doi.org/10.1109/TIT.1962.1057683}{Low-density
+parity-check codes}. \emph{IRE Trans. Inf. Theory} 8 (1962), 21--28.
+\end{thebibliography}
+\end{document}

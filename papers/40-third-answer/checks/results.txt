@@ -1,0 +1,26 @@
+-- construction.py
+OK. Constructions through k=8, direct pattern enumeration through k=3,
+full example fibres through k=4, eight small regular actions, six-ring check.
+-- sections.py
+Source and text agree. Boolean inversion passes for all seven pairs.
+27 witness scores [(36, 7), (37, 2), (38, 5), (40, 9), (44, 2), (48, 2)]
+Order 5. Unique words [72, 72, 72] total tests 387420489 nonconstant tests 19683000
+Sections columns are size, rank, families, prefix tables, largest family, triples
+7 color pairs, 27 cards, 31300 distinct signed images
+6 5 273 343 6 2
+7 5 2882 3970 15 0
+7 6 19867 25074 30 0
+8 5 16524 25486 60 420
+8 6 271787 391871 240 185932
+8 7 3667178 4607313 480 6498432
+Covered 6684786 triples
+Distance columns are size, rank, families, prefix tables, largest family, triples
+7 color pairs, 27 cards, 31300 distinct signed images
+6 5 292 364 6 2
+7 5 2906 3971 15 0
+7 6 20124 25109 30 0
+8 5 16545 25484 60 420
+8 6 272645 391711 240 185932
+8 7 3674091 4598720 480 6498288
+Covered 6684642 triples
+PASS. Both censuses and the separate score checks agree with the paper.

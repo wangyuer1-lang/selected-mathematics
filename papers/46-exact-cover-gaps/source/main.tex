@@ -1,0 +1,1381 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05B15, 05C69, 05A16, 52B05}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\IS}{\mathcal I}
+\newcommand{\caps}{\operatorname{cap}}
+\title{Tables with fixed projections: sharp counts, disjoint replacements and the first gap}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Tables with fixed projections: sharp counts, disjoint replacements and the first gap},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix all projections obtained by deleting one column from a
+finite table, and suppose each projected row occurs at most once.
+After deleting the rows in every solution, let \(M\) be the size
+of each solution and \(N\) the size of their union. Assume that
+the possible rows form a connected graph under sharing a projected
+row. Put \(t=N-2M>0\). We prove that there are at most \(2^t+1\)
+solutions and that at most \(t\) positive rows suffice to specify
+any one of them. Both bounds are sharp for every \(t\) and every
+number of columns at least three. At equality there is a solution
+with a private row, and the other solutions form a cube of disjoint
+replacements. Each replacement accounts for exactly one exceptional
+position in each projection. The argument bounds the nullity by
+charging each new independent relation after the first to the
+boundary of a nonzero chain. It permits arbitrary numbers of
+locally feasible choices.
+With at most three choices per position, the second largest count for \(t\ge3\) is \(3\cdot2^{t-2}+2\). We prove the more general sharp bound \(2^{t-2d}3^d+2^d\) when at most \(t-d\) independent replacements are possible and \(0\le2d\le t-1\). The equality families arise from independent sets in subdivided stars. The second argument applies to systems of exact-one constraints.
+\end{abstract}
+\section{Statements}
+Let \(r\ge3\) and let the finite sets \(A_1,\ldots,A_r\) be
+distinguished by their column labels. A table is a subset of
+\(A_1\times\cdots\times A_r\). The data are all \(r\) projections
+deleting one column at a time, with multiplicities, and all
+multiplicities are zero or one. Let \(\cF\ne\varnothing\) consist
+of all tables with those data. Call each projected row with count
+one a \emph{position}, retaining the omitted column as part of
+its name. Each position is covered exactly once per solution.
+
+Remove every common row and all the positions it covers. This
+gives a bijection of solution families by removing or reinstating
+these rows. Write \(M\) for the resulting size of each solution,
+\(\cV\) for the union of all remaining rows, \(N=|\cV|\), and
+\(\cE\) for the remaining positions. A row that passes the
+individual projection tests but occurs in no solution is excluded
+from \(\cV\). For a position \(e\), write \(d_e\) for the number
+of rows in \(\cV\) covering it. Now \(d_e\ge2\). For each one of
+the \(r\) projections, the sum of \(d_e\) over its \(M\) positions
+is \(N\). Thus
+\[
+ t=N-2M,\qquad \sum_{e\in\cE}(d_e-2)=rt.
+\]
+When \(d_e\le3\) everywhere, \(t\) is precisely the number of
+three-way positions per projection. Assume throughout the main
+theorem that \(\cV\) is nonempty and connected under sharing a
+position. For \(Y\in\cF\) put
+\[
+ \tau(Y)=\min\{|P|:P\subseteq Y,\ \{Z\in\cF:P\subseteq Z\}=\{Y\}\}.
+\]
+A certificate consists entirely of true rows.
+
+\begin{theorem}\label{th:main}
+For \(t\ge1\) in this model,
+\[
+             |\cF|\le 2^t+1,\qquad \tau(Y)\le t
+                              \quad(Y\in\cF).
+\]
+Both bounds are attained simultaneously for every \(r\ge3\)
+and \(t\ge1\). If \(|\cF|=2^t+1\), then the following hold.
+\begin{enumerate}
+\item There is a solution \(Y_*\) containing a row in no other
+solution. For disjoint sets \(H,B_i^0,B_i^1\), \(1\le i\le t\),
+\begin{equation}\label{eq:cube}
+ \cF\setminus\{Y_*\}=
+ \left\{H\cup\bigcup_{i=1}^t B_i^{\epsilon_i}:
+                        \epsilon\in\{0,1\}^t\right\}.
+\end{equation}
+Both members of each pair \(B_i^0,B_i^1\) are nonempty and have
+identical projections.
+\item Every position has two or three choices. The three-way
+positions split into \(t\) sets of size \(r\), one per switch
+in~\eqref{eq:cube}. Each set is exactly the family of projections
+of a single tuple, without assuming it is a feasible row.
+At each such position the third choice occurs only in \(Y_*\).
+\item \(\tau(Y_*)=1\), and \(\tau(Y)=t\) for every other solution.
+Moreover \(M\ge 2^{r-1}t\), with equality possible for infinitely
+many \(t\) at each fixed \(r\).
+\item The integer span of the solution differences equals the
+entire integer kernel of the incidence matrix on \(\cV\).
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{sec:gap} will refine the maximum when all \(d_e\le3\) by prescribing the number of disjoint replacements. Its input from the first part is the dimension estimate of Proposition~\ref{prop:rank} and the unrestricted maximum.
+For \(t=0\), the connected system has
+exactly two solutions: every equation has the form \(x+y=1\),
+and flipping a solution gives another. One positive row suffices.
+With several connected components choices multiply and the
+positive certificate costs add, since the constraints separate.
+
+A three-column table here can also be viewed as a partial Latin
+square with prescribed sets of occupied cells, row--symbol pairs
+and column--symbol pairs. In the terminology of defining sets and
+teaching dimension, our question concerns positive examples inside
+one fixed fibre. For context on full Latin squares see
+Hatami and Qian~\cite{hq}. Our proof uses an elementary sequence
+of minimal linear dependencies, related to matroid ear
+decompositions as in~\cite[Section 3]{ear}. The estimate below
+comes from counting the positions at which a new dependency meets
+the preceding ones. All arguments needed here are included.
+
+\section{A dimension bound from the projections}\label{sec:dim}
+Let \(D\) be the matrix with positions as rows and possible
+tuples as columns, and entry one for incidence and zero otherwise.
+A solution has indicator vector \(x\) with \(Dx=\one\).
+Put
+\[
+       h=\dim\aff(\cF),\qquad d=\dim\ker_{\R} D .
+\]
+The affine dimension uses the indicators in all \(N\) coordinates.
+
+\begin{lemma}\label{lem:boundary}
+Every nonzero vector in the real column space of \(D\) has
+support of size at least \(r\). If the support has size \(r\),
+it consists of the \(r\) projections of a tuple.
+\end{lemma}
+\begin{proof}
+Write \(z=Du\), extending by zero at positions absent from the
+data. For each pair of omitted columns \(i,j\), summing the
+\(i\)-omission array over column \(j\) gives the same array as
+summing the \(j\)-omission array over column \(i\). Both are
+lower projections of the signed weights \(u\). Equivalently,
+after orienting faces by the column order and inserting alternating
+signs on the omission arrays, \(z\) is a simplicial boundary with
+zero boundary of its own.
+
+Pick any nonzero face \(f\) of \(z\). It has \(r-1\) subfaces
+obtained by dropping one more entry. At each of these some other
+nonzero face must occur by the equal sums, even if the sum is zero.
+Two different faces can share at most one such subface. This gives
+at least \(r\) faces. If there are exactly \(r\), every two share a
+subface and all the subfaces of \(f\) have distinct companions.
+Regard \(f\) as a set of labelled values. Its companions have the
+form \(f-\{a\}+\{b_a\}\) for \(a\in f\) and \(b_a\notin f\).
+Any two must have \(r-2\) entries in common, forcing all \(b_a\)
+equal. The resulting \(r\) entries have distinct column labels:
+the extra entry occurs with every original entry in some face,
+since \(r\ge3\). They form the claimed tuple.
+\end{proof}
+
+In the original three-column question the lemma says simply that
+a nonzero circulation in the simple graph of pairs uses at least
+three edges. Orient the pair types cyclically. Every possible row
+is a directed triangle.
+
+\begin{proposition}\label{prop:rank}
+One has \(h\le d\le t+1\).
+\end{proposition}
+\begin{proof}
+All differences lie in \(K=\ker_{\R}D\), and every coordinate
+is nonzero on some difference, by feasibility and removal of
+common rows. For a subset \(W\subseteq\cV\), let \(K_W\) be
+the part of \(K\) supported on \(W\). Begin with the support
+\(W\) of a nonzero vector of \(K\) of minimal support under
+inclusion. Then \(\dim K_W=1\), since two independent vectors
+on that support would allow cancellation at one coordinate.
+
+Maintain \(W\) as a union of supports of vectors in \(K\).
+Each position touching \(W\) touches at least two of its rows,
+by the equations \(Du=0\) for these vectors. When \(W\ne\cV\),
+connectedness gives a position \(e\) incident both to \(W\) and
+its complement. Project \(K\) onto the coordinates outside \(W\)
+and on this projection consider the linear form
+\[
+                       \phi(v)=\sum_{x\notin W} D_{ex}v_x.
+\]
+This form is nonzero on the projected space. Take the difference
+of a solution covering \(e\) outside \(W\) and one covering it
+inside \(W\).
+
+Choose \(v\) of inclusion-minimal support \(S\) among projected
+vectors with \(\phi(v)\ne0\). The projected vectors supported in
+\(S\) form a line. Otherwise there would be a nonzero vector
+on \(S\) with zero \(\phi\), which could be used to cancel a
+nonzero coordinate of \(v\) without changing \(\phi(v)\).
+Lifting back to \(K\), we have
+\[
+                  \dim K_{W\cup S}=\dim K_W+1 .
+\]
+Also \(W\cup S\) is again a union of supports.
+
+Extend \(v\) by zero on \(W\), writing \(v^0\) for this extension.
+The vector \(Dv^0\) is nonzero at \(e\). Its support lies entirely
+on positions that already touch \(W\) and acquire at least one
+new incident row from \(S\), since some lift of \(v\) lies in \(K\).
+Lemma~\ref{lem:boundary} gives at least \(r\) such positions.
+Charge each of them one unit and replace \(W\) by \(W\cup S\).
+A position is first touched by at least two rows, and each later
+charge requires a further row. Thus it is charged at most \(d_e-2\)
+times, using its own degree. When \(W=\cV\), the \(d-1\) enlargement
+steps have used at least \(r(d-1)\) units out of \(rt\).
+\end{proof}
+
+\section{Counting and positive certificates}\label{sec:count}
+The next two arguments use exact coverage and do not require
+the form of the projection columns.
+
+\begin{proposition}\label{prop:count}
+For a connected family as above,
+\[
+                      |\cF|\le 2^{h-1}+1.
+\]
+\end{proposition}
+\begin{proof}
+Start by retaining just one coordinate. Its projected family has
+two members and dimension one. Until all coordinates are retained,
+choose a position with both retained and new coordinates and
+adjoin all its new coordinates. This is possible by connectedness.
+Write \(a\) and \(a+b\) for the affine dimensions before and
+after the step, and \(L,L'\) for the corresponding numbers of
+distinct projected patterns.
+
+Over any one old pattern the extensions lie in an affine space of
+dimension at most \(b\), by the kernel dimension of the projection
+on affine hulls. A \(b\)-dimensional affine space contains at most
+\(2^b\) binary points, by choosing \(b\) independent coordinate
+functionals on its direction space. At least one old pattern
+selects an already retained coordinate of the chosen position.
+Its only possible extension is all zero on the new coordinates.
+Therefore
+\[
+                    L'-1\le 2^b(L-1).
+\]
+Multiplying these inequalities proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:teach}
+If some position has at least three feasible rows, then
+\(\tau(Y)\le h-1\) for every \(Y\in\cF\).
+\end{proposition}
+\begin{proof}
+Take a minimum positive certificate \(P=\{p_1,\ldots,p_k\}\)
+for \(Y\). For every \(i\) there is a solution \(Z_i\) containing
+\(P\setminus\{p_i\}\) but missing \(p_i\). The differences
+\(Z_i-Y\) are independent, since their restrictions to \(P\)
+form a negative identity matrix. Thus \(k\le h\).
+
+Suppose \(k=h\). These differences are an affine direction basis.
+Every solution \(Z\) then has the representation
+\[
+                    Z=Y+\sum_i b_i(Z_i-Y),\qquad
+                    b_i=1-Z(p_i)\in\{0,1\}.
+\]
+For any \(y\in Y\) its deficit is
+\(1-Z(y)=\sum_{i:y\notin Z_i} b_i\). If two or more of the
+\(Z_i\) omit \(y\), replace all the corresponding certificate rows
+by the single positive row \(y\). This still forces every \(b_i=0\),
+contrary to minimality.
+
+At a position of degree at least three let \(y\) be the row used
+by \(Y\). Each alternative must occur in some \(Z_i\), or else it
+vanishes on the entire affine hull. The two alternatives require
+different \(Z_i\)'s, both omitting \(y\). This is the contradiction.
+\end{proof}
+
+The two propositions and Proposition~\ref{prop:rank} give the
+numerical bounds. In particular, knowing the number of solutions
+is not needed to bound the cost of positive certification.
+
+\section{Rigidity at equality}\label{sec:eq}
+Suppose now that \(|\cF|=2^t+1\). We must have \(h=d=t+1\)
+and equality at every step of Proposition~\ref{prop:count}.
+When \(b=0\) the added coordinates are affine functions of the
+previous ones. At a step with \(b>0\), exactly one old pattern
+has a forced zero extension, and every other pattern has
+\(2^b\) extensions. These extensions use exactly one new
+coordinate and are affinely independent standard unit vectors
+on the newly added block. Thus \(2^b\le b+1\) and \(b=1\).
+Moreover there are precisely two distinct new choices. Indeed,
+the differences of the two extensions above each branching pattern
+are parallel, being in the same one-dimensional projection kernel.
+Two parallel differences of distinct unit vectors involve the same
+pair of coordinates.
+
+\begin{lemma}\label{lem:cube}
+At equality the projected patterns at dimension \(a\ge2\) are
+an affine copy of the \((a-1)\)-cube and one point off its affine
+hull. One coordinate is one at the extra point and zero on the
+cube.
+\end{lemma}
+\begin{proof}
+At dimension two the three patterns are affinely independent.
+An old coordinate at the position used in the first branching
+is one precisely on the unsplit pattern. Choose that pattern as
+the extra point. At dimension three one of the three previous
+patterns stays single and the other two each split into the same
+two choices. This is a square and an extra point. A retained
+coordinate used at the branching position singles out the latter.
+This description also covers all intermediate steps with zero
+dimension gain by their affine extensions.
+
+On a full binary cube any affine function with values in
+\(\{0,1\}\) is constant, a single bit, or one minus a single
+bit. To see this, its value at zero is either zero or one,
+so all nonzero slopes would have the same sign and unit magnitude.
+Two such slopes violate the range at a vertex of weight two.
+For \(a\ge3\), a retained coordinate that equals one on exactly
+one of the old patterns must therefore vanish on the cube, which
+has dimension at least two. At the next positive step the unsplit
+pattern must be the extra point. The cube doubles by an independent
+binary choice. The extra point stays off the enlarged affine hull
+by projecting back to the old coordinates, and it retains a
+private row. This proves the induction.
+\end{proof}
+
+Restrict every coordinate to the final cube. Those constantly one
+form \(H\), and the coordinates selected for precisely one of
+the two values of bit \(i\) form \(B_i^0\) or \(B_i^1\).
+The remaining coordinates are used only by \(Y_*\). Every bit
+changes at least one coordinate, and comparing neighbours on the
+cube yields \(D\one_{B_i^0}=D\one_{B_i^1}\). Hence both blocks
+are nonempty, since all columns are nonzero and nonnegative.
+This proves~\eqref{eq:cube}.
+
+\subsection{The positions belonging to a switch}
+At a position either a single row covers it throughout the
+cube, or two rows use complementary literals of the same bit.
+This follows by partitioning the cube into the nonempty events
+that a given row covers the position. A nonconstant event fills
+exactly half the cube. The extra solution can introduce at most
+one additional row at any position. Thus all degrees are at most
+three. A three-way position must be covered by two complementary
+choices on the cube and a third, private choice in \(Y_*\).
+
+Write \(\cE_i\) for the three-way positions using bit \(i\).
+A degree-two position touching \(B_i=B_i^0\cup B_i^1\) uses
+only rows of \(B_i\). Hence \(\cE_i\ne\varnothing\), by connectedness
+and the presence of a private row outside \(B_i\). More precisely,
+\[
+             D\big(\one_{B_i^0}-\one_{Y_*\cap B_i}\big)
+                         =\one_{\cE_i}.
+\]
+The degree-two contributions cancel, and at each three-way
+position of this bit the private choice is outside \(B_i\).
+Lemma~\ref{lem:boundary} shows \(|\cE_i|\ge r\). The \(t\)
+disjoint sets exhaust precisely \(rt\) positions, so each has
+size \(r\) and is the boundary of a tuple.
+
+Each ordinary solution needs a row distinguishing it from its
+neighbour in each bit. These \(t\) requirements involve disjoint
+blocks. Conversely the ordinary choices at one three-way position
+from each \(\cE_i\) suffice to fix all bits and rule out \(Y_*\).
+For \(Y_*\) a private row suffices.
+
+\subsection{Row counts and integer differences}
+Any nonzero real \(r\)-array with every one-column-deleted
+projection zero has support at least \(2^r\). For \(r=1\) this
+is the zero-sum condition. In higher dimensions at least two
+slices perpendicular to the last coordinate are nonzero, by
+the vanishing sum on each line in that direction. Each nonzero
+slice has all its lower projections zero, so induction applies.
+Use this on \(\one_{B_i^0}-\one_{B_i^1}\). The two blocks have
+the same size, at least \(2^{r-1}\). Summing proves \(M\ge2^{r-1}t\).
+
+Finally choose a cube vertex as origin. Take the \(t\) differences
+to its neighbours and the difference to \(Y_*\). They span
+\(\ker_{\R}D\) since \(d=h=t+1\). Restrict to one coordinate from
+each of the \(t\) switches, and one private row of \(Y_*\).
+The resulting square matrix has a diagonal block with entries
+\(\pm1\), a final row \((0,\ldots,0,1)\), and determinant
+\(\pm1\). Every integral vector in the kernel is therefore an
+integer combination of the chosen differences. This proves
+saturation on the whole feasible coordinate set.
+
+\section{Sharp constructions in every dimension}\label{sec:construction}
+We give a common construction for every \(r\ge3\). The proof counts
+\emph{all} completions, including any that might use rows formed
+by combining projections from different parts.
+
+\subsection{A two-solution base}
+Take the first label set to be \(\{0,1\}\) and the others to be
+\(\Z/s\Z\), where \(s\ge2\). Use the table
+\[
+ T=\big\{(a,x_2,\ldots,x_r):
+               x_2+\cdots+x_r\equiv a\pmod s,\ a\in\{0,1\}\big\}.
+\]
+It has \(m_0=2s^{r-2}\) rows. The first omission gives the set
+of vectors whose sum is zero or one. All other projections are
+full, with multiplicity one. For each such vector, its first label
+must be opposite to that of its neighbour obtained by changing
+one coordinate to switch the sum between zero and one. This graph
+is connected: from a sum-zero vector, two steps can add a standard
+unit vector and subtract another one. Such transfers generate the
+sum-zero subgroup, and all sum-one vectors have a neighbour at
+sum zero. There are exactly two base solutions, \(T\) and
+\(\bar T\), where the latter flips the first label throughout.
+They are disjoint. The graph of their possible rows under sharing
+positions is connected as well: the two first-label choices
+over a fixed vector meet, and between neighbouring vectors equal
+first-label choices meet.
+
+\subsection{Adding switches}
+Choose any \(t\) distinct rows \(u_i\) of \(T\), with \(1\le t\le m_0\).
+For each \(i\), give every column a fresh label, used for no
+other index. Form the binary box with old corner \(u_i\) and
+these \(r\) new labels. Parity in the box counts new entries
+modulo two. To \(T\) add the even corners of every box except
+its old corner, which is already present. The resulting size is
+\[
+                         M=m_0+(2^{r-1}-1)t .
+\]
+Every position with a fresh entry comes from exactly one box.
+In that box each face has one even and one odd completion.
+The old-only positions are exactly those of the base, with their
+original multiplicities. Thus the prescribed data are simple.
+
+Any candidate row containing a fresh label belongs to its box:
+for each other coordinate some projection retains both entries
+because \(r\ge3\). Only the two labels of that box are permitted
+in the other coordinate. Every old-only candidate must pass
+the base projection tests. Within each box the graph of corners
+other than \(u_i\), joined along edges whose common projection
+contains a fresh entry, is the cube graph with one vertex removed.
+It is connected, since one can increase the set of new coordinates
+until reaching the all-new corner. Its two choices are exactly
+the odd corners and the non-old even corners.
+
+If the odd corners are chosen they cover all \(r\) old positions
+of \(u_i\), once each. Otherwise the non-old even corners cover
+none of them. Remove all fresh rows and insert \(u_i\) whenever
+the odd corners were chosen. This is an exact base solution.
+Conversely, starting with a base solution, at every selected
+\(u_i\) present in it one can either keep \(u_i\) with the
+non-old even corners, or replace it by the odd corners. For
+an absent \(u_i\) only the non-old even corners are possible.
+These maps are inverse. Consequently \(T\) yields \(2^t\)
+solutions and \(\bar T\) yields one.
+
+All base candidates occur, all fresh corners occur, and none
+is common. The old position graph stays connected and each box
+attaches to it. More explicitly, the old rows retain their original
+adjacencies and the fresh rows of a box meet them at the old
+positions of its corner. Each selected base row adds precisely
+one further choice at each of its \(r\) positions. The other
+positions have degree two. This verifies the claimed value of
+\(t\) and all the hypotheses. The ordinary solutions have
+certificate cost \(t\) by Section~\ref{sec:eq}.
+Take \(s\) large enough for any prescribed \(t\), or take
+\(t=m_0\) to attain \(M=2^{r-1}t\) for infinitely many \(t\).
+
+For \(r=3\), negating the second column gives the cycle with
+rows \((0,i,i),(1,i,i+1)\). Taking \(s=\max(2,t)\) and only
+the first \(t\) rows of the first type as old corners is exactly
+the construction in the question. In particular this proves
+its count for all \(t\) without assuming an absence of mixed
+completions. This completes Theorem~\ref{th:main}.
+
+\section{Examples at the maximum}
+The first program, \texttt{maximum.py}, enumerates all admissible tables in the
+two labelled boxes below. Vacant labels and the empty table
+are included. It computes the feasible union afresh in
+each fibre, deletes the common rows, and compares the affine
+dimension, incidence nullity and positive certificate sizes.
+It also runs a separate exact-cover enumeration for the examples
+in Section~\ref{sec:construction}, using only the projections.
+These tests do not enter the proof.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Box & Tables & Fibres & Singletons & Connected, \(t>0\)\\
+\midrule
+\(3\times3\times3\) & 11,776&10,712&9,820&136\\
+\(3\times3\times4\) &116,425&104,267&94,165&1,660\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, 144 connected fibres of the second box have \(t=3\),
+\(h=d=3\) and four solutions with certificate costs ranging from
+one to two. In the first box, 27 fibres have \(t=4\), \(h=3\)
+and \(d=4\). The two dimension bounds can differ. Separately,
+the fibre of Latin squares of order four has 576 labelled solutions,
+four choices at each position, \(t=32\) and \(h=d=27\).
+The following selected constructions use only three-way and
+two-way positions.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Example & \(r\)&\(t\)& \(M\)&\(|\cF|\)\\
+\midrule
+Cycle with two selected corners & 3 & 2 & 10 & 5\\
+All corners of the base selected, \(s=2\)&3&4&16&17\\
+All corners of the base selected, \(s=2\)&4&8&64&257\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The ten-row example}
+In the cycle example with \(r=3,\ s=t=2\), call the base
+diagonal rows \(x_0=(0,0,0)\), \(x_1=(0,1,1)\) and use fresh
+labels \(2,3\) respectively. Record the indicators of
+\(x_0,x_1\) and \(w=(1,0,0)\). In these three coordinates
+the five solutions are
+\[
+        (1,1,0),\quad(1,0,0),\quad(0,1,0),\quad(0,0,0),
+                    \quad(0,0,1).
+\]
+The first four are the square of switches. The last point is the
+only one containing \(w\). The single row \(w\) identifies that
+solution, whereas each point on the square needs two positive
+rows. In particular one must distinguish a coordinate value zero
+in this drawing from an allowed certificate: for a switched bit
+one can use a positive row from the odd corners. The two positive
+rows \(x_0,x_1\) identify the initial table.
+
+The connectedness requirement cannot be dropped: a disjoint union
+of \(t\) one-switch examples has \(3^t\) solutions. The equality argument alone does not identify the integer kernel generated by differences for smaller families.
+
+\section{The gap problem}\label{sec:gap}
+Return to the connected feasible union after removing common rows. We now impose \(d_e\le3\) at every remaining position. First take three named columns. Thus \(t=N-2M\) counts the three-way positions in each projection. Throughout the rest of the paper the letter \(d\) is used for a deficit in the number of independent replacements, and no longer for the kernel dimension.
+
+Call \(q\) replacements independent if there are pairwise
+disjoint sets \(H,B_1^0,B_1^1,\ldots,B_q^0,B_q^1\) such that
+both sets of each pair are nonempty, their projections agree,
+and
+\begin{equation}\label{eq:box}
+           H\cup\bigcup_{i=1}^q B_i^{\epsilon_i}\ \in\cF
+                       \qquad(\epsilon\in\{0,1\}^q).
+\end{equation}
+Let \(c(\cF)\) be the largest such \(q\). Here \(H\) may be
+empty and \(\cF\) may contain other solutions.
+
+For integers \(0\le d<s\) define \(T_{s,d}\) by joining a
+central vertex to \(s\) leaves, then subdividing \(d\) of those
+edges once. Denote the incidence vectors of its independent
+sets, including the empty set, by \(\IS(T_{s,d})\). An affine
+equivalence means a bijective affine map of the affine hulls
+taking one finite set onto the other.
+
+\begin{theorem}[Bound with a prescribed deficit]\label{th:table}
+Let \(t\ge 2d+1\), \(d\ge0\), and \(s=t-d\).
+If \(c(\cF)\le s\), then
+\begin{equation}\label{eq:table}
+                  |\cF|\le 2^{t-2d}3^d+2^d.
+\end{equation}
+The bound is attained for every such \(t,d\). Equality holds
+precisely when the row indicators of the solutions are affinely
+equivalent to \(\IS(T_{s,d})\). In that case \(c(\cF)=s\).
+The conclusions apply also to \(r\ge3\) named columns with
+all projections deleting one column and the same assumptions
+on multiplicities, choices and connectedness.
+\end{theorem}
+
+For \(d=0\) this recovers the maximum in Theorem~\ref{th:main}.
+If \(c(\cF)=t\), the \(2^t\) solutions in~\eqref{eq:box}
+alone cannot cover all three choices at a three-way position:
+each row in that cube is present constantly, never, or in
+half of it. Therefore the count must be \(2^t+1\).
+Every strictly smaller family has \(c(\cF)\le t-1\), so
+the second largest count for \(t\ge3\) is
+\(3\cdot2^{t-2}+2\). For \(t=10\) this rules out every
+count from 771 to 1,024. Requiring at most eight independent
+replacements gives a further sharp bound of 580.
+
+The formula for independent
+sets of trees, with equality at the same tree, appears in
+Bruy\`ere and M\'elot~\cite[Corollary 13]{bm}. Their graph
+problem prescribes the order and independence number.
+We prove a bound for an arbitrary exact-one system in terms
+of affine dimension and the size of an embedded cube.
+No representation of its solutions by independent sets is
+assumed. Such a representation emerges at equality.
+
+\subsection{The affine theorem}
+A literal is a Boolean variable or its complement. Our systems
+require that exactly one literal in each specified list be true.
+We consider the full set of satisfying assignments. Delete
+constant coordinates by substitution. Two remaining coordinates
+equal or complementary throughout the solution set can be
+represented by a single variable with signs, a step we call
+identification. This is an affine equivalence, since the removed
+coordinate has an affine formula in the retained one.
+
+After these operations a two-term list is redundant. In a
+three-term list, a repeated variable with identical signs would
+force a constant, and opposite signs would force the third literal
+to vanish. Thus each remaining list uses three distinct variables.
+Join its three vertices pairwise. We say the reduced system is
+connected if this graph is connected, allowing a single variable.
+A connected system with all variables varying stays connected
+under identification, as the two-term edges are contracted.
+Throughout, dimension refers to the real affine hull of the
+Boolean solution vectors.
+
+For any finite Boolean family write \(c\) for the greatest
+dimension of a cube whose vertex set has an injective affine
+image in the family, with the map injective on the affine hull.
+This agrees with~\eqref{eq:box} for the tables. Indeed a Boolean
+affine function on a cube is constant or one of the bits or
+its complement. To see this, inspect the origin and the unit
+vectors, then use the sum of any two unit vectors. Group the row
+coordinates by the bit on which they depend. Projection equality
+on flipping a bit gives equal projections of the two groups
+for that bit. Both groups must be nonempty by injectivity and
+equal row counts. Conversely disjoint replacements give an
+affine cube of the stated dimension.
+
+\begin{theorem}[Affine bound]\label{th:aff}
+Suppose a connected reduced system as above has solution family
+\(\cF\) of dimension \(h\), with \(c(\cF)\le s\) and
+\(s+1\le h\le2s\). Set \(d=h-s-1\). Then
+\begin{equation}\label{eq:main}
+      |\cF|\le B(h,s):=2^s(3/2)^d+2^d.
+\end{equation}
+Equality holds precisely for families affinely equivalent to
+\(\IS(T_{s,d})\).
+\end{theorem}
+
+For a graph \(J\), the affine dimension of \(\IS(J)\) is its
+order by the empty set and the singletons. Its cube dimension
+is its independence number. A maximum independent set gives
+a cube by taking subsets. Conversely select one varying vertex
+coordinate for each bit of a cube. Any two selected coordinates
+can be set to one simultaneously, so their vertices are
+nonadjacent. In \(T_{s,d}\) the independence number is
+\(\max(s,d+1)=s\). Counting with the centre absent or present
+gives \(2^{s-d}3^d+2^d\) independent sets. They can themselves
+be encoded by exact-one lists by adjoining a separate slack
+variable at each edge \(ij\) to the two literals \(x_i,x_j\).
+The slack equals \(1-x_i-x_j\), so this encoding is affine.
+
+\section{Two bounds and a decomposition}
+Write
+\[
+       U(h,s)=2^s(3/2)^{h-s},\qquad
+       D(h,s)=\left\lfloor\min(2^h,U(h,s))\right\rfloor .
+\]
+We allow \(s>h\) in these expressions.
+
+\begin{lemma}\label{lem:prune}
+For a system of dimension \(h\) with \(c\le s\), connected
+or otherwise, the number of solutions is at most \(D(h,s)\).
+If the reduced system is connected and \(h\ge1\), it is also
+at most \(2^{h-1}+1\). At this last equality it is affinely
+equivalent to a cube of dimension \(h-1\) and a point outside
+its affine span, hence to the independent sets of a star on
+\(h\) vertices.
+\end{lemma}
+\begin{proof}
+Any Boolean family of dimension \(h\) projects injectively onto
+some \(h\) coordinates. For the other general bound, prune the system as follows. While a three-term list
+remains, set a least frequent literal in it to zero and reduce
+again. This keeps at least two thirds of the solutions and
+reduces the dimension by at least one. At termination all
+remaining variables are free, giving a cube of dimension
+\(b\le s\). There were at most \(h-b\) restrictions, so
+\[
+              |\cF|\le (3/2)^{h-b}2^b\le U(h,s).
+\]
+
+For connected systems the projection argument in Section~\ref{sec:count} takes the following form. Project onto a single variable. Grow the
+projection by adjoining the missing variables of one list
+meeting the variables already present. Each step raises the
+dimension by at most one since at most two variables are added
+and their sum with signs is prescribed. A zero increase gives
+unique affine extension. At an increase by one the projected
+size \(m\) becomes at most \(2m-1\). One old literal in the list
+is true in some old pattern, forcing both new literals, and the
+other patterns split at most twice. Starting at dimension one
+and size two proves the bound.
+
+For equality every increase must split all but exactly one
+pattern. At dimension two we have three affinely independent
+points. At the next increase the two split points form a
+parallelogram with the new bit, and the unsplit point lies off
+its plane. Thereafter the old literal singling out the unsplit
+point cannot hold on just one point of the existing cube of
+dimension at least two. It singles out the outside point,
+and the cube acquires a free bit. Steps of unique affine
+extension preserve this description. This proves the equality
+claim, including the elementary cases \(h=1,2\).
+\end{proof}
+
+Call a literal in a three-term list \emph{rare} if it is true in
+at most one third of all solutions. Every list contains such a
+literal. Orient the associated variable \(x\) so the rare literal
+is \(x\).
+
+\begin{lemma}[Reduction at a cut vertex]\label{lem:split}
+Suppose \(h\ge s+2\), \(s\ge1\), \(c\le s\), and the reduced
+system is connected. One of the following alternatives holds.
+\begin{enumerate}
+\item The size is at most \((3/2)D(h-2,s)\).
+\item The size is at most \(3/2\) times that of a connected
+system of dimension \(h-1\) with cube dimension at most \(s\).
+\item There is an integer \(1\le L<s\) and a connected system
+\(\cG\) of dimension \(h-L\), with cube dimension at most \(s\).
+It contains a variable \(x\) with restrictions
+\(\cA=\cG|_{x=0}\) and \(\cB=\cG|_{x=1}\). With \(p=h-L-1\),
+\[
+  \dim\cA=p,\quad c(\cA)\le s-L,\quad
+  \dim\cB\le p-1,\quad c(\cB)\le s.
+\]
+The reduction of \(\cA\) is connected. The original system is
+obtained from \(\cG\) by attaching \(L\) lists
+\(x+y_i+z_i=1\) with new variables. In particular
+\begin{equation}\label{eq:recur}
+        |\cF|=2^L|\cA|+|\cB|
+              =(2^L-1)|\cA|+|\cG|.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If setting a rare literal to zero ever drops the dimension by
+at least two, the first bound follows. Suppose every such
+restriction has dimension \(h-1\). Then every other variable
+still varies on the restriction. Otherwise it is constant
+on the hyperplane section of the affine hull at \(x=0\)
+and thus affine in \(x\) on the whole family. As a varying
+Boolean coordinate it would have been identified with \(x\).
+In particular a rare variable occurs with the same sign in
+every list in which it occurs. An opposite occurrence would
+force two other coordinates on \(x=0\).
+
+If a rare variable is not a cut vertex of the reduced graph,
+deleting it leaves the rest connected. Each of its incident
+triangles leaves an edge, and identifying variables preserves
+connectedness. This gives the second alternative.
+Assume henceforth that every rare literal is at a cut vertex.
+
+Use the usual block decomposition of the connected graph.
+Every edge belongs to a triangle. Each triangle belongs to one
+block, and the bipartite incidence graph of blocks and cut
+vertices is a tree. For completeness, these facts can also
+be obtained by splitting at a cut vertex, retaining that
+vertex on each side, and recursing. A triangle never straddles
+a split. The incidence trees on the sides join at the splitting
+vertex, which is connected to its containing block on each side.
+
+Consider a leaf block with unique cut vertex \(x\).
+Every triangle arising from a list in the block must use \(x\)
+as its rare literal. All these occurrences have the same sign.
+On \(x=1\) every other literal in the block is zero, so each of
+the other variables occurs there with a consistent sign. On
+\(x=0\) the other literals are related by complementarity on
+a connected graph, since removing \(x\) from the block leaves
+it connected. Thus their values on that restriction fall into
+two complementary classes. Within either class the values
+also agree on \(x=1\). By prior identification exactly two
+variables remain besides \(x\). The block is a single triangle,
+possibly with repeated copies of its equation.
+
+Root the incidence tree at any block. Choose a cut vertex \(x\)
+farthest from the root. It has \(L\ge1\) leaf blocks below it
+and one block towards the root. Remove the leaf blocks except
+for \(x\). The remaining system \(\cG\) is connected and \(x\)
+is no longer a cut vertex in it. Both values of \(x\) have
+extensions to the deleted lists. After a choice of signs these
+are precisely the lists in the statement. In this argument
+duplicate identical lists can be discarded.
+
+Setting each \(y_i=0,\ z_i=1-x\) is an affine section from
+\(\cG\) to \(\cF\), so \(c(\cG)\le s\). Over \(x=0\) the
+\(L\) new bits are free. With \(z_i=1-x-y_i\) this gives
+exactly \(L\) extra dimensions in the whole family. It also
+gives a product of \(\cA\) with an \(L\)-cube on the restriction,
+whose dimension is \(h-1\). Hence \(\dim\cA=p\) and
+\(c(\cA)\le s-L\). The graph remaining in the core at \(x=0\)
+is connected by the non-cut property, with every other
+variable still varying. Since \(L\le s\) and \(h\ge s+2\),
+we have \(p\ge1\), so \(c(\cA)\ge1\) and \(L<s\).
+
+Finally \(x\) lies in a core list. Setting \(x=1\) fixes
+another variable there that is not affine in \(x\). The two
+conditions lower dimension by at least two in \(\cG\).
+The claimed counts follow by counting extensions.
+\end{proof}
+
+\section{The induction outside the target range}\label{sec:outside}
+The restriction \(\cA\) in~\eqref{eq:recur} can have dimension
+greater than twice its cube bound. We first prove estimates
+which apply in that range as well.
+
+\begin{lemma}\label{lem:one}
+For \(h=s+2\) the upper bound \(B(h,s)\) holds for every
+\(s\ge1\). In the third alternative of Lemma~\ref{lem:split}
+equality requires \(L=1\) or \(L=s-1\), and
+\[
+          |\cA|=2^{s-L}+1,\qquad |\cB|=2^{s-L}.
+\]
+The first two alternatives give strict inequality.
+\end{lemma}
+\begin{proof}
+The first bound gives at most \(3\cdot 2^{s-1}\), and the
+second at most \((3/2)(2^s+1)\), both strictly below
+\(3\cdot2^{s-1}+2\). In the third, Lemma~\ref{lem:prune}
+gives \(|\cA|\le2^{s-L}+1\) and \(|\cB|\le2^{s-L}\).
+Thus
+\[
+     |\cF|\le 2^s+2^L+2^{s-L}\le 2^s+2+2^{s-1}
+\]
+by strict convexity on \(1\le L\le s-1\).
+\end{proof}
+
+\begin{lemma}[Uniform estimate]\label{lem:uniform}
+For any connected system of dimension \(h\ge3\), and any
+\(s\ge1\) with \(c\le s\), put
+\[
+ R(\cF,s)=\frac{|\cF|}{U(h,s)},\qquad
+ \theta=\theta(h,s)=\sqrt{(4/3)^{h-s}/2^{s+1}}.
+\]
+Then
+\[
+                       R(\cF,s)\le\min(8/9,\,2/3+\theta).
+\]
+\end{lemma}
+\begin{proof}
+Induct on \(h\). For \(h\le s\) the connected bound in
+Lemma~\ref{lem:prune} gives \(R\le5/8\).
+For \(h=s+1\), \(s\ge2\), the same bound gives
+\(R\le 2/3+\theta^2\le5/6\). For \(h=s+2,\ s\ge2\)
+Lemma~\ref{lem:one} gives \(R\le2/3+\theta^2\le8/9\).
+At \(h=3,\ s=1\), the integer bound \(D(3,1)=4\) suffices.
+
+Take \(h\ge s+3\). In the first case of
+Lemma~\ref{lem:split} we get \(R\le2/3\). In the second
+use induction at \((h-1,s)\), where \(\theta\) is smaller.
+In the third let \(R_G=R(\cG,s)\), \(R_A=R(\cA,s-L)\).
+Both dimensions are at least three. By~\eqref{eq:recur}
+and the general bound for \(\cB\),
+\begin{align}
+  R&\le a_L R_G+b_L R_A,
+       &a_L&=(2/3)^L,\quad b_L=(2/3)(1-2^{-L}),
+                             \label{eq:g}\\
+  R&\le (2/3) R_A+(2/3)^{L+2}.              \label{eq:b}
+\end{align}
+The ratios of the two new values of \(\theta\) to the original
+one are \((3/4)^{L/2}\) and \(\sqrt{3\cdot 2^{L-2}}\),
+respectively. As \(a_L+b_L\le1\), the \(8/9\) bound follows.
+For \(L=1\) the weighted sum of the two ratios with weights
+\(a_1,b_1\) is less than one. For \(L\ge5\),
+\eqref{eq:b} gives at most \(16/27+(2/3)^7<2/3\).
+
+For \(2\le L\le4\), equation~\eqref{eq:g} gives
+\(R\le\min(P,Q+K\theta)\), where the following are rational
+upper bounds rounded upwards:
+\[
+\begin{array}{c|ccc}
+ L&P&Q&K\\ \hline
+ 2&0.840&0.630&1.200\\
+ 3&0.782&0.587&1.622\\
+ 4&0.732&0.549&2.277
+\end{array}
+\]
+Indeed the expressions are \((8/9)(a_L+b_L)\),
+\((2/3)(a_L+b_L)\), and
+\(a_L(3/4)^{L/2}+b_L\sqrt{3\cdot2^{L-2}}\).
+In each row \(Q+(K-1)(P-2/3)<2/3\).
+Use the linear bound up to \(\theta=P-2/3\) and the constant
+bound beyond it. This proves the estimate.
+\end{proof}
+
+\section{Sharp count}\label{sec:sharp}
+We prove the inequality of Theorem~\ref{th:aff} by induction
+on \(h\). For \(d=0,1\) use Lemmas~\ref{lem:prune}
+and~\ref{lem:one}. Take \(d\ge2\). Put \(T=2^s(3/2)^d\).
+The first two cases of Lemma~\ref{lem:split} give at most
+\(T\) and \((3/2)B(h-1,s)=T+3\cdot 2^{d-2}\), respectively.
+Both are strictly below the target.
+If \(L=1\), both smaller connected systems in
+\eqref{eq:recur} remain in the induction range, giving
+\begin{equation}\label{eq:pascal}
+         |\cF|\le B(h-1,s)+B(h-2,s-1)=B(h,s).
+\end{equation}
+
+For \(L\ge2\) and \(s\ge17\),
+\(\theta^2\le (2/3)^s/2\), hence \(\theta<0.023\).
+The last three rows of estimates in Lemma~\ref{lem:uniform}
+give \(R<2/3\) for \(2\le L\le4\) by the linear bounds.
+The same holds for \(L\ge5\) by~\eqref{eq:b}.
+Thus \(|\cF|<T\) throughout this range.
+
+\subsection{Finite arithmetic through sixteen}
+Here is the entire remaining arithmetic, with the recurrence
+also specifying the small cases needed for equality. Let
+\(C(h,s)\) be the following integer upper bound for a connected
+system of exact dimension \(h\) and cube dimension at most \(s\).
+For \(h\le s+1\) take \(2^{h-1}+1\). For \(h\ge s+2\) put
+\begin{align*}
+   J&=\left\lfloor\frac32
+              \max(C(h-1,s),D(h-2,s))\right\rfloor,\\
+   p&=h-L-1,\qquad A_L=C(p,s-L),\\
+   H_L&=\min\big(2^L A_L+D(p-1,s),\
+                  (2^L-1)A_L+C(h-L,s)\big),\\
+   C(h,s)&=\min\big(D(h,s),2^{h-1}+1,\
+                      \max(\{J\}\cup\{H_L:1\le L<s\})\big).
+\end{align*}
+This is an upper bound by Lemmas~\ref{lem:prune}
+and~\ref{lem:split}, including outside the target range.
+For clarity the following pseudocode uses only integer
+arithmetic. Division \(\mathrm{div}\) means floor division.
+\begin{quote}\small
+\begin{tabbing}
+\hspace{1em}\=\hspace{1em}\=\hspace{1em}\=\hspace{1em}\=\kill
+\(D(i,j)=2^{\min(i,j)}3^{\max(i-j,0)}
+                  \ \mathrm{div}\ 2^{\max(i-j,0)}\)\\
+for \(h=1,\ldots,32\), for \(s=1,\ldots,16\) do\\
+\> if \(h\le s+1\) then set \(C(h,s)=2^{h-1}+1\) and continue\\
+\> \(v\gets (3\max(C(h-1,s),D(h-2,s)))\ \mathrm{div}\ 2\)\\
+\> for \(L=1,\ldots,s-1\) do\\
+\>\> \(p\gets h-L-1,\quad a\gets C(p,s-L)\)\\
+\>\> \(w\gets\min(2^La+D(p-1,s),(2^L-1)a+C(h-L,s))\)\\
+\>\> \(v\gets\max(v,w)\)\\
+\>\> if \(s+3\le h\le2s,\ L\ge2,\ w\ge B(h,s)\), record
+\((s,h-s-1,L)\)\\
+\> \(C(h,s)\gets\min(v,D(h,s),2^{h-1}+1)\)\\
+\> if \(h\le2s\) check \(C(h,s)=B(h,s)\)
+\end{tabbing}
+\end{quote}
+All 120 comparisons in the last line are equalities. As
+checksums the sums of \(C(h,s)\) over \(s+2\le h\le2s\)
+are as follows.
+\[
+\begin{array}{c|r@{\qquad}c|r@{\qquad}c|r}
+s&\text{sum}&s&\text{sum}&s&\text{sum}\\\hline
+2&8&7&4116&12&1054688\\
+3&36&8&12608&13&3172260\\
+4&128&9&38340&14&9533168\\
+5&420&10&116048&15&28632276\\
+6&1328&11&350196&16&85962368
+\end{array}
+\]
+The recorded triples and the two bounds forming \(H_L\)
+are
+\begin{equation}\label{eq:ties}
+\begin{array}{c|r|rr|r}
+(s,d,L)& A_L & 2^L A_L+D(p-1,s)&
+              (2^L-1)A_L+C(h-L,s)&B(h,s)\\\hline
+(4,2,2)&8&40&41&40\\
+(4,3,2)&12&64&62&62\\
+(5,3,2)&22&120&116&116\\
+(5,4,2)&34&184&178&178
+\end{array}
+\end{equation}
+In particular no recorded bound exceeds the target after
+taking the minimum. This concludes the count. The small table
+checks integer inequalities from the proof, independently of
+any enumeration of example families.
+
+\section{The equality family}\label{sec:gap-equality}
+We now prove the equality assertion of Theorem~\ref{th:aff}
+by induction on dimension. At \(d=0\) it is
+Lemma~\ref{lem:prune}. Only the third alternative of
+Lemma~\ref{lem:split} can give equality when \(d\ge1\).
+
+\subsection{One subdivided edge}
+When \(d=1\), Lemma~\ref{lem:one} gives
+\(L=1\) or \(L=s-1\), and
+\[
+               |\cG|=2^{s-L+1}+1.
+\]
+Thus \(\cG\) consists of an \(m\)-cube with an outside point,
+where \(m=s-L+1\ge2\). The literal \(x\) is true on exactly
+\(2^{m-1}\) points. It must be a bit on the cube and zero at
+the outside point. Use the star representation of \(\cG\),
+with \(x\) as one of the leaf indicators, choosing its orientation
+on the cube accordingly. Adjoining a list \(x+y_i+z_i=1\)
+amounts to adding a leaf \(y_i\) at \(x\), since \(z_i\) is
+an affine slack. If \(L=1\) this subdivides a star edge in
+the resulting description. If \(L=s-1\), the original star
+has two leaves. Taking \(x\) as the new centre gives the
+same tree \(T_{s,1}\).
+
+\subsection{One attached list in the induction step}
+Suppose \(d\ge2,\ L=1\). Equality in~\eqref{eq:pascal}
+requires both terms to attain their bounds. By induction
+\(\cG\) is affinely equivalent to the independent sets of a
+tree with centre \(z\), \(r_0=s-d+1\ge2\) short leaves \(a\)
+and \(k=d-1\ge1\) paths \(z,u_i,v_i\) of length two.
+Use the same letters for the indicator coordinates. The counts
+with \(z=0,1\) are, respectively,
+\[
+               P=2^{r_0}3^k,\qquad Q=2^k.
+\]
+We have \(P/Q\ge6\). Equality requires
+\(|\cA|=P/2+Q\), so \(x\) is true on \(P/2\) independent sets.
+
+A varying Boolean affine function on all the independent sets
+of a graph is a sum of indicators on a nonempty clique, or the
+complement of such a sum. Evaluate it first at the empty set,
+then at singletons and at all independent pairs. In a tree the
+possible cliques have one or two vertices. The counts for the
+uncomplemented sums here are
+\[
+\begin{array}{c|cccc}
+\text{vertex}&z&a&u_i&v_i\\ \hline
+\text{count}&Q&P/2&P/3&P/3+Q/2
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+\text{edge}&z+a&z+u_i&u_i+v_i\\ \hline
+\text{count}&Q+P/2&Q+P/3&2P/3+Q/2 .
+\end{array}
+\]
+Testing for \(P/2\) or its complement count \(P/2+Q\) leaves
+\(x=a\), \(x=1-z-a\), and the exceptional possibility
+\(x=z+u_i\) when \(P=6Q\). The last would allow an \(s\)-cube
+in \(\cA\) by setting the centre and all inner path vertices
+to zero, contrary to \(c(\cA)\le s-1\). Replacing \(a\) by
+\(1-z-a\) is an affine involution preserving the independent
+sets. Thus \(x\) can serve as a short leaf, and the attached
+list lengthens that arm by one edge. The result is \(T_{s,d}\).
+
+\subsection{Excluding the four ties}
+Let \(d\ge2,\ L\ge2\). The count proof leaves only
+\eqref{eq:ties}. In its last three rows the second bound in
+the minimum is tight, so \(\cG\) attains \(B(h-L,s)\),
+as follows also by direct substitution. By induction it is
+equivalent to \(\IS(T_{s,d-L})\). Every independent set omitting
+the centre lies in an \(s\)-cube. Indeed take all short leaves
+and one endpoint other than the centre from each length-two
+arm, using the chosen vertex there if any. Their subsets give
+the cube.
+
+If any of these sets had \(x=0\), the restriction \(x=0\)
+would contain at least an \((s-1)\)-cube, because the restriction
+of an affine Boolean function to a cube is constant or a literal.
+This contradicts \(c(\cA)\le s-L\). Hence
+\(|\cA|\le2^{d-L}\), the number of sets containing the centre.
+By~\eqref{eq:recur} we get
+\[
+      |\cF|\le 2^s(3/2)^{d-L}+2^d < B(h,s).
+\]
+
+It remains to exclude \((s,d,L)=(4,2,2)\).
+Here the core \(\cG\) has dimension five. Equality would give
+\[
+       |\cA|=8,\quad c(\cA)\le2,\qquad
+       |\cB|=8,\quad \dim\cB\le3.
+\]
+Thus \(\cB\) is an affine three-cube by projecting onto three
+independent coordinates. Write one core list as \(x+y+z=1\),
+changing signs where necessary. Every variable constant on
+\(\cB\) is affine in \(x,y\) on \(\cG\). Indeed \(x=1,y=0\)
+cuts out an affine space of codimension two in the affine hull,
+since all three choices occur. This space is exactly
+\(\aff(\cB)\). An affine function constant there lies in the
+span of \(1,x,y\). On the three possible patterns of the list
+a varying Boolean function is one of \(x,y,z\) or its complement.
+Thus these are the only three classes fixed on \(\cB\).
+
+Every other core list, apart from repetitions on these three
+classes, contains exactly two varying literals on \(\cB\),
+each with mean \(1/2\) there. Indeed three varying literals
+would have sum of means \(3/2\), and a single varying literal
+cannot occur alone with constants. The third literal is zero
+on \(\cB\), so it must be \(y\) or \(z\). The option \(1-x\)
+is excluded by the sign condition in Lemma~\ref{lem:split}.
+
+Join the two varying variables in each such list by an edge
+labelled \(y\) or \(z\). At \(x=1\) each component gives one
+free bit, since every edge prescribes equality or
+complementarity and a solution exists. All solutions of the
+lists are allowed, so there are exactly three components.
+Each has an edge by connectedness of the core.
+On \(x=0,y=1\) a component having any \(y\)-edge is fixed:
+at that edge both other literals vanish, and along each other
+edge either both values are forced or one determines the other.
+Each component without a \(y\)-edge contributes one free bit.
+The analogous assertion holds on \(x=0,z=1\).
+If the two halves have \(j_1,j_2\) free bits, they satisfy
+\(j_1+j_2\le3\) and \(j_1,j_2\le2\) by the cube bound.
+Both halves are nonempty by feasibility. This gives
+\(|\cA|=2^{j_1}+2^{j_2}\le6\), a contradiction.
+This completes the proof of Theorem~\ref{th:aff}.
+
+\section{From exact covers to tables}
+The rows of a table are Boolean coordinates and each position
+is an exact-one list. Every exact cover by feasible rows
+extends to a solution by restoring the common rows.
+Proposition~\ref{prop:rank} gives \(h\le s+d+1\).
+If \(h\le s+d\), Lemma~\ref{lem:prune} gives at most
+\(2^s(3/2)^d\) solutions. Otherwise
+\(h=s+d+1\le2s\) and Theorem~\ref{th:aff} gives precisely
+the bound and the equality assertion of
+Theorem~\ref{th:table}. We next verify attainability within
+the projection model.
+
+\subsection{Nested binary boxes}\label{sec:boxes}
+We give the construction for any
+\(r\ge3\). Put \(m=\max(2,s)\). For the last \(r-1\) labels
+use \(\mathbb Z/m\mathbb Z\). Take all tuples of these labels
+whose sum is zero or one, and place that sum in the first column.
+These rows form the initial table. The projection deleting the
+first column requires one of two first labels on each tuple.
+Along each coordinate line in the last \(r-1\) labels the two
+tuples must receive opposite first labels by the other projections.
+Their adjacency graph is connected. Two steps between sum-zero
+tuples give the translations by differences of coordinate unit
+vectors, generating the sum-zero subgroup. Thus we have exactly
+two choices, the initial colouring and its reversal, recorded by
+a bit \(z\) equal to one for reversal. Every position has two
+possible covers, and the possible-row graph is connected by the
+same adjacencies and the two colours at each tuple.
+
+At a possible row \(w\) of the chosen starting table, use a
+new label in each column to form a binary box with old corner
+\(w\). Adjoin all even corners other than \(w\), where parity
+counts the new entries. Each position containing a new label
+belongs to the box alone. Any possible row containing a new
+label lies entirely in the box, since any two of its entries
+occur together in some projection. The new positions join
+corners of the cube with \(w\) removed. That graph is connected,
+as one can successively change old entries to new ones.
+The new rows in a solution must therefore be either the non-old
+even corners or all the odd corners. The former cover no old
+position, the latter cover exactly the positions of \(w\).
+Consequently a new solution has a unique old solution obtained
+by erasing the fresh rows and inserting \(w\) in the odd case.
+This proves that the odd option, with bit \(u=1\), is allowed
+exactly when \(w\) was present. If its old indicator was \(a\),
+its new indicator is \(a-u\). The other new indicators are
+\(u\) or \(1-u\). These formulas are affine.
+
+Apply this operation independently at \(s\) distinct original
+rows of first label zero. There are \(m^{r-2}\ge s\) such rows.
+Call the new bits \(x_i\). At each of the first \(d\) boxes
+pick one non-old even corner, and apply the operation once
+more there with fresh labels, giving bits \(y_i\). The selected
+second-level corners originally cover only positions containing
+a fresh label, since they have at least two new entries.
+Each attachment raises the degree of one position in each
+projection from two to three and makes only binary positions
+elsewhere. The positions used for different attachments are
+distinct. Every old row can still occur, and all fresh corners
+occur, by the two extensions at each attachment. No row becomes
+common. Connectedness is preserved since the odd corners meet
+old rows at the old positions.
+
+The exact conditions on the bits are
+\[
+               z+x_i\le1\quad(i\le s),\qquad
+               x_i+y_i\le1\quad(i\le d).
+\]
+They describe \(\IS(T_{s,d})\). The affine formulas just given
+express each row indicator in terms of the bits. Conversely each
+new bit is visible on an odd corner left untouched, and \(z\)
+is visible at a reversed row of the base. This proves affine
+equivalence and completes Theorem~\ref{th:table}. In particular
+for \(r=3\), negating the second column gives the base
+\((0,i,i),(1,i,i+1)\).
+
+\section{Checks and scope}
+Run \texttt{python -B checks/verify.py} in the article directory to replay both programs. The second, \texttt{gap.py}, implements the integer
+recurrence of Section~\ref{sec:sharp} and independently computes the entries
+by a second, recursive evaluation. It also reconstructs the
+examples from their projected data, without imposing the bit
+conditions in the search. Each recovered solution is compared
+with the forward construction, and the feasible union,
+connectedness and the three-way counts are checked. The finite
+arithmetic in Section~\ref{sec:sharp} is part of the proof. The searches on
+the example tables are additional checks only. All 30 three-column
+examples with \(1\le t\le10\) and \(0\le d\le(t-1)/2\)
+and six examples with four to six columns passed. In particular
+the \(t=10,d=1\) search gives 106 feasible rows, 48 rows
+per solution and 770 distinct solutions.
+
+Equality describes a finite family up to affine equivalence.
+It does not specify unique names or a unique geometric placement
+of the rows in the product of label sets. In particular no
+claim is made that every extremal table must literally be a
+sequence of the binary boxes in Section~\ref{sec:boxes}.
+For \(h>2s\) the estimates in Section~\ref{sec:outside} remain valid, while
+the sharp affine theorem is confined to its stated interval.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{hq} H.~Hatami and Y.~Qian.
+\href{https://arxiv.org/abs/1606.00032}{Teaching dimension, VC
+dimension, and critical sets in Latin squares}. arXiv:1606.00032.
+\bibitem{ear} T.~Jord\'an.
+\href{https://doi.org/10.1002/jgt.23046}{Ear-decompositions,
+minimally connected matroids and rigid graphs}.
+\emph{J. Graph Theory} 105 (2024), 451--467.
+\bibitem{bm} V.~Bruy\`ere and H.~M\'elot.
+\href{https://arxiv.org/abs/0811.1449}{Fibonacci index and
+stability number of graphs: a polyhedral study}.
+arXiv:0811.1449, 2008.
+\href{https://doi.org/10.1007/s10878-009-9228-7}{Journal version}.
+\end{thebibliography}
+\end{document}

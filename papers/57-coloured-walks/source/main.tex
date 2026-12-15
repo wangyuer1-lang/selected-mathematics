@@ -1,0 +1,405 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C50, 15A18}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+
+\newcommand{\KK}{\mathbb R(x)}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\dir}{\operatorname{dir}}
+\title{Reconstruction from vertex deletions by walks to named classes}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Reconstruction from vertex deletions by walks to named classes},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a real symmetric matrix with named vertex classes, the vertex-deleted deck determines the rational generating functions of walks from each missing vertex to each class. We prove that a single suitable card recovers the induced matrix on all vertices whose walk rows belong to a prescribed proper subspace, together with those rows. Three or more classes therefore suffice for reconstruction whenever the rows are distinct. With two classes, distinct rows and at least $n-1$ projective directions suffice. We also give a linear test using the possible directions of an entry change. The results apply to ordinary graphs when the classes can be recovered on every card. An example allows arbitrary intraclass edges when the crossing edges form spanning even paths of distinct orders.
+\end{abstract}
+
+\section{Named classes and the statement}
+Let $A$ be a real symmetric matrix of order $n\ge3$. The indices have $b$ nonempty named classes, called colours, with indicator matrix $P$. A card removes one row and the corresponding column and retains the colours of the surviving indices. Cards are unlabelled up to simultaneous permutation preserving colour names. The deck is an unordered multiset. For a graph take its adjacency matrix. Over $K=\KK$ write
+\[
+ R=(xI-A)^{-1},\qquad Q=RP,\qquad r_v=R_{vv}.
+\]
+The row $Q_i$ records the numbers of walks from $i$ ending in each colour, since
+\[
+ Q_i=\sum_{\ell\ge0} (A^\ell P)_i x^{-\ell-1}.
+\]
+For real entries each walk contributes the product of its weights. Every row is nonzero, beginning with the unit row of its colour divided by $x$. Two rows have the same direction when one is a nonzero $K$-multiple of the other. Rows of different colours have different directions.
+
+\begin{theorem}\label{th:walk}
+Number the cards arbitrarily, numbering a full index by the card that omits it.
+\begin{enumerate}
+\item In this numbering the deck determines $P,Q$ and all $r_i$.
+\item For any proper linear subspace $L\subset K^b$, one can select a card and recover within it the entire induced matrix on $\{i:Q_i\in L\}$ with each vertex marked by its full row. Repeated rows are allowed.
+\item Suppose the rows are pairwise distinct. The coloured matrix is reconstructible if $b\ge3$ or if the rows have at least $n-1$ different directions.
+\end{enumerate}
+\end{theorem}
+This does not require the columns of all powers $A^\ell P$ together to span $\mathbb R^n$. Distinguishing rows is a weaker kind of information. The proof of the two-colour criterion will use the permutations furnished by the actual cards. The bounded information about their possible movements is also useful in a direct linear test.
+
+\section{Recovering the records}
+Hagos~\cite{Hagos} recovers the characteristic polynomial of a graph from paired characteristic data for the deletions and their complements. We give the polynomial argument needed here, allowing real symmetric weights, a nonzero diagonal and nonconstant probes.
+
+\begin{lemma}\label{lem:probe}
+For a real column $u$ with all $u_i\ne0$, set
+\[
+ D=\det(xI-A),\quad h=\adj(xI-A)u,\quad N=u^{\mathsf T}h.
+\]
+Let $D_i,N_i$ be the corresponding polynomials after deleting $i$, using the restricted probe. Then the indexed triples $(D_i,N_i,u_i)$ determine $D,N$ and all $h_i$.
+\end{lemma}
+\begin{proof}
+The polynomial $\det(xI-A+tuu^{\mathsf T})$ equals $D+tN$. Its derivative with respect to $x$ is the sum of principal cofactors, so $D'=\sum_i D_i$ and $N'=\sum_i N_i$. Symmetry and the block inverse identity give
+\[
+ \frac ND-\frac{N_i}{D_i}=\frac{(h_i/D)^2}{D_i/D},\qquad
+ h_i^2=ND_i-DN_i.
+\]
+For two candidates write $\widetilde D-D=a$, $\widetilde N-N=c$, both constants. Then
+\[
+ (\widetilde h_i-h_i)(\widetilde h_i+h_i)=cD_i-aN_i .
+\]
+The second factor on the left starts with $2u_i x^{n-1}$. The right side has degree at most $n-1$, so comparing leading coefficients gives $\widetilde h_i-h_i=c/(2u_i)$, including the zero case. Sum after multiplying by $u_i$. This gives $c=nc/2$, whence $c=0$. Each $N_i$ has positive leading coefficient $\sum_{j\ne i}u_j^2$, so $a=0$.
+
+For an algorithm, integrate both derivatives with zero constants. Take the descending square root of $ND_i-DN_i$ through the constant coefficient of $h_i$, choosing leading coefficient $u_i$. Correcting the constant of $N$ by $c$ adds $c/(2u_i)$ to this last coefficient, and the constant of $D$ does not enter yet. The equation $N=\sum_i u_i h_i$ determines $c$. The square identity then determines the constant of $D$.
+\end{proof}
+
+A colour size is the sum of all its card sizes divided by $n-1$. This identifies the missing colour on every card. Apply Lemma~\ref{lem:probe} first to $u=\one$ and next to $\one+P_{\cdot j}$ for each colour $j$. Each restricted probe is known in its card's own coordinates. Subtraction of the columns $Ru=h/D$ yields $Q$, and $r_i=D_i/D$. This proves the first assertion without requiring a prior matching of the surviving indices between different cards.
+
+For a card missing $v$ form $R^{(v)}=(xI-A_{-v,-v})^{-1}$ and $Q^{(v)}=R^{(v)}P^{(v)}$. The block inverse identity gives
+\begin{equation}\label{eq:card}
+ Q_i^{(v)}=Q_i-\frac{R_{iv}}{r_v}Q_v\qquad (i\ne v).
+\end{equation}
+Here $R_{iv}/r_v=O(x^{-1})$ at infinity. This one order of decay is enough to choose a card that recognizes many rows at once.
+
+\section{Reading a subspace in one card}
+Choose a nonzero column $u\in K^b$ annihilating the prescribed proper subspace $L$. First recover the larger set $Z=\{i:Q_i u=0\}$. Write $\nu(p/q)=\deg q-\deg p$ for the order at infinity, with $\nu(0)=+\infty$. Since $R$ is invertible and the columns of $P$ are independent, $Q$ has full column rank. Choose $v$ with $Q_vu\ne0$ maximizing the finite value $d=\nu(Q_vu)$. This choice uses the recovered rows.
+
+In the card deleting $v$, the correction in~\eqref{eq:card}, after multiplication by $u$, has order at least $d+1$. Every nonzero first term has order at most $d$. Hence on the card
+\[
+ i\in Z \quad\Longleftrightarrow\quad \nu(Q_i^{(v)}u)>d .
+\]
+All of $Z$ survives. At any detected position solve for the original row and its resolvent entry:
+\[
+ Q_i=Q_i^{(v)}-\frac{Q_i^{(v)}u}{Q_vu}Q_v,\qquad
+ R_{iv}=-r_v\,\frac{Q_i^{(v)}u}{Q_vu}.
+\]
+Filter by membership in $L$ and read the induced matrix directly. In fact the induced part of the full resolvent follows too, by adding $R_{iv}R_{vj}/r_v$ to $R_{ij}^{(v)}$.
+
+Any fewer than $b$ specified rows span a proper subspace. With $b\ge3$ and distinct rows, any two vertices can be named together by their records, recovering every entry. For $b=2$ the same method recovers the induced matrix on each individual direction. It remains to handle pairs in different directions.
+
+\section{When all but one direction are distinct}
+Suppose $A,B$ give the same deck. Match the card occurrences in pairs and index both matrices by the same missing positions. They have the same $P,Q,r_i$. Write $\widehat R=(xI-B)^{-1}$. For each $v$ fix any colour-preserving isomorphism from the card deleting $v$ in $A$ to the corresponding card of $B$ and extend it to a permutation $\pi_v$ fixing $v$. Equation~\eqref{eq:card} gives
+\begin{equation}\label{eq:move}
+ Q_i-Q_{\pi_v i}=\frac{R_{iv}-\widehat R_{\pi_v i,v}}{r_v}Q_v \qquad(i\ne v).
+\end{equation}
+No compatibility between the choices of $\pi_v$ is assumed.
+
+Let $D=A-B$. Its diagonal vanishes by the coefficients of $x^{-2}$ in $r_i$. If $D_{ij}\ne0$, every $\pi_v$ moves at least one of $i,j$. For $v$ outside this pair that follows from the card isomorphism. For $v=i$, fixing $j$ in~\eqref{eq:move} would imply $R_{ji}=\widehat R_{ji}$ since $Q_i\ne0$. The coefficient of $x^{-2}$ would then give $A_{ji}=B_{ji}$. The case $v=j$ is identical.
+
+\subsection{Forcing a transitive set}
+Assume $D\ne0$, the rows are distinct and there are at least $n-1$ directions. Begin with $X$ the full vertex set. Maintain that every changed entry has both indices in $X$ and that $\Gamma_X=\langle\pi_v:v\in X\rangle$ preserves $X$. These permutations still act on all vertices. For any $i\in X$ write $O_i$ for its current orbit. Whenever $\pi_v i=l\ne i$, the nonzero difference $Q_i-Q_l$ determines the direction of $Q_v$. At most $|O_i|-1$ distinct directions can therefore cause a move of $i$. For any changed entry,
+\[
+ |X|-1\le\#\{\dir Q_v:v\in X\}\le |O_i|-1+|O_j|-1 .
+\]
+Different orbits would give an upper bound $|X|-2$. Thus $i,j$ lie in a common orbit of size at least $(|X|+1)/2$. Only one orbit can be that large. It contains all changed entries.
+
+Replace $X$ by this orbit. The new generated group is a subgroup of the previous group and preserves the selected orbit. Iteration gives a set $X$ on which $\Gamma_X$ acts transitively. Its size is at least three. Indeed each generator fixes one point of $X$, which precludes transitivity on two points, and a changed entry requires two points.
+
+\subsection{The exterior forces rank one}
+Let $Y$ be the complement of $X$ and write
+\[
+ A=\begin{pmatrix}A_X&T\\T^{\mathsf T}&C\end{pmatrix},\qquad
+ B=\begin{pmatrix}B_X&T\\T^{\mathsf T}&C\end{pmatrix}.
+\]
+Each generator restricts to an automorphism of $C$. The space $U_Y$ of columns constant on its group orbits in $Y$ contains every column of $P_Y$ and is invariant under $R_C=(xI-C)^{-1}$. For any exterior orbit $L$ the column $T\one_L$ is invariant on $X$. Indeed $\pi_v$ preserves the sum over $L$ for indices $i\ne v$ by the card isomorphism and fixes $v$ itself. Hence $T U_Y\subseteq\langle\one_X\rangle$. Colour preservation gives the same constraint on every column of $P_X$.
+
+Eliminating $Y$ from $(xI-A)Q=P$ gives
+\[
+ (xI-A_X-T R_C T^{\mathsf T})Q_X=P_X+T R_C P_Y.
+\]
+If $Y$ is empty omit terms involving $T$. The left coefficient matrix is invertible over $K$, while the right side has rank at most one. All rows in $X$ have a single direction, contradicting the lower bound $|X|-1$ on their number of directions. This finishes Theorem~\ref{th:walk}.
+
+\section{A further test by possible changed entries}
+There is a useful test even with many repeated directions. Assume $b\ge2$ and distinct rows. For each $i$ form the set
+\[
+ W_i=\{\dir(Q_i-Q_l):l\ne i,\ l\text{ of the same colour as }i\}.
+\]
+Let $\mathcal E$ be the graph retaining a pair $ij$ only if
+\begin{enumerate}
+\item $Q_i,Q_j$ have different directions,
+\item $\dir Q_i\in W_j$ and $\dir Q_j\in W_i$,
+\item $W_i\cup W_j$ contains every direction of a full row.
+\end{enumerate}
+These tests use only the deck. By the subspace assertion, an entry within one direction cannot differ. The two incident deletions and all other deletions in~\eqref{eq:move} give the remaining tests.
+
+\begin{proposition}\label{prop:linear}
+If the only real symmetric matrix $D$ with zero diagonal, supported on $\mathcal E$ and satisfying $DQ=0$, is zero, the deck determines $A$. It suffices that deleting vertices of degree less than three iteratively empties $\mathcal E$.
+\end{proposition}
+\begin{proof}
+Subtract the two equations for $Q$ to get $DQ=0$. This is a finite real linear system after multiplying by $D_A=\det(xI-A)$ and equating coefficients. No two rows are proportional over the reals, since their leading terms are unit colour rows and the rows are distinct. Thus each nonzero row of a feasible $D$ has at least three nonzero entries. Peeling rows of smaller possible support preserves every feasible nonzero entry. If nothing remains there is no alternative matrix.
+\end{proof}
+
+One may further discard a possible entry $ij$ whenever $Q_j$ is outside the real span of the rows indexed by the other current neighbours of $i$. The same row equation justifies each such deletion. Failure of the test yields only necessary linear conditions on a rival.
+
+\section{Ordinary graphs and the choice of weights}
+For an ordinary graph, colours can be used provided a common rule identifies each survivor's original class on every card for every candidate. For example, summing the card edge counts and dividing by $n-2$ gives the original edge count. Subtraction gives the degree of every missing vertex. Partition the occurring degrees into maximal intervals of consecutive integers. A surviving degree $d$ can only have been $d$ or $d+1$, so all possible original degrees lie in one interval.
+
+This refinement can be repeated. For the current colours the coefficient of $x^{-2}$ in $Q$ is $AP$. Inside one colour form the graph on the distinct neighbour-count vectors, joining vectors differing by one unit in one coordinate. Use its connected components as new colours, canonically ordered by their vector lists. In a card missing colour $a$, a count vector $p$ came from $p$ or $p+e_a$, so the new colour is identified on the card. Any actual refinement increases the number of colours, and the process terminates.
+
+For each unordered colour pair give edges and nonedges two different real weights and assign diagonal entries by colour. The valuation and movement arguments apply to this weighted matrix, whose cards are available and whose entries with their colours recover adjacency. We can first test degenerate weights that ignore some edges and then perturb them along a line to a choice distinguishing edges from nonedges. Each required row difference or minor is a rational function of $x$ and the perturbation. Clearing denominators leaves a nonzero coefficient in $x$ at the starting value, which has only finitely many zeros as a polynomial in the perturbation. Avoid these zeros and the finitely many forbidden coincidences. The weighted deck then certifies the same distinctness conditions.
+
+\begin{corollary}\label{cor:paths}
+Suppose the edges between two named colours form a spanning disjoint union of paths of distinct even orders. The coloured graph is reconstructible regardless of the edges within either colour. The same is true from ordinary cards when the colouring is recoverable there.
+\end{corollary}
+\begin{proof}
+Ignore intraclass edges initially. Along a path of order $2m$ number from the endpoint of the first colour. Put $N=2m+1$ and $F_i=Q_{i1}+Q_{i2}$. Then $xF_i-F_{i-1}-F_{i+1}=1$ and $F_0=F_N=0$. Substituting $x=s+s^{-1}$ gives
+\[
+ F_i(x)=\frac{(1-s^i)(1-s^{N-i})}{(x-2)(1+s^N)}
+\]
+by direct substitution into this recurrence. Even walks end in the starting colour and odd walks in the other one. Thus for fixed colour the direction determines $F_i(-x)/F_i(x)$. Let $j$ be the odd one of $i,N-i$. Replacing $s$ by $-s$ gives
+\[
+ \frac{-x-2}{x-2}\frac{F_i(-x)}{F_i(x)}
+   =\frac{1+s^j}{1-s^j}\frac{1+s^N}{1-s^N}.
+\]
+At zero the first nonconstant term is $2s^j$. Cancel the first factor to recover $N$ in the same way. Colour gives $i=j$ or $i=N-j$, and distinct orders identify the path. Consequently all directions differ. Restore the intraclass edges by a small nonzero weight and apply Theorem~\ref{th:walk}.
+\end{proof}
+
+For instance take an alternating spanning path on two classes of $m\ge5$ vertices each, with maximum internal degree one in the first class and minimum internal degree four in the other. Full degrees are at most three and at least five respectively, so the two classes can be read on ordinary cards. A cut between these ranges is enough even if one side is further split by degree gaps.
+
+
+\section{A small example and exact checks}
+Consider a five-vertex path in order, with colours $B,A,A,B,A$ and columns ordered $A,B$. Put $d(x)=x^5-4x^3+3x$. The rows of $d(x)Q$ at the three vertices of colour $A$ are
+\[
+ (x^3+x^2-2x)(x,1),\quad
+ (x^3+x^2-x-1)(x,1),\quad
+ (x^3-2x+1)(x,1).
+\]
+The difference of the first and fourth rows is $(1-x^2)(x,1)$. These identities follow by the tridiagonal recurrence with right side $P$. The two rows of colour $B$ cannot have equal direction, since their nonzero difference has the direction of colour $A$. All rows differ but there are only three directions. Each $W_i$ consists of the direction of $(x,1)$ alone, so no pair passes the third test. Proposition~\ref{prop:linear} applies.
+
+The program \path{checks/verify.py} uses integer coefficients and Newton identities. For orders three through five it checks every labelled simple graph with every partition into two or three classes, naming the classes in order of first occurrence. The $41\,824$ cases test the polynomial recovery and the selection rule for coordinate hyperplanes. Of $7\,404$ two-colour cases with distinct rows, $6\,924$ have at least $n-1$ directions. The possible-entry and degree tests also certify the remaining $480$. These counts are for labelled inputs, without any extrapolation to higher orders.
+
+The program also checks signed matrices with nonzero probes and the pairwise distinctness of all $110$ directions for the disjoint paths of orders $2,4,\ldots,20$. The proofs do not use these computations.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Hagos}
+E.~M.~Hagos.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r12}{The characteristic polynomial of a graph is reconstructible from the characteristic polynomials of its vertex-deleted subgraphs and their complements}.
+\emph{Electronic Journal of Combinatorics} \textbf{7} (2000), R12.
+\end{thebibliography}
+\end{document}

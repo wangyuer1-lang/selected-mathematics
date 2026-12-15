@@ -1,0 +1,1522 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{68R15, 05A16, 94B05, 11R18}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cy}[1]{C_{#1}}
+\newcommand{\Nm}{\operatorname{Norm}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\pp}{\mathfrak p}
+\title{Anonymous substring compositions on a line and on a circle}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Anonymous substring compositions on a line and on a circle},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Retain the lengths and weights of all substrings of a binary
+word but forget their starting positions. On a line the failure
+probability for reconstruction up to reversal is exponentially
+small under the uniform law. The total weight and one parity
+bit per length suffice. With just the longest lengths we obtain
+a sharp cutoff at $\lfloor n/2\rfloor+1$. On a circle the failure
+probability up to dihedral symmetry is at most $n^{-1+o(1)}$.
+Worst-case circular lists can exceed every fixed power of $n$.
+For fixed $d=\gcd(n,m)$, with $m$ the word weight, the optimal
+polynomial exponent has order $\tau(d)$. We show that a uniform
+$n^{O(\tau(d))}$ bound is equivalent to a corresponding bound
+for periodic binary autocorrelation and give more precise
+reductions for prime $d$.
+\end{abstract}
+\section{Two summaries of the substring compositions}
+
+\label{sec:string}
+Two boundary conventions lead to different inverse problems.
+The endpoints of a linear word permit a comparison of a prefix
+and its reflection. With no endpoints the gaps between ones
+supply a new cyclic word with nonuniform letters. We first
+study the linear convention, then turn to random rings in
+Section~\ref{sec:ringwords} and to extremal lists in
+Section~\ref{sec:ringext}. The last part reduces the remaining
+uniform bound to a problem about binary pair counts.
+
+For a linear binary word $s_1\ldots s_n$ take every nonempty contiguous substring once, with multiplicities. Record its length and its number of ones, losing the start position. The resulting multiset is the composition record of Acharya, Das, Milenkovic, Orlitsky and Pan~\cite{Acharya}. Equivalent words are a word and its reversal. Keep the names of both symbols. We address two questions at the end of~\cite{Acharya} about the proportion of reconstructible words and the number of possible records.
+
+Write $L=n+1$, $m=\lfloor n/2\rfloor$, $B_j=\sum_{i=1}^j s_i$ for $0\le j<L$ and $w_{j\ell}=B_{j+\ell}-B_j$. Define
+\begin{equation}\label{eq:string-summary}
+ M_\ell=\sum_{j=0}^{n-\ell} w_{j\ell},\qquad
+ h_\ell=\sum_{j=0}^{n-\ell}\binom{w_{j\ell}}{2},\qquad H_\ell=h_\ell\bmod 2
+ \qquad(1\le\ell\le n).
+\end{equation}
+Thus $H_\ell$ counts modulo two the incidences between pairs of ones and substrings of length $\ell$ containing the pair. Below we use the term \emph{failure} if a second word has the same data and is outside the reversal class. The competitor is unrestricted.
+
+\begin{theorem}[Typical reconstruction with one additional bit]\label{thm:string}
+With independent fair bits, for some absolute $c>0$ and all sufficiently large $n$,
+\[
+ \Pr(\text{failure from the full record})
+ \ \le\ \Pr(\text{failure from }(M,H))\ \le\ e^{-cn}.
+\]
+The conclusion holds if the events $s_i\ne s_{L-i}$, $1\le i\le m$, are independent with probabilities in $[\eta,1-\eta]$ for fixed $\eta>0$, with $c=c(\eta)$. No distribution is required on the orientations or the matching pairs given these events. For every input a binary linear system gives \emph{all} words with its $(M,H)$, in the form of a translate of a linear space. In particular one can decide uniqueness and recover a unique reversal class in deterministic polynomial time.
+\end{theorem}
+
+\subsection{How many records this gives}
+
+Both the number of composition records and the number of $(M,H)$ records on all binary words satisfy
+\begin{equation}\label{eq:string-count}
+ \#\text{records}=\frac{2^n+2^{\lceil n/2\rceil}}{2}-O(2^n e^{-cn})
+                  =2^{n-1}(1+O(e^{-c'n})).
+\end{equation}
+Indeed, the fraction on the left of the subtraction is the number of reversal classes. Each merger costs at most the number of failed words. The factor $1/2$ in the asymptotic is forced by the model. For independent identically distributed bits with any fixed bias strictly between zero and one, the conditional Shannon entropy in bits given either record is $1+O(e^{-c'n})$. Given a successful nonpalindromic record the two words have equal probability. Palindromes and failures together have exponentially small probability, and even then the entropy is at most $n$. Conditioning on a prescribed weight in $[\epsilon n,(1-\epsilon)n]$ still gives exponentially small failure, by taking the matching bias and dividing by the probability of its mode, which is at least $1/(n+1)$.
+
+The exponential scale cannot be improved uniformly in $n$. Use the interleaving of~\cite{Acharya} for $L=3d$, inserting $t_1,\ldots,t_{d-1}$ between $d$ copies of $01$. Replace every $01$ block by $10$. With $b_j$ the prefix sums of $t$, the generating polynomial $\sum_{i=0}^n z^i y^{B_i}$ for the first word is
+\[
+ (1+z+z^2y)\sum_{j=0}^{d-1}z^{3j}y^{j+b_j}.
+\]
+The replacement changes just the first factor to $1+zy+z^2y$, its reciprocal up to a monomial. The product of the polynomial with its value at $(z^{-1},y^{-1})$ is unchanged. Its positive powers of $z$ count the composition record. Unless $t$ is palindromic these two words are inequivalent. This accounts for at least $2^{d-1}-2^{\lceil(d-1)/2\rceil}$ failed words.
+
+\subsection{The integer identity behind the decoder}
+Set $M_0=0$. For $1\le i\le m$ put
+\[
+ b_i=s_i+s_{L-i}=2M_i-M_{i-1}-M_{i+1}.
+\]
+In fact $s_i$ occurs $\min(i,L-i,\ell,L-\ell)$ times in $M_\ell$. A possible middle bit is determined by $T=M_1$. Hence $M$ is equivalent to the $b_i$ and the middle bit when present. There are exactly $2^t$ words with this $M$, where $t$ is the number of $b_i=1$. With fair bits $t=n/4+o(n)$ with probability tending to one.
+
+Define $r_i=s_i-s_{L-i}$ for $1\le i<L$ and $r_0=0$. A competitor with these first totals swaps the two sites in some subset of the $t$ unequal pairs. Let $u_i=r_i$ on the chosen pairs and zero elsewhere, and $v=r-u$. On the full cycle of length $L$ all three vectors are odd under $i\mapsto-i$. The competitor has difference vector $-u+v$. Nontrivial failure requires $u,v$ both nonzero. Write $U_j=\sum_{i=1}^j u_i$, with $V,R$ defined similarly. The prefixes are symmetric under $j\mapsto n-j$ and vanish at $0,n$.
+
+For a length-$L$ vector $W$ use $[W]=\sum_{j=0}^n W_j z^j$, let $D=1+z+\dots+z^n$, and use $[UV]$ for the polynomial of pointwise products. In particular $[u]=(1-z)[U]$. A prime on a statistic means its value on the competitor.
+
+\begin{lemma}[Mixed prefix identity]\label{lem:strprefix}
+As an identity of integer polynomials,
+\begin{equation}\label{eq:stringprefix}
+ F(U,V):=D[UV]-[U][V]=\sum_{\ell=1}^n(h_\ell-h'_\ell)
+                          (z^{n-\ell}+z^{n+\ell}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $a_j=\sum_{i=1}^j(s_i+s_{L-i})-T$. Then $2B_j-T=a_j+R_j$ and $a_{n-j}=-a_j$. In the product
+\[
+ [\exp(x(a+R))]\,[\exp(x(a-R))]
+\]
+take the exponential entrywise. At $z^{n+\ell}$ the coefficient of $x^2$ is $2\sum_j w_{j\ell}^2$. The full coefficient polynomial of $x^2$ is $D[a^2+R^2]+[a]^2-[R]^2$. Subtract the result with $R=-U+V$ from that with $R=U+V$. The polynomial difference is $4F$, while the measured difference at $n+\ell$ is $4(h_\ell-h'_\ell)$ because $M=M'$. Reversal symmetry and the zero middle coefficient complete the identity.
+\end{proof}
+
+\subsection{Exact linear decoding and a second rank bound}
+
+Reduce modulo two. The mask $r_i=b_i\bmod2$ and $R$ are now known. For a choice of swapped pairs the difference of the recorded bits is the upper half of
+\begin{equation}\label{eq:strlinear}
+        D[U+UR]+[U]^2+[U][R]\quad\text{in }\FF_2[z].
+\end{equation}
+Every term is linear in $u$ over $\FF_2$, including the polynomial square. Choose a base orientation, compute its bits, and use the $t$ single swaps as the columns of the difference map. Solving for the observed difference gives the entire fibre. If $t>0$ the all-swap vector is always a nonzero kernel vector. Precisely when the nullity is one the answer is unique up to reversal. If $t=0$ there is no ambiguity. This algorithm uses $O(n^3)$ elementary operations by direct polynomial products and elimination. Computing $M,H$ for one word takes $O(n^2)$ operations on $O(\log n)$-bit integers. From the composition record one can of course sum directly. Inconsistent data can be rejected by recomputing $M$ and checking consistency of the system.
+
+For each good mask one can choose just $t-1$ independent rows if $t>0$. The lengths are functions of $M$ alone. This is optimal even for adaptive binary questions given $M$, since all $2^{t-1}$ classes must be distinguished. The result concerns the number of extra bits once $M$ has been supplied.
+
+\begin{lemma}[Two complementary dimension bounds]\label{lem:strtri}
+Over any field fix $u\ne0$ with the indicated odd extension, zero at the fixed sites. The space of similarly extended $v$ satisfying $F(U,V)=0$ has dimension at most $\lfloor m/2\rfloor$.
+\end{lemma}
+\begin{proof}
+The free variables for $v$ can equivalently be taken to be $V_1,\ldots,V_m$. Suppose $s$ of the corresponding $U_j$ are nonzero. The map $V\mapsto [UV]$ has rank at most $s$ by symmetry. It is injective on solutions, since $[UV]$ determines $[U][V]$ and $[U]$ is nonzero. Conversely, the equation at $z^j$ for $1\le j\le m$ has newest term $U_jV_j$, because $U_0=V_0=0$. These give $s$ distinct pivots. The two bounds $s$ and $m-s$ imply the claim.
+\end{proof}
+
+The first ingredient for the probability estimate is this last lemma. The second is obtained by adding the equations at complementary lengths, which moves the problem from polynomials to a finite cyclic group.
+
+\section{Cyclic codes and the exceptional probability}
+
+\label{sec:strcodes}
+For $1\le\ell\le\lfloor L/2\rfloor$ put
+\[
+        k_\ell=h_\ell+h_{L-\ell},\qquad K_\ell=k_\ell\bmod 2.
+\]
+When $\ell=L/2$ the term is doubled. We call these the folded sums and their parities. The first totals $M$ remain available. We prove Theorem~\ref{thm:string} and the following comparison.
+
+\begin{theorem}[Folding the extra bits]\label{thm:strfoldbit}
+For independent fair bits the failure probability from $(M,K)$ is at most $\exp(-c\sqrt n)$ for large $n$. For infinitely many $n$ it is at least $\exp(-C\sqrt n)$ for an absolute $C$. For every input the fibre is still an affine binary space.
+\end{theorem}
+
+\subsection{From a swap to two cyclic codes}
+Work modulo $f=z^L-1$. By \eqref{eq:stringprefix} equality of the folded sums is equivalent to $F(U,V)=0$ in the cyclic ring, with the same statement for their parities over $\FF_2$. This holds because the exponents $n+\ell$ and $n-(L-\ell)$ coincide there. Multiplication by $(1-z)^2$ gives the necessary condition
+\begin{equation}\label{eq:strcycle}
+             [u][v]=0\quad\bmod f.
+\end{equation}
+For odd $L$ over $\FF_2$ it is sufficient for equality of the folded bits. Indeed $1$ is a simple root of $f$, and $F(1)=0$ since a symmetric vector of odd length sums to its middle entry in characteristic two. This argument allows the possible exceptional root without dividing by zero. For even $L$ we only use necessity.
+
+For the rest of this section work over $\FF_2$. Write $Y$ for the space of symmetric vectors on $\ZZ/L$ vanishing at the fixed points of $i\mapsto-i$. It is the image of $1+\iota$, where $\iota$ is that reflection. Identify it with $\FF_2^m$ via the coordinates $1,\ldots,m$. A reciprocal polynomial below is monic with constant term one and unchanged by reversing its coefficients.
+
+Given \eqref{eq:strcycle}, let $g=\gcd(f,[u])$. It is reciprocal since $[u]$ is reflection invariant modulo $f$ and $z$ is a unit. There is a pair of cyclic codes
+\[
+   C=(g),\quad B=(f/g),\qquad
+   u\in A=C\cap Y,\qquad v\in E=B\cap Y .
+\]
+Here codes are ideals in $\FF_2[z]/(f)$ and dimensions of $C,B$ are $a=L-\deg g$ and $L-a$. They are orthogonal for the ordinary dot product on $L$ coordinates, since the constant coefficient of $[x]\iota[y]$ gives that product and $\iota B=B$. Thus $B=C^\perp$. No semisimplicity is required, and the codes may intersect. Exchange the codes and the roles of $u,v$ if necessary so $1\le a\le L/2$ in a nontrivial failure.
+
+\begin{lemma}[Common initial coordinates]\label{lem:strwindow}
+Every cyclic code $C$ of dimension $a$ is determined bijectively by its values on any $a$ consecutive sites. If it is invariant under reflection, then
+\[
+  \lfloor a/2\rfloor-1\ \le\ \dim A\ \le\ \lfloor a/2\rfloor
+\]
+and projection to the first $\lfloor a/2\rfloor$ positive sites is injective on $A$.
+\end{lemma}
+\begin{proof}
+A codeword vanishing on an $a$-window can be shifted to have degree less than $L-a=\deg g$, hence is zero. Reflection and zero at zero give injectivity on $A$ by taking a window around zero. The fixed subspace of reflection on $C$ is determined by at most $\lfloor a/2\rfloor+1$ entries, allowing the value at zero. Its codimension, the dimension of $(1+\iota)C\subset A$, gives the required lower bound.
+\end{proof}
+
+\begin{lemma}[Divisors]\label{lem:strdiv}
+The number $N_L(a)$ of reciprocal divisors of $f$ of degree $a$ satisfies
+\[
+ N_L(a)\le 2^{\lfloor a/2\rfloor},\qquad
+ N_L(a)\le 2^{a/3+O(L^{1/3})},\qquad
+ \sum_a N_L(a)=2^{o(L)}.
+\]
+\end{lemma}
+\begin{proof}
+The first bound counts free coefficients. Group the distinct irreducible divisors into blocks under reciprocation. A block is self-reciprocal or is the product of two reciprocal partners. The number $c_b$ of blocks of degree $b$ is at most $\min(2^{b/2},L/b)$. Allowing arbitrary repetitions, for fixed $0<\gamma<1/2$ and $\rho=2^{-\gamma}$,
+\[
+ N_L(a)\rho^a\le\prod_{b\ge1}(1-\rho^b)^{-c_b},
+ \qquad
+ \log_2\prod_{b\ge1}(1-\rho^b)^{-c_b}
+ \ll_\gamma \sum_b c_b\rho^b=O_\gamma(L^{1-2\gamma}).
+\]
+Split the sum at $2\log_2 L$. Take $\gamma=1/3$ for the second bound and then arbitrarily small fixed $\gamma$ for the last. The degree-$a$ choice here can be $f/g$.
+\end{proof}
+
+\subsection{An estimate uniform in the bias}
+A vector of independent bits with atom probabilities at most $1-\eta$ hits an affine subspace of codimension $b$ with probability at most $(1-\eta)^b$. Condition on all the nonpivot bits and use the required values on the pivot positions.
+
+Fix a pair of codes above. Put $t=\lfloor a/2\rfloor$ and $I=\{1,\ldots,t\}$. Conditional on $r_I$ with $z_0$ zeros, any feasible pair must satisfy $u_I+v_I=r_I$ and both vanish at its zero positions, by disjointness. These are $t+z_0$ independent constraints on two unrestricted blocks. By Lemma~\ref{lem:strwindow} both $A$ and $E$ project to $I$ with codimension at most one. Hence on $A\times E$ at least $t+z_0-2$ constraints remain independent. Since $\dim A+\dim E\le m+1$, the allowed $r$ outside $I$ lie in an affine space of dimension at most $m-t-z_0+3$, or form the empty set. Other restrictions can only lower the probability. Averaging over $r_I$ gives
+\begin{equation}\label{eq:strlarge}
+ \Pr(\text{a disjoint splitting for these codes})\le
+ (1-\eta)^{-3}\,(1-\eta^2)^t .
+\end{equation}
+In particular the union over $a\ge\delta L$ has exponentially small probability for any fixed $\delta>0$, by Lemma~\ref{lem:strdiv}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:string}]
+The linear statement follows from \eqref{eq:strlinear}. A failure supplies the codes above and also satisfies the full polynomial identity $F=0$ over $\FF_2$. For $a\le\delta L$ there are at most $2^{a/2}$ choices of $u\in A$ per code pair. For each nonzero one, $r$ belongs to the translate by $u$ of a space of dimension at most $m/2$ by Lemma~\ref{lem:strtri}. Summing gives
+\[
+ 2^{o(L)+\delta L/2}(1-\eta)^{m/2}.
+\]
+Take $\delta>0$ small enough in terms of $\eta$. The larger codes have already been treated in \eqref{eq:strlarge}. The full composition record supplies both summaries, proving the claim.
+\end{proof}
+
+\subsection{What is lost by adding complementary lengths}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:strfoldbit}]
+Folding is a linear operation on $H$. By \eqref{eq:strlarge} we only need $a\le\delta L$, with $\delta\le 1/4$ to be fixed. Now $r$ is uniform. For a fixed nonzero $u\in A$ of weight $w$ on the first half, $v\in E$ has to vanish on its $w$ occupied sites. These equations have rank at least $w(1-2a/L)$ on $E$. Indeed any dependency lifts by reflection to a vector in $C=B^\perp$ supported on the corresponding $2w$ sites, by testing the half-vector against all $(1+\iota)x$ with $x\in B$. The lift is injective. The dimension of such a shortened code is at most $2wa/L$, since its dimension is bounded by the number of allowed positions in every $a$-window, and we may average over the windows.
+
+Since $\dim E\le (L-a)/2$, summing over possible $u$ gives for each code pair the probability bound
+\[
+  2^{-a/2+O(1)}\sum_{0\ne u\in A}2^{-w(u)/2}
+   \ \le\ 2^{-a/2+O(1)}\left((1+2^{-L/(4a)})^a-1\right).
+\]
+For the inequality use the full weight $2w$ and enlarge the sum to all nonzero words of $C$. For a full word of weight $W$ its mean weight in an $a$-window is $aW/L$. Apply convexity to $x\mapsto 2^{-Lx/(4a)}$ and sum over words. Each window reads all nonzero $a$-bit vectors once, by Lemma~\ref{lem:strwindow}.
+
+For $a\le\sqrt L$ use $N_L(a)\le 2^{a/2}$ and the subtraction of one. The parenthesis is at most $2a\,2^{-\sqrt L/4}$ for large $L$. For $\sqrt L\le a\le\delta L$ use the second bound in Lemma~\ref{lem:strdiv} and take $\log_2(1+2^{-1/(4\delta)})<1/12$. The resulting sum is $\exp(-\Omega(\sqrt L))$.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:strfoldbit}]
+Take $L=kd$ with odd $k,d$ of comparable size tending to infinity. Require all bits of $r$ on the two residue classes $\pm 1\bmod d$ to be one, and the sum in each other pair of nonzero classes to vanish \emph{separately} modulo two. Also require $r_d=1$. Symmetry makes one test per pair sufficient. The zero class automatically sums to zero. This costs probability
+\[
+              2^{-k-(d-3)/2-1}.
+\]
+Choose $u$ to be the part on the two designated classes. Convolution by this periodic vector adds residue-class sums of $v$, all zero. Thus \eqref{eq:strcycle} holds and is sufficient here. Both parts are nonzero, proving failure.
+\end{proof}
+
+\section{A sharp cutoff for the longest substrings}
+
+\label{sec:longstr}
+We address the question of taking only a fraction of the substrings in~\cite{Acharya} for a prescribed family of lengths. There is a sharp threshold for keeping all lengths from the top down. Here we keep the first two moments exactly. The proof also works for letters that carry additive weights.
+
+Let $S$ be a fixed finite subset of a real vector space, with at least two elements. Assume unordered pairs in $S$, allowing repetition, have distinct sums. Such a set is called a Sidon set. Take independent letters with a fixed common law $p_s>0$ on $S$. Define
+\[
+ \rho=\sum_{s\in S}p_s^2,\qquad
+ D_0=\rank_{\ZZ}\langle s-s':s,s'\in S\rangle_{\ZZ}.
+\]
+The rank refers to the additive group generated by the differences. Give a substring the sum of its letter weights. Use either the full multiset of these sums at each retained length or just their sum and the sum of their symmetric squares. In coordinates the latter records all first and second moments, including cross terms, without division by the sample size. The ordinary composition model on $q$ symbols is obtained with the $q$ coordinate vectors, so $D_0=q-1$. For binary strings one can simply use $S=\{0,1\}$, giving the data $(M,h)$ from \eqref{eq:string-summary}.
+
+\begin{theorem}[Longest lengths]\label{thm:strlong}
+Let $m=\lfloor n/2\rfloor$. Keep all lengths from $n$ down through $n-m-w$, with $0\le w<n-m$. For either observation above, for some $\delta>0$ depending only on the letter model, uniformly for $0\le w\le\delta m$,
+\[
+       \Pr(\text{failure})\asymp_{S,p} n^{-D_0/2}\rho^w .
+\]
+For $w\ge\delta m$ the probability is exponentially small in $n$. With just the $m$ longest lengths the failure probability stays bounded away from zero, even for the full statistics.
+\end{theorem}
+
+For example, the $m+1$ longest lengths suffice with probability tending to one. They represent $(m+1)(m+2)/2$ substrings out of $n(n+1)/2$, a fraction tending to $1/4$. For fair bits the failure probability is of order $2^{-w}/\sqrt n$ in the stated range. The threshold concerns nested sets of longest lengths. It makes no minimality claim among arbitrary designs of the same size.
+
+\subsection{Three elementary estimates}
+Use the same $r_i=s_i-s_{L-i}$, now vector valued. On $1\le i\le m$ these are independent. The zero atom has mass $\rho<1$. Any nonzero difference specifies a unique ordered pair by the Sidon property. Its probability is at most $\rho/2$, by $2p_s p_t\le p_s^2+p_t^2$.
+
+For the partial sums $R_j$ the maximal atom satisfies
+\begin{equation}\label{eq:strwalk}
+ \sup_x\Pr(R_j=x)=\Pr(R_j=0)\asymp (1+j)^{-D_0/2}.
+\end{equation}
+Translate all letters by a fixed letter and use a basis of their finitely generated torsion-free group to represent them by integer $D_0$-vectors. The characteristic function of a difference on the torus is $\phi(\theta)=|\sum_s p_s\exp(2\pi\ii\langle s,\theta\rangle)|^2$. It is nonnegative, equals one only at the origin, and $1-\phi$ is comparable to $\|\theta\|^2$ near zero because the differences span. Fourier inversion gives the maximum at zero. Integrate $\phi^j$, using a ball of radius $c/\sqrt j$ for the lower estimate, a Gaussian near zero and compactness elsewhere for the upper one.
+
+For any fixed $\eta>0$ we also have
+\begin{equation}\label{eq:strvisits}
+ \Pr(\#\{0\le j<m:R_j=0\}\ge\eta m)\le C_\eta e^{-c_\eta m}.
+\end{equation}
+Split time into consecutive blocks of a large fixed length $B$. Conditional on each starting point, the expected number $Z$ of visits within a block is $O(\sqrt B)$ by \eqref{eq:strwalk}. As $0\le Z/B\le1$, the conditional expectation of $\exp(Z/B)$ is at most $1+(e-1)O(B^{-1/2})$. Choose $B$ so its logarithm is less than $\eta/2$, multiply successive conditional estimates and apply Markov's inequality, absorbing a partial block into $C_\eta$.
+
+\subsection{The first place the two orientations separate}
+The first totals satisfy $M_\ell=M_{L-\ell}$, so the given ones determine all opposite pair sums and any middle letter. By the Sidon hypothesis the two letters in each pair are known without their order. Use $u,v$ for the swapped and unswapped parts of $r$ as before. For the vector versions of the identities, identify a vector with the corresponding linear form in real indeterminates. All products in this argument are ordinary products of these linear forms. Multiplication by a nonzero vector is injective on vectors.
+
+The calculation in Lemma~\ref{lem:strprefix} uses only equality of first totals and the difference of second moments. Equivalently apply it after each real linear projection, using squared sums in place of the binomial coefficient. On the retained lengths the coefficients of $F$ at $0,\ldots,m+w$ vanish. Multiplying by $1-z$ and then by $(1-z)^2$ in the original identity gives, for $j\le m+w$,
+\begin{align}
+ U_j V_j &=\sum_{i=1}^{j-1} u_i V_{j-i},\label{eq:strlate}\\
+ c_j:=\sum_{i=1}^{j-1} u_i v_{j-i} &= u_j V_{j-1}+v_j U_{j-1}.\label{eq:strstep}
+\end{align}
+Indeed $(1-z)D=1-z^L$ and $u_jv_j=0$. The second equation is the first difference of the first.
+
+Exchange the parts if needed so that the first nonzero position $a$ of $v$ precedes the first nonzero position $b$ of $u$. In any failure $a<b\le m$. Necessarily $R_{b-1}=0$, by \eqref{eq:strlate} at $b$. Set
+\[
+     t=\min(b-1,m+w-b).
+\]
+Fix the letters through their differences $r_b,\ldots,r_m$ and assign the unequal pairs at $b,\ldots,\min(b+t,m)$ to the two parts, with $u_b=r_b\ne0$. The extension on the other side of the middle is fixed by reflection. Using $R_{b-1}=0$, the left side of \eqref{eq:strlate} at $j=b+i$ is known for $1\le i\le t$. The right side has newest term $u_b V_i$ with $V_i=R_i$. Thus the equations successively prescribe the first $t$ differences. There is at most one possible choice at each step.
+
+Before imposing the zero sum, the probability of the prescribed first $t$ differences is at most $\rho^t$. The remaining $b-1-t$ differences up to $b-1$ must then hit one specified sum. By \eqref{eq:strwalk} and the mean number of assignments of the suffix, we get
+\begin{equation}\label{eq:strlatebound}
+ \Pr(\text{failure with this }b)
+ \le C\,\rho^t (2-\rho)^{\min(t,m-b)}(b-t)^{-D_0/2}.
+\end{equation}
+A zero difference offers one choice and a nonzero one offers two, with only one at $b$. This computation uses independence before testing the zero sum.
+
+Assume $w\le m/8$. For $\epsilon m\le b\le 3m/4$ with fixed $\epsilon>0$, the exponent $t$ is linear in $m$, and $\rho(2-\rho)<1$. The total contribution is exponentially small. For $b>3m/4$, one has $b-t\ge3m/8$ and $t=m-b+w$. Summing the geometric series gives $O(m^{-D_0/2}\rho^w)$.
+
+\subsection{Early separations are exponentially unlikely}
+We prove a uniform bound for $b\le\epsilon m$ for some sufficiently small fixed $\epsilon>0$, using only \eqref{eq:strstep} up to $m$. A path assigns each nonzero difference successively to $u$ or $v$, with a single choice at zero. The state at time $j$ is $(U_j,V_j)$. From any past path the left side $c_j$ of \eqref{eq:strstep} is already known before $r_j$ is drawn. The mean number of admissible extensions at step $j$ is at most
+\[
+\begin{array}{c|ccc}
+ \text{nonzero entries of the previous state}&0&1&2\\ \hline
+ \text{upper bound}& 2-\rho & 1 & \rho .
+\end{array}
+\]
+For one active entry and $c_j=0$ all differences allow one assignment. If $c_j\ne0$, only a prescribed nonzero difference can work. With two active entries and $c_j=0$, only the zero difference works. For $c_j\ne0$ each possible assignment prescribes at most one nonzero difference, giving a total of at most $2(\rho/2)$.
+
+Weight each path by the product of the reciprocals of these bounds at its steps. The expected sum of weights of surviving paths is at most one by conditional expectation, regardless of the dependence between paths. Choose $0<\eta<\epsilon$ so small that $\rho^{-\epsilon}(2-\rho)^{-\eta}>1$. A state with both entries zero has $R_j=0$, and \eqref{eq:strvisits} bounds the probability of at least $\eta m$ such states. Off this event, a path with at least $\epsilon m$ states having both entries nonzero among times $0,\ldots,m-1$ has exponentially large weight. Existence of any such path has exponentially small probability.
+
+It remains to exclude paths with at most $2\epsilon m+1$ exceptional states among times $0,\ldots,m$, where an exceptional state has either zero or two nonzero entries. Describe these paths as follows.
+\begin{enumerate}
+\item Specify the exceptional times and the active entry in each intervening run. Two consecutive nonexceptional states must have the same active entry, since only one prefix can change per step.
+\item Mark as irregular every step with an exceptional endpoint, at most $4\epsilon m+2$ steps. Specify one assignment label for each irregular step, including an arbitrary label for a zero difference. On all other steps the active label gives the assignment. At each such regular step $c_j=0$ is necessary by \eqref{eq:strstep}.
+\item Specify $a,b$. For fixed $\epsilon$ the number of descriptions is at most $\exp((O(\epsilon\log(1/\epsilon))+o(1))m)$ by the binomial bound on choices of times and two choices per run or irregular step.
+\end{enumerate}
+Fix a description and reveal $r_1,\ldots,r_b$. Discard inconsistent initial positions. For every $i>b$, the first possible appearance of the variable $r_i$ in $c_j$ is at
+\[
+       j=i+a\quad\text{for label }u,\qquad
+       j=i+b\quad\text{for label }v .
+\]
+Reveal the remaining independent variables in order of these times, grouping ties. At a first appearance the coefficient of each new variable in $c_j$ is the fixed nonzero $v_a$ or $u_b$. Every other term uses earlier variables. In particular there is no product of two new variables. The probability of the test $c_j=0$ is at most $\rho$ given all preceding reveals, even in a tie, by conditioning also on one of the two new variables.
+
+The indices $b<i\le m-b$ give at least $(m-2b)/2$ distinct first appearances up to time $m$. At most $4\epsilon m+2$ of these times are irregular. Thus the probability for the description is at most $\rho^{(1/2-5\epsilon)m-2}$. Taking $\epsilon$ sufficiently small makes the union exponentially unlikely. This proves the early bound.
+
+\subsection{Sharpness and a decoder for long records}
+Combining the estimates gives $C m^{-D_0/2}\rho^w+C'e^{-c m}$ for $0\le w\le m/8$. Choose $\delta\le1/8$ small enough to absorb the second term for $w\le\delta m$. Monotonicity gives exponential decay beyond this range.
+
+For the matching lower bound require
+\[
+ r_1=\cdots=r_w=0,\qquad R_{m-1}=0,\qquad
+ r_m\ne0,\qquad (r_1,\ldots,r_{m-1})\ne0 .
+\]
+By \eqref{eq:strwalk} this event has probability of order $\rho^w m^{-D_0/2}$. Swap the letters of the innermost opposite pair. This is neither identity nor reversal. A substring of length $n-j$ is described by deleting a prefix and suffix of total length $j$. Only deletions of length $m$ at one end, or $m,m+1$ for odd $n$, can change the sum taken from that end. The prefix and suffix sums at these critical lengths exchange values because $R_{m-1}=0$. When $j\le m+w$ the deletion at the other end then has length at most $w$, where the two ends agree. Exchanging the ends pairs all changed readings. This proves the lower bound even for the full record.
+
+Finally, the $m$ longest lengths omit at most $m-1$ letters. Their readings depend on the central $n-2(m-1)$ letters only through the total. Permuting two different central letters then causes a failure whenever the exterior differs from its reversal. This has probability bounded away from zero. These arguments complete Theorem~\ref{thm:strlong}.
+
+\begin{proposition}[List size for binary parities]\label{prop:strlist}
+For the $m+1$ longest lengths of a binary word with independent bits of fixed bias, let $d$ be the nullity in the decoder of \eqref{eq:strlinear} restricted to the available rows. With $\lambda=\rho(2-\rho)<1$,
+\[
+          \Pr(d>2k)\le \frac{2\lambda^k}{1-\lambda}
+          \qquad(k\ge0).
+\]
+In particular the mean nullity is bounded independently of the length.
+\end{proposition}
+\begin{proof}
+A nonzero vector in this kernel represents a swap. Let $b$ be its first nonzero position, with no condition on the other part. The triangular prescription in \eqref{eq:strlatebound} works in $\FF_2$ with $w=0$ and $t=\min(b-1,m-b)$. The zero mask bit has mass $\rho\ge1/2$. Ignore the final sum test after using its necessary value zero to derive the prescriptions. The probability of a vector starting at $b$ is at most $\lambda^t$. A space of dimension $d$ has $d$ different possible leading indices by elimination. At most $2k$ positions have $t<k$. Sum the bound over the other positions.
+\end{proof}
+
+One can enumerate this affine list and test the exact long statistics in polynomial time with probability at least $1-n^{-A}$ for any fixed $A$, by taking a suitable polynomial cutoff and declaring an inconclusive outcome if exceeded. Alternatively, when short-length queries are possible, compute which further binary rows increase the rank. In a second round one needs at most $d$ such queries to obtain the full parity fibre. Their mean number is bounded, and the residual failure probability is exponentially small by Theorem~\ref{thm:string}.
+
+\section{Keeping exact sums after folding}
+
+\label{sec:strfold}
+The cost of adding complementary lengths persists even if the exact second statistics are kept.
+
+\begin{theorem}[Folded integer sums]\label{thm:strfoldexact}
+For independent fair bits the probability of failure from $(M,k)$ is at most
+$\exp(-c\sqrt{n\log n})$ for all sufficiently large $n$, with a lower bound
+$\exp(-C\sqrt{n\log n})$ for infinitely many $n$. The upper bound also holds for independent identically distributed bits of any fixed bias strictly between zero and one, with $c$ depending on the bias.
+\end{theorem}
+
+Over the rationals \eqref{eq:strcycle} is equivalent to equality of the exact folded sums for a given swap. To see the converse, at every $L$th root $\zeta\ne1$ one has $[U](\zeta)[V](\zeta)=0$. Replacing $\zeta$ by its inverse in the second factor preserves vanishing by reflection symmetry of $V$. Summing $[U](\zeta)[V](\zeta^{-1})$ over all roots gives $L\sum_j U_j V_j=[U](1)[V](1)$, so $F(1)=0$ as well. All roots are simple.
+
+\subsection{A rational projection and its atoms}
+Here $r_i$ on the positive half are independent with probabilities $b,1-2b,b$ on $-1,0,1$, where $b=p(1-p)>0$ and $p$ is the bit bias. The real odd subspace has the orthonormal basis on half-coordinates
+\[
+       W_{ij}=\frac{2}{\sqrt L}\sin(2\pi ij/L),\qquad 1\le i,j\le m .
+\]
+By \eqref{eq:strcycle}, at each frequency at most one of $[u],[v]$ is nonzero. Rationality and irreducibility of cyclotomic polynomials make the choice constant on roots of the same order. Assign missing orders arbitrarily and exchange the two parts so that
+\[
+   u=P r,\qquad v=(1-P)r,\qquad 1\le d=\rank P\le m/2,
+\]
+where $P$ is the orthogonal projection onto a chosen subset of columns of $W$. Such a projection has rational entries, since on the full cycle its kernel is an average of sums of all primitive roots of the chosen orders raised to integer powers. There are at most $2^{\tau(L)}$ choices, where $\tau$ counts divisors. We only need $\tau(L)\le 2\sqrt L$. The diagonal entries satisfy $P_{ii}\le 4d/L$.
+
+\begin{lemma}[A projection atom]\label{lem:stratom}
+For these projections and any fixed $u$,
+\[
+            \Pr(P r=u)\le (C_b\sqrt{d/L})^d.
+\]
+\end{lemma}
+\begin{proof}
+Select $d$ independent rows of $P$ and clear denominators to obtain an integer matrix $A$ of size $d\times m$ with columns $a_i$. If the event is possible it requires one prescribed integer value of $A r$. Fourier inversion bounds its probability by
+\[
+        \int_{[0,1]^d}\prod_i g(\langle a_i,\theta\rangle)\,d\theta,
+        \qquad g(t)=1-4b\sin^2(\pi t)\in[0,1].
+\]
+Take $Q$ with orthonormal rows spanning the same row space. The weights $\lambda_J=\det(Q_J)^2$ on $d$-subsets sum to one by Cauchy--Binet. Their inclusion probabilities are $\sum_{J\ni i}\lambda_J=\|Q_{\cdot i}\|^2=P_{ii}$. For instance compare coefficients of $x$ after multiplying column $i$ in $QQ^{\mathsf T}$ on one side by $1+x$.
+
+Write $h=L/(4d)$. Since $hP_{ii}\le1$, the integrand is at most the weighted geometric mean of $\prod_{i\in J}g(\langle a_i,\theta\rangle)^h$, which is at most their weighted arithmetic mean. Each $J$ with positive weight gives an integer matrix $A_J$ nonsingular over the reals. Its transpose takes uniform torus measure to uniform measure, as can be checked on characters. The integral of each such product is $(\int_0^1 g(t)^h\,dt)^d$. On $[0,1/2]$, $g(t)^h\le\exp(-16bht^2)$. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strfoldexact}]
+For a fixed projection with $d\ge\delta L$, take $I=\{1,\ldots,d\}$. Both its image and its kernel project onto all of $\RR^I$. Indeed, the first $d$ rows of any $d$ sine columns give an invertible matrix. Divide out the nonzero first sine in each column and use the polynomial recurrence of $\sin(jx)/\sin x$ in $\cos x$ at distinct cosines. Conditional on $r_I$ with $z_0$ zeros, the disjoint pair $(u,v)$ obeys $d+z_0$ independent equations on a space of dimension $m$. As in \eqref{eq:strlarge}, the remaining $r$ must lie in an affine space of codimension at least $z_0$, giving probability at most $(1-2b)^{z_0}$. Averaging gives $\exp(-\Omega_b(d))$.
+
+For $d\le\delta L$, at most $3^d$ vectors in the image have all entries in $\{-1,0,1\}$, by projection onto $d$ independent coordinates. Lemma~\ref{lem:stratom} gives a bound $(3C_b\sqrt{d/L})^d$. Another bound is
+\[
+ \Pr(\|P r\|_\infty\ge1)\le 2m\, e^{-L/(8d)}.
+\]
+Indeed the sum of squared coefficients in row $i$ is $P_{ii}$, and independent centered variables in $[-1,1]$ have moment generating function at most $\exp(t^2/2)$ by convexity and $\cosh(t)\le\exp(t^2/2)$. A nonzero ternary output must have a coordinate of modulus one. Use this last estimate up to $\sqrt{L/\log L}$ and the atom bound from there to $\delta L$. Take $\delta$ small enough that the negative logarithm of the latter bound is at least $d\log(L/d)/4$ and increasing in this range. The union over all projections costs at most $2^{2\sqrt L}$, giving the upper estimate.
+
+For the lower estimate take $L=kd$, $d$ odd and $k$ odd of order $d\log d$. Force $r=1$ on $1\bmod d$, hence $-1$ on the opposite class. Require the sum on every other nonzero class to vanish as an integer, and impose $r_d\ne0$. The two designated classes form $u$ and the rest form $v$. Their cyclic convolution vanishes by periodicity and the residue sums. The probability is
+\[
+       \frac12\,4^{-k}
+         \left(\frac{\binom{2k}{k}}{4^k}\right)^{(d-3)/2}.
+\]
+Indeed each nonspecial class sums $k$ independent differences of fair bits, and the opposite class is forced by reflection. The zero class automatically sums to zero. Even $\binom{2k}{k}/4^k\ge1/(2k+1)$ suffices for the lower bound.
+\end{proof}
+
+\subsection{Multiple symbols, finite checks and scope}
+
+\begin{corollary}[Fixed alphabet]\label{cor:stralpha}
+Let the letters be independent with a common fixed distribution of full support on a fixed alphabet of size $q\ge2$. From the first totals and the pair-incidence parities for each letter the word is determined up to reversal except with probability exponentially small in $n$. For the uniform alphabet the number of full composition records is $q^n/2$ times $1+O_q(e^{-c_q n})$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:string} to each indicator word. Every pair of distinct letters occurs at some pair of opposite sites except with exponentially small probability, by independence and a union bound. At such a pair reversing only one of the two indicator words makes a position have two letters. Hence all reversals agree. The counting argument of \eqref{eq:string-count} applies.
+\end{proof}
+
+For the binary model the following counts are of failed \emph{words}, including both orientations. Every column retains $M$. A direct enumeration and an independent count by the binary decoder for the two parity columns are supplied in \pkg{checks/strings.py}.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & words & full & $h$ & $H$ & $k$ & $K$ \\
+\midrule
+7 &128&0&0&0&8&16\\
+8 &256&4&4&16&4&16\\
+11&2048&16&24&128&184&384\\
+14&16384&48&96&640&288&2176\\
+15&32768&16&32&256&2416&5888\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The model records all contiguous substrings of a linear word. Prefix and suffix records alone have a different ambiguity structure, studied for example by Ye and Elishco~\cite{YeElishco}. The maximal cardinality at an individual length is a separate problem. A recent abstract~\cite{Fathi} reports a sharp universal power bound for that question and discusses mixed prefix identities. Our argument for typical words uses no bound on the maximum, no irreducibility assertion for random integer polynomials and no results of that preprint. The exponential estimate here does not by itself give a sharp exponential constant at composite lengths. The folded lower bounds hold on subsequences. The auxiliary cyclic ring in the proof has $n+1$ sites. The experiment with cyclic substrings of a word of length $n$ has different measurements.
+
+\section{Two descriptions of a ring record}
+
+\label{sec:ringwords}
+Here endpoints are identified before any substrings are
+formed. From this point on $m$ denotes the number of ones.
+All cyclic intervals, including those crossing the former
+endpoint, contribute. This is the circular question of
+Acharya et al.~\cite{Acharya}.
+
+For a binary word $x$ on $\ZZ/n$ the \emph{ring record} gives, for each length $1\le \ell\le n$, the multiset of the numbers of ones in the $n$ cyclic intervals of that length. Starting points are anonymous. We ask for recovery up to shift and reversal, keeping the names of both letters. The variation on a ring at the end of Acharya, Das, Milenkovic, Orlitsky and Pan~\cite{Acharya} motivates both the typical and extremal questions here. In particular we examine how far the polynomial upper bound for the line can extend to rings.
+
+\begin{theorem}[Typical rings]\label{thm:ringrandom}
+A uniform binary word on the ring is determined up to shift and reversal by its ring record except with probability at most $n^{-1+o(1)}$. Consequently the number of ring records is
+\[
+                \frac{2^n}{2n}(1+O(n^{-1+o(1)})).
+\]
+\end{theorem}
+
+With $m$ ones and $S=n-m$ zeros put $d=\gcd(n,m)$. Write $\tau(d)$ for the number of positive divisors. Let $E(n,m)$ denote the largest number of \emph{dihedral classes} with a common ring record at this weight.
+
+\begin{theorem}[Worst rings and the common divisor]\label{thm:ringext}
+There is an absolute $C$ and a function $r(d)=o(d)$ as $d\to\infty$ such that
+\[
+                  E(n,m)\le n^{C\tau(d)}2^{d/2+r(d)}
+                  \qquad (n\ge2).
+\]
+For every fixed $d$, along a sequence with $\gcd(n,m)=d$,
+\[
+          E(n,m)\ \ge\ n^{c\,\tau(d)}
+\]
+for some absolute $c>0$. More explicitly for $d\ge2$ with smallest prime factor $p$ and $p^a\Vert d$, put $K=a\,\tau(d)/(a+1)$. For every $r\ge1$ one can take
+\[
+  n=d(2K3^r+7),\qquad m=d(K3^r+3),\qquad
+  E(n,m)\ge 2^{rK}.
+\]
+For variable $d$ this yields examples exceeding every fixed power of $n$.
+\end{theorem}
+
+The upper bound is polynomial at fixed $d$, including prime $n$ and nonconstant words. The size of the polynomial exponent as a function of fixed $d$ is correct up to absolute factors. Uniformly in $d$ the upper bound on nonconstant words is $2^{n/4+o(n)}$ since $d\le n/2$. The optimal growth when $d$ is large remains open here. We do not ascribe a specific proposed exponent on rings to~\cite{Acharya}.
+
+\subsection{Two transformations of the observation}
+
+\paragraph{Gaps.}
+Choose a one to start from, assuming $m>0$. Let $g_j$ be the number of zeros following the $j$th one up to the next one. Use $j\in\ZZ/m$. Thus $g$ is a weak composition of $S$ into $m$ parts. The dihedral orbit of $g$ determines and is determined by that of $x$.
+
+Define $A_\ell(y)=\sum_i y^{x_i+\cdots+x_{i+\ell-1}}$, including $A_0=n$. For $1\le \ell<n$,
+\begin{equation}\label{eq:ringend}
+ A_{\ell+1}-2A_\ell+A_{\ell-1}
+       =(y-1)^2\sum_i x_i x_{i+\ell}\,
+                        y^{x_{i+1}+\cdots+x_{i+\ell-1}} .
+\end{equation}
+Indeed include or remove each endpoint independently in the four terms. The coefficient at $y^{k-1}$ after division counts pairs of ones at distance $\ell$ where the second is the $k$th successor of the first. The distance is
+\[
+             k+\sum_{i=0}^{k-1}g_{j+i}.
+\]
+Hence the ring record is equivalent to all gap window sum histograms, indexed by $k$, with the given $m,S$. The full length $k=m$ is known, and $A_0,A_1$ start the reverse recursion in \eqref{eq:ringend}. If $D_k$ denotes the sum of the squares of the length-$k$ gap window sums, then
+\begin{equation}\label{eq:ringC}
+ C_g(t)=\sum_j g_jg_{j+t},\quad
+ C_g(0)=D_1,\qquad 2C_g(t)=D_{t+1}-2D_t+D_{t-1}\quad (1\le t<m).
+\end{equation}
+This follows by expanding the squares and grouping pairs by distance.
+
+\begin{theorem}[Residues and one quadratic observation]\label{thm:ringgap}
+There exists an absolute $h_0$ with the following property. For any fixed integer $h\ge h_0$, choose a uniform weak composition $g$ of $S$ into $m$ parts, where $|S-m|\le 10\sqrt{m\log m}$. Given $C_g$ and all the window sum histograms \emph{modulo $h$}, $g$ is determined up to motion with probability $1-O_h(m^{-1+o(1)})$, uniformly in this range. Here the window sums are reduced and their multiplicities are kept exactly.
+\end{theorem}
+The threshold $h_0$ in our proof is existential. There is no assertion that two residues already suffice.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:ringrandom}]
+With independent fair bits the weight lies in the indicated range except with probability $O(n^{-3})$, by the elementary binomial tail bound. Conditional on the weight and after marking a uniform one and placing it first, $g$ is a uniform weak composition. This follows also by counting marked words with each specified $g$. Apply Theorem~\ref{thm:ringgap} with any such fixed $h$. Each class contains at most $2n$ words. Conversely, the number of words fixed by any nonidentity rotation or reflection is at most $2^{n/2+1}$ per motion by its cycles. Counting the successful words for the lower bound and all dihedral classes for the upper bound proves the record estimate.
+\end{proof}
+
+\paragraph{Prefix points.}
+For either a binary word or a gap vector, use notation $z_0,\ldots,z_{N-1}$ for the entries, $T$ for their total and $P_j=\sum_{i<j}z_i$ for $0\le j\le N$. Extend by $P_{j+N}=P_j+T$. Let
+\[
+ \Gamma=\ZZ^2/\langle(N,T)\rangle,\qquad
+ \Gamma_h=\ZZ^2/\langle(N,T),(0,h)\rangle,\qquad
+                 A=\{(j,P_j):0\le j<N\}.
+\]
+The difference multiset of $A$ in $\Gamma$ is exactly the array of window sum histograms, adjoining the zero offset and retaining $T$. Indeed each difference has a unique representative with first coordinate in $[0,N-1]$ and its second coordinate is the corresponding window sum. In $\Gamma_h$ the same is true with sums modulo $h$. In particular $A$ in the finite group determines the entire ordered residue string by taking successive differences, using the known total at the last step. This reduction uses no coprimality. We will use $\Gamma_h$ on the gaps for Theorem~\ref{thm:ringgap}, and $\Gamma$ on the bits for Theorem~\ref{thm:ringext}.
+
+\paragraph{Why a worst-case ring bound involves cyclic pair counts.}
+For an arbitrary $d$-bit vector $b$, replace each zero by $01$ and each one by $10$ around a ring of size $2d$. At even prefix indices all prefix sums are fixed. At odd indices they are $j+b_j$ at index $2j+1$. Window sums therefore depend, apart from constants, either on one $b_i$ or on $b_i-b_j$ at a given offset. All their histograms are determined by the binary autocorrelation $C_b$ including the size. Hence a raw list of $L$ binary vectors with one such autocorrelation gives at least $L/(4d)$ classes in a common ring record. In particular very strong uniform upper bounds in this problem would imply bounds in bit retrieval~\cite{Elser}. The anonymous interval data in Theorem~\ref{thm:ringrandom} supply more than just the ordinary pair counts of the original word.
+
+\section{A short list for the residues of the gaps}
+
+\label{sec:ringlist}
+Let $h\ge2$ be fixed. Use $\Gamma_h$ for $N=m,T=S$. A character is a pair of complex roots $\alpha,\beta$ with $\alpha^m\beta^S=1$ and $\beta^h=1$. The value of the prefix set at this character is
+\[
+              F=\sum_{j=0}^{m-1}\alpha^j\beta^{P_j}.
+\]
+For a given $g$ let $L_h$ count the distinct ordered strings of gap residues with its window sum histograms modulo $h$, using the given total $S$.
+
+\begin{lemma}[Residue list]\label{lem:ringlist}
+For the distribution of Theorem~\ref{thm:ringgap},
+\[
+      \Pr\!\left\{\log L_h> m/\sqrt{\log m}\right\}
+                         \le m^{-1+o_h(1)} .
+\]
+\end{lemma}
+The argument allows correlations among successive prefixes. In particular we cannot assume that these points have independent residues. We give a direct proof.
+
+\subsection{Arithmetic preliminaries}
+For one generator of each cyclic subgroup of the dual of order $d$, use the cyclotomic field $K=\QQ(\zeta_d)$ and its ring of integers. In this subsection $d$ denotes character order. We use unique factorization of nonzero ideals and the usual residue fields of cyclotomic rings~\cite{Neukirch}. Set
+\[
+       A(F)=\sum_{\mathfrak p}\log(1+v_{\mathfrak p}(F))
+\]
+when $F\ne0$, with $A(0)=0$. Equal difference counts imply equal squared magnitudes at all characters. Galois conjugation gives all generator values from the chosen one. Every candidate $F'$ has $(F')$ dividing $(F)(\bar F)$ when $F\ne0$. For each chosen ideal the ratio of any two possible values is a unit of modulus one in every embedding. Such a unit is a root of unity, since the integral polynomials of its powers have bounded degree and coefficients. There are at most $2d$ roots of unity in $K$ by the degree formula for the compositum with another cyclotomic field. Zero allows just one choice. Thus Fourier inversion gives
+\begin{align}
+  \log L_h&\le\sum_{\rm chosen}\big(\log(2d)+2A(F)\big),\label{eq:ringbudget}\\
+  \sum_{\mathfrak p}v_{\mathfrak p}(F)\log q&\le\varphi(d)\log m\qquad (F\ne0),\label{eq:ringnorm}
+\end{align}
+where $q$ is the size of the residue field at $\mathfrak p$. The second inequality bounds the absolute norm by using all conjugates. The sum of $\varphi(d)$ over the chosen characters is $hm$. There are $m^{o_h(1)}$ chosen characters for fixed $h$. In fact the kernel of projection to the $\beta$ coordinate is cyclic and the image has size at most $h$, so at most $hd$ characters have order dividing $d$. The number of cyclic subgroups of order $d$ is at most $hd/\varphi(d)$, and $d\mid hm$. Use $d/\varphi(d)\le\tau(d)$ and $\tau(u)=u^{o(1)}$, the latter following by bounding $a+1\le p^{\varepsilon a}$ for all sufficiently large primes and treating the finitely many remaining primes separately.
+
+Over a rational prime $p$ put $d=p^a l$, $p\nmid l$. The reduced $d$th root has order $l$ and generates the residue field. Thus $q\equiv1\bmod l$ and the number of ideals above $p$ is at most $\varphi(l)$, more precisely $\varphi(l)/[\FF_q:\FF_p]$ (with the evident convention for $l=1$). These facts follow from the reduction of $\Phi_d$, equal to $\Phi_l^{\varphi(p^a)}$ for $a\ge1$, and the irreducible factors of $\Phi_l$ over $\FF_p$.
+
+\subsection{A finite field estimate}
+We record the elementary growth argument needed below. If $H$ is a multiplicative subgroup of size $l\ge2$ spanning $\FF_q$ over its prime field, every element is a sum of at most $\exp(C\log q/\log l)$ terms of $\pm H$. To see this, let $B_j$ consist of sums of at most $j$ terms, including zero, and write $s=|B_j|$. Let $D_j$ be all ratios of differences in $B_j$ with nonzero denominator. If it is proper, there exist $r\in D_j,u\in H$ with $r+u\notin D_j$, by additive spanning. Then $B_j+(r+u)B_j$ has size $s^2$. Clearing the denominator puts its dilate inside $B_{6j^2}$. If all ratios are available, average the collision count for $B_j+rB_j$ over $r\in\FF_q$. There are at most $s^2+s^4/q$ collisions on average. By Cauchy--Schwarz some sumset has size at least $s^2/(1+s^2/q)$, and one can again clear a denominator. While $s\le\sqrt q$, the step $j\mapsto6j^2$ at least doubles $\log(s/2)$, initially bounded below by a positive constant times $\log l$. Once above $\sqrt q$, a further step gives more than half the field, and addition finishes the proof. Bounded fields can be absorbed in the constant.
+
+Suppose $l\ge\sqrt m$, $\log q\le c\log^2 m$ for sufficiently small absolute $c$, and $H$ has size $l$ and spans. For a nontrivial additive character $\psi$ and $u\ne0$ in the field,
+\begin{equation}\label{eq:ringH}
+       \E_{x\in H}|1-\psi(ux)|^2\ge 2m^{-1/5}.
+\end{equation}
+Indeed every $y$ then requires at most $m^{1/10}$ summands. Telescope the corresponding product in $\psi(uxy)$ and use Cauchy--Schwarz, averaging over $x\in H$ and all $y$. Each summand costs the same mean square (negating has no effect), whereas the full mean square is two.
+
+\subsection{Mixing without independent prefixes}
+Let $\beta\ne1$ as a complex number. Write $\alpha,\beta$ also for their reductions, with $p\nmid h$ so $\beta$ remains nontrivial. The reduced subgroup they generate has order $l$ and spans the residue field. For the $q,l$ in \eqref{eq:ringH} we claim
+\begin{equation}\label{eq:ringres}
+        \Pr(F=0\bmod\mathfrak p)\le q^{-1}+\exp(-m^{3/5})
+\end{equation}
+for all sufficiently large $m$ at each fixed $h$.
+
+Take independent geometric variables with $\Pr(g_j=k)=2^{-1-k}$ for $k\ge0$ and condition on $\sum g_j=S$. This gives the required distribution. The probability of conditioning is
+\[
+     2^{-(S+m)}\binom{S+m-1}{m-1}\ge m^{-C_1}
+\]
+for a fixed $C_1$ by Stirling's bounds and the given range of $S$. For nonconstant $\psi$ define
+\[
+ V_j=\frac1h\sum_{r=0}^{h-1}|1-\psi(\alpha^j\beta^r)|^2,\qquad 0\le j<m .
+\]
+The values $\alpha^j\beta^r$ cover the subgroup uniformly, since we range over a full system of representatives of $\Gamma_h$. Applying \eqref{eq:ringH} with $u=1$ gives $\sum_j V_j\ge 2m^{4/5}$. This particular estimate alone might detect just a constant phase at a site. For the variation over $r$ use instead
+\[
+ W_j=h^{-2}\sum_{r,s=0}^{h-1}
+   |\psi(\alpha^j\beta^r)-\psi(\alpha^j\beta^s)|^2 .
+\]
+Keeping $s=r+1\bmod h$ and applying \eqref{eq:ringH} with $u=\beta-1$ gives $\sum_j W_j\ge 2m^{4/5}/h$.
+
+Choose one parity of $1\le j<m$ carrying at least half the sum there. Condition on the totals of the disjoint pairs $g_{j-1},g_j$ for these indices, and on the remaining variables. Under the original independent law each split is now uniform and independent. Only the prefix $P_j$ changes with that split. For total $h-1$ the reduction of $P_j$ is uniform modulo $h$, so the conditional average of $\psi(\alpha^j\beta^{P_j})$ has modulus $(1-W_j/2)^{1/2}\le e^{-W_j/4}$. Other totals cost at most one. The event $\sum g_i=S$ is already measurable before the splits. Thus the unconditional modulus of $\E(\psi(F)\one_{\{\sum g_i=S\}})$ is bounded by the expectation of the product of these bounds, dropping the indicator after taking absolute values. Each pair independently has total $h-1$ with probability $h2^{-h-1}$. Since $0\le W_j\le4$, the result is at most $\exp(-c_h m^{4/5})$. Divide by the polynomial conditioning probability and apply finite Fourier inversion, proving \eqref{eq:ringres}.
+
+\subsection{Summing the costs}
+When $\beta=1$, the sum $F$ is either zero or $m$ independently of the input, so omit those characters entirely. Sum the following bounds over the others.
+\begin{itemize}
+\item For $d<\sqrt m$, the whole budget \eqref{eq:ringnorm} costs $m^{1/2+o_h(1)}$ in total. For $d\ge\sqrt m$ and $l<\sqrt m$ there are only primes over $p\mid d$, with at most $\sqrt m$ ideals per $p$. Each contributes $O_h(\log m)$ to $A(F)$ and there are $O_h(\log m)$ possible $p$ per character.
+\item For $\log q>c\log^2m$, the sum of multiplicities is $O_h(m/\log m)$ by \eqref{eq:ringnorm}. For $p\mid h$ and $l\ge\sqrt m$, the residue degree is $\gg_h\log m$. Thus the number of such ideals is $O_h(m/\log m)$ and their total multiplicity is $O_h(m)$. By concavity of $\log(1+x)$ their log cost is $O_h(m\log\log m/\log m)$.
+\item For all remaining ideals use \eqref{eq:ringres}. For fixed $d$ and $p\nmid d$, group by $q\equiv1\bmod d$. There are at most $d$ ideals of each norm, and summing $1/q$ to $\exp(c\log^2m)$ costs $O(\log^2m)$ by the harmonic sum. For $p\mid d$ use at most $l$ ideals of norm at least $l+1$, costing $O(1)$ per $p$. The exponentially small errors are negligible even summed over all these ideals. Since each individual contribution to $A(F)$ is $O_h(\log m)$, the expected log cost here is $m^{o_h(1)}$. The zero-value event is harmless, with the convention in \eqref{eq:ringbudget}.
+\end{itemize}
+The first two items are deterministic and together cost $o_h(m/\sqrt{\log m})$. The cost of the root choices in \eqref{eq:ringbudget} is smaller still. Markov's inequality on the third item proves Lemma~\ref{lem:ringlist}.
+
+\section{Two small changes and a third moment}
+
+\label{sec:ringrigid}
+The idea is to find two changes of a short input interval for which the changes of the competitor have short descriptions. They need not be small in Euclidean norm. Once the changes are prescribed, equality of the quadratic measurements gives two affine equations at each frequency. The asymmetry of the one-site distribution will turn the resulting orthogonal maps into a single motion.
+
+\subsection{Two preliminary estimates}
+Use the unitary transform $\widehat z(\zeta)=m^{-1/2}\sum_j z_j\zeta^j$ on $\zeta^m=1$. Equal autocorrelations are equivalent to equal Fourier magnitudes. All logarithms in counting exponents with base two are written explicitly.
+
+\begin{lemma}[No short change]\label{lem:ringnear}
+For a sufficiently small absolute $\delta>0$, except with probability $\exp(-\Omega(\sqrt m))$, the weak composition $g$ of Theorem~\ref{thm:ringgap} has no other weak composition $y$ with $C_g=C_y$ and $\|g-y\|_1\le\delta m$.
+\end{lemma}
+\begin{proof}
+First take independent geometric entries as in Section~\ref{sec:ringlist}. For fixed $v=g-y\ne0$ of sum zero let $s$ be the number of its nonzero Fourier coordinates. Equality demands
+\[
+               2\Rea(\overline{\widehat v}\widehat g)=|\widehat v|^2 .
+\]
+The real rank is at least $s/2$, one constraint per conjugate pair or real frequency. By solving for pivot coordinates, this costs probability at most $2^{-s/2}$. Also $g\ge v_+$ costs $2^{-\|v\|_1/2}$. Take the better bound. The Fourier support is a union of generator classes by rationality, giving at most $2^{\tau(m)}$ choices. At each support any $s$ consecutive entries determine $v$ by the Vandermonde matrix. Thus $s\|v\|_1\ge m$, and some window of length $s$ has absolute sum at most $\delta s$. With $l=\lfloor\delta s\rfloor$, there are at most $m2^l\binom{s+l}{l}$ possible vectors for that support, counting the window, distributing absolute values and assigning signs. For $\delta$ sufficiently small this is at most $m2^{s/4}$. The two bounds therefore give a total of $\exp(-\Omega(\sqrt m))$, even after summing over supports and conditioning on the total.
+\end{proof}
+
+Here is a useful transfer principle. Write $Z_j=g_j-1$ for the centered geometric variables before conditioning. Their second, third and fourth moments are $2,6,38$, respectively, by the geometric series.
+
+\begin{lemma}[Transfer to a large family]\label{lem:ringtransfer}
+Let a law on centered integer vectors $z$ in dimension $m$ have density at most $\exp(o(m))$ relative to the independent law of $Z$. Suppose $\|z\|^2/m=2+o(1)$ uniformly on its support. Let $A$ be a real linear contraction with output grouped into $O(m)$ blocks of uniformly bounded size. For uniformly bounded smooth tests $f_j$ with uniformly bounded first two derivatives,
+\[
+ \E_z\,\frac1m\sum_j f_j((Az)_j)=
+ \E_Z\,\frac1m\sum_j f_j((AZ)_j)+o(1).
+\]
+The same holds for the normalized expected squared norm of $Az$.
+\end{lemma}
+\begin{proof}
+Truncate each coordinate to $[-B,B]$. For fixed $B$, the resulting average as a smooth function on the cube has gradient norm $O_B(1/\sqrt m)$ and Hessian operator norm $O_B(1/m)$ by the contraction property. These bounds hold also for the normalized squared norm on that cube. Under independent bounded coordinates the probability of any fixed positive deviation from the mean is exponentially small. Here is a verification. If the function is $f$ and $x^{(i)}$ changes coordinate $i$ arbitrarily in the cube, Taylor expansion gives $\sum_i\sup_{x_i'}|f(x)-f(x^{(i)})|^2\le C_B/m$. Tensorize the entropy of $H=\exp(\lambda f)$ to bound it by the sum of the expected one-coordinate entropies. This tensorization follows by induction from the conditional entropy identity and convexity of the entropy functional, by the log-sum inequality. In each coordinate $\operatorname{Ent}_i H\le\operatorname{Cov}_i(H,\log H)$ by Jensen. Express the covariance by two independent copies and use
+\[
+    (e^s-e^t)(s-t)\le (e^s+e^t)(s-t)^2.
+\]
+This gives $\operatorname{Ent} H\le \lambda^2 C_B \E H/m$. Integrating the derivative of $\lambda^{-1}\log\E e^{\lambda f}$, then applying the exponential Markov bound to $f$ and $-f$, gives the assertion. The density assumption transfers the concentration to the other law and hence transfers the bounded averages.
+
+Apply it also to the mean square of the truncated coordinates. The expected squared truncation error per site is at most the difference between the original and truncated second moments, which becomes arbitrarily small as $B\to\infty$ for both laws. Cauchy--Schwarz and the contraction bound control the change in the smooth averages, and the same argument on the difference of squares handles the squared norm. First let $m$ and then $B$ tend to infinity.
+\end{proof}
+
+\subsection{Producing two changes}
+Suppose Theorem~\ref{thm:ringgap} is false. For arbitrarily large fixed $h$ there are $\epsilon_h>0$ and arbitrarily large $m$ in the stated range with failure probability at least $m^{-1+\epsilon_h}$. Take a diagonal sequence with $h\to\infty$ and $m$ large enough at each $h$ for all fixed-$h$ estimates below. In particular we can and do ensure
+\[
+ t=\lfloor m/h\rfloor,\quad l_0=2^{-h-4}t,\quad
+  m/\sqrt{\log m}=o(l_0),\qquad \log m=o(l_0).
+\]
+Discard the exceptions of Lemmas~\ref{lem:ringnear} and \ref{lem:ringlist}. Require also that $\|g-\one\|^2/m=2+o(1)$. The failure of this test costs less than any fixed inverse power, by truncating at $\log^2 m$ under the independent law and applying the bounded-variable estimate to the mean of the squares, for example with tolerance $1/\log m$. The conditioning cost is polynomial.
+
+Use disjoint adjacent pairs $(2j,2j+1)$ in the first $t$ sites. A switch is a pair with entries $(0,h)$ or $(h,0)$. Their number $l$ is at least $l_0$ except with probability $\exp(-\Omega_h(t))$, by the independent binomial estimate before conditioning. For each remaining failing $g$ choose one inequivalent mate $y$. The number of selected inputs is at least $m^{-2}$ times the number of weak compositions for all sufficiently large indices of the diagonal sequence. Every selected pair is separated by more than $\delta m$ in $\ell^1$ under every motion by Lemma~\ref{lem:ringnear}.
+
+For each such input the number of possible mates, counting raw vectors, and also the number of preimages of any selected output, are bounded by
+\[
+       \exp(m/\sqrt{\log m})\binom{m+\lfloor S/h\rfloor}{m}
+                                   =\exp(o(m)).
+\]
+Indeed the list bound is a property of the residue record. Given the residues, distribute at most $S/h$ further units of size $h$. This also explains the use of the diagonal sequence.
+
+Partition all compositions by freezing all entries except the orientations of the switches and declaring their locations. A part has size $2^l$. Within a part the ordered input residues are fixed, so there are at most $\exp(m/\sqrt{\log m})$ possibilities for the ordered residues of the chosen mates of selected inputs there. Subdivide selected matches by this output residue string. In parts with $l\ge l_0$, discarding subdivisions of size less than $2^{3l/4}$ loses at most the fraction $\exp(m/\sqrt{\log m})2^{-l_0/4}$ of all compositions. Thus there remain $2^{2m-o(m)}$ matches, by the binomial formula for the number of weak compositions.
+
+Fix a base match $g,y$. Within its subdivision take changes $u=g-g'$, $v=y-y'$. Write $u(z)=\sum u_i z^i$. There are two changes such that
+\[
+       u_1(z)u_2(z^{-1})-u_2(z)u_1(z^{-1})\ne0
+                          \quad\text{as a Laurent polynomial}.
+\]
+Indeed each $u(z)=h(1-z)f(z^2)$ where $f$ is supported on the $l$ switch indices and has the choices zero or a single prescribed sign at each. If the assertion fails, every $f$ in their real span satisfies $f(z)f_0(z^{-1})=f_0(z)f(z^{-1})$ for one fixed nonzero $f_0$. By the highest exponents, the sum of first and last exponents must be the same for all nonzero $f$ in the span. Either half of the available indices, cut at half that sum and including a possible midpoint, determines $f$. The dimension is at most $(l+1)/2$. Projecting to independent coordinates bounds the number of members with the indicated discrete choices by $2^{(l+1)/2}$, a contradiction.
+
+The nonzero Laurent polynomial above has at most $2t$ nonzero roots. Thus $\widehat u_1,\widehat u_2$ are independent as real vectors in the complex plane except at $o(m)$ frequencies. The total number of quadruples of changes $(u_1,u_2,v_1,v_2)$ is $\exp(o(m))$. Indeed each $u_i$ has $O(t)$ positions with only three possible coefficients, and $v_i/h$ is integral of $\ell^1$ norm at most $2S/h$. Apply the signed distribution-of-units count from Lemma~\ref{lem:ringnear}. Consequently \emph{one fixed quadruple} works on $2^{2m-o(m)}$ base matches, across all subdivisions. Uniform measure on these matches gives each marginal density at most $\exp(o(m))$ relative to the independent geometric law, since each individual composition has probability $2^{-m-S}$ under that law and preimages cost $\exp(o(m))$. Both centered marginals satisfy the energy condition of Lemma~\ref{lem:ringtransfer}, by the known total and $C_g(0)=C_y(0)$.
+
+\subsection{Orthogonal maps and a single motion}
+Put $z=g-\one$, $w=y-\one$. At every frequency except those already excluded and the real roots, subtracting the magnitude identities for each change gives
+\[
+ 2\Rea(\overline{\widehat u_i}\widehat z)
+    -2\Rea(\overline{\widehat v_i}\widehat w)
+        =|\widehat u_i|^2-|\widehat v_i|^2,\qquad i=1,2.
+\]
+The fixed changes thus prescribe a fixed real affine map
+$\widehat z=A_\zeta\widehat w+b_\zeta$ at each of these roots. It is compatible with conjugation by uniqueness.
+
+We claim that except at $o(m)$ roots, $b_\zeta=0$ and $A_\zeta$ is orthogonal. Otherwise a positive fraction of the real quadratic polynomials
+\[
+          q_\zeta(w)=|A_\zeta w+b_\zeta|^2-|w|^2
+\]
+are nonzero along a subsequence. Normalize their coefficient vectors to unit length. Take tests $q_\zeta^2$ multiplied by a fixed nonnegative smooth cutoff of compact support, positive on the unit disk. Use zero tests elsewhere. They vanish on all selected matches. For independent centered geometrics the nonreal Fourier coordinate has exactly identity covariance in the complex plane. Replacing one entry at a time by a Gaussian of the same mean and variance changes each expectation by $O(m^{-1/2})$ in total, by Taylor expansion through order two with bounded third derivatives, finite third absolute moments and coefficients of size $m^{-1/2}$. The limiting Gaussian expectation has a strictly positive minimum over the compact unit coefficient sphere. The Fourier transform is a real isometry into complex coordinates with their usual norm. The transfer lemma gives a contradiction. Vanishing of the polynomial gives the claim by comparing the constant and quadratic terms.
+
+Let $Q$ be the orthogonal projection onto the retained frequencies, and $U$ the real operator applying these orthogonal maps there and zero elsewhere, so $Qz=Uw$. Each map is either multiplication by a phase or conjugation followed by such multiplication. Fourier inversion gives
+\[
+ U_{ij}=c_{i-j}+d_{i+j},\qquad
+               \sum_l c_l^2+\sum_l d_l^2=1-o(1).
+\]
+Indeed $c_l$ and $d_l$ are the inverse sums of the respective phase lists divided by $m$, with zeros on the other frequencies. Both are real by conjugation and Parseval gives the norm. The projection $Q$ has codimension $o(m)$.
+
+For any of these real contractions $A$, the average third moment of $AZ$ for independent centered geometrics is $6m^{-1}\sum_{ij}A_{ij}^3$. Every output coordinate has uniformly bounded fourth moment by expansion and the row norm bound. Apply Lemma~\ref{lem:ringtransfer} to smooth cutoffs of $x^3$ agreeing with it on $[-B,B]$ and bounded in absolute value by $|x|^3$. On the selected matches the two output vectors agree. For the independent expectations the tail error is $O(1/B)$, uniformly in the contraction. Letting $B$ increase therefore gives
+\[
+     \frac1m\sum_{ij} U_{ij}^3=\frac1m\sum_{ij}Q_{ij}^3+o(1)=1-o(1).
+\]
+The last assertion follows from $\|Q-I\|_{\rm F}^2=o(m)$ by Cauchy--Schwarz on the difference of cubes. The cross terms in the expansion on the left are $O(m^{-1/2})$ after division by $m$, since $(i,j)\mapsto(i-j,i+j)$ has fibres of size at most two and $\|c\|_1,\|d\|_1=O(\sqrt m)$. Thus $\sum c_l^3+\sum d_l^3=1-o(1)$. Compared with the squared norms this forces one \emph{positive} coefficient to be $1-o(1)$. For the corresponding shift or shifted reversal $P$ we have $\|U-P\|_{\rm F}^2=o(m)$.
+
+The squared-norm part of the transfer lemma for $I-Q$ and $(U-P)/2$ now gives
+\[
+             \E\|g-Py\|^2\le
+        2\E\|(I-Q)z\|^2+2\E\|(U-P)w\|^2=o(m),
+\]
+because the independent expectation of $\|AZ\|^2$ is $2\|A\|_{\rm F}^2$. This contradicts the uniform $\ell^1$ separation by Cauchy--Schwarz. The contradiction proves Theorem~\ref{thm:ringgap}.
+
+\section{How large can a common ring record be?}
+
+\label{sec:ringext}
+We prove Theorem~\ref{thm:ringext}. Here $n$ is the ring length, $m$ the number of ones and $d=\gcd(n,m)$ throughout. The constant words need no argument.
+
+\subsection{A height estimate for the possible factors}
+We use an elementary form of a nonreciprocal Mahler measure bound over cyclotomic fields. For the classical work of Smyth, Schinzel and Bazylewicz on such bounds see~\cite[Section 5.2]{SmythSurvey}. We give the normalization and a proof with a nonoptimal constant to avoid any issue about nonmonic factors.
+
+Let $K$ be a cyclotomic field, $k=[K:\QQ]$, and for a nonzero polynomial $q$ define
+\[
+ \mathcal H(q)=\frac1k\left(
+    \sum_{\sigma:K\hookrightarrow\CC}\log M(\sigma q)
+           +\sum_{\mathfrak p}\log G_{\mathfrak p}(q)\right).
+\]
+Here $M$ is the modulus of the leading coefficient times the product of $\max(1,|\alpha|)$ over roots with multiplicities. The finite factor is
+$G_{\mathfrak p}(q)=(\operatorname{Norm}\mathfrak p)^{-\min_j v_{\mathfrak p}(q_j)}$ on coefficients $q_j$. These quantities multiply, locally at a finite place by reduction of primitive polynomials. The product formula gives invariance of $\mathcal H$ under scalar multiplication. Making a polynomial monic shows $\mathcal H\ge0$. Write $q^*(z)=z^{\deg q}\bar q(z^{-1})$, where the bar conjugates coefficients.
+
+\begin{lemma}[Cost of a reversible choice]\label{lem:ringmah}
+If the constant term is nonzero and $q$ is not proportional to $q^*$, then
+\[
+             \mathcal H(q)\ge \tfrac12\log((1+\sqrt5)/2).
+\]
+\end{lemma}
+\begin{proof}
+Make $q$ monic, let $a=q(0)$, and take the first nonzero coefficient $b$ of $q-aq^*$, of positive index $j$. At a complex embedding suppress $\sigma$ and put $M=M(q)$, $A=|a|/M$, $B=1/M$. Conjugation commutes with the embedding. Choose an outer polynomial $O$ of constant term $M$ having the same modulus as $q$ on the unit circle and no zeros inside. This follows by reflecting each interior root to the outside and adjusting the scalar. The two functions $q/O$ and $q^*/O$ are bounded by one in the disk, with removable common boundary zeros. For such a function $f$, its coefficient of order $j$ has modulus at most $1-|f(0)|^2$. Average over rotations by $j$th roots of unity and apply Schwarz's lemma in the variable $z^j$ after a disk automorphism. Constant extremal functions are immediate. Taking the first difference coefficient now gives
+\[
+       |b|/M^2\le B(1-A^2)+A(1-B^2)
+             =(A+B)(1-AB)\le 1-(AB)^2 .
+\]
+At each finite place the absolute value of $b$ is at most $G_{\mathfrak p}(q)G_{\mathfrak p}(\bar q)$ by the nonarchimedean triangle inequality and monicity. Write $H=\mathcal H(q)$. The mean over embeddings of $-\log(AB)$ is at most $2H$, by the product formula for $a$ and $|a|_{\mathfrak p}\le G_{\mathfrak p}(q)$. Applying the product formula to $b$ and taking geometric means gives
+\[
+                 1\le e^{2H}\,(1-e^{-4H}).
+\]
+Indeed the geometric mean of $1-(AB)^2$ is at most its arithmetic mean, and the arithmetic mean of $(AB)^2$ is at least $e^{-4H}$. Solving gives the claim.
+\end{proof}
+
+\subsection{Shapes, shifts and contents}
+Take the prefix point set of the bits in $\Gamma=\ZZ^2/\langle(n,m)\rangle$. Its torsion subgroup has order $d$, generated by $\theta=(n/d,m/d)$, and the height
+\[
+           w(j,B)=(n/d)B-(m/d)j
+\]
+maps onto $\ZZ$ with that kernel. Choose a splitting once to write the group as $\ZZ\oplus C_d$. At each $e\mid d$ evaluate the torsion variable at $\zeta_e$ and retain height as a Laurent variable. This gives a Laurent polynomial $F_e$ over $\QQ(\zeta_e)$. Its coefficients are algebraic integers. All heights have absolute value at most $n^2$. The ring record determines $F_e(z)\bar F_e(z^{-1})$. Conversely, the individual $F_e$ determine the ordered prefix set by Galois conjugation and Fourier inversion on $C_d$, hence the word using its total and successive differences. We use this only to upper bound the list. Omit a channel with $F_e=0$, as it must vanish for every candidate.
+
+Strip off the lowest power of $z$, then ignore nonzero scalar factors for a moment. The resulting polynomial has $\mathcal H\le\log n$. The coefficient sum in absolute value at each embedding is at most $n$, giving the archimedean bound by Jensen's formula, and integrality handles the finite places. An irreducible factor proportional to its conjugate reciprocal has fixed multiplicity in every candidate. For a pair of distinct factors exchanged by that operation the sum of their multiplicities, say $u$, is fixed, so there are at most $u+1\le2^u$ choices. By Lemma~\ref{lem:ringmah}, summing these $u$ over one channel gives $O(\log n)$. Thus the choices of monic shape and of lowest height together cost at most $n^{C_2}$ per channel for an absolute $C_2$.
+
+It remains to count scalars. Define the content ideal $I_e$ generated by all coefficients of $F_e$. The product $I_e\bar I_e$ is fixed by the record, by multiplicativity at finite places. At each conjugate pair of distinct prime ideals with original valuations $u,v$, the number of possible allocations is $1+u+v\le(1+u)(1+v)$. Fixed primes have no choice. With shape, lowest height and content fixed, the ratio of two candidates is a unit of modulus one in all embeddings, giving at most $2e$ scalar choices as before. We now show
+\begin{equation}\label{eq:ringcontent}
+       \sum_{e\mid d}\sum_{\mathfrak p}
+         \log_2(1+v_{\mathfrak p}(I_e))\le d/2+o(d).
+\end{equation}
+Only nonzero channels are used in the sum.
+
+At one fixed height the coefficients before evaluation are a binary subset of $C_d$, because the prefix points are all distinct. Choose any height with nonzero evaluated coefficient for channel $e$. The sum of squared moduli over its $\varphi(e)$ conjugates is at most $d^2$ by Parseval on this binary subset. The content divides this coefficient. Consequently
+\[
+        \log \operatorname{Norm} I_e\le
+        \varphi(e)\big(\log d-\tfrac12\log\varphi(e)\big).
+\]
+Fix $0<\epsilon<1/4$. For $e<d^{1-\epsilon}$ even counting all multiplicities costs $o(d)$, by $\tau(d)=d^{o(1)}$. For larger $e$ the primes of norm at least $d^{1-2\epsilon}$ contribute at most
+\[
+       \frac{(1+\epsilon)/2+o(1)}{1-2\epsilon}\,\varphi(e)
+\]
+by the same bound, $\log_2(1+v)\le v$ and $\varphi(e)\ge e/\tau(e)$. A smaller norm can occur only over $p\mid e$ with $l=e/p^{v_p(e)}<d^{1-2\epsilon}$, since otherwise the norm is at least $l+1$. There are at most $l$ such ideals per $p$ and their individual log costs are $O(\log d)$. Summing over $O(\log d)$ primes and $\tau(d)$ divisors gives $o(d)$. Use $\sum_{e\mid d}\varphi(e)=d$ and let $\epsilon$ tend to zero to obtain \eqref{eq:ringcontent}. This proves the upper bound.
+
+\subsection{Independent choices in different torsion characters}
+
+\paragraph{The binary slot.}
+Fix $d\ge2$ and write $d=p^a\prod_{i=1}^s q_i^{a_i}$ with $p$ the smallest prime factor. Put
+\[
+  \mathcal J=\{1,\ldots,a\}\times\prod_{i=1}^s\{0,\ldots,a_i\},
+  \quad K=|\mathcal J|,\quad H=3^r,\quad M=KH .
+\]
+Make $d$ blocks of length $B=2M+7$ and weight $T=M+3$. Each has $M$ slots containing either $01$ or $10$, followed by the fixed separator $1110000$. Then $\gcd(B,T)=1$, so $n=dB,m=dT$ have the required common divisor. Use the same slot order in every block. Divide the slots into $K$ successive intervals of length $H$, one for each $J\in\mathcal J$ in a fixed order. Within interval $J$ we will use an independently chosen string $w_{J,j}$ in $\ZZ/p$, $0\le j<H$.
+
+Index blocks by $b\in C_d$ in cyclic order. In their Chinese remainder coordinates let the digit of level $l$ in a prime-power coordinate mean the digit of place value $\text{prime}^{l-1}$, starting at one. Write $J=(l_0,l_1,\ldots,l_s)$. Denote by $b_0'$ the digit at level $l_0$ in the $p$-coordinate and by $b_i'$ the digit at level $l_i$ for each active $i$, meaning $l_i>0$. In the indicated slot use $10$ exactly when
+\begin{equation}\label{eq:ringslot}
+     b_i'<p\ \text{ for every active }i,
+       \qquad b_0'\equiv w_{J,j}+\sum_{i\ {\rm active}} b_i'\pmod p .
+\end{equation}
+Otherwise use $01$. The choice $p\le q_i$ ensures that all required digits exist.
+
+\paragraph{Separation by character orders.}
+In the prefix set each block starts at $b\theta$ with $\theta=(B,T)$. All prefix points other than slot midpoints are fixed and repeated across the $d$ blocks. Start with $01$ in all slots. A change to $10$ moves just that midpoint by $(0,1)$. In any torsion character the change from a slot is thus a fixed group-ring factor, times the character sum of its $10$ indicator over $b$. Consecutive slots differ in their baseline midpoint by $(2,1)$.
+
+For a character trivial on the $p$-coordinate the indicator sum is independent of $w$, by summing over the control digit $b_0'$. For a character nontrivial there, the sum vanishes unless its $p$-component has order exactly $p^{l_0}$. Higher orders cancel over unused higher digits and lower nontrivial orders cancel over the freely chosen lower digits. At that order, after summing over the $p$-coordinate we have a constant times
+\[
+               \omega^{c w_{J,j}}\prod_{i\ {\rm active}}\omega^{c b_i'},
+       \qquad \omega=\exp(2\pi\ii/p),\qquad c\not\equiv0\bmod p
+\]
+on the allowed digits. In an active $q_i$-coordinate the function of the digit is $\one_{b_i'<p}\omega^{c b_i'}$, of zero sum over the digit. Its character sum can be nonzero only for exact order $q_i^{l_i}$ by the same digit calculation, now with cancellation also for the trivial character. Inactive coordinates require the trivial character. Consequently at most one interval $J$ contributes to any character nontrivial on the control coordinate. The all-$01$ baseline, including the separators, vanishes there by repetition over the blocks.
+
+\paragraph{Choices within an interval.}
+Write $j=\sum_{k=0}^{r-1}j_k3^k$. Independently for every $k$ choose one of the two functions on $0,1,2$ with value triples $(0,0,1)$ or $(0,1,1)$. Use $w_{J,j}=\sum_k f_k(j_k)\bmod p$. For every $c\ne0\bmod p$ the polynomial
+\[
+       \sum_{j<H}\omega^{c w_{J,j}}x^j
+           =\prod_{k<r}\sum_{i=0}^2\omega^{c f_k(i)} x^{i3^k}
+\]
+has the same product with its conjugate reciprocal under every choice. The two possible factors exchange by conjugate reversal and multiplication by $\omega^c$. Evaluate $x$ at the monomial representing $(2,1)$ in the selected torsion character, with height still a Laurent variable. The common factors from moving a midpoint and from the start of the interval do not affect equality. Hence \emph{all} torsion characters have identical difference polynomials across the family. This proves equality of the full ring record by Fourier inversion.
+
+The choices are distinct by reading $j=3^k$ and using blocks whose active digits are zero. There are $2^{rK}$ labeled words. Each has precisely $d$ zero runs of length at least four, starting at the same prescribed locations. Indeed the slots alone have zero runs of length at most two and the separator starts with ones. Each of these runs is preceded by at least three ones and followed by at most two ones. Reflection is therefore impossible between two members. A rotation between them must preserve the set of run starts, so it shifts by a whole number $c$ of blocks.
+
+In the first slot of every interval $w_{J,0}=0$ for all choices. Taking no active $q_i$ and $l_0=a$, preservation of the $10$ indicators on that slot requires $c\equiv0\bmod p^a$. Indeed the $p$-coordinate set with top digit zero is a proper consecutive interval with trivial translational stabilizer. With the $p$-coordinate now fixed, take one active $q_i$ and its top digit, and examine the blocks with control digit zero. The selected blocks have precisely that $q_i$-digit zero, so the same argument gives $c\equiv0\bmod q_i^{a_i}$. This works for every $i$. Thus $c=0$ in $C_d$, and all $2^{rK}$ words are inequivalent.
+
+\paragraph{Coprime weights and the growth consequences.}
+For $d=1$, start with the empty string and at each step insert the letters of the current string between copies of $01$ or between copies of $10$, using the same choice throughout the step. After $r$ steps append a final zero. The length is $n=3^r$ and the weight is $(n-1)/2$. The prefix polynomial before appending the last bit includes exactly the prefix indices $0,\ldots,n-1$ of the ring. Its product with its inverse-variable polynomial is unchanged by each choice, by the interleaving identity of~\cite{Acharya}. Explicitly the step multiplies the old polynomial evaluated at $(z^3y,y)$ by $1+z+z^2 y$ or $1+zy+z^2y$. Projection to $\Gamma$ gives a common ring record. For $r\ge2$ the three residue classes modulo three have two constant classes and one uniquely nonconstant class, the preceding shorter ring. A rotation within the family must preserve the last class. Repeating on it leaves at most two members from the family under rotation, since at length three our construction uses just two words. By comparison with any reflected image in the family the same bound applies to reflected images. Hence at least $2^r/4$ classes occur.
+
+For fixed $d\ge2$ the limiting lower exponent in $n$ is $K\log_3 2$, with $K\ge\tau(d)/2$. Together with the coprime construction this proves the fixed-$d$ assertion. Finally take $d$ the product of the first $s$ primes and $r=1$. Then $K=2^{s-1}$, and $\log n=O(s\log s)$. For example $\binom{2t}{t}\ge 4^t/(2t+1)$, while each prime dividing this coefficient contributes a power of size at most $2t$ by the factorial valuation formula. Thus there are $\gg t/\log t$ primes up to $2t$, and taking $t=s^2$ suffices. The lower bound for $\log_2 E(n,m)$ is $2^{s-1}$. This excludes a polynomial upper bound valid for all rings. It also supplies binary cyclic pair records with more than polynomially many dihedral classes, by \eqref{eq:ringC} applied to the bits or simply by expanding the squares of the original window sums.
+
+\section{Reducing the remaining list bound to periodic pair counts}
+The exponential factor in the preceding worst-case upper bound
+leaves a gap for growing $d$. To state the reduction precisely
+we recall the two conventions for the sizes of lists.
+
+
+The ring record of a word in \(\{0,1\}^n\) includes for each
+\(1\le l\le n\) the multiset of weights of its \(n\) cyclic
+intervals of length \(l\). Let \(E(n,m)\) be the largest number
+of dihedral classes sharing one record at weight \(m\).
+For a binary vector \(b\) indexed by \(\cy D=\Z/D\Z\) put
+\[
+  C_b(t)=\sum_{j\in\cy D} b_j b_{j+t}.
+\]
+Write \(B(D)\) for the maximum number of \emph{labelled} binary
+vectors sharing \(C_b\), with the zero shift included.
+This is a worst-case list problem for the periodic bit retrieval
+experiment~\cite{Elser}. Write \(\tau\) for the divisor count and put
+\[
+ \phi_0=\frac{1+\sqrt5}{2},\qquad
+ \gamma=\frac{\log 2}{\log\phi_0}=1.4404\ldots .
+\]
+
+\begin{theorem}[Uniform equivalence]\label{th:eq}
+The following assertions are equivalent, with absolute constants
+that may differ between the assertions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(E(n,m)\le n^{O(\tau(\gcd(n,m)))}\) for all \(n\ge2\)
+and \(0\le m\le n\).
+\item \(E(2d,d)\le d^{O(\tau(d))}\) for all \(d\ge2\).
+\item \(B(D)\le D^{O(\tau(D))}\) for all \(D\ge2\).
+\end{enumerate}
+More explicitly, let \(d=\gcd(n,m)\ge2\) and take a prime
+\(d<q<2d\). Then
+\begin{equation}\label{eq:twoway}
+ B(d)\le4d E(2d,d),\qquad
+ E(n,m)\le \big((n^2+1)n^{2\gamma}\big)^{\tau(d)} B(dq).
+\end{equation}
+For \(d\) prime one may replace \(B(dq)\) by \(B(d)\).
+\end{theorem}
+
+The two-bit substitution is recalled below. The step
+in the reverse direction controls \emph{all} remaining scalar
+choices by one binary list. Using a list of size \(B(d)\) separately
+for each divisor would introduce an extra factor of \(\tau(d)\)
+in the desired exponent.
+
+For the next statement encode a one as a step \(+1\) and a zero
+as a step \(-1\). For length \(2p\) and weight \(p\) the walk is
+closed. Write \(R\) for the difference of its highest and lowest
+heights. The record determines \(R\), since it gives every step
+sum \(2w-l\) at weight \(w\) and length \(l\). Its maximum is \(R\).
+Let \(L\) denote the number of dihedral classes for a fixed record.
+
+\begin{theorem}[Twice an odd prime]\label{th:prime}
+For every odd prime \(p\),
+\begin{equation}\label{eq:prime}
+  \frac{B(p)}p
+       \le E(2p,p)
+       \le \left(\frac{2p^2}{p-1}\right)^\gamma\frac{B(p)}p .
+\end{equation}
+The largest \(L\) among records with \(R\le3\) equals \(B(p)/p\).
+It is already attained with \(R=2\). For any \(R\ge3\) the upper
+factor preceding \(B(p)/p\) in~\eqref{eq:prime} can be replaced
+by the smaller of that factor and \(2^{R-2}\).
+
+Let \(s=\lfloor 2p/(R+1)\rfloor\). If \(R\ge3\) and \(6^{s-1}<p\),
+then the following bound is unconditional:
+\begin{equation}\label{eq:wide}
+       L\le \left(\frac{2p^2s}{p-1}\right)^\gamma .
+\end{equation}
+\end{theorem}
+
+Thus polynomial growth of the balanced ring list for primes is equivalent to
+a polynomial bound on \(B(p)\). Even its range-two subproblem
+contains that difficulty. Formula~\eqref{eq:wide} applies, for
+example, to \(R+1\ge 2p/\log_6 p\). Equality for the maximum over
+\(R\le3\) need not mean equality for range three alone.
+
+\section{A shape bound over cyclotomic fields}\label{sec:shape}
+
+We refine the shape argument of Section~\ref{sec:ringext} with explicit constants. For a
+nonzero Laurent polynomial over \(K=\Q(\zeta_e)\), put
+\(f^\dagger(z)=\bar f(z^{-1})\).
+Its shape is obtained by removing the lowest power of \(z\) and
+making the remaining polynomial monic. For a polynomial \(f\)
+of degree \(l\) with nonzero constant term write \(f^*=z^lf^\dagger\).
+Let \(r=[K:\Q]\), and use the additive height
+\[
+ \HH(f)=\frac1r\left(\sum_{\sigma:K\hookrightarrow\C}\log M(\sigma f)
+                      +\sum_{\pp}\log G_\pp(f)\right),
+ \quad
+ G_\pp(f)=(\Nm\pp)^{-\min_i v_\pp(f_i)}.
+\]
+Here \(M\) is the usual Mahler measure and the second sum runs over
+nonzero prime ideals. The product formula gives scalar invariance.
+The Gauss norm is multiplicative by reduction at each prime,
+so heights add under multiplication. Making the polynomial monic
+gives nonnegativity. Heights do not change on conjugate reversal.
+We use standard cyclotomic notation as in~\cite{Neukirch}. For the
+background on nonreciprocal measures see~\cite{SmythSurvey}.
+
+\begin{lemma}\label{le:shape}
+If \(f\) is not proportional to \(f^*\), then
+\(\HH(f)\ge \tfrac12\log\phi_0\). Consequently for fixed
+\(f f^\dagger\) the number of possible shapes is at most
+\(\exp(2\gamma\HH(f))\), ignoring a Laurent shift.
+\end{lemma}
+
+\begin{proof}
+Make \(f\) monic, set \(a=f(0)\), and let \(b\) be the first
+nonzero coefficient of \(f-af^*\), at degree \(j>0\).
+At an embedding suppress \(\sigma\) and put
+\(M=M(f), A=|a|/M, B=1/M\). Both \(A,B\) lie in \((0,1]\).
+Choose a polynomial \(O\) without zeros in the open disk, with
+constant \(M\) and boundary modulus \(|f|\), by reflecting interior
+roots. The disk functions \(f/O,f^*/O\) are bounded by one,
+after cancellation at any boundary zeros. For a disk function
+\(g\) bounded by one, its coefficient of degree \(j\) has modulus
+at most \(1-|g(0)|^2\). Average over the \(j\)th roots of unity,
+pass to the variable \(z^j\) and apply the Schwarz lemma after
+a disk automorphism. The first nonzero difference coefficient
+therefore gives
+\[
+   |b|/M^2\le B(1-A^2)+A(1-B^2)
+       =(A+B)(1-AB)\le 1-(AB)^2.
+\]
+Since \(f\) is monic, \(|b|_\pp\le G_\pp(f)G_\pp(\bar f)\).
+The product formula for \(a\), with \(|a|_\pp\le G_\pp(f)\),
+bounds the mean of \(-\log(AB)\) by \(2\HH(f)\).
+Apply the product formula to \(b\), then the arithmetic-geometric
+mean inequality to \(1-(AB)^2\) and to \((AB)^2\), to obtain
+\[
+          1\le e^{2\HH(f)}(1-e^{-4\HH(f)}).
+\]
+This gives the stated height bound.
+
+Unique factorization in \(K[z]\) fixes each self-conjugate-reciprocal
+multiplicity. For each pair of other factors exchanged by conjugate
+reversal the sum \(u\) of their multiplicities is fixed, allowing
+at most \(u+1\le2^u\) choices. The total of these sums is at most
+\(2\HH(f)/\log\phi_0\). This proves the lemma.
+\end{proof}
+
+If the coefficients are algebraic integers, Jensen's inequality
+and Parseval on the circle also give
+\begin{equation}\label{eq:l2}
+ \exp(2\HH(f))\le \frac1r\sum_\sigma\sum_j|\sigma(f_j)|^2 .
+\end{equation}
+All these statements apply after stripping an initial Laurent shift.
+
+\section{Putting all scalar choices on one cycle}
+
+For a word \(x\) write \(P_j=\sum_{i<j}x_i\) for \(0\le j\le n\).
+In
+\[
+ \Gamma=\Z^2/\langle(n,m)\rangle
+ \quad\text{use the prefix set}\quad
+ X=\{(j,P_j):0\le j<n\}.
+\]
+Each difference has a unique representative with first coordinate
+between 0 and \(n-1\). Its second coordinate gives the interval
+weight at that length, with the \(n\) zero differences added.
+Thus the ring record and the difference multiset determine one
+another when \(n,m\) are given.
+
+We record a useful converse. Any finite integer array \(Y\)
+on \(\Gamma\) of sum \(n\) with this autocorrelation is binary.
+Indeed the coefficient at zero gives
+\(\sum_y Y(y)^2=\sum_y Y(y)=n\), and each integer \(a\) satisfies
+\(a(a-1)\ge0\). No two support points can project to the same
+time modulo \(n\), since the only difference over time zero is
+the group identity. After translation take the point over zero
+to be \((0,0)\). Consecutive differences then have second
+coordinates 0 or 1, including the last wrap to \((n,m)\), so the
+new set is a genuine prefix set. Translation in \(\Gamma\) amounts
+to choosing an origin and gives rotations. Negating the set gives
+the reversed word up to translation.
+
+The height map
+\[
+ (j,P)\longmapsto (n/d)P-(m/d)j
+\]
+is onto \(\Z\), with kernel generated by \((n/d,m/d)\) of order
+\(d\). Split the group as \(\Z\oplus\cy d\). Translate the minimum
+height to zero. All heights then belong to \([0,n^2]\), since
+the range of the unscaled difference of the two products
+is at most \(n^2\) along a prefix path.
+Write \(b_h(t)\) for the indicator of the points at height \(h\)
+in torsion coordinate \(t\). For each divisor \(e\mid d\) put
+\[
+    F_e(z)=\sum_h c_{h,e}z^h,\qquad
+    c_{h,e}=\sum_{t\in\cy d}b_h(t)\zeta_e^t .
+\]
+The difference multiset determines \(F_e F_e^\dagger\).
+The conjugates of these evaluations give all characters, hence
+determine \(X\) by inversion when the individual \(F_e\) are known.
+
+\begin{proof}[Proof of Theorem~\ref{th:eq}]
+For the first inequality in~\eqref{eq:twoway} use the substitution
+\(0\mapsto01,\ 1\mapsto10\) from Section~\ref{sec:ringwords}.
+At times \(2j,2j+1\) the prefix sums are \(j,j+b_j\).
+Differences at fixed time lag depend on one bit, no bit, or a
+pair at fixed offset. The pair counts follow from \(C_b\) and the
+weight \(C_b(0)\). The substitution is injective on labelled words
+and a dihedral class has size at most \(4d\).
+
+For the reverse bound partition the normalized prefix sets by the
+shape and lowest power of every nonzero channel. A zero channel
+is fixed throughout the record. For each nonzero channel the
+coefficient sum in absolute value is at most \(n\) at every
+embedding, and all coefficients are integral. Lemma~\ref{le:shape}
+bounds its number of shapes by \(n^{2\gamma}\). There are at most
+\(n^2+1\) choices of lowest power. This accounts for the prefactor
+in~\eqref{eq:twoway}.
+
+Inside one part fix a reference set. Every other set has
+\(F'_e=u_e F_e\) for a scalar \(u_e\in\Q(\zeta_e)\) satisfying
+\(u_e\bar u_e=1\). Take \(u_e=1\) on zero channels. At \(e=1\)
+the nonnegative coefficients force \(u_1=1\). Consequently
+\emph{all} layer cross-correlations
+\[
+       \sum_{t\in\cy d} b_h(t)b_l(t+a)
+          \qquad (a\in\cy d)
+\]
+are unchanged. At each character the two factors in their
+Fourier transform receive conjugate unit scalars. This works
+also at characters other than the chosen representatives by
+Galois conjugation.
+
+For each nonzero channel \(e>1\) choose one height where its
+reference coefficient is nonzero. Retain the union of these
+heights, at most \(\tau(d)-1\) in number. Their labelled binary
+vectors determine every \(u_e\) by taking that one coefficient
+ratio, so they determine the complete normalized set.
+If no heights are needed the part is a singleton.
+
+Put the chosen vectors into distinct rows of
+\(\cy q\times\cy d\) and fill the remaining rows with zeros.
+Autocorrelations of this binary array are sums of the fixed
+cross-correlations. The Chinese remainder theorem identifies
+the array with a single binary vector of length \(dq\).
+This injects the part into a list of size at most \(B(dq)\).
+For prime \(d\) at most one vector was needed, proving the
+sharper assertion.
+
+Finally (i) gives (ii), and (ii) gives (iii) by the substitution.
+For (iii) implying (i), use Bertrand's postulate to choose the
+indicated prime, so that \(dq<2d^2\) and
+\(\tau(dq)=2\tau(d)\). If \(d=1\) only the trivial channel is
+present and the shape estimate suffices. Constant words cause
+no difficulty.
+\end{proof}
+
+\section{The prime channel}
+
+Let \(n=2p,m=p\) with \(p\) an odd prime. Use coordinates
+\((2P-j,j\bmod p)\) on \(\Gamma\). They give an isomorphism
+since the time parity is determined by the height and
+\(\gcd(2,p)=1\). After translating the minimum to zero let
+\(A_h\subset\cy p\) denote the times modulo \(p\) of visits to
+height \(h\), and put \(a_h=|A_h|\). Every height from 0 to \(R\)
+is visited. The layers of each parity partition \(\cy p\).
+In particular, for \(\zeta=\zeta_p\) and
+\[
+   F=F_p=\sum_{h=0}^R c_h z^h,\qquad
+   c_h=\sum_{j\in A_h}\zeta^j ,
+\]
+both \(F(1)\) and \(F(-1)\) vanish.
+
+\subsection{The two lowest ranges}
+Range one consists of the alternating word alone. At range two,
+start at height one. Successive pairs of steps return to height
+one, giving exactly the substitution \(0\mapsto01,\ 1\mapsto10\)
+of a nonconstant vector \(b\). The middle level occurs at all
+even times. The number of pairs of prefix points with height
+difference two is \(k(p-k)\), where \(k\) is the weight of \(b\).
+The record determines this number and hence \(\{k,p-k\}\).
+Reversing the ring complements and reverses the block word.
+Use the representative with \(1\le k<p/2\).
+A length \(2t\) interval has excess one over \(t\) ones at
+exactly \(k-C_b(t)\) starts. Thus the record determines
+\(C_b\) in this orientation.
+
+Conversely that autocorrelation suffices by the substitution.
+Rotations preserving the middle-level starts shift by whole
+blocks. No reflection takes a chosen orientation to another of
+weight \(k\), and each nonconstant word has \(p\) cyclic shifts.
+Complementation bijects a list at \(k\) with the corresponding
+list at \(p-k\). Since \(B(p)\ge p\), constant words do not
+maximize it. This proves that the exact maximum at range two
+is \(B(p)/p\).
+
+\subsection{The counts are forced by the monic shape}
+Suppose \(R\ge3\). Each height has another visited height of
+the same parity, so \(1\le a_h<p\). Since the minimal polynomial
+of \(\zeta\) is \(1+z+\cdots+z^{p-1}\), every \(c_h\ne0\).
+The lowest power of \(F\) is therefore zero and its degree is \(R\).
+
+\begin{lemma}\label{le:residue}
+Within one record of range \(R\ge3\), a fixed monic shape of \(F\)
+determines all \(a_h\). There are at most \(B(p)/p\) rotation
+classes having this shape.
+\end{lemma}
+\begin{proof}
+For a second candidate with this shape \(F'=uF\), where
+\(u\bar u=1\). Reduce at the prime \(\pi=1-\zeta\), whose residue
+field is \(\mathbb F_p\). Each \(c_h\) reduces to \(a_h\ne0\).
+Thus \(u\) is a local unit. Conjugation acts trivially on the
+residue field, so the residue of \(u\) is \(+1\) or \(-1\).
+The positive sign gives \(a'_h=a_h\). The negative sign would
+give \(a'_h=p-a_h\) at every height. Summing forces \(R=3\).
+
+In range three write \(a=a_0,\ b=a_3\). Every visit to height
+three has two neighboring visits to height two. In the cyclic
+list of \(p\) visits of odd parity the height-three positions
+form a nonempty proper set of size \(b\). Its two neighboring
+sets in the even list are a translate apart by one step,
+so their union has at least \(b+1\) elements. Hence
+\(a+b\le p-1\), ruling out simultaneous complementation for the
+second candidate. This proves the first assertion.
+
+Choose any layer. Its nontrivial Fourier coefficients have fixed
+absolute values and its size is fixed, so its autocorrelation is
+fixed. The layer specifies \(u\) by one coefficient ratio.
+Its \(p\) translates are distinct and correspond to torsion
+translations of the whole normalized set. These are exactly
+the translations that preserve minimum height zero.
+This proves the count.
+\end{proof}
+
+\subsection{Bounding the number of shapes}
+The sum of squared absolute values of \(c_h\) over all
+nontrivial characters is \(p a_h-a_h^2\). Consequently
+\begin{equation}\label{eq:mass}
+  e^{2\HH(F)}\le
+   \frac{2p^2-\sum_h a_h^2}{p-1}
+   \le \frac{2p^2}{p-1}
+\end{equation}
+by~\eqref{eq:l2}. Lemmas~\ref{le:shape} and~\ref{le:residue}
+give the upper bound of~\eqref{eq:prime}. Also \(z^2-1\)
+divides \(F\) and both these linear factors have fixed
+multiplicity under conjugate reversal. The sum of the movable
+multiplicities in Lemma~\ref{le:shape} is at most \(R-2\).
+This gives the alternative factor \(2^{R-2}\).
+
+For \(R=3\) at most one linear factor remains. Either there is
+only one shape, or the two possible shapes are exchanged by
+conjugate reversal. The latter operation is realized by negating
+the prefix set and translating the minimum back to zero.
+Thus every dihedral class has a representative in a single
+chosen shape. By Lemma~\ref{le:residue} the range-three list
+is also bounded by \(B(p)/p\). This proves all assertions of
+Theorem~\ref{th:prime} except~\eqref{eq:wide}.
+
+\subsection{Many layers force a small layer}
+\begin{lemma}\label{le:arc}
+If \(1\le t<p\) and \(6^{t-1}<p\), a common autocorrelation of
+\(t\)-subsets of \(\cy p\) has at most \(t^\gamma\) translation
+classes.
+\end{lemma}
+\begin{proof}
+The singleton case is immediate. Translate one set to
+\(\{0,x_1,\ldots,x_{t-1}\}\). For \(j=0,\ldots,p-1\), put
+\((jx_i\bmod p)_i\) into one of \(6^{t-1}\) boxes by dividing
+\([0,p)\) into six equal half-open intervals per coordinate.
+Two points lie in one box. The difference of their indices
+is a unit modulo \(p\) which, used as a common dilation, puts
+this set in \((-p/6,p/6)\) modulo \(p\). Its integer span is
+some \(D<p/3\).
+
+Every difference of every dilated candidate now lies in
+\([-D,D]\) modulo \(p\) by the common autocorrelation.
+Translate each set to contain zero and lift its elements to
+this interval. A spread in \((D,2D]\) would give a forbidden
+difference, since \(2D<p-D\). Each lift therefore has span
+at most \(D\), and after translation to minimum zero its
+ordinary integer difference multiset is fixed, without wrapping.
+The indicator polynomial is monic with constant term one.
+Use~\eqref{eq:l2} over \(\Q\) and Lemma~\ref{le:shape} to get
+at most \(t^\gamma\) shapes. Each shape fixes the lifted set.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:prime}]
+Within each shape there is a height of size \(t\le s\) by
+averaging over \(R+1\) layers. Lemma~\ref{le:residue} fixes
+that size throughout the shape. In its proof use
+Lemma~\ref{le:arc} for this layer, obtaining at most \(s^\gamma\)
+rotation classes per shape. Multiply by the shape bound
+from~\eqref{eq:mass}.
+\end{proof}
+
+\section{An exact arithmetic description of the remaining choices}
+
+Write \(\mathcal O=\Z[\zeta]\), the ring of integers of
+\(K=\Q(\zeta)\). For a nonempty proper subset \(A\subset\cy p\)
+let \(c_A=\sum_{x\in A}\zeta^x\).
+Cyclotomic equations of the form \(y\bar y=g\) have been studied
+in their own right~\cite{norm}. Here the binary constraint has
+a particularly simple exact treatment.
+
+\begin{proposition}\label{pr:norm}
+The labelled autocorrelation list containing \(A\) has size
+\[
+   \tfrac12\card{\{y\in\mathcal O:y\bar y=c_A\bar c_A\}}.
+\]
+More generally, for a fixed prime-channel shape represented by
+a normalized prefix set of range \(R\ge3\), put
+\(I=(c_0,\ldots,c_R)\subset\mathcal O\).
+The exact number of rotation classes of this shape in its record is
+\[
+ \frac1p\card{\{u\in K^\times:
+     u\bar u=1,\ uI\subseteq\mathcal O,\ u\equiv1\bmod\pi\}} .
+\]
+The congruence is taken in the localization at \(\pi\).
+\end{proposition}
+\begin{proof}
+Let \(a=|A|\). A solution \(y\) in the first assertion has residue
+\(\pm a\) at \(\pi\). Negation pairs the two distinct residues.
+For the positive residue write \(y=\sum_{i=0}^{p-1}b_i\zeta^i\)
+with integer \(b_i\). Their sum is congruent to \(a\) modulo \(p\).
+Adding one common integer to all entries gives a lift of sum
+exactly \(a\), unique by the minimal polynomial. Its Fourier
+magnitudes at the nontrivial characters are those of \(A\) by
+conjugation, and the zero-frequency value is \(a\).
+Thus the lifted autocorrelation is the same as for \(A\).
+In particular \(\sum b_i^2=\sum b_i=a\), so every entry is
+zero or one. This establishes the bijection. Finiteness also
+follows directly from this argument.
+
+For the second assertion necessity follows from
+Lemma~\ref{le:residue}. Conversely lift each \(u c_h\)
+with prescribed sum \(a_h\) by the same argument. The lifted
+layers have the correct autocorrelations and are binary.
+Their mutual cross-correlations are also fixed, since at every
+nontrivial character the same unit-modulus scalar acts on all
+layers. Thus the full difference multiset in \(\Gamma\) is the
+original one. The converse for prefix sets in Section 3 constructs
+a ring. Distinct \(u\)'s give distinct normalized sets, and exactly
+\(p\) torsion translates represent one rotation class.
+\end{proof}
+
+For instance, if \(I=\mathcal O\) then \(u\) is integral.
+Apply the first lifting argument to \(u\) with \(a=1\).
+The only lifts are singletons, so this shape contributes exactly
+one rotation class. The unknown bound in the prime problem can
+now be stated entirely arithmetically. One must bound the
+number of integral norm solutions for the right sides
+\(c_A\bar c_A\) by a fixed power of \(p\), uniformly in \(A\).
+We have not obtained such a bound.
+
+\section{Finite checks and scope}
+
+The following direct enumeration uses all nontrivial balanced
+weights \(m=p\) at the indicated lengths. The final column is
+the maximum list among records with range at least three.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+\(p\)&labelled words&classes&records&\(B(p)\)&\(E(2p,p)\)&\(R\ge3\)\\
+\midrule
+3&20&3&3&3&1&1\\
+5&252&16&16&5&1&1\\
+7&3,432&133&132&14&2&1\\
+11&705,432&16,159&16,125&22&2&2\\
+13&10,400,600&200,474&200,324&52&4&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check retains the least binary integer in each dihedral
+orbit and compares the entire vector of interval histograms
+through length \(p\). Complementary intervals give the rest.
+Pair records use cyclic shifts only and count all \(p\) labels
+per nonconstant shift orbit. The program additionally gives
+\(B(17)=68,\ B(19)=76,\ B(23)=138\). The auxiliary script
+checks the substitution, the range-two orientation and
+the cross-correlation encoding by direct finite comparisons.
+These checks do not enter the proofs. In particular, the
+observed equality \(E(2p,p)=B(p)/p\) in the table is not used
+as a general assertion.
+
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Acharya}
+J. Acharya, H. Das, O. Milenkovic, A. Orlitsky and S. Pan.
+\href{https://doi.org/10.1137/140962486}{String reconstruction from substring compositions}.
+SIAM J. Discrete Math. 29 (2015). See the questions at the end of the
+\href{https://arxiv.org/pdf/1403.2439\#page=24}{preprint} and its interleaving construction.
+\bibitem{YeElishco}
+Z. Ye and O. Elishco.
+\href{https://arxiv.org/abs/2208.14963}{Reconstruction of a single string from a part of its composition multiset}.
+Preprint, 2022.
+\bibitem{Fathi}
+K. Fathi. \href{https://aixiv.online/abs/2612.04196}{How many strings share a substring record? The sharp power bound and independent reversals}.
+Preprint, December 2026. Only the indexed abstract was available for this comparison.
+
+\bibitem{Elser}
+V. Elser.
+\href{https://arxiv.org/abs/1601.03428}{The complexity of bit retrieval}.
+Autocorrelations of cyclic sign sequences and the natural symmetry group.
+\bibitem{Neukirch}
+J. Neukirch. \emph{Algebraic number theory}. Springer, 1999. Chapter I, especially Sections 3 and 10. See also
+\href{https://encyclopediaofmath.org/wiki/Cyclotomic_field}{Cyclotomic field}, Encyclopedia of Mathematics.
+\bibitem{SmythSurvey}
+C. Smyth.
+\href{https://www.pure.ed.ac.uk/ws/portalfiles/portal/1874954/Smyth240707.pdf\#page=9}{The Mahler measure of algebraic numbers. A survey}.
+In \emph{Number Theory and Polynomials}, London Math. Soc. Lecture Note Series 352 (2008). Section 5.2 discusses the extensions to Kroneckerian fields.
+
+
+\bibitem{norm} N.~Howgrave-Graham and M.~Szydlo.
+\href{https://www.szydlo.com/hs-ffrev.pdf}{A method to solve
+cyclotomic norm equations}. Author manuscript.
+\end{thebibliography}
+\end{document}

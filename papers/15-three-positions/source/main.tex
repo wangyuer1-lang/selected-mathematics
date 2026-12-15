@@ -1,0 +1,573 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C05, 05C38, 05C80}
+% End of shared layout definitions.
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{What three positions of a vertex-exposure word determine}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={What three positions of a vertex-exposure word determine},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Choose three positions in a uniform ordering of the vertices of
+a graph. Each position reports the number of earlier neighbors.
+For graphs without triangles or four-cycles we identify precisely
+the ambiguity in the joint neighborhoods of three vertices left
+by all such observations. It is parametrized by an alternating
+polynomial and affects only two kinds of paths. With maximum
+degree $D\ge 2$ the dimension of the span of all ambiguities
+is $\binom{D-2}{3}$. Already among trees, every integral
+polynomial in the stated space occurs as an actual difference.
+For the pairs constructed here the last four positions recover
+the entire polynomial. At the first possible maximum degree, five,
+we exhibit two trees on 597 vertices and check a distinguishing
+four-letter suffix directly.
+\end{abstract}
+
+\section{From positions to neighborhoods}
+In a uniform vertex order of a finite simple graph $G$ write $W_i$ for the number of earlier neighbors of the $i$th vertex. Let $\mathcal L_k$ consist of the joint laws for every choice of $k$ distinct positions, indexed by those positions. We use $n=|V(G)|\ge3$. The names of vertices occupying the positions are hidden. Lower-order laws are marginals.
+
+For an ordered tuple of distinct vertices its neighborhood data will mean the edges inside the tuple and the numbers of outside vertices of each possible neighborhood in the tuple, including the empty neighborhood. We study the multiset of these data over ordered triples, called the triple profile. It determines all the vertex degrees within each triple. It also determines $\mathcal L_3$ since the outside vertices fill the remaining slots uniformly. The converse is our concern.
+
+
+For instance, a vertex in the last position reports its full
+degree. A pair of consecutive final positions reports a degree
+and a degree with a possible edge subtracted. At three positions
+there are more possibilities. Two reported vertices can
+share a hidden neighbor, and that neighbor may also be adjacent
+to the third reported vertex. The information in a single triple
+of ranks is quite limited. We exploit the variation over
+\emph{all} choices of ranks.
+
+There are two distinct questions. Which differences of local
+data can vanish under this observation? And can the resulting
+formal differences actually occur between graphs? We answer
+the first by eliminating the terms contributed by cycles of
+length five and six and solving the path equations. To answer
+the second we construct two connected trees for each prescribed
+difference. Thus the loss is already present in a class where
+the entire exposure word distribution determines the graph
+by Wang~\cite{W}.
+
+The degree threshold concerns recovery of the triple profile.
+There is no assertion that such a profile determines a graph.
+All distributions here are exact. We do not estimate the number
+of samples required to detect a nonzero difference.
+\section{Paths and stars to be counted}
+
+Assume that $G$ has girth at least five, allowing forests. For three distinct vertices labeled $1,2,3$, record their degrees $d_i$. Draw the edges between them and also draw each outside vertex adjacent to at least two of them, with just the edges to the labeled vertices. Denote a direct edge between labels by $D$, and a length-two connection through a private outside vertex by $C$, where private here means adjacent to just those two labels. A vertex adjacent to all three is treated separately.
+
+Two labels have at most one connection of length at most two, counting also those via the third label. The connected possibilities for the drawn graph are as follows, for $\{i,j,k\}=\{1,2,3\}$.
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+symbol & connections & number of labeled types\\
+\midrule
+$P_i$ & $D$ on $ij$ and $ik$ & 3\\
+$X_{i;j,k}$ & $D$ on $ij$ and $C$ on $ik$ & 6\\
+$Y_i$ & $C$ on $ij$ and $ik$ & 3\\
+$U$ & one outside vertex adjacent to all three & 1\\
+$B_{ij}$ & $D$ on $ij$ and $C$ on the two other pairs & 3\\
+$B_0$ & $C$ on all three pairs & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed an outside vertex joined to all three excludes any further connection. Without one, connections form a simple graph on the three labels. In a cycle at most one can be direct, as any shorter combination would make a triangle or a four-cycle. This explains the last two rows. We count the exact types in the table, with no extra drawn edges.
+
+Associate to each labeled type the degree polynomial
+\[
+                     \sum A_1^{d_1} A_2^{d_2} A_3^{d_3}
+\]
+over all ordered triples of this type. In comparing two graphs we use the symbols of the table for the differences of the polynomials, always in the same order. Write $X(u,v,w)$ for the difference with the mixed path center first, its direct neighbor second, and its distance-two neighbor last. Thus $X_{i;j,k}=X(A_i,A_j,A_k)$. Similarly $Y_i=Y(A_i,A_j,A_k)$, with $Y$ symmetric in its last two arguments.
+
+
+The profile conditions in the theorem are read after testing
+the two-position law. As shown in Section~3, equality of that law
+transfers the girth hypothesis to the second graph.
+\begin{theorem}\label{classification}
+Let one of two graphs of order $n$ have girth at least five. The two graphs have equal $\mathcal L_3$ if and only if they have equal $\mathcal L_2$ and the following conditions hold:
+\begin{enumerate}
+\item $P_i=U=B_{ij}=B_0=0$ for all relevant indices.
+\item There is an alternating polynomial $F(u,v,w)$ over $\qq$ such that
+\begin{align}
+                 X(u,v,w)&=u(v-1)(w-1)F(u,v,w),\label{X}\\
+                 Y(u,v,w)&=u(v-w)F(u,v,w).\label{Y}
+\end{align}
+\end{enumerate}
+The girth condition on the other graph follows from the two-position comparison. Under these conditions the triple profiles agree exactly when $F=0$.
+\end{theorem}
+
+For clarity, the disconnected possibilities omitted from the table give no extra unknown once the connected data and $\mathcal L_2$ are fixed. For each pair of labels use its degree-and-connection law, allowing the common neighbor to be the third label. Sum the third degree over all remaining vertices. Subtract the contributions of the connected types. What remains for a given connection is precisely the one-component-of-size-two case for that pair. Subtract these cases and the connected cases from the degree law of all distinct triples to get the totally disconnected case. Each type together with the degrees specifies every outside neighborhood count.
+
+\section{The rank-to-time calculation}
+
+Choose distinct labeled vertices uniformly, give them prescribed times $0<t_1<\cdots<t_k<1$, and give all remaining vertices independent uniform times. Let $z_i$ weight the earlier-neighbor count at label $i$. The expectation of the product of these powers is a polynomial in the lengths of the $k+1$ gaps between successive prescribed times, including the outer gaps. Given the numbers of other vertices in the gaps, the vertex order is uniform with the indicated ranks of the labels. Indeed the labels themselves were sampled uniformly. For gap sizes $r_0,\ldots,r_k$ summing to $n-k$, the term of the expansion is the corresponding rank generating function times
+\[
+            \frac{(n-k)!}{\prod_j r_j!}\prod_j(t_{j+1}-t_j)^{r_j},
+                \quad t_0=0,\quad t_{k+1}=1 .
+\]
+This homogeneous polynomial of degree $n-k$ is determined by its values on the open unit simplex, by scaling. Thus the expectation is equivalent to $\mathcal L_k$. We can relabel the variables to obtain any strict time order.
+
+At one position we know the degree distribution from the last letter. For two labels in time order set
+\[
+ A=1+t_1(z_1-1),\qquad B=1+t_2(z_2-1),\qquad C=B+(A-1)z_2 .
+\]
+An exclusive outside neighbor gives $A$ or $B$ and a shared one gives $C$. A direct edge gives $z_2$. Multiplying the expectation by $n(n-1)$ thus gives $F_0(A,B,C)+z_2 F_1(A,B,C)$, where $F_e$ counts ordered pairs with adjacency $e$ by the numbers of their exclusive and shared neighbors. These polynomials are symmetric in $A,B$. The variables $A,B,C$ are algebraically independent by the displayed substitutions, and $z_2=(C-B)/(A-1)$. Multiply by $A-1$ and use the identity with $A,B$ exchanged. The resulting two equations have determinant $(A-B)(C-A-B+1)$, so recover both polynomials. Thus the pair profile is known. In particular an adjacent pair with a common neighbor detects a triangle and a pair with two common neighbors detects a four-cycle.
+
+At three positions set
+\[
+          A_i=1+t_i(z_i-1),\qquad p_i=1-A_i^{-1},
+                   \qquad v_i=z_i/A_i-1 .
+\]
+The $A_i,v_i$ are independent variables, since $z_i=A_i(1+v_i)$ and $t_i=(A_i-1)/(z_i-1)$ on a dense set. Strict time ordering leaves an open set. Divide the contribution for a tuple by its baseline $\prod_i A_i^{d_i}$ for the following local calculations. For $a$ earlier than $b$, a direct edge and an outside neighbor shared by just those two labels have respective normalized factors
+\[
+      1+g_{ab}=(1-p_a)(1+v_b),\qquad 1+h_{ab}=1+p_a v_b .
+\]
+Use the same pair subscripts in either order. For $i,j,k$ in chronological order the factor for a single vertex shared by all three is
+\[
+  \frac{A_k+z_k(A_j-1)+z_kz_j(A_i-1)}{A_i A_j A_k}
+  =1+h_{ij}+h_{ik}+h_{jk}+w,\qquad
+                    w=p_i v_j v_k-p_i p_j v_k .
+\]
+
+\section{Eliminating the cycle terms}
+
+Multiply the three-position observation by $(n)_3=n(n-1)(n-2)$. From the sum subtract all baselines, and for each pair with a direct edge or a common neighbor subtract its baseline times $g$ or $h$, respectively. These subtractions are determined by $\mathcal L_2$ by the same degree-summation argument as in Section~2. A pair with the third label as its common neighbor is included in this subtraction.
+
+A disconnected type contributes zero after subtraction. A path $P_i$ gives $g_{ij}g_{ik}-h_{jk}$, the last term correcting the subtraction for a route via the labeled center. A mixed path gives $g_{ij}h_{ik}$ and a two-step path on each side gives $h_{ij}h_{ik}$. The common outside vertex gives $w$. The cycle rows give the products of their three factors with the constant and linear terms removed. Each contribution is multiplied by its degree polynomial.
+
+Suppose the three-position observations are equal. In the difference, only the two cycle rows can contribute to $v_jv_k^2$ for the time order $i,j,k$. Its coefficient, divided by $p_i^2p_j$, gives
+\[
+             0=B_0+(p_i^{-1}-1)(B_{ij}+B_{ik})
+                              +(p_j^{-1}-1)B_{jk}.
+\]
+Exchange $j,k$ in the time order and subtract. We get $B_{jk}=0$ by independence of $p_j,p_k$. Varying the first index kills all three polynomials, and then $B_0=0$.
+
+\section{The remaining equations}
+
+For each order $i,j,k$ there remains the identity
+\begin{align}
+ 0={}& Uw + \sum_{a=1}^3 \left[
+       P_a(g_{ab}g_{ac}-h_{bc}) +Y_a h_{ab}h_{ac} \right]
+           +\sum_{(a,b,c)} X_{a;b,c}g_{ab}h_{ac}.            \label{kernel}
+\end{align}
+In the first sum $b,c$ are the other labels. The second sum runs over all six permutations. We give the calculation to keep track of the direction of the two terms in~\eqref{X} and~\eqref{Y}.
+
+The constant term is $p_i^2 P_i+p_i p_j(P_j+P_k)$. Exchanging the last two times gives $P_j+P_k=0$, hence $P_i=0$ for every $i$. Let $\epsilon_{ijk}$ be the sign of the permutation. The coefficient of $v_j$ gives
+\[
+                      p_i X_{i;k,j}+p_j X_{j;k,i}=0 .
+\]
+It follows that $p_iX_{i;j,k}=\epsilon_{ijk}T_j$ for three rational functions $T_j$. The coefficient of $v_k$ now yields
+\[
+                     U=\epsilon_{ijk}(p_j^{-1}-p_k^{-1})(T_i-T_j).
+\]
+Exchanging the final two times shows $T_j=T_k$. Varying the first index gives one function $T$, and $U=0$. The coefficient of $v_k^2$ gives
+\[
+       (1-p_i)p_j X_{k;i,j}+(1-p_j)p_i X_{k;j,i}+p_i p_jY_k=0.
+\]
+Consequently
+\begin{equation}\label{rat}
+         X_{i;j,k}=\frac{\epsilon_{ijk}T}{p_i},\qquad
+         Y_i=\frac{\epsilon_{ijk}(p_j-p_k)T}{p_i p_j p_k}.
+\end{equation}
+These expressions also suffice. The remaining coefficient $v_jv_k$ has mixed-path contribution $\epsilon_{ijk}T(p_i/p_j-1)$ and two-step-path contribution $\epsilon_{ijk}T(1-p_i/p_j)$, which cancel. No other monomial can occur.
+
+Permuting the labels shows that $T$ is alternating in $A_1,A_2,A_3$. Put $F=T/\prod_a(A_a-1)$. Substitution into~\eqref{rat} gives~\eqref{X} and~\eqref{Y}. In lowest terms any denominator of $F$ divides each of the three polynomials $A_i(A_j-1)(A_k-1)$ in the factorial ring $\qq[A_1,A_2,A_3]$. Their common divisor is a unit. Thus $F$ is a polynomial. The calculation is reversible for all time orders, proving Theorem~\ref{classification}.\hfill$\square$
+
+
+\subsection{An independent certificate for the dimension}
+
+Here is a short check of the linear algebra over
+$\qq(p_1,p_2,p_3)$. Before eliminating the cycle rows, use the
+following order of the 17 columns:
+\[
+ P_1,P_2,P_3,\quad (X_{i;j,k})_{\rm lex},\quad
+ Y_1,Y_2,Y_3,\quad U,\quad B_{12},B_{23},B_{31},B_0 .
+\]
+For each time order $(i,j,k)$ in lexicographic order take the
+six rows obtained by setting $v_i=0$ and
+$(v_j,v_k)\in\{0,1\}\times\{-1,0,1\}$ in lexicographic order.
+Insert the centered factors from Section~4. These rows encode the
+whole polynomial in $v$, since the earliest variable is absent
+and the two remaining degrees are at most one and two.
+Set $p=(-1,2,3)$, number the rows starting at one, keep rows
+\[
+                  1,\ldots,11,\quad 13,14,15,19,22,
+\]
+and omit column 12. The determinant is $23\,887\,872$.
+This one specialization of the \emph{polynomial matrix}
+proves a lower bound of 16 on its generic rank.
+For the matching upper bound place
+$\epsilon_{ijk}p_jp_k$ in the $X_{i;j,k}$ column and
+$p_j-p_k$ in $Y_i$ for each cyclic $(i,j,k)$, using zero in the
+other columns. Here the $X$ prescription applies to all six
+permutations. This vector is in the kernel by~\eqref{rat} with
+$T=p_1p_2p_3$. The products in the dot product have degree at
+most four in each $p_a$. The file \texttt{checks/minor.py}
+evaluates the determinant by rational elimination and checks
+the identity by interpolation on $\{0,1,2,3,4\}^3$ for each
+of the 36 rows.
+
+\section{Which degrees allow a difference?}
+
+Let $D$ be the common set of positive degrees, and define
+\[
+                 S=\{d\ge1:d,d+1\in D\},\qquad h=|S|,\qquad
+  V_S=\{f\in\Span_{\qq}\{x^d:d\in S\}: f(1)=0\}.
+\]
+
+\begin{proposition}\label{support}
+The polynomial $F$ of Theorem~\ref{classification} belongs to the alternating tensor space $\bigwedge^3 V_S$, viewed inside $\qq[u,v,w]$. In particular $\mathcal L_3$ determines the triple profile if $h\le3$. For maximum degree at most $D_0\ge2$ the space has dimension at most $\binom{D_0-2}{3}$, interpreted as zero if $D_0-2<3$.
+\end{proposition}
+
+\begin{proof}
+The mixed path with its center degree forgotten counts a length-three path from the direct neighbor to the remote endpoint, with the endpoints at distance exactly three. In fact, the unique two-step connection and the absence of any shorter connection of the endpoints give precisely this description. Reversing the path preserves these conditions, since there are no triangles or four-cycles. Thus $X(1,v,w)$ is symmetric in $v,w$. Formula~\eqref{X} makes it antisymmetric. Consequently $F(1,v,w)=0$, and likewise at the other variables.
+
+By~\eqref{X}, $uF$ has its $u$ exponents in $D$, since the factors in $v,w$ cannot cancel a nonzero coefficient of a power of $u$. Applying the formula with $u$ as an endpoint shows that $(u-1)F$ also has its $u$ exponents in $D$, using alternation of $F$. By subtraction the same holds for $F$. Hence the support in $u$ is contained in $S$. This works in every variable. The vanishing at one in each coordinate places the tensor in $V_S^{\otimes 3}$, as one sees by extending a basis of the kernel of evaluation at one. Alternation gives the claim. The dimension is $\binom{\dim V_S}{3}$ by taking determinants on triples of distinct basis elements, and $\dim V_S=\max(0,h-1)$.
+\end{proof}
+
+The bound applies to some degree sets with arbitrarily high maximum. For example, no two occurring positive degrees need be consecutive. When degrees are bounded by five the only possible nonzero direction is spanned by
+\[
+           uvw(u-1)(v-1)(w-1)(u-v)(v-w)(w-u).
+\]
+Indeed it is nonzero, alternating, supported in exponents one through four and vanishes at one in every variable. The next construction realizes this polynomial and, more
+generally, every integral direction for an interval of degrees.
+
+\section{Realization by trees}\label{realize}
+For a tree the two affected types have a simple interpretation.
+Writing an open circle for an unlabeled intermediate vertex,
+they are the paths
+\[
+ X:\ j-i-\circ-k,\qquad
+ Y:\ j-\circ-i-\circ-k .
+\]
+The variable $u$ marks the degree at $i$, and $v,w$ those at
+$j,k$. For $Y$ we count both endpoint orders.
+Let $D\ge5$. Let $\mathcal F_D$ consist of alternating polynomials $F(u,v,w)$ with integer coefficients, supported in exponents $1,\ldots,D-1$ in each variable and vanishing when any variable equals one. Alternation means that an odd permutation of the variables changes the sign.
+
+\begin{theorem}\label{result}
+For every nonzero $F\in\mathcal F_D$ there are two trees of the same order with maximum degree at most $D$, equal $\mathcal L_3$, and
+\begin{equation}\label{xy}
+        X(u,v,w)=u(v-1)(w-1)F(u,v,w),\qquad
+        Y(u,v,w)=u(v-w)F(u,v,w).
+\end{equation}
+They have different triple profiles. For these trees the difference of the laws on the last four letters, together with the common order, determines $F$. Thus the least number of jointly observed positions distinguishing them is four.
+\end{theorem}
+
+In particular the rational linear span of the polynomial differences $F$ allowed for trees with common $\mathcal L_3$ and degree bound $D$ has dimension exactly $\binom{D-2}{3}$. The upper bound is Proposition~\ref{support}. For equality, the space in one variable with powers $1,\ldots,D-1$ and value zero at one has the integral basis $x^i-x^{D-1}$, $1\le i\le D-2$, over the integers. Taking determinants on triples of these basis elements gives independent members of $\mathcal F_D$ spanning the rational alternating space.
+
+\section{Two kinds of branches}
+
+Put $X=u(v-1)(w-1)F$ as above and put
+\[
+                Z(u,v,w)=uvF(u,v,w),\qquad
+             Z(u,v,w)+Z(u,w,v)=Y(u,v,w).
+\]
+Use the coefficients of $X$ and $Z$ separately. For a term $c\,u^\alpha v^\beta w^\gamma$ make $|c|$ copies of the appropriate branch, in the plus tree if $c>0$, in the minus tree if $c<0$. The path underlying each branch is
+\[
+ \begin{array}{lcl}
+      X &:& j-i-s-k,\\
+      Z &:& j-h-i-s-k .
+ \end{array}
+\]
+The vertex $s$ will have one further neighbor on a long path, called the spine. Attach $\alpha-2,\ \beta-1,\ \gamma-1$ new leaves at $i,j,k$ respectively, making their degrees exactly $\alpha,\beta,\gamma$. The exponents of $F$ and the displayed factors ensure all the leaf counts are nonnegative and the degrees at most $D$. The spine attachment gives degree three at $s$, and $h$ has degree two when present.
+
+Both coefficient arrays have zero sum when any one index is summed out, with the other two fixed. In particular each branch kind occurs equally often in the two trees. The degree multisets and the numbers of leaves agree, by summing the coefficients with weights depending on just one index. Write $N$ for the common total number of branches per tree.
+
+Take a path on $N+6$ vertices numbered $0,\ldots,N+5$. Join the $N$ branches by their respective vertices $s$ to the vertices $3,\ldots,N+2$, in any order. At each of $1,2,N+3,N+4$ attach a vertex $s$ with two leaves. This completes two connected trees. The four fixed attachments ensure that the local part of the spine around any variable branch has the required degree-three vertices. All new degrees are at most $D$.
+
+\section{Cancellation in actual neighborhood counts}
+
+Call $i,j,k$ and their respective added leaves the three sets of variable vertices in a branch. The other vertices of a branch have fixed degrees. Call two selected vertices linked if their distance in the tree is at most two. A selection of three distinct vertices with connected link graph has diameter at most four.
+
+\begin{lemma}\label{local}
+For the two trees the degree multisets and the pair profiles agree. On triples with connected link graph the only differences are exactly the two polynomials~\eqref{xy}, with the variables permuted as required by the labels.
+\end{lemma}
+
+\begin{proof}
+Variable vertices of different branches have distance at least five. For a connected selection of at most three labels touching a variable vertex, every selected vertex is within distance four of that vertex. On reaching the spine from the branch one has already used at least two edges. Within the remaining two steps one can see spine vertices at offsets up to two and the fixed-degree vertex $s$ in a neighboring branch. One cannot see the variable vertices there, nor the extra vertex $h$ of a neighboring branch of kind $Z$. Thus the local calculation depends on the present branch but is independent of its position in the chain. The two extra degree-three spine vertices at each end suffice for this assertion.
+
+Selections touching no variable vertex also have equal counts. For precision, the fixed vertices are the spine, the vertices $s$, the four fixed pairs of leaves, and the extra vertices $h$ in branches of kind $Z$. Any two such $h$ in different branches have distance at least seven. A selected $h$ is three edges from its own spine vertex. A connected selection containing it can therefore see at most one further edge along the spine. Its possible fixed companions are independent of the placement of other branches. Without a selected $h$ all remaining distances and degrees in question are fixed. In a tree these distances specify whether a joint neighbor exists, because three pairwise distance-two vertices have a single common neighbor.
+
+For a fixed kind of branch, a selection omitting all variable vertices of one of the three sets has a count independent of the corresponding exponent. An omitted private leaf has at most one neighbor. It can neither create a shared neighbor nor change the degree of a selected vertex outside its own set. Distances between the other vertices are unchanged. The zero sums of the coefficient array thus cancel every such contribution. In particular all linked pair counts by degrees agree. In a tree a pair at distance one is adjacent, a pair at distance two has a unique common neighbor, and every other pair has neither feature. The remaining counts follow by subtraction from the full degree-pair law.
+
+A surviving triple must choose one vertex in each variable set. In kind $Z$ replacing any of the three sites by one of its leaves disconnects the link graph. In kind $X$ this holds for a replacement of $i$ or $k$. Replacing just $j$ in kind $X$ could leave it linked to $i$, but the number of choices is $\beta-1$ and its degree is one. The weighted sum over $\beta$ vanishes, since $X$ is divisible by $(v-1)^2$. This divisibility follows from $F(u,1,w)=0$.
+
+Only the three sites themselves remain. In kind $X$ the two sides of the middle site are distinguished by their distances, giving the polynomial $X$ with no multiplicity factor. In kind $Z$ the two endpoints can be read in either order, giving $Z(u,v,w)+Z(u,w,v)$. This proves the lemma.
+\end{proof}
+
+By the two-position equivalence of Section~3, the pair profiles give equal $\mathcal L_2$. The sufficiency direction of Theorem~\ref{classification} now yields equal $\mathcal L_3$, because the only connected triple differences satisfy~\eqref{xy}. The triple profiles differ since $X\ne0$.
+
+\section{Inverting the fourth suffix}
+
+Write $n$ for the common order. Read the final four letters in deletion order and multiply the difference of their probability generating functions by $(n)_4=n(n-1)(n-2)(n-3)$. Call the result $S(x_1,x_2,x_3,x_4)$, where $x_1$ weights the final letter of the original word. Thus the coefficients of $S$ are the full word-count differences divided by $(n-4)!$.
+
+\begin{proposition}\label{suffix}
+For the constructed trees,
+\begin{align}
+ S(x_1,x_2,x_3,x_4)={}&
+ \frac{(x_1-x_2)(x_2-x_3)(x_3-1)(x_4-1)^2}{x_2 x_3 x_4}
+ \notag\\[-2pt]
+ &\quad{}\cdot
+  \big(x_3^2 F(x_1,x_2,x_4)+x_4^2 F(x_1,x_2,x_3)\big).
+                                                        \label{four}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For a deletion order of distinct $v_1,\ldots,v_4$ the monomial is
+\[
+              \prod_j x_j^{d_{v_j}}
+               \prod_{i<j}\big(1+(x_j^{-1}-1)A_{v_i,v_j}\big).
+\]
+Expand the edge factors. 
+Each term requires a specified set of edges among the four
+slots. A disconnected required graph has at least two components,
+including isolated slots. First map each component injectively
+into the tree, independently of the other components. To force
+global injectivity use inclusion and exclusion on equalities of
+images of slots in different components. For any imposed set of
+equalities form the quotient of the required graph. Any loop
+makes the term zero and parallel edges can be reduced to one.
+Each resulting connected component has at most three vertices:
+an original connected component already had at most three, and a
+merger identifies at least one pair of the four slots.
+The remaining within-component inequalities inherited from
+injectivity can be enforced by partitioning its at most three
+vertices according to all remaining equalities of their images.
+This reduces the contribution to products of counts of injective
+connected figures on at most three vertices. For a merged vertex
+the degree weight is the product of the weights of its slots.
+
+Such counts agree. Singletons use the degree multiset, edges
+use the pair data and paths on three vertices use $P_i$ with
+its center distinguished. A triangle cannot occur. Thus every
+disconnected required graph cancels. The only possible
+differences come from connected spanning required graphs on four
+distinct vertices. In a tree the selected edges are then forced.
+
+Such a selected subtree has diameter at most three. The cancellation of Lemma~\ref{local} applies to selections omitting one variable set within a branch, regardless of how many vertices were taken from the other sets. To use all three sets in kind $Z$ requires at least five vertices. In kind $X$ the only possibility on four vertices is $j-i-s-k$ itself, with $s$ of degree three.
+
+Put $b_{pq}=x_{\max(p,q)}^{-1}-1$. Assign the sites $i,j,k,s$ respectively to deletion slots $p,q,r,a$. Their contribution, summed over all branches and over all assignments, gives
+\begin{equation}\label{sum}
+           S=\sum_{p,q,r,a}
+                  x_a^3 x_p(x_q-1)(x_r-1)F(x_p,x_q,x_r)
+                              b_{pq} b_{pa} b_{ar},
+\end{equation}
+where the sum is over the 24 permutations. For a fixed $a$ use alternation to write $F$ with the three remaining arguments in increasing index order. The coefficient after removal of $x_a^3$ is the following six-term sum. We give the values for direct verification, with $B=(x_1-x_2)(x_2-x_3)(x_3-1)(x_4-1)^2$.
+\[
+ \begin{array}{c|cccc}
+      a & 1 & 2 & 3 &4\\ \hline
+  \displaystyle\sum_{p,q,r} {\rm sgn}(p,q,r)\,
+    x_p(x_q-1)(x_r-1)b_{pq}b_{pa}b_{ar}
+   &0&0&\displaystyle\frac{B}{x_2 x_3^2 x_4}
+      &\displaystyle\frac{B}{x_2 x_3 x_4^2}
+ \end{array}
+\]
+Here the sign is relative to the increasing order of the three indices other than $a$. To obtain the entries one can fix $p$, combine the other two terms by taking
+$b_{pq}b_{ar}-b_{pr}b_{aq}$, and substitute the later index in each factor. Restoring $x_a^3$ gives~\eqref{four}.
+\end{proof}
+
+Setting $x_3=x_4=t$ in~\eqref{four} yields
+\[
+        S(x_1,x_2,t,t)=
+              \frac{2(x_1-x_2)(x_2-t)(t-1)^3}{x_2}\,F(x_1,x_2,t).
+\]
+The coefficient is a nonzero rational function. It follows that $F$ is recoverable and that the four-position laws differ. This proves Theorem~\ref{result}. \hfill$\square$
+
+\section{A degree-five example}
+
+Use
+\[
+            F=uvw(u-1)(v-1)(w-1)(u-v)(v-w)(w-u).
+\]
+The positive and negative parts of $X$ each give 42 branches, those of $Z$ each give 12. The branches have $42\cdot4+12\cdot5=228$ path vertices and 297 additional leaves per tree. There are 60 spine vertices and 12 vertices in the fixed attachments. Both orders are 597. The degree counts are
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+degree &1&2&3&4&5\\
+vertices &322&51&156&40&28\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficient of $u^5v^4w^3$ in $X$ is $-1$. The plus tree has one fewer triple of the indicated mixed path type with those degrees. No choice of three exposure positions sees this difference. In contrast, the numbers of words ending in $2144$, divided by $593!$, are $25\,821\,630$ and $25\,821\,616$. Their difference is 14. There is no minimality claim on the number of vertices.
+
+\paragraph{Independent checks.}
+The file \texttt{checks/triples.py} constructs the trees, counts the connected triple types directly and compares the differences to~\eqref{xy}. It also counts the individual suffix by deleting two vertices of current degree four, then a leaf, then a vertex of current degree two. The same answer is obtained from~\eqref{sum}, which gives 394 nonzero coefficients in all and $S(2,3,5,7)=884736$. The companion verification \texttt{checks/identities.py} checks the local identities from Sections~4 and~5 and the four-slot factorization by integer arithmetic. The scope of the loss is local. The ordinary full exposure record distinguishes the constructed trees, in agreement with the tree reconstruction theorem~\cite{W}.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[W]{W} Y.~Wang. \emph{Vertex-exposure words distinguish all trees}. 2026 preprint. \href{https://doi.org/10.5281/zenodo.23002990}{doi:10.5281/zenodo.23002990}.
+\end{thebibliography}
+\end{document}

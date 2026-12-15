@@ -1,0 +1,56 @@
+{
+  "arrays": {
+    "2": [
+      4,
+      2,
+      8
+    ],
+    "3": [
+      9,
+      9,
+      81
+    ],
+    "5": [
+      25,
+      625,
+      15625
+    ],
+    "7": [
+      49,
+      117649,
+      5764801
+    ]
+  },
+  "deletion": {
+    "deleted_densities": 1944,
+    "independent_squares": 144,
+    "nonuniform_cross_terms": 192
+  },
+  "reweighting": {
+    "words": 511,
+    "blocks": 9,
+    "integer_total": 119296,
+    "multiplicity_histogram": [
+      [
+        231,
+        126
+      ],
+      [
+        232,
+        210
+      ],
+      [
+        235,
+        120
+      ],
+      [
+        240,
+        45
+      ],
+      [
+        247,
+        10
+      ]
+    ]
+  }
+}

@@ -1,0 +1,996 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 20D10, 13A50, 05D05}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Multiset reconstruction in direct products with one or two rotations per reversal}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Multiset reconstruction in direct products with one or two rotations per reversal},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the limiting multiset reconstruction order per copy for all direct products of the generalized dihedral groups on one or two ternary axes and elementary abelian two-groups. The answer is the minimum of four linear forms in the multiplicities, with an additive gap of at most four at finite ranks. One simultaneous reversal on two ternary axes gives a limiting value of four. No support condition is imposed. To handle missing Fourier coordinates we study a complex quadratic whose squared modulus equals the cube of a nonnegative affine function on the binary cube. The fourth-degree coefficients reduce to Pouzet's problem on cancelling functions on pairs. A sharp restriction at eight variables then permits interpolation using a letter already present in a distinguishing product.
+\end{abstract}
+
+\section{Direct products with one or two rotations per sign}
+
+\label{sec:cxmain}
+Write $\omega=\exp(2\pi\ii/3)$. For $j=1,2$ put $D_j=\FF_3^j\rtimes\{1,-1\}$ with the nonidentity sign acting by simultaneous negation. Thus $D_1=S_3$ and $D_2$ is a generalized dihedral group of order eighteen. Let
+\[
+                   G(u,v,c)=D_1^u\times D_2^v\times C_2^c .
+\]
+The $u+v$ signs here reverse separate blocks of one or two ternary coordinates. The remaining $c$ signs do not move any rotation axis.
+
+We consider the regular action by left translations. For a nonnegative integer array $x$ on a finite group $G$ let the observations of order $j$ be all
+\[
+                  \sum_{g\in G} x_{gi_1}\cdots x_{gi_j} .
+\]
+The $i_k$ may repeat. Through any given order these values and the submultiset counts determine each other by the triangular change between powers and falling factorials, with known pattern stabilizers and multiplicities. They also give all averages of polynomials through that degree. Write $r_{\mathbb N}(G)$ for the least positive order through which every array is determined up to translation.
+
+\begin{theorem}\label{thm:cxmain}
+For all $u,v,c\ge0$ put
+\begin{align*}
+ L(u,v,c)=\min\big\{&
+ (16u+24v+14c)/5,\ (10u+12v+8c)/3,\\
+ & (18u+21v+12c)/5,\ 5u+7v+c\big\}.
+\end{align*}
+Then
+\[
+      \lfloor L(u,v,c)\rfloor\ \le\ r_{\mathbb N}(G(u,v,c))\
+                     \le\ \lfloor L(u,v,c)\rfloor+4 .
+\]
+The upper bound works for all real arrays. In particular
+\[
+              \lim_{t\to\infty}\frac{r_{\mathbb N}(G(u,v,c)^t)}{t}= L(u,v,c).
+\]
+\end{theorem}
+
+This gives the finite limit of Radcliffe and Scott~\cite[Conjecture 1]{RS06} for this family, with no hypothesis on the support of an array or its Fourier transform. For $D_2$ alone the limiting value is four. Six $D_1$ factors and one $D_2$ together give twenty-four, whereas adding the individual limiting values would give $116/5$. Independent factors can participate in a single harder example.
+
+\paragraph{How four regimes arise.}
+For increasing $c$, the active expressions in the minimum are in the order displayed, with changes at $u-6v$, $u+3v/4$, $u+2v$. Intervals outside $c\ge0$ can be ignored. The lower bounds use ternary relations of length four and six. For the upper bounds, missing frequencies force a new question. A complex quadratic in independent signs can have squared modulus equal to the cube of a nonnegative affine function. How many signs can control a zero of that affine function? Its fourth-degree coefficients give exactly the cancellation on pairs studied by Pouzet~\cite{PZ08}. The eight-variable boundary also needs an interpolation argument on a punctured binary cube.
+
+\paragraph{Structure of the proof.}
+We first compare sign averages, then prove the upper bounds with all required entries present. Section~\ref{sec:cxprices} begins the treatment of missing entries. Section~\ref{sec:cxsignals} turns to the matching lower bounds. The argument on eight variables requires facts about the directions around a vertex in addition to the cover bound. Section~\ref{sec:cxclique} specifies each use. For completeness the relevant cancellation argument is included as an appendix, where notation is local. It is shared with the work on the two-by-two case of Pouzet's problem~\cite{WangPairs}.
+
+\section{Comparing sign averages}
+
+\label{sec:flsymbol}
+Let $B$ be an elementary abelian two-group of rank $b$ acting linearly on a finite vector space $W$ over $\FF_3$. Weights of this action are signs. For $x,y\in W$ and $u\in W^*$ put
+\[
+            F(u)=\sum_{g\in B}
+                    \big(\omega^{u(gx)}-\omega^{u(gy)}\big),
+              \qquad \pi=1-\omega.
+\]
+We use reduction in $\ZZ[\omega]$ modulo $\pi$, with residue field $\FF_3$. In particular $3$ is a unit times $\pi^2$. Denominators that are powers of two may be used throughout.
+
+\begin{lemma}\label{lem:flsymbol}
+If $x,y$ are inequivalent, there is an integer $1\le k\le b+1$ such that $F(u)$ is divisible by $\pi^k$ for all $u$ and $F(u)/\pi^k$ modulo $\pi$ is a nonzero polynomial function of $u$ of degree at most $k$.
+\end{lemma}
+\begin{proof}
+Split $W$ into sign spaces, writing $x_\gamma,y_\gamma$ for the components. For $z\in\FF_3$ put
+\[
+       C(z)=\tfrac12(\omega^z+\omega^{-z}),\qquad
+       D(z)=\tfrac12(\omega^z-\omega^{-z}).
+\]
+The values of $C$ are $1,-1/2,-1/2$ in residue order. Thus $C(z)\equiv1\bmod\pi^2$ and $(C(z)-1)/\pi^2$ reduces to a fixed nonzero multiple of $z^2$. Also $D(z)/\pi$ reduces to a fixed nonzero multiple of $z$. The summand at $x$ is a product of $C(u(x_\gamma))+\gamma(g)D(u(x_\gamma))$. Summing leaves just subsets of the characters with product one.
+
+If the trivial components differ, the assertion holds with $k=1$. If they agree, their common exponential may be divided out and is one after reduction. Suppose a nontrivial component fails $y_\gamma=\pm x_\gamma$. Then the difference divided by $\pi^2$ reduces, up to a nonzero factor, to
+\[
+                \sum_{\gamma\ne1}\big(u(x_\gamma)^2-u(y_\gamma)^2\big).
+\]
+Indeed no two distinct nontrivial characters have product one. The function is nonzero by restricting to the failing component and taking a functional vanishing on just one of the two vectors. This gives $k=2$ with $b\ge1$.
+
+In the remaining case write $y_\gamma=\epsilon_\gamma x_\gamma$ on the nonzero nontrivial components. The signs cannot be the values at one element of $B$. Take the smallest size $k$ of a subset $J$ with $\prod_J\gamma=1$ and $\prod_J\epsilon_\gamma=-1$. Such a set exists by linear algebra in the binary dual, and it is a minimal dependence, so $k\le b+1$. Exactly the terms with a failed sign product contribute to the difference of the expansions. After division and reduction the surviving terms give, up to a common nonzero factor,
+\[
+                  \sum_{J}\prod_{\gamma\in J}u(x_\gamma)
+\]
+over the failed subsets of size $k$. This is nonzero. The coordinates $u(x_\gamma)$ can be assigned independently and one may put ones on a chosen $J$ and zeros elsewhere. This proves the lemma.
+\end{proof}
+
+\subsection{Assigning signs to independent weights}
+
+\label{sec:uftrans}
+Suppose all letters are nonzero and have fixed moduli on the two orbits under comparison. Assume their cube data have been aligned and their nonzero nontrivial sign characters form an independent set $Q$ of size $q$. For each letter the cube on its orbit is a complex linear combination of a constant and members of $Q$. In the squared modulus the individual nonconstant signs and distinct pair products are all different. Their coefficients vanish, so the nonzero complex coefficients, including the constant when present, are pairwise orthogonal over $\RR$. Each letter therefore uses at most two nontrivial signs. Changing just one of the signs used by it changes its cube.
+
+For $J\subseteq Q$ let $r(J)$ be the rank of the current rotation weights of letters using at least one member of $J$. Use $r(\varnothing)=0$.
+
+\begin{lemma}\label{lem:ufmatch}
+If $|J|\le 2r(J)$ for all $J\subseteq Q$, there is a set $I$ of $f\ge q/2$ letters with independent rotation weights, each assigned a distinct member of $Q$ used by its cube.
+\end{lemma}
+\begin{proof}
+For each sign form a set of vectors consisting of the weights on which it occurs, placed in either the first or the second of two copies of the weight space. For any $J$ their union spans dimension $2r(J)$. We recall the linear independent representative argument. A family of finite sets of vectors has independent representatives if the span of every subfamily has dimension at least its cardinality. Induct on the size. For a proper nonempty subfamily with equality first solve there, then pass to the quotient by its span for the remaining sets. The inequalities hold in the quotient by taking unions with the first subfamily. If there is no such equality, choose a nonzero vector from one set and quotient by its line, using the strict inequalities on the remaining sets. The empty and single-set cases are immediate. Apply this argument and take the larger of the two sets of representatives according to the copy used.
+\end{proof}
+
+\begin{lemma}\label{lem:ufforest}
+For $I$ as in Lemma~\ref{lem:ufmatch}, a word $w$ using each letter at most once, with either choice of conjugation, can be extended from the prescribed cube fibre by zero at degree at most
+\[
+                           3q+|\supp w\setminus I| .
+\]
+Here the bound includes the word itself. It applies simultaneously on both aligned orbits.
+\end{lemma}
+\begin{proof}
+Make one edge for each letter in $\supp w\cap I$. A letter using two signs joins them, and one using a single sign joins it to a new common vertex $0$. Write $t$ for the edge count. Each edge has a distinct assigned endpoint different from $0$. Hence each component has at most as many edges as vertices, and the component of $0$ is a tree. Remove one edge from each cycle, allowing a cycle of length two for parallel edges. There are no loops, so we keep $j\ge t/2$ edges in a forest.
+
+Root the trees, using $0$ in its component. Include unused signs as isolated vertices. Prescribe the $q-j$ roots other than $0$ by ordinary cube indicators at degree $3(q-j)$. For each edge of the forest, given the correct value of its parent, its letter $z$ has two possible cubes according to the child. Replace the letter in the word by a linear combination of $z$ and $\bar z^2$ agreeing with $z$ for the correct child and zero for the other. This works since $\bar z^2/z=|z|^4/z^3$, and also works with conjugated letters. Off the prescribed fibre either a root is wrong or a first incorrect child makes its factor vanish. On the fibre the entire word is unchanged. The degree is at most
+\[
+                    |\supp w|+j+3(q-j)
+                         \le |\supp w|-t+3q ,
+\]
+as claimed.
+\end{proof}
+
+\subsection{The general orbit estimate used at large sign rank}
+
+\label{sec:flgeneric}
+We record the interpolation estimate needed only when many independent signs act on a list. For a group $P=V\rtimes B$ with $V=\FF_3^a$, $B=\FF_2^b$, the action of $B$ on $V$ is linear. Subgroups again have this form, by taking a Sylow two-subgroup as complement. It maps isomorphically onto the projection to $B$.
+
+\begin{lemma}\label{lem:flgeneric}
+In any real representation of $P$, arbitrary functions on one orbit can be interpolated at degree at most $2a+2b$. Distinct orbits can be separated by polynomial averages of degree at most $2a+2b+3$.
+\end{lemma}
+\begin{proof}
+We give the argument for the version used here. To select a point one may first indicate the value of some equivariant data. Within that fibre work with the stabilizer and multiply the two indicators. Thus a drop of $r,l$ in the two ranks allows a cost $2r+2l$ for the first indicator by induction, starting with a singleton for $a+b=0$.
+
+Diagonalize the complex linear coordinates under $V$. In each orbit of weights, choose a basis at one weight diagonalizing its stabilizer in $B$, then transport it around the orbit. This gives transitive lists permuted up to signs. The conjugate of each coordinate is available at degree one. Nonconstant weight-zero data can be selected by real sign components at one degree per independent sign. Squared moduli are $B$-data at degree two and can also be prescribed at two degrees per independent sign. For these assertions split the data into real character components and use the product of the affine indicators for a basis chosen from the nonzero components. Discard zero lists. If no such restriction applies, each surviving list has constant positive modulus.
+
+Choose one nonzero-weight list. Its cubes give $B$-data of degree three. If their nonzero nontrivial character support has a minimal dependence of size $j\ge3$, prescribe just those signs for a drop $j-1$. Every product of them can use the shorter of a subset and its complement, so their joint indicator costs at most $3\lfloor j/2\rfloor\le2(j-1)$. Otherwise their support is independent. In a scalar cube every supported character occurs, by transitivity. Its expansion as a complex constant plus a sum of independent signs has constant modulus. Comparing the linear and quadratic coefficients of the squared modulus shows that the nonzero complex coefficients are pairwise orthogonal over $\RR$, including the constant if present. Hence there are at most two nontrivial signs and one scalar cube separates all $2^q$ cube vectors, with $q\le2$.
+
+Prescribe the list, and let $r\ge1,l\ge q$ be the drops of the ranks. Inside each cube fibre there are $2^{l-q}$ translation orbits of size $3^r$. Prescribe $r$ independent entries using $1,z,\bar z$ at degree one per entry, leaving $2^{l-q}$ points. Their functions are spanned by indicators prescribing at most $l-q$ further entries. Indeed a nonzero weight annihilating all prescriptions on up to $j$ entries needs at least $2^{j+1}$ support points, by splitting on a varying entry and inducting from the zero-total condition. This gives degree $r+l-q$ on the fibre.
+
+To extend a nonempty term by zero to the other fibres, replace one letter $z$ by a combination of $z,\bar z^2$ for $q=1$ and of $z,\bar z^2,z^4,\bar z^5$ for $q=2$. After dividing by $z$ these are consecutive powers of $z^3$ up to nonzero constants and reordering. Invert the Vandermonde matrix, at additional cost one or four. For $q=0$ no extension is needed. An empty term needs a cube indicator at cost $3q$. All these costs are at most $2r+2l$. This proves the claimed interpolation estimate.
+
+For separation do the same induction, first comparing the projected data up to the group. If they match, align them and use the same indicator on both orbits. The remaining test for the stabilizer is multiplied by this indicator. Ordinary sign data of degree $d$ cost at most $d(b+1)$ to compare, as explained in the next section. For the cubes we also use that any minimal dependence has size $j\le a+2$. Indeed the permutation action on the list factors through a group of rank at most $a$, by simultaneous diagonalization of $B$ on $V^*$. Its kernel acts by at most one common sign, by transitivity and commutativity. Thus $j\le b+1$ and $j\le a+2$. For $j\ge3$ we have $3j\le a+2b+4\le2a+2b+3$ as $a\ge1$. Direct cube comparisons at degree six fit when $b\ge1$, and at $b=0$ degree three suffices. When the cubes match but the projected lists do not, apply the fibre argument to their union using the larger $l$. There are at most twice as many points after the independent entries are prescribed. This adds at most one to the degree, and interpolation on the union separates. The trivial group needs degree one for separation. This proves the simultaneous induction.
+\end{proof}
+
+\section{Upper bounds when all required coordinates are present}
+
+\label{sec:cxupper}
+Use $V_0=\FF_3^{a_0}$ with $a_0=u+2v$, and $B_0=\FF_2^{b_0}$ in sign notation, $b_0=u+v+c$. In $G=V_0\rtimes B_0$ the last $c$ signs form a central subgroup. Write $\omega=\exp(2\pi\ii/3)$. For $\alpha\in V_0^*$ and $\eta\in B_0^*$ use the invertible linear transform
+\[
+ z_{\alpha,\eta}(x)=\sum_{v',e}\omega^{\alpha(v')}\eta(e)x_{v',e},
+ \qquad
+ z_{\alpha,\eta}((v',b')x)=\omega^{\alpha(v')}\eta(b')z_{b'\alpha,\eta}(x).
+\]
+Opposite weights are conjugate entries. Use one letter per opposite pair for each $\eta$, with conjugation allowed at degree one. Zero-weight entries may also be kept.
+
+We use the following elementary operations. For an equivariant projection, compare the images up to the group. On a match, move one point so the images agree. Multiply any separating test for the stabilizer by a polynomial indicating that particular image on the projected orbit. The resulting difference of full averages is the smaller difference times the relative size of the stabilizer. Thus the cost in degree of returning to the full group is at most the degree of the indicator.
+
+For $B$ of binary rank $b$, data of degree $d$ that transform linearly under $B$ can be compared at degree at most $d(b+1)$. Split into sign components over the reals, also splitting real and imaginary parts. Compare the constants and the outer squares of the nontrivial components. If they match, only individual signs remain. A choice of signs is consistent exactly when it respects every minimal binary dependence, of length at most $b+1$. This follows by extending a linear functional on the character span. A violated product gives a test of the indicated degree. For $b=0$ compare the data directly. On two aligned orbits, each nonzero sign component supplies its character by normalization of one scalar. All averages and extensions below allow complex coefficients.
+
+\begin{lemma}\label{lem:cxcentral}
+Let $P=V\rtimes B$ with ternary and binary ranks $a,b$. Mark any rank-$c'$ subgroup $N\le B$ acting trivially on $V$. In every real representation, arbitrary functions on one orbit are interpolated at degree at most $2a+3b-2c'$. Distinct orbits are separated by averages through degree $2a+3b-2c'+4$.
+\end{lemma}
+\begin{proof}
+Use induction on $a+b$. The trivial group is immediate. Use the transitive lists of weight coordinates from Lemma~\ref{lem:flgeneric}, which also gives the alternative bounds $2a+2b$ and $2a+2b+3$. The group $N$ acts by a common sign on each transitive list. First use the weight-zero data, paying one per prescribed sign. Then use the squared moduli on the remaining lists. These are fixed by $N$ and cost two per prescribed sign. Comparisons for these two steps cost at most $b+1$ and $2(b-c'+1)$ respectively. If a prescription drops binary rank $l$ and marked rank $e$, the available decrease is $3l-2e$. For the moduli $e=0$. Thus any nonconstant data of these kinds allow induction. Constant weight-zero data and zero lists may be discarded.
+
+For a nonzero-weight list with all entries nonzero, let $r$ be its weight rank. Its effective binary rank is at most $\min(b,b-c'+1)$. The alternative separation estimate therefore fits the bound in this lemma, since
+\[
+ 2r+2\min(b,b-c'+1)+3\le 2a+3b-2c'+4.
+\]
+For $b=0$ the inequality is immediate. For $b\ge1$ use $2(b-c'+1)\le 3b-2c'+1$.
+
+For interpolation or after a match, the stabilizer of the projected point drops ranks $r,l,e$ in $V,B,N$ respectively, using the binary projection of the stabilizer for the last two ranks. Here $e\le1$. Take a binary complement of rank $l$ containing an $e$-dimensional complement from $N$. Together with the effective translations it is transitive on the projected orbit, since group elements can be factored as a translation and a complement element followed by a stabilizer element. If $l\ge2e$, the bound $2r+2l$ of Lemma~\ref{lem:flgeneric} fits $2r+3l-2e$. In the other case $l=e=1$. The complement commutes with the translations. The squares of $r$ independent nonzero entries select the rotation at degree $2r$, since the squared entries have three possible values and the conjugate squares are available. At the prescribed rotation one common sign costs at most one further degree. This gives the requisite $2r+1$.
+
+Finally put the smaller stabilizer in semidirect form by conjugating by a rotation. A Sylow two-subgroup maps isomorphically to its binary projection, and its affine action on the translations has a fixed point by averaging an orbit over $\FF_3$. The binary projection intersected with $N$ still gives a marked subgroup after this conjugation. Apply induction to the smaller orbit or to the remaining comparison and multiply by the indicator. This proves both assertions.
+\end{proof}
+
+For $a=a_0,b=b_0,c'=c$ the last lemma gives the fourth expression in Theorem~\ref{thm:cxmain} with the stated additive error.
+
+\subsection{Original weight blocks and a ternary kernel}
+
+\label{sec:cxwords}
+We will restrict the group and keep lists of original weight coordinates. Let $V\le V_0$ have dimension $a$. On the symbol space of the list, one ternary coordinate per letter, let $A_0$ have the original weights as columns. Let $A$ consist of their restrictions to $V$. Suppose
+\begin{enumerate}[label=\arabic*.]
+\item the annihilator of $V$ is spanned by some of the columns of $A_0$,
+\item a subgroup $D$ of the $u+v$ block reversals, of codimension $h$, preserves the list of original weights at each $\eta$, allowing either choice of sign. It contains simultaneous reversal.
+\end{enumerate}
+The group $D$ concerns the indices. It need not preserve $V$. In particular its role differs from that of the available binary changes of the points.
+
+\begin{lemma}\label{lem:cxwords}
+Let $P$ be a nonzero polynomial function of degree at most $k$ on $\ker A$. For any set $I$ of $f$ independent columns of $A$, there is a word $w\in\ker A$ with $P(w)\ne0$ and
+\[
+          |\supp w\setminus I|\ \le\
+          \min\{a-f+k,\ 2h+2v+4k,\ 4h+6k\}.
+\]
+\end{lemma}
+\begin{proof}
+A polynomial function of degree at most $k$ nonzero on a sum of linear spaces is already nonzero on a sum of at most $k$ of them. Indeed write one witness as a sum, and apply inclusion and exclusion to the summands retained. No monomial can involve more than $k$ summands. To get the first bound, extend $I$ to a basis of the column span. The relations expressing a nonbasis column in the basis form a basis of the kernel. Any $k$ of them together use at most $a-f+k$ positions outside $I$.
+
+For the other bounds choose $u+v-h$ block signs forming a basis of $D^*$, and call the other $h$ blocks extra. The dual generators $\sigma_i$ of $D$ reverse only their own block among the chosen blocks, and possibly some extra blocks. Act formally on the nonzero-weight symbols by signed permutations, where changing the sign of a weight negates its symbol. Zero-weight symbols can be fixed. Then $A_0$ is equivariant. On the nonzero-weight symbols the product of all generators acts as $-1$ because it reverses every chosen sign and hence equals simultaneous reversal. By simultaneous diagonalization, $K_0=\ker A_0$ is spanned by its original zero symbols and the subspaces $P_iK_0$ for $P_i=(1-\sigma_i)/2$. Moreover
+\[
+               \ker A=K_0+\spn\{e_j:Ae_j=0\}
+\]
+by subtracting suitable multiples of the annihilator columns.
+
+Choose at most $k$ of these subspaces $P_iK_0$ and unit lines on which the polynomial is nonzero on the sum. Use an auxiliary matrix $M$ whose columns are all $P_i e_j$ for the chosen generators, and the chosen unit vectors. Each column has support at most two. The image of $A_0P_i$ lies on its own block and the extra blocks. Hence
+\[
+           \rank(AM)\le\min\{h+k+v,\ 2h+2k\}.
+\]
+Indeed there are at most $h+k$ blocks here, each with at most two axes and only $v$ blocks with a second axis. The selected unit lines have zero image under $A$. The function $P\circ M$ is nonzero on $\ker(AM)$. Use the column-basis argument there with the empty independent set, and then multiply the support bound by two on mapping back. The three choices of witness need not agree. Taking the one with smallest count proves the lemma.
+\end{proof}
+
+\subsection{Separation when all listed entries are present}
+
+\label{sec:cxfixed}
+Keep the hypotheses of Section~\ref{sec:cxwords}. Let the current group be $V\rtimes B$, with $B\le B_0$ of rank $b$, preserving $V$ and the list. Mark $N\le B$ of rank $c'$ from the original $c$ central signs. This is always a subgroup of the original central signs, even if more elements later act trivially on the smaller rotation space. Define
+\begin{align*}
+        T_1 &= (2a+14b+6h+6v)/5,\\
+        T_2 &= (2a+8b+4h)/3,\\
+        T_3 &= (3a+15b-3c'+8h)/5 .
+\end{align*}
+At $a=a_0,b=b_0,c'=c,h=0$ these are the first three expressions in the theorem.
+
+\begin{proposition}\label{prop:cxfixed}
+If the listed coordinates at two points are all nonzero, distinct orbits of those lists are separated by averages through degree $T_i+4$, for each $i=1,2,3$.
+\end{proposition}
+\begin{proof}
+Fix $i$ and induct on $a+b$. For $T_1,T_2$ use Lemma~\ref{lem:flgeneric} if $b\ge2a$. For $T_3$ use Lemma~\ref{lem:cxcentral} if $c'\ge a$. Otherwise $3b\le T_i$. Compare the squared moduli and cubes at degree at most $3(b+1)$ and align them. If the moduli vary, prescribe the needed independent signs for two degrees each and use induction. The decrease of $T_i$ per lost sign is at least $12/5$ in all cases. If a minimal dependence among distinct nontrivial cube signs has size $j\ge3$, prescribe its $j-1$ independent signs at cost $3\lfloor j/2\rfloor\le2(j-1)$. Every product uses the shorter of complementary expressions. Use induction again.
+
+The remaining nonzero nontrivial cube characters form an independent set $Q$ of size $q$. A scalar cube uses at most two of these signs. Indeed the expansion of its constant squared modulus shows that the nonzero complex coefficients of its constant term and sign terms are pairwise orthogonal over $\RR$. We seek a set $I$ of independent rotation weights, each attached to a different sign used by its cube.
+
+\paragraph{Choosing the letters for $T_1,T_2$.}
+For $J\subseteq Q$ let $r$ be the weight rank of all letters using some sign in $J$. If $|J|\le2r$ always, Lemma~\ref{lem:ufmatch} gives $f=|I|\ge q/2$. Otherwise use a violating $J$ and project to those letters. This is equivariant, since translating a sign expansion, taking its conjugate or changing its overall sign preserves its nonzero sign set. The effective translation rank is $r$. The projection can be compared at degree $2r+2b+3$ by Lemma~\ref{lem:flgeneric}, which fits both bounds since $b>2r$. On a match the stabilizer drops translation rank $r$ and binary rank $l\ge|J|$, because the projected cubes see all of $J$. The common image can be indicated at degree $2r+2l$ by taking a complement of rank $l$ as in Lemma~\ref{lem:cxcentral} and using Lemma~\ref{lem:flgeneric}. This fits the decrease of $T_1,T_2$ since $l>2r$.
+
+\paragraph{Choosing the letters for $T_3$.}
+If a nonidentity element of $N$ acts trivially on all letters, pass to a complement of that element in $B$ and mark the remaining central subgroup of rank $c'-1$. Otherwise the restrictions of $Q$ span $N^*$. Each letter transforms by one sign under $N$, so all characters used by that cube have the same restriction to $N$. Choose $c'$ members of $Q$ restricting to a basis. For a subset $J$ of these members define $r$ as above. If $|J|\le r$ for all $J$, the independent representative argument in Lemma~\ref{lem:ufmatch}, with just one copy, gives $f=c'$.
+
+If $|J|>r$, project as before. Compare at degree $2r+3b-2c'+4$ by Lemma~\ref{lem:cxcentral}, which fits $T_3+4$ since $c'>r$. On a match the rank drops are $r,l,e$ for the translations, binary projection and marked subgroup. The projected cubes imply $e\ge |J|$, by independence on $N$. Choose a complement of binary rank $l$ including $e$ marked signs, so the indicator costs at most $2r+3l-2e$ by Lemma~\ref{lem:cxcentral}. This fits the decrease $(3r+15l-3e)/5$ since $e>r$.
+
+\paragraph{Induction after a match.}
+In either projection step keep the whole original list. The translation stabilizer is cut out by the projected weights since all entries are nonzero. Thus the new annihilator is still spanned by original columns. Put the stabilizer in semidirect form by a common translation as in Lemma~\ref{lem:cxcentral}. This does not change the support, and $D,h,v$ stay unchanged. The rank drops just proved therefore allow induction.
+
+\paragraph{A product over the prescribed cube values.}
+It remains to treat the case where $I$ was obtained. The binary stabilizer $B'$ of the cube vector has rank $b-q$. Choose reference cube roots fixed by $B'$. On root choices the action on the ternary exponents is affine and we may average an orbit over $\FF_3$. After dividing by these roots, the entries are third roots of unity. Their exponent classes modulo $\im A^t$ are inequivalent for the linear action of $B'$ by signed permutations, since translations add exactly that image.
+
+Apply Lemma~\ref{lem:flsymbol} to the quotient, whose dual is $\ker A$. It gives a nonzero polynomial function of degree at most $k\le b-q+1$ on $\ker A$. Every word with nonzero value yields different averages, using a letter for exponent $1$ and its conjugate for $-1$. Lemma~\ref{lem:cxwords} and the forest extension of Lemma~\ref{lem:ufforest} therefore give degree at most
+\[
+               3q+\min\{a-f+k,\ 2h+2v+4k,\ 4h+6k\}.
+\]
+For $T_1$ combine the first two entries of the minimum with weights $2/5,3/5$. For $T_2$ use the first and third with weights $2/3,1/3$. In these two cases $f\ge q/2$. For $T_3$ use the first and third with weights $3/5,2/5$, and $f=c'$. Substitution gives respectively $T_1+14/5$, $T_2+8/3$ and $T_3+3$. This completes the induction.
+\end{proof}
+
+\section{Recovering signs in the presence of zeros}
+
+\label{sec:cxprices}
+We now use the full transform, with arbitrary zero entries. We seek each of the three bounds at the original parameters. In the easy ranges $b_0\ge2a_0$ for $T_1,T_2$ or $c\ge a_0$ for $T_3$, the general estimates already apply. Otherwise compare the full squared moduli and cubes up to $B_0$ at degree $3(b_0+1)$ and align them. Their values as functions of the group parameter now agree for both points.
+
+Let $D_0\le B_0$ be the stabilizer of the original nonzero positions, with both opposite weights included. It contains simultaneous reversal by conjugacy, and the central sign group $N_0$. For a current $B\le B_0$ of rank $b$ the allowed degree is $T_i+4$ with
+\[
+        a=a_0,\qquad c'=\dim(B\cap N_0),\qquad
+        h=h(B)=\operatorname{codim}_{B_0}(D_0 B).
+\]
+Write $E=(B\cap D_0)^\perp\le B^*$ and $R$ for the span of nontrivial characters appearing in the squared moduli on $B$. The kernel of $R$ fixes all moduli, so
+\[
+                  E\ \le\ R\ \le\ (B\cap N_0)^\perp .
+\]
+For a subspace $C\le B^*$, prescribing its characters and passing to $B'=C^\perp$ drops $b$ by $\dim C$ and increases $h$ by $\dim(C\cap E)$, by taking the quotient by $B\cap D_0$. The drop of $c'$ is the dimension of the restriction of $C$ to $B\cap N_0$. In particular for $t=\dim(C\cap R)$ and $l=\dim C-t$, the respective decreases of $T_i$ are at least
+\[
+       (8t+14l)/5,\qquad (4t+8l)/3,\qquad (7t+12l)/5 .
+\]
+All three allow at least $4t/3+12l/5$. If the characters to be prescribed all lie in $R$, and $h$ does not increase, the decrease is at least $8\dim C/3$.
+
+A character of squared moduli is available at degree two, and one of cubes at degree three. If all of $C$ are available at degree $d$ their average indicates $B'$ at degree $d$. Use the following operations, recomputing the expansions on the restricted group each time.
+\begin{enumerate}[label=\arabic*.]
+\item A minimal dependence on $j\ge3$ distinct nontrivial characters of the squared moduli can be prescribed at cost $2\lfloor j/2\rfloor\le4(j-1)/3$, using shorter complementary products. Hence we can assume the supported characters form a basis $\mathcal A$ of $R$.
+\item If a cube character inside $R$ uses $t\ge3$ members of $\mathcal A$, prescribe those members. A product of $j$ of them costs at most $\min(2j,3+2(t-j))\le t+1\le4t/3$.
+\item If two distinct cube characters lie in the same coset outside $R$, write their product with $t\ge1$ basis signs. Prescribe those signs and one of the two characters. For a product on $j$ of the basis signs, the cost with or without that extra character is bounded respectively by
+\[
+            3+2\min(j,t-j),\qquad \min(2j,6+2(t-j)).
+\]
+For $t\ge2$ these are at most $t+3\le 4t/3+12/5$. For $t=1$ the maximum is three.
+\end{enumerate}
+An operation decreases the binary rank, so these restrictions terminate. We retain the last $B,R,\mathcal A$ for the next steps.
+
+\paragraph{The remaining zeros.}
+For a scalar letter on this binary orbit set $f=|z|^2$, $g=z^3$, so $|g|^2=f^3$. If $f$ has a zero, all components of $g$ outside $R$ vanish. Indeed averaging over $R^\perp$ gives a sum of squared absolute values of the Fourier parts on the distinct cosets of $R$. Each exterior part is a single character times a constant. At the zero each such constant must vanish. Thus $f$ is affine and $g$ has degree at most two in the independent signs of $\mathcal A$.
+
+After any of those signs have been prescribed, the same statements hold for every letter that can vanish on the smaller group. When $f$ has a zero and is not identically zero, use binary variables $x_i\in\{0,1\}$ recording changes from a zero. Then
+\begin{equation}\label{eq:cxf}
+              f=\sum_{i\in S} a_i x_i,\qquad a_i>0 .
+\end{equation}
+Indeed the constant term is zero and $f$ is nonnegative on each axis. The set of zeros consists of one forbidden assignment of the $S$ signs with the others free.
+
+\subsection{Eight variables in a squared-modulus identity}
+
+\label{sec:cxclique}
+We need a consequence of the proof on cancelling pairs, rather than just its numerical upper bound. All the edge arguments used here are included in Sections~\ref{sec:pzmain}--\ref{sec:pzend}.
+
+\begin{lemma}\label{lem:cxgraph}
+Suppose a graph has nonzero complex numbers $w_{ij}$ on its edges, zero elsewhere, and the functions $w,\bar w$ have zero product under~\eqref{eq:pzobs}. A clique has at most eight vertices. A clique of size eight has no edges to outside vertices.
+\end{lemma}
+\begin{proof}
+Use labels $e_{ij}=(w_{ij},\bar w_{ij})$ as in Section~\ref{sec:pzstars}. There is no monochromatic clique of size five. On such a clique the nonzero complex numbers would be real multiples of a common scalar, since their ratios to their conjugates agree. Removing this scalar would give a real square-zero form supported on all pairs of five vertices, contradicting Lemma~\ref{lem:pzscalar}.
+
+The proof in Sections~\ref{sec:pznine}--\ref{sec:pzend} excludes a complete graph on nine vertices under this clique restriction. More explicitly, a complete graph on nine has cover number eight and must have a mixed vertex by connectedness and the restriction. The degree and multiplicity conclusion of Section~\ref{sec:pzpivots} holds over $\CC$. The arguments from that point on use the field restriction only to exclude a monochromatic clique of size five. Thus they apply here.
+
+Suppose an outside vertex $j$ is joined to $d>0$ sites of an eight-clique, and work on these nine sites. If its row has only direction $p$, then its linear form of edge multipliers annihilates the quadratic with coefficients $B(p,e_{ik})$ on the eight-clique. For $d\ge5$ these coefficients all vanish by Lemma~\ref{lem:pzlinear}. For $d=3,4$ they vanish on all edges except possibly between two neighbours of $j$, so take four non-neighbours and one neighbour. For $d\le2$ take five non-neighbours. In every case five sites have all directions orthogonal to $p$, a contradiction.
+
+If the row is mixed, its non-neighbours are independent, so $d\ge7$. We already excluded $d=8$. No direction can occur five times there. Indeed the proof of Proposition~\ref{prop:pzmany} gives a cover of size at most six in that case, and the clique requires seven. Let $h$ be the unique non-neighbour in the clique. Choose the two most frequent directions as pivots at $j$, as in Section~\ref{sec:pzpivots}. The five other neighbours have no direction of multiplicity greater than three. They include two disjoint independent pairs. Apply the two linear combinations of Lemma~\ref{lem:pzpairs} with third slot $h$. This gives $b_h=0$, and interchanging the two coordinates gives $a_h=0$. The formulas preceding that lemma now show that
+\[
+                        e_{hi}=C_h J e_{ji}
+\]
+at each of the seven neighbours $i$. Here $C_h\ne0$ since all these pairs occur. As in Lemma~\ref{lem:pzk9}, the two rows imply $XG_N=YF_N=0$ on their seven common neighbours. Both $X,Y$ have length seven because the labels are conjugate pairs. Lemma~\ref{lem:pzlinear} would make the internal edges vanish. This is the final contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:cxwidth}
+Let $f$ be as in~\eqref{eq:cxf} and $g$ a complex polynomial function of degree at most two on the full binary cube with $|g|^2=f^3$. Then $t=|S|\le8$. Every pair of indices in $S$ occurs in the degree-two part of $g$. For $t=8$, $g$ depends only on $S$.
+\end{proposition}
+\begin{proof}
+Use the unique multilinear representative of $g$ and let $w_{ij}$ be its pair coefficients. The coefficient of four distinct indices in $|g|^2$ is exactly the set product of $w$ and $\bar w$ there. It must vanish since $f^3$ has degree at most three. At the all-zero point $g=0$. For distinct $i,j\in S$, if $w_{ij}=0$, the value at the sum of the two unit vectors is the sum of the values at them. This would imply
+\[
+              (a_i+a_j)^{3/2}\le a_i^{3/2}+a_j^{3/2},
+\]
+which is false. Thus $S$ is a clique and Lemma~\ref{lem:cxgraph} applies. For $t=8$ there are no cross terms to outside indices, and the remaining terms on those indices vanish by setting all of $S$ to zero. Passing from binary variables to signs changes each pair coefficient by a nonzero factor, so the indicated pair characters are available in the cube data.
+\end{proof}
+
+\subsection{Using a letter of the distinguishing product}
+
+\label{sec:cxselector}
+Suppose a product of letters already contains one occurrence of $z$ with a zero controlled by the $t$ signs in $S$ as in~\eqref{eq:cxf}. The identity assignment of the current group is allowed at $z$, that is, the letter is nonzero there. We wish to extend the product by zero to all assignments except that particular one on $S$, leaving the other signs unrestricted.
+
+\begin{lemma}\label{lem:cxselect}
+The additional degree needed is at most $4t/3$. The extension can be made by replacing that occurrence with an expression which retains a factor vanishing whenever the letter vanishes. All these statements also hold for a conjugated letter.
+\end{lemma}
+\begin{proof}
+A single sign costs two, and by Proposition~\ref{prop:cxwidth} any pair among the $t$ signs costs three. A character on $j$ of them therefore costs at most
+\[
+                       3\lfloor j/2\rfloor+2(j\bmod 2).
+\]
+For $1\le t\le7$ use the indicator of the desired assignment, adjusted at the single forbidden assignment to cancel its coefficient on the product of all $t$ signs. It has no terms of order exceeding $t-1$. The resulting costs for $t=1,\ldots,7$ are
+\[
+                              0,\ 2,\ 3,\ 5,\ 6,\ 8,\ 9,
+\]
+all at most $4t/3$. Multiply the letter by this indicator.
+
+For $t=8$, on the allowed assignments put
+\[
+                 \theta=\bar z^2/z=\bar g/f,\qquad |\theta|^2=f .
+\]
+It depends only on these eight signs by Proposition~\ref{prop:cxwidth}. We claim that on the cube with the forbidden point deleted, all functions are spanned by $P+\theta Q$ with $P,Q$ of sign degree at most six. To see this, let a complex weight $d$ annihilate all such functions under summation, and extend $d$ and $\theta d$ by zero at the missing point. Both then have Fourier support only in degrees seven and eight. Multiplication by the product of the eight signs gives two affine functions $A,B$ vanishing at that point, with
+\[
+                              |B|^2=f|A|^2 .
+\]
+In the binary variables of~\eqref{eq:cxf}, $A,B$ have no constant term. The homogeneous degree-two part of $|A|^2$ has zero product with $f$ in the squarefree algebra, by comparing the degree-three terms. Lemma~\ref{lem:pzlinear} makes this quadratic part zero. Thus the nonzero coefficients of $A$ are pairwise orthogonal in the real plane. At most two occur. The function $B$ vanishes when these variables are set to zero, so it too uses only these variables. Varying a different variable changes $f$ while keeping both $A,B$ fixed. Hence $A$ is identically zero and $d=0$, proving the claim.
+
+Represent the desired indicator by such a function and replace $z$ by $zP+\bar z^2 Q$. This vanishes at the forbidden assignment as well. Characters of degree at most six cost at most nine, so we have added at most ten degrees, within $32/3$. Conjugating the argument covers $\bar z$.
+\end{proof}
+
+All prescriptions hold on both aligned orbits. In particular the expressions for squared-modulus and cube characters are polynomials on the original arrays. To obtain a character from a scalar function on the orbit one may take its Fourier projection by translating that polynomial and averaging with the character.
+
+\subsection{Selecting several sets of signs on the same product}
+
+\label{sec:cxreturn}
+We finish the upper bounds. Use $B,R,\mathcal A$ after the operations of Section~\ref{sec:cxprices}, let $d=|\mathcal A|$, and set $H=R^\perp$ in $B$. The two points are inequivalent under $V_0\rtimes H$. Every letter has constant modulus on either of these smaller orbits and equal modulus between them. We will keep a list of original positions on which this inequivalence persists.
+
+Start with the whole list and with $B_*=B$. Throughout, the list is stable under $D_0 B_*$ on the original indices, with opposite weights included. Use $H$ unchanged for the inequivalence test in the following iteration.
+\begin{enumerate}[label=\arabic*.]
+\item Discard orbits of indices that vanish identically on $B_*$. Choose a minimal union of $D_0 B_*$-orbits of indices still inequivalent under $V_0\rtimes H$. This is possible by the retained inequivalence. The nonzero patterns on $B_*$ are constant on $D_0$-orbits, and permuted by translations of $B_*$, since $B_0$ is abelian.
+\item If all retained letters are nonzero throughout $B_*$, stop. Otherwise mark one retained orbit with changing support. Its members have the same controlling set $S$ of signs of the remaining basis, with possibly different forbidden assignments. This follows from the preceding invariance and~\eqref{eq:cxf}. Replace $B_*$ by its intersection with the kernels of the signs in $S$, and repeat on the retained list.
+\end{enumerate}
+Only signs from $\mathcal A$ are prescribed. The remaining signs always restrict independently to the new group, and $H$ stays inside it. On each marked orbit the support becomes constant for every individual letter after its step. Hence the marked orbits at different steps are disjoint as sets of indices, as are the sets of signs prescribed.
+
+Let $s$ be the total number of prescribed basis signs when the process ends. The final list is nonzero at both points. Its original block indices are preserved by the projection of $D_0B_*$ on the block signs. This group contains simultaneous reversal and has codimension at most $h(B)+s$. Apply Proposition~\ref{prop:cxfixed} on the final list to $V_0\rtimes H$. The parameters are $a_0,b-d,c'$ and codimension at most $h(B)+s$, since $H$ contains $B\cap N_0$.
+
+Choose a single distinguishing monomial in the letters and conjugates. It contains at least one occurrence from every marked orbit. Otherwise it would have distinguished the two $H$-comparisons after omitting that orbit already at the step where the union was minimal. For each marked orbit choose one such occurrence. Apply Lemma~\ref{lem:cxselect} to that occurrence on the group just before its step. The identity assignment is allowed since the chosen letter survived. Make all replacements in the monomial. On the final prescribed assignment each replacement returns its original letter. If any prescribed signs are wrong, the first failed step gives a factor zero. This argument does not require the polynomials at later steps to be indicators outside their own restricted groups.
+
+Lastly prescribe the $d-s$ unused signs by their squared-modulus indicators at cost at most $2(d-s)$. The full average over $V_0\rtimes B$ is now the $H$-comparison multiplied by $2^{-d}$, so it separates. The added degree $4s/3+2(d-s)$ fits every decrease in Section~\ref{sec:cxfixed}. Indeed for $T_1,T_2,T_3$ the coefficients allowed per prescribed sign charged against the codimension are $8/5,4/3,7/5$ respectively, and every uncharged sign allows at least $8/3$. The earlier restrictions were paid for in Section~\ref{sec:cxprices}. This proves the upper half of Theorem~\ref{thm:cxmain}.
+
+\section{Lower bounds and the four allocations}
+
+\label{sec:cxsignals}
+In a rational representation at a rational point $p$, the first degree of a sign $\chi$ is the least degree of a polynomial $F$ with $\sum_g\chi(g)F(gp)\ne0$. We can use complex coefficients. When values of several lists of coordinates and their respective signs use disjoint sets of independent uniform parameters, the degree of the product sign on the combined list is the sum of the individual degrees. This follows by factoring the sums for monomials, and multiplying witnessing polynomials. In particular, parameters which permute the symbols of a list but disappear from its values at the chosen point need not be set aside for that list.
+
+Write $K=\QQ(\omega)$ as a rational plane, $z^{[1]}=z$, $z^{[-1]}=\bar z$. Use the following constructions with distinct rotation coordinates wherever one is used. A block sign is the sign reversing one original block of one or two rotations. Extra signs are the $c$ central parameters.
+
+\begin{enumerate}[label=\arabic*.]
+\item A rotation $r$ in a block with sign $e$ supplies degree three for $e$ by the action $z\mapsto\omega^r z^{[e]}$ at $z=1+3\omega$. An additional independent sign $\epsilon$, either a different block sign or an extra sign, may multiply the coordinate, giving degree six for $e$. Indeed averaging over the multipliers of orders three or six below that degree leaves only balanced powers of $z,\bar z$, and $(1+3\omega)^3=1-18\omega$, $(1+3\omega)^6=-323-360\omega$ both change on conjugation.
+\item To supply degree three for an extra sign $\epsilon$, use $\epsilon\omega^r z^{[e]}$ at $z=1$. The value does not use $e$. Its cube is $\epsilon$ and the rotation average below degree three leaves no sign. A sign without a rotation can separately supply one degree.
+\item Choose a block with sign $e$, use $j$ of its rotation axes $w$ with $j=1$ or $2$, and take $j+1$ other rotation axes $r_i$. Denote the signs reversing the latter by $e_i$. On $w$ let $l_1,\ldots,l_j$ be the coordinate forms and $l_{j+1}$ minus their sum. On $2j+2$ planes, with $s=\pm1$, act by
+\[
+     z_{i,s}\longmapsto
+            \omega^{l_i(w)+s r_i} z_{i,s e e_i}^{[e]} .
+\]
+These are rational actions by substitution in the semidirect product law. Start at $z_{i,s}=\omega^{\delta_i}$ where only $\delta_{j+1}=1$ is nonzero. The resulting values are
+\[
+                   \omega^{l_i(w)+s r_i+e\delta_i} .
+\]
+They do not use the $e_i$ separately. Even an unused axis from the chosen block can serve as $r_i$. A surviving monomial after rotation averaging has equal net exponents modulo three on each pair of planes, by the $r_i$. The $l_i$ then force all these exponents equal modulo three. Below degree $2j+2$ they must vanish modulo three and there is no dependence on $e$. The product of all entries is $\omega^{2e}$. This gives first degree $2j+2$ for $e$, using $2j+1$ rotations.
+\end{enumerate}
+
+\paragraph{Conversion to nonnegative arrays.}
+For a sign of first degree $d$, append its one-dimensional representation and compare $(p,1)$ and $(p,-1)$. A difference in averages requires odd degree on the added coordinate and at least $d$ elsewhere. Multiplying a detecting polynomial by the new coordinate separates in degree $d+1$. Embed the two orbits into arrays by $w\mapsto(\ell(g^{-1}w))_{g\in G}$, with a rational linear form $\ell$ injective on their finite union. Such a choice avoids finitely many proper hyperplanes. This is equivariant and preserves agreement of averages through $d$. Clear denominators and add a common constant for positive integer arrays. The lower bound on the reconstruction order is $d+1$.
+
+\subsection{Four allocations of the rotations and signs}
+
+\label{sec:cxpack}
+Use $n=u+v$, $a=u+2v$, $b=n+c$. Choose $p_2$ two-axis blocks for the construction with $j=2$ in Section~\ref{sec:cxsignals}, and $p_1$ different blocks for $j=1$. Put $p=p_1+p_2$. Together these use $5p_2+3p_1$ rotation coordinates. Their contribution is $3p+3p_2+p_1$. The other $n-p$ block signs and the $c$ extra signs can be assigned as follows.
+
+\begin{itemize}
+\item If $n-p\ge c$, pair each extra sign with a remaining block for six degrees. Pair the leftover blocks in twos for six degrees per pair, with three for a possible last singleton. This uses $\lceil(b-p)/2\rceil$ rotations.
+\item If $n-p\le c$, pair every remaining block with an extra sign and supply three degrees for each leftover extra sign using one rotation each. This uses $c$ rotations.
+\end{itemize}
+
+Reserve the principal axes in the chosen blocks and one axis in each block that will supply a plane of degree three or six for its own sign. Then assign unused rotations in any order to the additional forms $r_i$ and to the extra signs requiring a rotation. The parameter counts below suffice because those additional rotations have no restrictions on their block signs. The resulting coordinate values and the product sign use disjoint independent parameter sets as required in Section~\ref{sec:cxsignals}. In either allocation the total degree is
+\[
+                         d=3b+3p_2+p_1 .
+\]
+
+\paragraph{First interval, $c\le u-6v$.}
+Use $p_2=v$ and $p_1=\lfloor(u-6v-c)/5\rfloor$. Then $p\le n-c$ and enough rotations are available, since
+\[
+              9p_2+5p_1\le 2a-b=u+3v-c.
+\]
+This last inequality is equivalent to $5p_2+3p_1+\lceil(b-p)/2\rceil\le a$. We obtain $d=\lfloor L\rfloor$.
+
+\paragraph{Second interval, $u-6v\le c\le u+3v/4$.}
+Write $R=2a-b=9p_2+r$ with $0\le r<9$ and take $p_1=1$ for $r\ge5$, zero otherwise. Here $R\le9v$ and $R\le9(n-c)$, giving $p_2\le v$ and $p\le n-c$. Indeed if $p_2=n-c$ then $r=0$. The same rotation inequality holds. As $L=3b+R/3$ and $\lfloor r/3\rfloor-p_1\le1$, the degree is at least $\lfloor L\rfloor-1$.
+
+\paragraph{Third interval, $u+3v/4\le c\le a$.}
+Write $a-c=5p_2+r$ with $0\le r<5$, and take $p_1=1$ when $r\ge3$, zero otherwise. We have $5(n-c)\le a-c\le5v/4$, so $p_2\ge n-c$ and $p_2\le v$. There are enough distinct blocks for $p$, since $p_2\le v/4$ and $p_1>0$ requires $v>0$. Now $5p_2+3p_1+c\le a$. Since $L=3b+3(a-c)/5$ and $\lfloor3r/5\rfloor-p_1\le1$, again $d\ge\lfloor L\rfloor-1$.
+
+\paragraph{Fourth interval, $c\ge a$.}
+Use $n$ planes of degree six for the block signs, each paired with an extra sign. The remaining $a-n$ rotations can supply three degrees for as many other extra signs. The last $c-a$ signs supply one each. The resulting degree is $6n+3(a-n)+c-a=L$.
+
+These intervals exhaust all possibilities, as can also be checked by comparing adjacent linear expressions. Conversion to arrays proves the lower bound, and homogeneity under direct powers proves Theorem~\ref{thm:cxmain}.
+
+\subsection{A twelve-degree sign and checks on the proof}
+
+\label{sec:cxexample}
+For three copies of $D_2$ write the three rotation pairs as $(a_1,a_2)$, $(b_1,b_2)$, $(d_1,d_2)$, with signs $e_A,e_B,e_D$. On the first plane take the value
+\[
+                       e_B\omega^{a_1}(1+3\omega)^{[e_A]} .
+\]
+On six more planes take
+\[
+       \omega^{d_1\pm a_2},\quad
+       \omega^{d_2\pm b_1},\quad
+       \omega^{-d_1-d_2\pm b_2+e_D}.
+\]
+All seven planes have the rational actions of Section~\ref{sec:cxsignals}. The first value hides $e_A$ below degree six, while the other six values hide $e_D$ below degree six. Their parameter sets are disjoint. Hence the sign $e_Ae_D$ has first degree twelve. With the additional coordinate the comparison needs degree thirteen. The upper bound for three copies is sixteen. For many copies the two bounds divided by the number of copies converge to four.
+
+\paragraph{Two arrays of positive integers.}
+Use the seven displayed values at the group parameter $g$ and put $u_*=1+3\omega$. Write $z$ for the first and $W$ for the sum of the other six. At position $g^{-1}$ put
+\[
+   X_{g^{-1}}=50+\tr_{K/\QQ}\!\left(u_*(z+W)\right)+e_Ae_D,\qquad
+   Y_{g^{-1}}=50+\tr_{K/\QQ}\!\left(u_*(z+W)\right)-e_Ae_D .
+\]
+The two arrays have $5832$ positions and totals $291600$. Their ranges are $14$ to $89$ and $15$ to $88$, respectively. Agreement of the averages for every mixed pattern through order twelve follows from the sign proof, because each position reads an affine form on the same representation with the appended sign. Already a single position repeated thirteen times gives a difference. Direct summation gives
+\[
+                       \sum_g (X_g^{13}-Y_g^{13})=
+                       10589741315112960000 .
+\]
+For a calculation without the full sum, let $Z=\tr_{K/\QQ}(u_*z)$ and $T=\tr_{K/\QQ}(u_*W)$. After expanding the powers, the only terms surviving use the extra sign once and each of $Z,T$ six times. Thus the difference equals
+\[
+   2\cdot13 \binom{12}{6}\,5832\,
+               \E(e_A Z^6)\,\E(e_D T^6).
+\]
+Independence holds despite the shared block labels. The value $Z$ uses only $a_1,e_A,e_B$, and $T$ uses only the five other rotations and $e_D$.
+
+\paragraph{Where the proof uses the result on pairs.}
+The constant $4/3$ in Section~\ref{sec:cxprices} is insufficient to prescribe two arbitrary squared-modulus signs even if their product is readable at cost three. It matters that a required coordinate is zero at one assignment of the relevant signs. For eight such signs it matters also that the cube depends on no other sign. The isolation assertion of Lemma~\ref{lem:cxgraph} ensures precisely this last property. The proof uses characteristic zero for the complex array coordinates.
+
+\paragraph{Where the proof uses the original action.}
+In Proposition~\ref{prop:cxfixed} the marked group is taken from the original central signs. Additional signs may act trivially on a smaller translation space without acting by scalars on the original coordinate lists. The codimension in Lemma~\ref{lem:cxwords} also refers to the original indices. The final selection in Section~\ref{sec:cxreturn} keeps the inequivalence group fixed and shrinks the list. This is what permits the use of a single monomial in all the selected sets of signs.
+
+\paragraph{Computational checks.}
+The tests in \pkg{checks/coupled.py} verify the allocation and indicator inequalities, the six-plane construction and its action, and finite examples of the polynomial arguments. The estimates over arbitrary ranks do not rely on extrapolation from the tests. The result does not establish existence of the limit for every finite group.
+
+\clearpage
+\appendix
+
+\section{Cancelling pairs and the vertex cover bound}
+
+\label{sec:pzmain}
+Let $K$ be a field. On an arbitrary set $E$ consider two nonzero functions $f,g:\binom{E}{2}\to K$. An observation on a four-set $S$ is
+\begin{equation}\label{eq:pzobs}
+                   (fg)(S)=\sum_{D\in\binom{S}{2}} f(D)g(S\setminus D).
+\end{equation}
+Thus the set of four sites is known and the allocation of the two pairs is forgotten. Suppose that all these observations vanish. Form the graph $\Gamma$ of pairs on which at least one of $f,g$ is nonzero. Its vertex cover number is $\tau(\Gamma)$. The least upper bound over such examples is written $\tau_K(2,2)$.
+
+Pouzet~\cite[Theorem 1.3 and Section 1.3.1]{PZ08} proves a uniform bound for functions on sets of respective sizes $m,n$ and asks for the values of the resulting numbers $\tau(m,n)$. The field in that definition may be any field of characteristic zero. The paper gives the value $2n$ for $\tau(1,n)$, a Ramsey bound for $\tau(2,2)$ and a lower bound of seven. Its Example 4.4 has disjoint supports.
+
+\begin{theorem}\label{thm:pzmain}
+For every field $K$ of characteristic different from two and three,
+\[
+             \tau_K(2,2)=
+             \begin{cases}
+             8 &\text{if $K$ contains a primitive cube root of unity},\\
+             7 &\text{otherwise}.
+             \end{cases}
+\]
+Consequently Pouzet's field-independent number $\tau(2,2)$ is eight. If the supports are required to be disjoint, the sharp bound over every such field is seven. In characteristics two and three there is no finite bound, even with disjoint supports.
+\end{theorem}
+
+\paragraph{The two exceptional characteristics.}
+In characteristic three take $f$ to indicate all pairs within a large set $A$, and $g$ all pairs between $A$ and another disjoint set $B$. The only contributing four-sets have three sites in $A$ and one in $B$, with three allocations. In characteristic two take $f$ between $A,B$ and $g$ between $A,C$ for disjoint sets $A,B,C$ of equal size. Now the only contributing four-sets have two sites of $A$ and one from each of the other sets, with two allocations. Both constructions give unbounded cover numbers.
+
+Assume henceforth that $2,3$ are invertible. We use the commutative algebra
+\[
+      \mathcal R_E=K[z_i:i\in E]/(z_i^2:i\in E)
+\]
+for finite $E$. Identify $f$ with $F=\sum_{i<j}f_{ij}z_i z_j$ in this algebra, and use $G$ for $g$. The ordering is arbitrary. Equation~\eqref{eq:pzobs} is the coefficient of the corresponding squarefree monomial in $FG$. Thus the condition is $FG=0$. All polynomial equalities involving site variables below are in this algebra.
+
+\paragraph{Reduction to finite sets.}
+If no set of at most $h$ vertices meets all edges, some finite family of edges already has that property. To see this, choose one edge. A cover must include at least one of its ends. For each end, the edges avoiding it have no cover of size at most $h-1$. Induct, starting with a single edge for $h=0$. Add one edge from each of the two nonempty supports if necessary. Restricting to the finite union of the selected vertices preserves~\eqref{eq:pzobs}. It suffices to prove the upper bounds for finite sets.
+
+\paragraph{Method.}
+We look at the projective directions $(f_{ij}:g_{ij})$ at a vertex. When there are at least two directions its neighbours cover the entire graph. A relation between two linear and two quadratic forms then restricts the degree of the vertex. The boundary case reduces to an edge colouring of the complete graph on nine vertices. A square-zero form on five vertices explains the dependence on the field.
+
+\subsection{Multiplication by a linear form and a five-vertex obstruction}
+
+\label{sec:pzsquare}
+For a linear form $L$ let its length be the number of nonzero coefficients.
+We first record three elementary facts.
+
+\begin{lemma}\label{lem:pzlinear}
+If $L$ has length $s$, multiplication by $L$ is injective on forms of degree $j$ when $2j<s$ and $0\le j\le3$. If $LQ=0$ for a quadratic form $Q$ and $s=3$ or $4$, all pairs of $Q$ are inside the support of $L$. For $s=1,2$ all pairs of $Q$ meet that support.
+\end{lemma}
+\begin{proof}
+Scale the variables so the nonzero coefficients are one and first use only these $s$ variables. If the sum of the coefficients of a degree-$j$ form over the $j$-subsets of every $(j+1)$-set is zero, compare two such sets obtained by adjoining different sites $u,v$ to the same $j$-set. The differences $Q_{I\cup\{u\}}-Q_{I\cup\{v\}}$ on $(j-1)$-sets $I$ outside $u,v$ have zero sums on every $j$-set there. By induction they vanish, since $s-2>2(j-1)$. The case $j=0$ is immediate. Thus all coefficients agree by single exchanges, and their common value is zero since $j+1$ is invertible. Separate coefficients according to the exact monomial on variables outside the support. This proves all statements.
+\end{proof}
+
+\begin{lemma}\label{lem:pzscalar}
+If $Q^2=0$ for a quadratic form, its support is covered by at most four vertices. Four are needed only for a complete graph on five nonisolated vertices, and that case requires a primitive cube root of unity.
+\end{lemma}
+\begin{proof}
+Choose a vertex $v$ of positive maximum degree $d$ and write $Q=z_v L+W$. Then $LW=0$. Thus the neighbours of $v$ cover the graph. If $d\ge5$ the graph is a star. If $d=4$ all nonisolated vertices are among $v$ and its four neighbours. Without a complete graph there, three vertices cover the edges.
+
+In the complete case scale the four variables so that $L$ is their sum. The four triple equations in $LW=0$ force opposite pairs on those four sites to have equal coefficients, say $a,b,c$ with $a+b+c=0$. Indeed the total edge sum is zero by adding the equations, and hence every incident sum is zero. Comparing the sums at the two ends of a pair with those at the other two vertices gives equality on opposite pairs. The equation $W^2=0$ gives $a^2+b^2+c^2=0$. As $a\ne0$, the ratio $b/a$ satisfies $t^2+t+1=0$.
+\end{proof}
+
+\paragraph{Eight vertices in a cover.}
+With a primitive cube root $\omega$, the preceding construction works with $a,b,c=1,\omega,\omega^2$. Take two such forms $Q_1,Q_2$ on disjoint five-sets. Then
+\[
+                   F=Q_1+Q_2,\qquad G=Q_1-Q_2
+\]
+have zero product. Two complete graphs of order five require eight vertices in a cover.
+
+\paragraph{Seven vertices with disjoint supports.}
+For the example of Pouzet~\cite[Example 4.4]{PZ08}, take disjoint sets $A,B$ of size four. Write $L_A,L_B$ for their sums of variables and use opposite-pair values $1,1,-2$ in each four-set to form $W_A,W_B$. Then $F=W_A+W_B$ and $G=L_A L_B$ have zero product since $L_AW_A=L_BW_B=0$. The supports partition the edges of a complete graph on eight vertices. This rescaling of the example works over every field considered here.
+
+\section{Directions at a vertex of high degree}
+
+\label{sec:pzstars}
+Write $e_{ij}=(f_{ij},g_{ij})$ and
+\[
+               B(u,w)=u_1w_2+u_2w_1,\qquad
+               J(u_1,u_2)=(u_1,-u_2).
+\]
+A nonzero vector $p$ has orthogonal line $KJp$ for $B$. Its direction is called isotropic if $B(p,p)=0$, equivalently if it is a coordinate axis. Use directions as edge colours. A vertex is mixed if at least two directions occur on its incident edges.
+
+\begin{lemma}\label{lem:pzstar}
+If $v$ is mixed, its neighbours form a vertex cover. If no vertex is mixed then the cover number is at most eight, at most six in the absence of a primitive cube root. With disjoint supports and nonzero $F,G$ there must be a mixed vertex.
+\end{lemma}
+\begin{proof}
+For two non-neighbours $i,j$ distinct from $v$, the four-set with $v$ and any neighbour $k$ gives $B(e_{vk},e_{ij})=0$. Two independent choices force $e_{ij}=0$. This proves the cover assertion.
+
+With no mixed vertex every nontrivial connected component has a single direction. Directions on distinct components are orthogonal by using one edge in each. An isotropic direction would force the same direction on all components and one of the two forms would be zero. Thus there are at most two components with edges. On each the two forms are proportional and nonzero, so the underlying quadratic form has square zero. Apply Lemma~\ref{lem:pzscalar}.
+\end{proof}
+
+\paragraph{A useful clique restriction.}
+Suppose $K$ lacks a primitive cube root, or the two supports are disjoint. There is no monochromatic clique on five vertices. For a nonisotropic colour this follows from Lemma~\ref{lem:pzscalar}, as that colour cannot occur in the disjoint case. For an isotropic colour suppose $F$ contains every pair in the clique and $G$ contains none there. For each outside vertex, its linear form of $G$-edges into the clique annihilates the restriction of $F$ to it. Such a form must vanish. Indeed for length at least five use injectivity, for lengths three and four use containment in the support, and for smaller positive lengths use the existence of a pair outside the support in Lemma~\ref{lem:pzlinear}. Now a $G$-edge outside the clique together with a clique edge would contradict $FG=0$. This proves the restriction, also with the roles interchanged.
+
+\paragraph{A relation at $v$.}
+Write $F=z_v X+F_0$, $G=z_vY+G_0$, with the other forms independent of $z_v$. The equations are
+\begin{equation}\label{eq:pzsyzygy}
+                XG_0+YF_0=0,\qquad F_0G_0=0.
+\end{equation}
+For a mixed $v$ the linear forms $X,Y$ are independent. We shall often get
+\begin{equation}\label{eq:pzkoszul}
+                 (F_0,G_0)=(X,-Y)C
+\end{equation}
+for a linear form $C$. This is the elementary relation between the two linear forms. We first give the consequences and then establish when it holds.
+
+\subsection{When a direction occurs at least five times}
+
+\label{sec:pzmany}
+\begin{lemma}\label{lem:pzsquareprod}
+Suppose $XYC^2=0$ for linear forms with $X,Y$ both of length at least five and their combined support of size at least eight. Then $C^2=0$.
+\end{lemma}
+\begin{proof}
+If one length is at least seven, apply Lemma~\ref{lem:pzlinear} twice. Otherwise at least two indices lie in the support of $Y$ outside that of $X$. The form $YC^2$ can have no term involving a variable outside the support of $X$. To see this, separate by the outside monomial and use injectivity on degrees at most two.
+
+For each of those two indices $i$ remove its term from $Y,C$ to get $Y',C'$. The coefficient of $z_i$ shows
+\[
+                         C'(Y_iC'+2C_iY')=0.
+\]
+Suppose $C^2\ne0$. Then $C'\ne0$ and $C_i\ne0$, the latter since otherwise $Y_iC^2=0$. The second factor must vanish. Indeed two nonzero linear forms of zero product both have length at most two by Lemma~\ref{lem:pzlinear}, and the coefficients on pairs force their supports to coincide. Their span cannot contain $Y'$ of length at least four. It follows that $C_j/Y_j=-2C_i/Y_i$ for the second index $j$. Interchanging $i,j$ contradicts $3\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:pzfive}
+If $L$ has length at least five and $L^2 C^2=0$, then $C^2=0$.
+\end{lemma}
+\begin{proof}
+It suffices to prove this for length five. Restrict to any five active variables of $L$ together with all inactive variables. This preserves $L^2C^2=0$. Every pair of sites survives some such restriction. Thus vanishing of $C^2$ in all restrictions gives vanishing on the original set. Assume the length is five. Separate off the outside monomials as before. All coefficients of $C^2$ using an outside variable vanish by injectivity in degrees zero and one for multiplication by $L^2$. On the five sites scale $L$ to their sum and write $c_i$ for the coefficients of $C$. Put $T=\sum c_i$, $U=\sum_{i<j}c_ic_j$. The five equations are $U-c_i(T-c_i)=0$. Adding gives $3U=0$. Each $c_i$ is now zero or $T$. If $T\ne0$ occurs $r$ times, then $(r-1)T=0$ with $1\le r\le5$. Thus $r=1$ under the characteristic assumption.
+\end{proof}
+
+If~\eqref{eq:pzkoszul} holds with the lengths in Lemma~\ref{lem:pzsquareprod}, the second equation in~\eqref{eq:pzsyzygy} gives $XYC^2=0$. At most one variable occurs in $C$. Thus $v$ and at most one more vertex cover the graph.
+
+\begin{proposition}\label{prop:pzmany}
+If a direction occurs at least five times at a mixed vertex $v$, the graph has a cover of size at most seven.
+\end{proposition}
+\begin{proof}
+Write $(X,Y)=pL+qM$ in a basis of directions with the frequent direction represented by $p$. Let $A$ be its class of neighbours, $S$ all other neighbours, $s=|S|$. Thus $M$ has support $S$ and $L$ is nonzero at every site in $A$. Put $W=(F_0,G_0)$, $P=B(p,W)$, $Q=B(q,W)$. The first equation in~\eqref{eq:pzsyzygy} reads
+\[
+                              LP+MQ=0 .
+\]
+Modulo the ideal $(M)$, multiplication by $L$ is injective in degree two. Indeed group terms by degree in the variables from $A$. Multiplication of the highest such part by $L$ restricted to $A$ is injective by Lemma~\ref{lem:pzlinear}. The remaining variables have coefficients in a separate quotient since $M$ uses no variable from $A$. Consequently $P=MD$, $Q=-LD+H$, $MH=0$. Since $B(p,Jq)$ is nonzero and $B(q,Jp)=-B(p,Jq)$, this says
+\[
+                        W=(X,-Y)C+(Jp)H'
+\]
+with $C$ linear and $MH'=0$.
+
+For $s\ge5$ we have $H'=0$. Both original linear forms have length at least five. A coordinate vanishing on $p$ has support exactly $S$ and any other is present on $A$. Hence the preceding two-vertex bound applies.
+
+For $1\le s\le4$, delete $S$. The form $H'$ disappears since every term meets $S$. Now write $L_0,C_0$ for the restrictions of $L,C$. If $p$ is nonisotropic, the remaining forms are $p_1 L_0(z_v+C_0)$ and $p_2 L_0(z_v-C_0)$. Lemma~\ref{lem:pzfive} gives $C_0^2=0$, so the remaining graph is covered by two vertices.
+
+If $p$ is isotropic, take $p_2=0$ by symmetry. Then $G$ vanishes after the deletion. The $G$-edges from any $j\in S$ into the remaining vertices include $jv$. Their nonzero linear form annihilates the remaining $F$, by taking the coefficient with exactly that one variable from $S$. Since $F$ there contains a star with at least five leaves, Lemma~\ref{lem:pzlinear} forces the linear form to have length at most two. Its support covers the remaining graph. This proves the proposition.
+\end{proof}
+
+\subsection{Two chosen neighbours and a relation on triples}
+
+\label{sec:pzpivots}
+Keep the notation $p,q,L,M,W,P,Q$ of the preceding proof, now choosing any two independent directions at $v$. Choose neighbours $u,w$ whose actual vectors are $p,q$. Thus
+\[
+             L=z_u+\sum x_i z_i,\qquad M=z_w+\sum y_i z_i.
+\]
+The sums are over the remaining sites, excluding $v,u,w$. The nonzero pairs $(x_i,y_i)$ describe the remaining neighbours. Subtract $(MD,-LD)$ from $(P,Q)$ for a suitable linear form $D$. This removes both coefficients on $uw$ by the choices of $D_u,D_w$ and all coefficients $P_{wi}$ by the choices of $D_i$. The linear relation $LP+MQ=0$ is unchanged. We use only this relation until the subtracted term has been restored. For the resulting forms, still called $P,Q$, the coefficient on $uwi$ in $LP+MQ=0$ gives $Q_{ui}=0$.
+
+Writing $a_i=P_{ui}$ and $b_i=Q_{wi}$, the coefficients on $uij$ and $wij$ now give
+\[
+             P_{ij}=-x_i a_j-x_j a_i,\qquad
+             Q_{ij}=-y_i b_j-y_j b_i .
+\]
+The remaining equations after division by $-2$ are
+\begin{equation}\label{eq:pztrip}
+   a_i x_j x_k+a_j x_i x_k+a_k x_i x_j+
+   b_i y_j y_k+b_j y_i y_k+b_k y_i y_j=0
+\end{equation}
+for all triples of distinct remaining sites. Putting back the subtracted pair adds a term $(X,-Y)C$ to $W$, as in Proposition~\ref{prop:pzmany}.
+
+\begin{lemma}\label{lem:pzpairs}
+Let $r$ of the remaining sites have nonzero vectors $(x_i,y_i)$, with $r\ge6$. If each direction has multiplicity at most $r-4$ among them then all $a_i,b_i$ vanish.
+\end{lemma}
+\begin{proof}
+For any two distinct remaining sites $k,l$, after excluding them one can find two disjoint pairs of sites with independent vectors in each pair. Indeed among the nonzero vectors left, at least two are outside any one class. If some class has at least two entries, match two of them to two outside. Otherwise use any four.
+
+On each of the two pairs take a linear combination of its two coordinate evaluations which sends $x$ to zero and $y$ to one. Call the two functionals $U,V$. Apply them in the first two slots of~\eqref{eq:pztrip}, leaving a third site $j$ outside the two pairs. The supports are disjoint, so only equations on distinct indices are used. This gives
+\[
+                              b_j+(U b+V b)y_j=0 .
+\]
+In particular $b_j$ vanishes where $y_j=0$, and the ratios $b_j/y_j$ agree wherever defined by taking any $k,l$ for comparison. Thus $b=\lambda y$. Use the same equation with a site where $y_j\ne0$ left over to get $3\lambda=0$. Interchanging $x,y$ shows $a=0$.
+\end{proof}
+
+\paragraph{Consequences.}
+Suppose $\tau(\Gamma)\ge8$ and $v$ is mixed. Its degree $d$ is at least eight by Lemma~\ref{lem:pzstar}. Every direction occurs at most four times by Proposition~\ref{prop:pzmany}. Choose the two most frequent directions for $p,q$. If $d\ge10$, the multiplicity condition holds with $r=d-2$. For $d=9$, at most two classes had size four, and those have lost a site, so the remaining maximum is at most three. For $d=8$ with original maximum at most three, the remaining maximum is at most two. In each of these cases both $X,Y$ have length at least five and Lemma~\ref{lem:pzpairs} gives~\eqref{eq:pzkoszul}. Lemma~\ref{lem:pzsquareprod} then contradicts the cover number.
+
+Thus if a mixed vertex exists under $\tau(\Gamma)\ge8$, every mixed vertex has degree exactly eight, with a direction of multiplicity four. In particular $\tau(\Gamma)\le8$. Together with Lemma~\ref{lem:pzstar} this proves the field-independent upper bound.
+
+\section{The obstruction on nine vertices}
+
+\label{sec:pznine}
+For the sharpened bound assume either that $K$ has no primitive cube root or that the supports are disjoint. Suppose $\tau(\Gamma)\ge8$. A mixed vertex $v$ exists by Lemma~\ref{lem:pzstar}. Let $N$ be its eight neighbours. Choose $p$ of multiplicity four and $q$ any other incident direction, with $u,w$ as in Section~\ref{sec:pzpivots}. Write $A$ for the four neighbours of direction $p$, $D=N\setminus A$.
+
+\begin{lemma}\label{lem:pzfour}
+There are a linear form $C$ and quadratics $H_A,H_D$ supported on pairs inside $A,D$ respectively such that
+\begin{equation}\label{eq:pzfour}
+               W=(X,-Y)C+(Jq)H_A+(Jp)H_D .
+\end{equation}
+If the directions on $D$ are not all equal, $H_A=0$.
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:pztrip} the three sites $i\in A\setminus\{u\}$ have $y_i=0$, $x_i\ne0$. Those in $D\setminus\{w\}$ have $y_i\ne0$. Applying the two-pair operation of Lemma~\ref{lem:pzpairs} to two unused sites of the first kind paired with two of the second shows that $b_i=0$ on the first kind and on every non-neighbour. On non-neighbours $a_i=0$ as well, by using two sites of the first kind.
+
+On the three sites of the first kind, $\sum a_i/x_i=0$. For two such sites $i,j$ and one $k$ of the second kind we have
+\[
+                  a_k=-x_k(a_i/x_i+a_j/x_j).
+\]
+If any such $x_k$ is nonzero, the three ratios are equal and therefore zero. Then $a$ vanishes everywhere. If all these $x_k$ vanish, the $a_k$ vanish on the second kind and $P$ is supported inside $A$. In both cases $Q$ is supported inside $D$. Translating back from $P,Q$ to $W$ gives~\eqref{eq:pzfour}, since the term supported on $A$ is orthogonal to $q$ and that on $D$ is orthogonal to $p$.
+\end{proof}
+
+\begin{lemma}\label{lem:pzk9}
+After removing isolated vertices, $\Gamma$ is complete on nine vertices.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:pzfour} an outside site $i\notin N\cup\{v\}$ is joined to $k\in N$ with vector $C_i J e_{vk}$. Two outside sites have no edge. There cannot be two with $C_i,C_j\ne0$, since the equations on $i,j,k,l$ would give
+\[
+                   -2C_i C_j B(e_{vk},e_{vl})=0
+                   \qquad (k,l\in N,\ k\ne l).
+\]
+The eight vectors cannot be pairwise orthogonal. Two independent ones have no common nonzero orthogonal vector.
+
+If one such outside site exists, let $F_N,G_N$ be the restrictions to $N$. Using it in place of $v$ gives $XG_N-YF_N=0$, in addition to $XG_N+YF_N=0$. Thus $XG_N=YF_N=0$. The lengths of $X,Y$ are at least four. By Lemma~\ref{lem:pzlinear} any nonzero $G_N$ is supported on the four sites of $X$, with the same statement interchanging $F_N,Y$. If both are nonzero, these two four-sets are disjoint since their union is $N$. Then $F_NG_N\ne0$, impossible. Hence three vertices cover the internal edges and two others cover all remaining edges. This excludes the outside site.
+
+Only nine nonisolated vertices remain. Any nonedge among the nine would give a cover of size seven by deleting its two ends from the vertex set.
+\end{proof}
+
+\subsection{Why the other four edges also have a common colour}
+
+\label{sec:pztwo}
+We are in the complete graph on nine vertices. Every mixed vertex has an incident colour of multiplicity four and no greater multiplicity. We claim that at each such vertex the other four edges also have a common colour.
+
+Use $v,A,D$ as in Section~\ref{sec:pznine} and suppose instead that the four edges to $D$ have more than one colour. Lemma~\ref{lem:pzfour} gives $H_A=0$. If $p$ is isotropic take $p_2=0$ by symmetry. Deleting $D$ leaves $G$ zero and $F$ supported on a complete graph on five vertices. This contradicts the clique restriction of Section~\ref{sec:pzstars}.
+
+For nonisotropic $p$, scale $F,G$ independently and scale the four site variables so $X,Y$ have the same restriction $L=\sum_{i\in A}z_i$ to $A$. These operations preserve vanishing and coincidence of directions. Equation~\eqref{eq:pzfour} still has the form
+\[
+                 F_0=XC+\text{terms inside }D,\qquad
+                 G_0=-YC+\text{terms inside }D .
+\]
+For $i\in A$ denote the coefficients of $C$ by $c_i$, and use $c_j$ also for $j\in D$. No two distinct $i,k\in A$ have $c_i+c_k=0$, since this would remove the edge $ik$. By $F_0G_0=0$ the coefficients of $XYC^2$ involving at most one site of $D$ vanish. The coefficient on $A$ gives $\sum_{i<k\in A}c_i c_k=0$. Put $T=\sum_{i\in A}c_i$, so $\sum_{i\in A}c_i^2=T^2$. The coefficient on $(A\setminus\{i\})\cup\{j\}$, divided by two, gives
+\[
+                  (T-c_i)\big(2c_j-(X_j+Y_j)c_i\big)=0 .
+\]
+Indeed the pair sum on $A\setminus\{i\}$ is $-c_i(T-c_i)$.
+
+There must be a $j\in D$ with $X_j+Y_j\ne0$, since otherwise all four directions agree. Then all the $c_i$ on $A$ other than those equal to $T$ have a common value $d$. If $r$ are equal to $T$ we have
+\[
+              (r-1)T+(4-r)d=0,\qquad
+              (r-1)T^2+(4-r)d^2=0 .
+\]
+For $r=4$ the first equation already forces $T=0$. Otherwise elimination gives $3(r-1)T^2=0$ after multiplication by $4-r$. For $r\ne1$ all four values are zero. For $r=1$ three are zero. Both contradict the absence of a zero pair sum. This proves the claim.
+
+Thus every vertex sees a single colour or two colours four times each. We now use the restrictions across the two four-sets, including the terms supported inside either one.
+
+\subsection{Excluding the two possible colour patterns}
+
+\label{sec:pzend}
+The sets of colours at the nine vertices intersect pairwise. Each has one or two elements. Either there is a colour common to them all or the distinct sets are precisely
+\[
+                        \{p,q\},\quad\{p,r\},\quad\{q,r\}
+\]
+for three different colours. Indeed in the absence of a common colour, start with two distinct pairs with one colour in common. A set missing that common colour must contain both remaining colours. Any set meeting all three is one of the three pairs.
+
+\paragraph{Three pairs of colours.}
+Each of the three types has size at most four. The edges between two different types have the unique colour in their intersection and no vertex is monochromatic. Thus the sizes in increasing order are $1,4,4$ or $2,3,4$ or $3,3,3$. In the last case each type would have an internal graph regular of degree one on three vertices, which is impossible. In the first two cases the two smaller types together form a monochromatic clique on five vertices. In fact all their edges to the third type already use up the four occurrences of their other colour. This contradicts Section~\ref{sec:pzstars}.
+
+\paragraph{A common colour.}
+Any second colour at a vertex must occur at five or more vertices, because it occurs on four edges there. Distinct second colours would require disjoint sets of at least five vertices. Thus there are just two colours, represented at a mixed vertex $v$ by $p$ on $A$ and $q$ on $D$. Rescale its neighbours so the vectors at $v$ are literally $p,q$. From~\eqref{eq:pzfour},
+\[
+             e_{ij}=c_j Jp+c_i Jq\quad(i\in A,\ j\in D),\qquad
+             e_{ik}=(c_i+c_k)Jp+h_{ik}Jq\quad(i,k\in A,\ i\ne k)
+\]
+for $c_i=C_i$ and some scalars $h_{ik}$.
+
+If the $c_i$ on $A$ are constant, each $j\in D$ sees a common colour on the four edges to $A$. If that colour is $q$, it has at least five occurrences of $q$ counting $jv$, so it is monochromatic. If that colour is $p$, all its other edges have colour $q$. Thus $D$ together with $v$ is a monochromatic clique on five vertices. The same argument interchanges $A,D$. Hence both sets of values vary.
+
+Fix $i$ with $c_i\ne0$. Distinct values $c_j$ on $D$ give distinct directions of $c_j Jp+c_i Jq$, since $Jp,Jq$ are independent. Both allowed directions occur, so neither is the direction of $Jp$. Likewise neither is that of $Jq$. No $c_i$ or $c_j$ can therefore be zero, and each side takes exactly two distinct values. Write them as $a,a'$ and $b,b'$ on $A,D$ respectively. The four ratios $b/a,b'/a,b/a',b'/a'$ take only two values. The two rows of two ratios have distinct entries and are swaps of one another. Thus $(a'/a)^2=1$, so $a'=-a$. Choose $i,k$ with these two values. The displayed formula makes $e_{ik}$ zero or of direction $Jq$, both impossible.
+
+This rules out the complete graph in the sharpened case. The upper bounds, including the disjoint case, now follow. The examples in Section~\ref{sec:pzsquare} prove equality throughout Theorem~\ref{thm:pzmain}.
+
+\paragraph{Verification and scope.}
+The script \pkg{checks/transversal.py} checks the two extremal arrays in integer or Eisenstein arithmetic, their minimum covers, and finite tests of the reductions on triples and of the colour patterns. The result determines the two-by-two case of the question in~\cite{PZ08}. The proof is independent of these checks. The higher degrees are separate questions.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{RS06}
+A. J. Radcliffe and A. D. Scott.
+\href{https://people.maths.ox.ac.uk/scott/Papers/actions.pdf\#page=14}{Reconstructing under group actions}.
+\emph{Graphs and Combinatorics} (2006). Conjecture 1.
+
+\bibitem{PZ08}
+M. Pouzet.
+\href{https://www.numdam.org/article/ITA_2008__42_1_83_0.pdf}{When is the orbit algebra of a group an integral domain? Proof of a conjecture of P. J. Cameron}.
+\emph{RAIRO Theoretical Informatics and Applications} \textbf{42} (2008), 83--103.
+Theorem 1.3, Section 1.3.1 and Example 4.4.
+
+
+\bibitem{WangPairs}
+Y. Wang. \emph{Transversals of zero products in the set algebra}. Selected Papers, no.~21, 2026. Section on the exact bound for two functions on pairs.
+\end{thebibliography}
+\end{document}

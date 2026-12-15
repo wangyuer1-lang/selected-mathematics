@@ -1,0 +1,933 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{20B25, 05C25, 30C15, 05C31}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\newcommand{\e}{\mathrm e}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\Hp}{X_p}
+\title{Zeros of fixed point polynomials for permutation groups and graphs}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Zeros of fixed point polynomials for permutation groups and graphs},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The fixed point polynomial of a permutation group records how many
+elements fix each possible number of points. Its zeros are dense
+in the complex plane, even for elementary abelian \(2\)-groups
+acting with orbits of size two. For transitive actions the closure
+is the exterior of the open unit disk together with \([-1,0]\).
+We determine the corresponding closures for full automorphism
+groups of connected graphs under bipartiteness, vertex transitivity
+or both. For connected bipartite graphs the least orbit bound
+allowing density inside the disk is four. We construct a connected
+vertex-transitive bipartite graph on \(3654\) vertices whose full
+group has exactly two real zeros, both simple. These results answer
+two questions of Harden and Penman.
+\end{abstract}
+
+\section{Fixed point counts and two questions}\label{sec:intro}
+
+Let \(G\) be a permutation group on a nonempty finite set \(\Omega\).
+Write \(f(g)=|\Fix_\Omega(g)|\), and put
+\[
+ P_G(z)=\sum_{g\in G} z^{f(g)},\qquad
+ F_G(z)=\frac{P_G(z)}{|G|}.
+\]
+The action is part of the notation. Giving \(P_G\) amounts to
+giving the multiset of fixed point counts with the group elements
+left unidentified. Its normalized form is the probability generating
+function of \(f(g)\) for uniform \(g\).
+
+Harden and Penman \cite{HP} proved that the zeros obtained from a
+bounded number of orbits omit a nonempty open set. On page~7, after
+Corollary~2.11, they asked whether allowing arbitrarily many orbits
+gives a dense set of zeros. They also suggested a larger zero-free
+region for transitive actions. On page~20 they asked whether a real
+zero can occur for the action of the full automorphism group of a
+vertex-transitive bipartite graph on its vertices.
+
+Let \(\cZ\) denote the union of the zero sets of \(P_G\) over all
+finite permutation groups, and let \(\cZ_{\rm tr}\) denote the
+corresponding union for transitive groups.
+
+\begin{theorem}\label{th:closures}
+In the usual topology on \(\CC\),
+\[
+ \overline{\cZ}=\CC,\qquad
+ \overline{\cZ_{\rm tr}}=\{z\in\CC:|z|\ge1\}\cup[-1,0].
+\]
+For a transitive action of degree at least two, \(P_G\) has at
+most one zero in the open unit disk. Such a zero is negative and
+simple.
+\end{theorem}
+
+
+The first conclusion already holds when the group is elementary
+abelian and every orbit has size two. Realizing a prescribed
+action as the full vertex action of a graph poses an extra problem.
+Symmetries of the graph that are absent from the prescribed group
+would add terms to the polynomial.
+
+\begin{theorem}\label{th:graphs}
+There is a connected vertex-transitive bipartite graph on
+\(3654\) vertices of valency \(84\) whose full vertex automorphism
+group has a fixed point polynomial with exactly two real zeros.
+Both are simple and both lie to the left of \(-1\).
+\end{theorem}
+
+The key to the second construction is to encode each labeled
+endpoint of an edge as a large clique in an auxiliary graph of
+common neighbors. This recovers the full group before any roots
+are counted. Finally Theorem~\ref{th:graphclosure} classifies the
+closures for the three graph classes. In particular a connected
+vertex-transitive bipartite graph with an edge has no zero in the
+open disk. The finite example shows why the location of the real
+zeros matters.
+
+\section{Closures of zero sets}\label{sec:groups}
+
+\subsection{An elementary abelian example}
+
+Take \(n\ge2\) and \(r\ge1\). An even-weight vector
+\(v\in\FF_2^n\) acts on \(n\) disjoint families of \(r\) pairs.
+In family \(j\) it interchanges the members of every pair if
+\(v_j=1\), and fixes them all if \(v_j=0\). This is a faithful action
+of an elementary abelian group. Each orbit has two points.
+Summing the even terms of a binomial expansion gives
+\begin{equation}\label{eq:parity}
+ P_{n,r}(z)=\frac{(z^{2r}+1)^n+(z^{2r}-1)^n}{2}.
+\end{equation}
+With \(w=z^{2r}\), its zeros satisfy
+\[
+ \left(\frac{w+1}{w-1}\right)^n=-1,
+ \qquad
+ w=-\ii\cot\left(\frac{(2k+1)\pi}{2n}\right),
+ \quad 0\le k<n.
+\]
+Neither \(w=1\) nor an omitted pole is a solution. For fixed \(r\),
+as \(n\) varies the displayed values of \(w\) are dense on the
+imaginary axis. Their \(2r\)-th roots are therefore dense along the
+rays of angles \((2j+1)\pi/(4r)\).
+The angular mesh tends to zero as \(r\) tends to infinity. This
+proves \(\overline{\cZ}=\CC\).
+
+\subsection{A restriction from the first moment}
+
+Write \(F_G(z)=\sum_{j=0}^{n}a_jz^j\). For a transitive action the
+orbit-counting lemma gives \(F_G'(1)=F_G(1)=1\). Hence
+\begin{equation}\label{eq:first}
+ a_0=\sum_{j\ge2}(j-1)a_j.
+\end{equation}
+For \(n\ge2\), the identity contributes to \(a_n\), so \(a_0>0\).
+
+\begin{lemma}\label{lem:univ}
+The function \(F_G(z)/z\) is injective on \(0<|z|<1\)
+for a transitive action of degree at least two.
+Its derivative does not vanish there.
+\end{lemma}
+\begin{proof}
+For distinct \(z,w\) in this punctured disk the divided difference is
+\[
+ -\frac{a_0}{zw}+
+ \sum_{j\ge2}a_j\frac{z^{j-1}-w^{j-1}}{z-w}.
+\]
+The first term has modulus strictly greater than \(a_0\). The sum
+has modulus at most \(a_0\) by \eqref{eq:first} and the geometric
+sum formula. The same strict inequality holds for the derivative,
+by setting \(w=z\) in the polynomial divided differences.
+\end{proof}
+
+Zeros in the disk must consequently be simple and unique if present.
+Complex conjugation rules out nonreal zeros there. Positivity of the
+coefficients in the sense \(a_j\ge0\), together with \(a_0>0\), then
+places a possible zero in \((-1,0)\). It occurs precisely when
+\(P_G(-1)<0\). Indeed, the same divided difference argument applies
+between \(-1\) and an interior nonzero point, and a simple real root
+changes sign. The one-point action contributes just the zero \(0\).
+
+\subsection{Attaining the whole closure}
+
+For transitive \(G,H\), the imprimitive wreath product with outer
+action \(G\) and inner action \(H\) has normalized polynomial
+\(F_G(F_H(z))\). Conditional on the outer permutation, only its fixed
+blocks contribute, and the permutations on these blocks are
+independent and uniform in \(H\). The imprimitive action is transitive.
+
+For prime \(q\), the affine group on \(\FF_q\) has normalized
+polynomial
+\[
+ f_q(z)=\frac1q+\frac{q-2}{q-1}z+\frac{z^q}{q(q-1)}.
+\]
+This follows by separating translations from maps of slope different
+from one. Put \(g_q(z)=1/q+(1-1/q)z\). Both polynomials map the
+closed unit disk into itself and
+\[
+ \|f_q-g_q\|_\infty\le\frac{2}{q(q-1)}.
+\]
+Using that \(g_q\) has Lipschitz constant \(1-1/q\) and summing
+a geometric series gives, for every positive integer \(k\),
+\[
+ \|f_q^{\circ k}-g_q^{\circ k}\|_\infty\le\frac{2}{q-1}.
+\]
+For \(k/q\to c>0\) as \(q\to\infty\), the iterates converge uniformly
+to \(1+\e^{-c}(z-1)\). Given \(0<r<1\), take \(c=\log(1+r)\).
+The limit changes sign at \(-r\), so real zeros of transitive
+wreath-product polynomials approach \(-r\).
+
+The regular action of a cyclic group of order \(m\) gives
+\(h_m(z)=(z^m+m-1)/m\). Its zeros accumulate on the entire unit
+circle. To reach greater radii, the ordinary action of \(S_n\) has a
+zero \(w_n\) with
+\[
+ |w_n|\ge ((n-1)!)^{1/n}\longrightarrow\infty,
+\]
+since the monic polynomial \(P_{S_n}\) has constant term at least
+the number of \(n\)-cycles. Fix \(R>1\) and take
+\(m=\lfloor\log|w_n|/\log R\rfloor\) for all sufficiently large \(n\).
+The zeros of \(F_{S_n}(h_m(z))\) include every solution of
+\[
+ z^m=m w_n-(m-1).
+\]
+Their moduli tend to \(R\), since
+\(\log |m w_n-(m-1)|=\log |w_n|+\log m+o(1)\).
+Their arguments have spacing \(2\pi/m\).
+Together with Lemma~\ref{lem:univ} this completes the proof of
+Theorem~\ref{th:closures}.
+
+\section{A graph built from the edges of a complete graph}\label{sec:graph}
+
+Let \(p\equiv1\pmod4\) be prime, \(p\ge29\), and write \(d=(p-1)/2\).
+On the complete graph with vertex set \(\FF_p\), color
+\(\{u,v\}\) red if \(v-u\) is a square, and blue otherwise.
+As \(-1\) is a square, the coloring is well defined.
+Both colors have valency \(d\).
+
+Choose a nonsquare \(c\in\FF_p^\times\). Since \(c\ne\pm1\),
+the rule
+\[
+ h(c)=1,\qquad h(c^{-1})=-1,\qquad h(r)=0
+ \quad(r\notin\{c,c^{-1}\})
+\]
+defines a map \(h:\FF_p^\times\to\FF_3\) satisfying
+\(h(r^{-1})=-h(r)\).
+
+\begin{definition}\label{def:graph}
+A vertex of \(\Hp\) is a pair \((e,\lambda)\), where \(e\) is an
+unordered base edge and \(\lambda:e\to\FF_3\) labels its two endpoints.
+It inherits the color of \(e\). A red vertex on \(\{u,v\}\) and a
+blue vertex on \(\{u,w\}\) are adjacent precisely when
+\begin{equation}\label{eq:twist}
+ \lambda_{\rm blue}(u)-\lambda_{\rm red}(u)
+       =h\left(\frac{w-u}{v-u}\right).
+\end{equation}
+There are no other adjacencies.
+\end{definition}
+
+The quotient in \eqref{eq:twist} is taken in \(\FF_p\), and the label
+difference is taken in \(\FF_3\). Each base edge gives nine vertices.
+For each endpoint and each of the \(d\) incident opposite-colored
+edges, the label at that endpoint is prescribed and the other label
+has three choices. This gives valency \(6d\).
+
+For example, take \(p=29\) and \(c=2\). The base edges \(\{0,1\}\)
+and \(\{0,2\}\) are red and blue, respectively. A label of \(1\) at
+zero on the red edge then requires a label of \(2\) at zero on the
+blue edge. The other two labels are unrestricted.
+
+All coordinatewise translations of the labels preserve adjacency.
+The affine group \(\AGL_1(p)\) acts on the base, carrying labels
+along with their endpoints. A square multiplier preserves colors.
+A nonsquare multiplier interchanges them and inverts the quotient
+in \eqref{eq:twist}, changing both sides of the rule by a sign.
+The affine group is transitive on the base edges, and translations
+act transitively on the nine labelings of any one edge.
+Thus \(\Hp\) is vertex-transitive.
+
+\subsection{Recovering the coordinates from the graph}
+
+For \(\epsilon\) red or blue, write \(S_\epsilon(u,a)\) for the
+\(3d\) vertices of that color with endpoint \(u\) labeled \(a\).
+
+\begin{lemma}\label{lem:stars}
+The abstract graph \(\Hp\) determines the two color classes up to
+interchange, all the sets \(S_\epsilon(u,a)\), and the pairing
+\(S_{\rm red}(u,a)\leftrightarrow S_{\rm blue}(u,a)\).
+It is connected.
+\end{lemma}
+\begin{proof}
+Join distinct vertices in an auxiliary graph \(R\) if they have
+at least \(14\) common neighbors in \(\Hp\). We claim that this
+holds exactly when the vertices have the same color and share a
+labeled endpoint.
+
+Suppose the shared endpoint is \(u\). For each of the two vertices
+there are at most two opposite-colored directions at \(u\) on which
+the shift in \eqref{eq:twist} is nonzero. If the labels at \(u\)
+agree, the number of common neighbors is at least
+\(3(d-4)\ge30\). If they disagree, at most four directions at
+\(u\) can contribute, giving at most twelve common neighbors there.
+The edge between the two remaining endpoints, if present with the
+required color, contributes at most one more. When the two base
+edges coincide and both endpoint labels disagree, there are no
+common neighbors. Two disjoint base edges have at most four common
+neighbors, one for each choice of connecting endpoints. Vertices of
+opposite colors have none. This proves the claim.
+
+Within each color, \(R\) is the line graph of the graph obtained
+by replacing each base point by three independent labeled points
+and each edge of that color by a complete bipartite graph between
+the corresponding triples. Each base color is connected, since
+repeated addition of any one allowed nonzero difference visits all
+of \(\FF_p\). Hence \(R\) has precisely two components.
+Every edge of \(R\) gives a path of length two in \(\Hp\), and
+\(\Hp\) has edges between the two components. Thus \(\Hp\) is
+connected.
+
+A family of at least four pairwise intersecting distinct two-element
+sets has a common element. The maximal cliques of \(R\) of size at
+least four are therefore exactly the asserted stars. To pair the
+stars in opposite components, count edges of \(\Hp\) between them.
+For equal labeled centers the count is \(9d(d-2)\), since for each
+red direction precisely two blue directions have a nonzero shift.
+For the same base point with distinct labels the count is \(9d\).
+For distinct base points there are at most \(3d\) choices of the
+two meeting base edges. Indeed either one uses the other center,
+or the two remaining endpoints agree. This gives at most \(27d\)
+edges. Since \(9d(d-2)>27d\), the partner is uniquely determined.
+\end{proof}
+
+\begin{proposition}\label{prop:aut}
+The full vertex automorphism group is
+\[
+ \Aut(\Hp)=\FF_3^{\,p}\rtimes\AGL_1(p)
+\]
+with the action described above.
+\end{proposition}
+\begin{proof}
+Represent a paired star by the union of its two stars. Two different
+such unions are disjoint precisely when they have the same base
+point. Unions over different base points meet in exactly one graph
+vertex. Thus the graph recovers the \(p\) triples of labeled points,
+and the action on them determines every vertex image.
+The induced base permutation preserves the edge colors or interchanges
+them globally.
+
+Here is the prime-field case of the quadratic-character argument of
+Carlitz \cite{Carlitz}. Composing with a nonsquare multiplier if
+necessary, consider a color-preserving permutation \(\pi\).
+Euler's criterion gives
+\[
+ (\pi(x)-\pi(y))^d=(x-y)^d\qquad(x,y\in\FF_p).
+\]
+The functions \((x-a)^d\), for \(a\in\FF_p\), span the
+polynomials of degree at most \(d\) viewed as functions on
+\(\FF_p\). This follows from a Vandermonde matrix on \(d+1\)
+distinct parameters and the nonvanishing binomial coefficients
+modulo \(p\). Hence composition with \(\pi\) preserves that space.
+If the polynomial for \(\pi\) has degree \(D\ge2\), we have \(D\le d\).
+For \(k=\lfloor d/D\rfloor+1\le d\) the pointwise power
+\(\pi(x)^k\) has degree \(d<kD\le2d<p\). It cannot represent a
+function of degree at most \(d\), a contradiction. Thus the base
+permutation is affine.
+
+Remove its affine lift. The remaining permutation acts by a
+permutation \(\sigma_u\) of the three labels at each \(u\).
+Choose directions with ratio \(c\) in \eqref{eq:twist}.
+Preserving adjacency forces
+\(\sigma_u(a+1)=\sigma_u(a)+1\) for every \(a\in\FF_3\).
+Only translations have this property. These translations are
+independent, proving the assertion.
+\end{proof}
+
+\section{The polynomial and the finite example}\label{sec:finite}
+
+\begin{proposition}\label{prop:formula}
+With \(d=(p-1)/2\) as above, the polynomial for the full action is
+\begin{align}
+ P_p(x)={}&\sum_{j=0}^p\binom pj2^j x^{9\binom{p-j}{2}}
+       +p\,3^{p-d}(x^3+2)^d \notag\\
+       &\hspace{3em}+\bigl(p(p-1)-1-p\bigr)3^p .
+       \label{eq:full}
+\end{align}
+\end{proposition}
+\begin{proof}
+With identity base map, a translation with \(j\) nonzero coordinates
+fixes all nine labelings of each edge between two of the other
+\(p-j\) coordinates, and fixes no other graph vertices. There are
+\(\binom pj2^j\) such translations.
+
+A nonidentity affine map can stabilize an unordered pair only by
+exchanging its two endpoints. Subtracting the two image equations
+shows that the multiplier must be \(-1\). Each of the \(p\) maps
+\(u\mapsto b-u\) has one fixed point and \(d\) transposed pairs.
+For one pair, the translations at its endpoints sum to zero in three
+of the nine choices. These three choices each fix three labelings,
+and the other six choices fix none. The single fixed base point
+contributes a free factor of three. Thus one such coset contributes
+\(3(3x^3+6)^d=3^{p-d}(x^3+2)^d\). Every remaining affine coset
+contributes the constant \(3^p\).
+\end{proof}
+
+In particular \(P_p(0)>0\). The number of nonzero monomials is at
+most \(p+1+d+1\), since the last constant is already accounted for.
+Descartes' rule of signs applied to \(P_p(-x)\) gives the upper
+bound \(p+d+1=(3p+1)/2\) for the number of real zeros counted with
+multiplicities.
+
+\subsection{An example with two simple real zeros}
+
+Set \(p=29\), \(c=2\) and \(D=3654\). The graph has valency \(84\).
+Write \(P=P_{29}=\sum_k c_k x^k\) and \(G=\Aut(X_{29})\).
+For each fraction \(x=-a/b\) in Table~\ref{tab:sign}, the integer
+\[
+ S(a,b)=\sum_k c_k(-a)^k b^{D-k}
+\]
+satisfies \(m |G|b^D<S(a,b)<(m+1)|G|b^D\) with the listed \(m\).
+These three signs already imply the existence of two distinct real
+zeros.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Argument \(x\)& Integer \(m\) & Sign of \(P(x)\)\\
+\midrule
+\(-1013/1000\)& \(999\)& \(+\)\\
+\(-86/85\)    & \(-39\)& \(-\)\\
+\(-101/100\)  & \(0\) & \(+\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact unit intervals for \(P(x)/|G|\). Each entry lies
+strictly between \(m\) and \(m+1\).}\label{tab:sign}
+\end{table}
+
+For completeness we give a certificate excluding further roots.
+Put \(B(y)=P(-1-y)=\sum_j b_j y^j\). An automorphism interchanging
+the two colors fixes no vertex. Such automorphisms form half the
+group, and the identity has an even number of fixed vertices.
+Thus \(P(-1)>0\). Theorem~\ref{th:closures} and the sign criterion
+following Lemma~\ref{lem:univ} exclude real roots in \([-1,0]\).
+It remains to count positive roots of \(B\).
+
+Use the following two transformations, of the intervals
+\(0<y<1/85\) and \(y>1/85\), respectively.
+\begin{align*}
+ L(z)&=[85(1+z)]^D B\left(\frac{z}{85(1+z)}\right),\\
+ R(z)&=B(1/85+z).
+\end{align*}
+Both maps from \(z>0\) to their indicated \(y\)-intervals are
+bijective with nonzero derivative. Table~\ref{tab:cert} lists
+the signs in increasing degree. The verification uses only
+integer coefficients.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Polynomial& Positive coefficients & Negative coefficients\\
+\midrule
+\(L\)& \(0\le j\le3304\)&\(3305\le j\le3654\)\\
+\(R\)& \(4\le j\le3654\)&\(0\le j\le3\)\\
+\bottomrule
+\end{tabular}
+\caption{Ranges of exponents for the two Descartes tests.
+Neither transformed polynomial has zero coefficients.}\label{tab:cert}
+\end{table}
+
+Here are explicit recurrences for reproducing the certificate.
+First compute
+\[
+ b_j=\sum_{k\ge j}(-1)^k\binom{k}{j}c_k .
+\]
+The final positive run of this sequence starts at \(44\).
+Thus the coefficients of \(R\) in degrees \(j\ge44\) are positive.
+For \(0\le j<44\) use
+\[
+ 85^{D-j}[z^j]R(z)=
+ \sum_{k\ge j}(-1)^k c_k\binom{k}{j}86^{k-j}85^{D-k}.
+\]
+For \(L\) initialize \(V_0=85^D b_0\) and iterate
+\[
+ V_j(w)=(1+w)V_{j-1}(w)+85^{D-j} b_j,\qquad 1\le j\le D.
+\]
+Then \(V_D(w)=w^D L(1/w)\). Reversing its coefficient list gives
+the first line of Table~\ref{tab:cert}. The file
+\texttt{checks/real\_roots.py} carries out these recurrences
+and checks both tables. Each transformed polynomial has exactly one
+sign change. By Descartes' rule and Table~\ref{tab:sign} the two roots
+are simple and exhaust the real zeros of \(P\).
+The same integer evaluation \(S(a,b)\) gives the following
+isolating intervals of width \(10^{-12}\), with signs \(+,-\)
+at the endpoints of the first and \(-,+\) at those of the second.
+\[
+ (-1.012722809570,-1.012722809569),\qquad
+ (-1.010633973863,-1.010633973862).
+\]
+
+This proves Theorem~\ref{th:graphs}.
+
+\section{Zero sets of full graph actions}\label{sec:graphclosure}
+
+We now impose the condition that every permutation counted comes
+from the full vertex automorphism group of a finite simple graph.
+All graphs in this section are connected and have at least two
+vertices. Write \(\cZ_{\rm b}\), \(\cZ_{\rm vt}\) and
+\(\cZ_{\rm bvt}\) for the unions of the zero sets for bipartite
+graphs, vertex-transitive graphs, and graphs with both properties,
+respectively. Write \(\cZ_{{\rm b},s}\) for the bipartite union
+with all vertex orbits of size at most \(s\).
+
+\begin{theorem}\label{th:graphclosure}
+For the full automorphism groups acting on vertices,
+\begin{align*}
+ \overline{\cZ_{\rm bvt}}&=\{z:|z|\ge1\},\\
+ \overline{\cZ_{\rm vt}}&=\{z:|z|\ge1\}\cup[-1,0],\\
+ \overline{\cZ_{\rm b}}&=\CC .
+\end{align*}
+In the open disk \(\mathbb D=\{z:|z|<1\}\), let
+\(a\in(0,1)\) be the solution of \(a^3+3a=2\). Then
+\[
+ \overline{\cZ_{{\rm b},3}}\cap\mathbb D
+ =\{0\}\cup\bigcup_{m\ge1}\{z:z^m=-a\},
+ \qquad
+ \overline{\cZ_{{\rm b},4}}\cap\mathbb D=\mathbb D .
+\]
+The latter density already holds for elementary abelian
+\(2\)-groups.
+\end{theorem}
+
+\subsection{The exterior of the disk}
+
+An automorphism of a connected bipartite graph preserves the two
+parts or interchanges them. In the vertex-transitive case the
+interchanging elements form half the group and have no fixed
+vertices. The two parts have equal size, so the identity has an
+even number of fixed vertices. Thus \(P(-1)>0\).
+The criterion in Section~\ref{sec:groups} excludes the open disk.
+
+For \(n\ge3\) and odd \(m\ge5\), split each part into \(n\)
+blocks indexed by \(1,\ldots,n\), each labeled by \(\ZZ/m\ZZ\).
+Between blocks of different indices in opposite parts put all
+edges. For the same index join \(x\) on the left to \(x\pm1\)
+on the right. The graph is connected since any two vertices
+on one side have a common neighbor in a third block. Simultaneous
+permutations of the blocks, translations within corresponding block
+pairs, and the interchange of sides give vertex transitivity.
+
+In the bipartite complement the components are exactly the matched
+block pairs. Indeed each pair induces a complete bipartite graph
+with a cycle of length \(2m\) removed. Any two vertices in one
+part still have a common neighbor as \(m>4\).
+Inside a matched pair, the side-preserving group of the removed
+cycle has order \(2m\). The simultaneous maps \(x\mapsto\pm x+b\)
+give all these permutations. Write \(D_m\) for their action on
+one block. Thus the full side-preserving group permutes the \(n\)
+pairs arbitrarily and acts independently by \(D_m\) on each pair.
+Every fixed label contributes two fixed vertices. Consequently
+the normalized polynomial is
+\begin{equation}\label{eq:extension}
+ \frac{1+F_{S_n}(d_m(z^2))}{2},
+ \qquad d_m(w)=\frac{w^m+mw+m-1}{2m},
+\end{equation}
+since every reflection fixes one label when \(m\) is odd.
+
+The monic polynomial \(P_{S_n}(w)+n!\) has a root \(w_n\)
+of modulus at least \((n!)^{1/n}\). Given \(R>1\), choose odd
+\(m\sim\log|w_n|/(2\log R)\). For every solution of
+\(z_0^{2m}=2mw_n\), look for \(z=z_0\e^{\xi/(2m)}\).
+The equation \(d_m(z^2)=w_n\) becomes
+\[
+ \e^\xi-1+\frac{mz_0^2\e^{\xi/m}+m-1}{2mw_n}=0 .
+\]
+The moduli of the \(z_0\)'s tend to \(R\), so the fraction tends
+uniformly to zero on \(|\xi|=1\). Rouch\'e's theorem gives a
+solution with \(|\xi|<1\) near each direction. The arguments of
+the \(z_0\)'s have spacing \(\pi/m\), proving density throughout
+the exterior and hence the first equality.
+
+\subsection{The segment for vertex-transitive graphs}
+
+For primes \(p\equiv1\pmod4\) as in Section~\ref{sec:graph},
+let \(Y_p\) be the graph on \(\FF_p\) whose edges are red.
+Such primes are unbounded. Indeed any odd prime dividing
+\((2p_1\cdots p_t)^2+1\) admits an element of order four and
+does not divide the product \(p_1\cdots p_t\).
+Its full group is the affine group with square multipliers by
+the argument of Proposition~\ref{prop:aut}. Its normalized polynomial
+is
+\[
+ k_p(z)=2/p+(1-2/(p-1))z+2z^p/(p(p-1)).
+\]
+Replace each vertex of \(Y_p\) by a copy of a vertex-transitive
+graph on \(l\) vertices. Join two copies completely when their
+original vertices are adjacent and leave them otherwise nonadjacent.
+The full automorphism group is the imprimitive wreath product.
+Indeed distinct base vertices have different neighborhoods even
+after the two vertices themselves are removed. Otherwise their
+open or closed neighborhoods would coincide, so a nonempty proper
+subset of \(\FF_p\) would be invariant under a nonzero translation.
+By regularity the two neighborhoods differ at two or more outside
+vertices. The symmetric difference of neighborhoods in the new
+graph therefore has size at least \(2l\) for vertices in different
+copies, and at most \(l\) in a single copy. This recovers the copies.
+The outer automorphisms lift, and the inner automorphisms act
+independently. The product is connected and vertex-transitive.
+
+Taking repeated products realizes every iterate of \(k_p\).
+Its distance on the closed disk from \(2/p+(1-2/p)z\) is at
+most \(4/(p(p-1))\). The same geometric sum argument as in
+Section~\ref{sec:groups} bounds the distance between their iterates
+by \(2/(p-1)\). For \(0<r<1\), take an iteration count \(j\)
+with \(j/p\to\frac12\log(1+r)\). The limit has a simple zero
+at \(-r\), so the whole segment belongs to the closure. Together
+with the first equality and Theorem~\ref{th:closures} this proves
+the second.
+
+\subsection{Why orbits of size three do not suffice}
+
+Suppose every vertex orbit has size at most three. Within an
+orbit the graph is regular and hence complete or empty. Between
+two orbits the edges form a biregular relation. If their sizes
+are coprime this relation is complete or empty. In the only
+remaining nontrivial cases the orbits have the same size, two
+or three, and the relation is a matching or its complement.
+Such a relation requires the two permutations to agree via
+the matching bijection.
+
+Form components by linking orbits coupled by these matchings.
+The permutation on one orbit determines the action on its whole
+component, using a spanning tree of the links. Different components
+can be acted on independently, since all relations between them
+are complete or empty and we take the full automorphism group.
+On a component of \(m\) orbits each restriction is conjugate to
+the first. The possible transitive groups on two or three letters
+give respectively the factors
+\[
+ z^{2m}+1,\qquad z^{3m}+2,\qquad z^{3m}+3z^m+2 .
+\]
+Fixed vertices contribute powers of \(z\).
+Only the last polynomial can have nonzero roots in the disk,
+precisely at \(z^m=-a\). The other two roots of \(w^3+3w+2\)
+are conjugate with product \(2/a>1\).
+A tree with three arms of length \(m\) from a common center
+realizes \(z(z^{3m}+3z^m+2)\).
+The nonzero interior roots can accumulate only on the circle
+as \(m\to\infty\). This proves the claim for three.
+
+\subsection{Four-point orbits give density in the disk}
+
+Fix \(n\ge3,\ r\ge4\), and read indices modulo \(n\).
+In one part of a bipartite graph take the following
+\(m=n(r+1)\) pairs of vertices, each pair indexed by \(0,1\).
+\[
+ U_i,\qquad V_{i,j}\quad
+   (1\le i\le n,\ 1\le j\le r).
+\]
+In the other part add the vertices \(W_i(a,b)\),
+\(a,b\in\FF_2\). Join \(W_i(a,b)\) to the vertices with
+labels \(a\) in \(U_i\), \(b\) in \(U_{i+1}\), and \(a+b\)
+in every \(V_{i,j}\).
+
+To distinguish the pairs in an uncolored graph, put \(m\) new
+vertices in the part containing the \(W_i\)'s. Assign one to
+each pair and join it to both its members. Join the new vertices
+in a path in any fixed order, subdividing each path edge once,
+and attach one leaf at the first new vertex. This gives a connected
+simple bipartite graph. The unique leaf fixes the bipartition.
+On the side of the \(W_i\)'s the new vertices have degrees at
+most four, while each \(W_i(a,b)\) has degree \(r+2\ge6\).
+The subdivision vertices have degree two and all members of the
+pairs have degree at least three. Thus the path is intrinsic and
+fixed pointwise, and each pair is preserved setwise.
+
+Write \(u_i\in\FF_2\) for the flip of \(U_i\). The images of
+the two \(U\)-neighbors of \(W_i(a,b)\) force its image
+to be \(W_i(a+u_i,b+u_{i+1})\), so each \(V_{i,j}\) flips
+by \(u_i+u_{i+1}\). Conversely all these choices are automorphisms.
+This is the full group \(\FF_2^n\), with orbit sizes \(1,2,4\).
+The path and leaf contribute \(2m\) fixed vertices. Summing over
+the adjacent bit values \(u_i,u_{i+1}\) around the cycle gives
+\begin{equation}\label{eq:transfer}
+ P(z)=z^{2m}\operatorname{tr}(T_r(z)^n),
+ \qquad
+ T_r(z)=\begin{pmatrix}z^{2r+6}&z^2\\1&z^{2r}\end{pmatrix}.
+\end{equation}
+Here the local weight counts the fixed vertices in \(U_i\),
+the \(V_{i,j}\)'s and the \(W_i\)'s.
+
+On the punctured disk the determinant is nonzero. The function
+\[
+ H_r(z)=\frac{(\operatorname{tr} T_r)^2}{\det T_r}
+  =-z^{4r-2}\frac{(1+z^6)^2}{1-z^{4r+4}}
+\]
+is nonconstant. If the two eigenvalues have ratio \(\lambda\),
+then \(H_r=2+\lambda+\lambda^{-1}\). Thus the trace in
+\eqref{eq:transfer} vanishes exactly when
+\[
+ H_r(z)=4\cos^2\left(\frac{(2k+1)\pi}{2n}\right)
+\]
+for some integer \(k\). These targets are dense in \([0,4]\)
+as \(n\) varies.
+
+Any nonempty open subset of the disk contains a circular arc
+\(z=\rho\e^{\ii\theta}\) of positive angular length with
+\(0<\rho<1\). Along the arc \(|H_r|\to0\) uniformly as
+\(r\to\infty\). The arguments of \(1+z^6\) and \(1-z^{4r+4}\)
+can both be taken in \((-\pi/2,\pi/2)\). Hence the net change
+of a continuous argument of \(H_r\) differs from
+\((4r-2)\) times the angular length by at most \(3\pi\).
+For large \(r\) the arc therefore contains a point with
+\(0<H_r(z)<4\). The open mapping theorem puts one of the displayed
+targets in the image of the original open set, after removal
+of zero if necessary. This proves the assertion for four
+and, with the exterior construction, completes the proof of
+Theorem~\ref{th:graphclosure}.
+
+
+\section{Certificates and scope}
+The integer coefficient list for \(X_{29}\) is provided in
+\pkg{checks/coefficients_29.csv}. It has two direct derivations.
+One expands \eqref{eq:full}. The other sums the choices of
+label translations for each transposed pair and each free base
+point. The script \pkg{checks/real_roots.py} compares the two and
+recomputes the isolating intervals with integers.
+The script \pkg{checks/graph_check.py} reconstructs the stars
+from adjacency and checks the base and label permutations.
+Two shorter tests enumerate small actions and check the transfer
+matrix and block formulas on uncolored graphs. All four tests run
+from \pkg{checks/verify.py}.
+
+The closures concern limits as the action varies. For example,
+the positive real axis outside the disk lies in each exterior
+closure, while every individual polynomial is strictly positive
+there. The graph giving two simple real zeros establishes existence.
+Its size need not be minimal.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Carlitz}
+L.~Carlitz.
+\emph{A theorem on permutations in a finite field}.
+\href{https://doi.org/10.2307/2034798}{Proceedings of the American
+Mathematical Society \textbf{11} (1960), 456--459}.
+
+\bibitem{HP}
+C.~M.~Harden and D.~B.~Penman.
+\emph{Fixed point polynomials of permutation groups}.
+\href{https://doi.org/10.37236/2955}{The Electronic Journal of
+Combinatorics \textbf{20}(2) (2013), \#P26}.
+See pp.~7 and~20.
+\end{thebibliography}
+\end{document}

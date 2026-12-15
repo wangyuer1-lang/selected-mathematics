@@ -1,0 +1,1118 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05D05, 05C69, 13A02, 05C15}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\title{Transversals of zero products in the set algebra}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Transversals of zero products in the set algebra},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let two nonzero functions on sets of sizes $m$ and $n$ have zero
+disjoint convolution. How many sites suffice to meet every set
+supporting either function? We prove a bound linear in $n$ for
+each fixed $m$ in characteristic zero. For pairs against $n$-sets
+the bound is $5n+1$, and the exact maximum is $3n+1$ if no set
+in the second support contains a pair of the first. We classify
+equality in this case. For two functions on pairs we obtain eight
+over fields containing a primitive cube root of unity and seven
+otherwise, in characteristic different from two and three.
+In particular Pouzet's field-independent number $\tau(2,2)$
+is eight. The proofs use rescaling of the coefficients, powers
+in the squarefree algebra and restrictions on edge directions.
+\end{abstract}
+
+\section{The transversal problem}
+
+Let $m,n\ge1$ and let $f$ and $g$ be nonzero functions on the
+$m$-sets and $n$-sets of a set $E$, with values in a field $K$.
+On sets $S$ of size $m+n$ the disjoint convolution is
+\[
+ (f*g)(S)=\sum_{\substack{A\subseteq S\\|A|=m}} f_Ag_{S\setminus A}.
+\]
+We write $fg$ for the same product. A set is supported if its
+coefficient is nonzero. A transversal meets every set in the
+union of the supports. Write $\tau$ for the minimum transversal
+size, $\tau_K(m,n)$ for its supremum over zero products of the
+stated kind, and $\tau(m,n)$ for the supremum over all fields of
+characteristic zero.
+
+Pouzet~\cite[Theorem 1.3, Section 1.3.1 and Lemma 4.1]{PZ08}
+proved finiteness by a Ramsey argument in the study of orbit
+algebras. He obtained $\tau(1,n)=2n$, gave the lower bound
+$mn+m+n-1$ and asked how small the general upper bound could be.
+Even at $(2,2)$ his construction gives seven while the Ramsey
+bound is much larger. There are two distinct issues at this first
+nonlinear degree. The functions may share a supported pair,
+and the field may admit cancellation on a complete graph of
+order five.
+
+\subsection{Two functions on pairs}\label{sec:pzmain}
+Here $\Gamma$ denotes the graph whose edges are pairs in either
+support. Its vertex cover number $\tau(\Gamma)$ is $\tau$. The
+vanishing condition is
+\begin{equation}\label{eq:pzobs}
+      \sum_{D\in\binom{S}{2}} f(D)g(S\setminus D)=0\qquad(|S|=4).
+\end{equation}
+\begin{theorem}\label{thm:pzmain}
+For every field $K$ of characteristic different from two and three,
+\[
+             \tau_K(2,2)=
+             \begin{cases}
+             8 &\text{if $K$ contains a primitive cube root of unity},\\
+             7 &\text{otherwise}.
+             \end{cases}
+\]
+Consequently Pouzet's field-independent number $\tau(2,2)$ is eight. If the supports are required to be disjoint, the sharp bound over every such field is seven. In characteristics two and three there is no finite bound, even with disjoint supports.
+\end{theorem}
+
+For example the answer over $\mathbb R$ is seven and over
+$\mathbb C$ it is eight. We return to this theorem at the end,
+where the proof can use the small degrees directly.
+
+\subsection{One fixed degree}\label{sec:nrmain}
+For arbitrary $m,n$ we give two bounds with different dependence
+on the degrees. In this subsection and the next two the field
+has characteristic zero.
+\begin{theorem}\label{thm:nrmain}
+Define
+\[
+ \begin{split}
+ a_1&=1,\qquad a_m=m(1+a_{m-1})\quad(m\ge2),\\
+ c_1&=2,\qquad c_2=6,\qquad
+ c_m=c_{m-1}+1+m+m^2a_{m-1}\quad(m\ge3).
+ \end{split}
+\]
+Then
+\[
+             \tau(m,n)\le\min\{c_m n,c_n m\}.
+\]
+For $n\ge2$ the sharper bounds for pairs are
+\[
+               4n-\mathbf1_{\{n\ {\rm odd}\}}\le\tau(2,n)\le5n+1 .
+\]
+The upper bound is valid over every field of characteristic zero, and the displayed lower bounds are realized over $\QQ(\sqrt{-3})$.
+\end{theorem}
+
+Here $c_3=46$ and $a_m=m!\sum_{j=0}^{m-1}1/j!$. The linear
+dependence on $n$ has the right order when $m$ is fixed.
+The constants do not settle the possibility of a quadratic
+bound uniform in $m+n$.
+
+\subsection{Cross intersections}\label{sec:bamain}
+Let
+\[
+ d=\max_{f_Ag_B\ne0}|A\cap B|,\qquad
+ K_d=1+\sum_{q=0}^{d-1}\binom{m-1}{q}\binom{n-1}{q}.
+\]
+For finite $E$ put a nonnegative weight $w_A$ on each supported set,
+with total incident weight at most one at each site.
+Let $\Lambda$ be the maximum of $\sum_A |A|w_A$ over these
+fractional matchings. Thus $\Lambda$ measures the total load on
+the sites. Duplicate copies of a set have no effect.
+\begin{theorem}\label{thm:bamain}
+Over any field of characteristic zero, if $f*g=0$, then $d\ge1$. For finite $E$,
+\[
+             \Lambda\le mn K_d,\qquad
+             \tau\le\Lambda .
+\]
+For arbitrary $E$ one has
+\[
+   \tau\le mn K_d-\mathbf1_{\min(m,n)\ge2}
+    \ \le\ mn\left(1+\binom{m+n-2}{m-1}\right)-\mathbf1_{\min(m,n)\ge2}.
+\]
+For $d=1$ the bound $\Lambda\le2mn$ is sharp for every $m,n$.
+\end{theorem}
+
+This estimate is useful when $m,n$ are comparable or cross
+intersections are small. With $m=n=2$ it gives eleven in general
+and the sharp seven for disjoint supports.
+
+\subsection{When the second support consists of independent sets}
+\label{sec:inmain}
+Take $m=2$ and write $\Gamma$ in this subsection for the graph
+of the \emph{first} support alone. Suppose each set supporting $g$
+is independent in this graph, equivalently $d\le1$.
+\begin{theorem}\label{thm:inmain}
+If $f*g=0$ then $\tau\le3n+1$, and the bound is attained for every $n$. Equality holds precisely for the following two support patterns, after deleting sites used by neither function.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The graph is the complete bipartite graph $K_{2n,2n}$. The second support consists of all $n$-sets within either part.
+\item The graph is the disjoint union of $n$ complete graphs of order four. The second support consists of all sets choosing one site per component.
+\end{enumerate}
+Both admit coefficients over $\QQ$. The coefficient descriptions are given in Section~\ref{sec:inweights}.
+\end{theorem}
+
+The two constructions in this theorem are obtained from
+Pouzet's block example by choosing the two possible orders of the
+degrees. We show that these account for all equality cases.
+
+\subsection{Organization and finite reduction}
+Section~\ref{sec:load} proves Theorem~\ref{thm:bamain}
+by rescaling both factors together. Section~\ref{sec:linear}
+proves Theorem~\ref{thm:nrmain} by reducing the degree of one
+factor. Section~\ref{sec:ind} uses the fractional estimate to
+prove Theorem~\ref{thm:inmain} and classify equality.
+Section~\ref{sec:pairs} proves Theorem~\ref{thm:pzmain}
+without a characteristic-zero hypothesis.
+
+Failure of a proposed finite transversal bound $h$ has a finite
+witness. Pick a supported set. For each of its sites, recursively
+witness failure of the bound $h-1$ on sets avoiding that site.
+At $h=0$ one supported set suffices. Take the union of all sets
+so chosen, adding a supported set of each factor. Restriction to
+these finitely many sites preserves vanishing. Hence all upper
+bounds reduce to finite $E$. We address equality for infinite
+sets separately where needed.
+
+On finite $E$ use the commutative algebra
+\[
+  \mathcal R_E=K[z_i:i\in E]/(z_i^2:i\in E),\qquad
+  z_A=\prod_{i\in A} z_i .
+\]
+The functions correspond to homogeneous forms
+$F=\sum_A f_Az_A$ and $G=\sum_B g_Bz_B$. The condition is $FG=0$.
+Write $F|_U$ for restriction, which sets variables off $U$ to
+zero. If the characteristic is zero, the finitely many coefficients
+generate a field embeddable in $\CC$ by choosing algebraically
+independent images of a transcendence basis and extending through
+a finite algebraic extension. This justifies using complex inner
+products in the next three sections.
+
+\section{Bounding the total load}\label{sec:load}
+\subsection{A sum of squares indexed by common sites}
+
+\label{sec:bacontract}
+Work for now with complex numbers on a finite set. Use ordinary counting norms and normalize $\sum_A|f_A|^2=\sum_B|g_B|^2=1$. Define two vectors of load probabilities by
+\[
+       p_i=\sum_{A\ni i}|f_A|^2,\qquad
+       r_i=\sum_{B\ni i}|g_B|^2,\qquad
+       \sigma=\sum_i p_i r_i .
+\]
+Thus $\sum_i p_i=m$, $\sum_i r_i=n$. Independently draw sets with the indicated squared weights. Then $\sigma$ is their expected intersection size.
+
+For $0\le q\le\min(m,n)$ and sets $I,J$ of sizes $m-q,n-q$ define
+\[
+       C_q(I,J)=
+         \sum_{\substack{|T|=q\\ T\cap(I\cup J)=\varnothing}}
+            f_{I\cup T}\overline{g_{J\cup T}} .
+\]
+In the following identity $I$ and $J$ may overlap.
+\begin{lemma}\label{lem:baidentity}
+One has
+\[
+          \|f*g\|_2^2=\sum_q\sum_{I,J}
+                         (-1)^{|I\cap J|}|C_q(I,J)|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Track the ordered terms $f_Ag_B\overline{f_{A'}g_{B'}}$ in the expansion on the right. They have $\one_A+\one_B=\one_{A'}+\one_{B'}$. Conversely, given this equality, put $R=A\cap B=A'\cap B'$. Every realization on the right is determined by a subset $D\subseteq R$. The two summation sets in the square are
+\[
+   T=(A\setminus A')\cup D,\qquad T'=(A'\setminus A)\cup D ,
+\]
+and $I=(A\cap A')\setminus D$, $J=(B\cap B')\setminus D$. Indeed the elements common to the two summation sets can be placed in neither $I$ nor $J$, and the remaining elements are forced by the four labelled sets. Here $q=|T|=|T'|$ and $I\cap J=R\setminus D$. The total multiplier is
+$\sum_{D\subseteq R}(-1)^{|R\setminus D|}$.
+It is zero unless $R=\varnothing$, in which case it is one. Exactly the terms of the squared norm on the left survive.
+\end{proof}
+
+The sign in this identity is important. Discarding all the positive terms with $q>0$ still retains the entire unsigned mass at $q=0$ after a correction for odd intersections.
+
+\subsection{A quantitative test before rescaling}
+
+\label{sec:baenergy}
+\begin{proposition}\label{prop:bastable}
+With the normalization of Section~\ref{sec:bacontract},
+\[
+                         \|f*g\|_2^2\ \ge\ 1-K_d\sigma .
+\]
+In particular $f*g=0$ forces $\sigma\ge 1/K_d$.
+\end{proposition}
+\begin{proof}
+The $q=0$ sum in Lemma~\ref{lem:baidentity} is one minus twice the probability of an odd intersection. It is at least $1-2\sigma$. When $d=0$ there are no higher contractions and the result holds with equality.
+
+For $q>0$ it suffices to bound the mass of squares for odd $|I\cap J|$. A nonzero summand with this parity requires a pair of supported sets sharing $T$ and at least one more site. Hence $q\le d-1$. Put
+\[
+       P_I=\sum_{A\supseteq I}|f_A|^2,\qquad
+       R_J=\sum_{B\supseteq J}|g_B|^2 .
+\]
+Cauchy--Schwarz gives $|C_q(I,J)|^2\le P_I R_J$. Consequently
+\begin{align*}
+   \sum_{|I\cap J|\ {\rm odd}}|C_q(I,J)|^2
+    &\le\sum_i\left(\sum_{I\ni i} P_I\right)
+                    \left(\sum_{J\ni i} R_J\right)\\
+    &=\binom{m-1}{q}\binom{n-1}{q}\sigma .
+\end{align*}
+For the equality, each $A$ containing $i$ has exactly $\binom{m-1}{q}$ subsets of size $m-q$ still containing $i$. Sum over $1\le q\le d-1$ and include the cost of $2\sigma$ at $q=0$.
+\end{proof}
+
+For an extra refinement one can keep the exact probability at $q=0$ and omit any term in the Cauchy--Schwarz estimate for which no common $T$ occurs. This estimate uses numerical data before taking the support alone. For example, a common change of scale that gives $\sigma\le 1/(2K_d)$ rules out product norm below $1/\sqrt 2$ after normalizing both scaled factors. Without an estimate on the change of scale this is not a noise bound in the original coordinates.
+
+\subsection{Realizing loads by a common rescaling}
+
+\label{sec:bascale}
+For positive $t_i$ write $t_A=\prod_{i\in A}t_i$. Replacing $f_A,g_B$ by $t_Af_A,t_Bg_B$ multiplies every output on $S$ by $t_S$ and hence preserves vanishing. Each function may afterwards be normalized separately. The following observation explains how to choose the same $t$ for both factors.
+
+\begin{lemma}\label{lem:bascaling}
+Let $\alpha,\beta\ge0$ with $\alpha+\beta=1$. Let $p^*,r^*$ be inclusion probability vectors of any distributions on the supports of $f,g$, respectively. There are common positive rescalings for which the normalized squared-weight marginals satisfy
+\[
+                   \alpha p+\beta r\ \longrightarrow\
+                   \alpha p^*+\beta r^* .
+\]
+\end{lemma}
+\begin{proof}
+Approximate the prescribed distributions by strictly positive ones, for example by mixing in a small uniform part. Ignore any family with coefficient zero. For the rest set $u=\alpha p^*+\beta r^*$ and minimize
+\[
+ \Phi(x)=
+   \alpha\log\sum_A |f_A|^2 e^{\ang{x,\one_A}}+
+   \beta\log\sum_B |g_B|^2 e^{\ang{x,\one_B}}
+                      -\ang{x,u}
+\]
+on the span of incidence-vector differences within the active families. For a unit direction $v$ in this span,
+\[
+    \alpha\max_A\ang{v,\one_A}+
+    \beta\max_B\ang{v,\one_B}-\ang{v,u}>0 ,
+\]
+where the maxima are over the corresponding supports. Otherwise $v$ is constant on the incidence vectors in each active family, contrary to the choice of span. On the unit sphere the displayed difference has a positive minimum. The logarithms are bounded below by the corresponding maximum linear forms plus constants. Thus a minimizer exists, with the zero-dimensional case immediate. The gradient already lies in the span and must vanish. Taking $t_i=e^{x_i/2}$ gives exactly the desired combined marginal for the positive distributions. Passing to approximations proves the lemma.
+\end{proof}
+
+The lemma matches the combined vector. Prescribing both marginals independently with the same $t$ can fail, for instance when $f=g$.
+
+\subsection{From intersection size to a transversal}
+
+\label{sec:baload}
+\begin{proof}[Proof of Theorem~\ref{thm:bamain}]
+First work on a finite set over $\CC$. Vanishing forces $d\ge1$ by Proposition~\ref{prop:bastable}. Choose a nonzero feasible fractional matching, tagging each weight by a family containing its set. Let $a,b$ be the two totals of weights, $s=a+b$, $\alpha=a/s$ and $\beta=b/s$. The matching gives distributions after normalizing within each family, with any distribution used for a zero total. Every coordinate of the combined marginal is at most $1/s$.
+
+Apply Lemma~\ref{lem:bascaling}. For every such scaling we use the following weighted harmonic mean estimate.
+\[
+ \sigma \le\|\alpha p+\beta r\|_\infty
+             \sum_i\frac{p_i r_i}{\alpha p_i+\beta r_i}
+          \le\|\alpha p+\beta r\|_\infty
+                           \frac{mn}{\alpha m+\beta n}.
+\]
+Zero summands are taken as zero. For $\alpha,\beta>0$ the function
+$xy/(\alpha x+\beta y)$ is concave and homogeneous of degree one. Indeed it equals
+$\beta^{-1}(x-\alpha x^2/(\alpha x+\beta y))$, and the needed inequality for the sum of the squared terms is Cauchy--Schwarz. If $\alpha=0$, the sum of fractions is at most $\sum_i p_i=m$. The other endpoint is symmetric. Combining the lower bound on $\sigma$ with the limit gives
+\[
+                ma+nb=s(\alpha m+\beta n)\le mnK_d .
+\]
+
+By finite linear programming duality $\Lambda$ equals the minimum of $\sum_i y_i$ over $y_i\ge0$ with $\sum_{i\in A}y_i\ge|A|$ for every supported set $A$. The sites with $y_i\ge1$ form a transversal. If its size equals $\sum_i y_i$, every $y_i$ is zero or one, and every supported set lies wholly within these sites. When $m,n\ge2$, any one of them can then be removed. Thus $\tau<\Lambda$ in that case. The universal estimate on $K_d$ follows by the binomial convolution identity.
+
+The reductions in Section~1 extend the bound to arbitrary ground sets and characteristic-zero fields. The sharpness statement is proved next.
+\end{proof}
+
+\subsection{The sharp fractional example and a special integer bound}
+
+\label{sec:basharp}
+Partition $2mn$ sites into $m$ blocks of size $2n$. Take $f$ to indicate all transversals selecting exactly one site per block. Within each block choose a function $h$ supported on all its $n$-sets and annihilated by multiplication by the sum of its singletons. Let $g$ be the sum of these $m$ functions on their separate blocks. This is the construction in~\cite[Lemma 4.1]{PZ08}. Here are details and a choice of coefficients.
+
+In the algebra with $z_i^2=0$ pair up the $2n$ variables and use $\prod_{\{i,j\}}(z_i-z_j)$ with any fixed ordering in each pair. Its product with $\sum_i z_i$ is zero, and any given $n$-set occurs for some pairing. A linear combination nonzero on every $n$-set therefore exists over an infinite field, by avoiding finitely many proper hyperplanes. Alternatively, order the pairings and assign them successive powers of two. In each coefficient the largest nonzero power dominates all smaller ones, which works in characteristic zero.
+
+Since $f$ corresponds to the product of the block sums, $f*g=0$. Every cross intersection has size at most one. Just the $n$-sets in the blocks can carry unit load at every site, by giving each the weight $\binom{2n-1}{n-1}^{-1}$. Thus $\Lambda=2mn$. To meet all sets of $f$ one whole block must be taken. In every remaining block at least $n+1$ sites are necessary and sufficient. Consequently
+\[
+                \tau=2n+(m-1)(n+1)=mn+m+n-1.
+\]
+In particular the sharpness for the load relaxation does not settle the general integer problem.
+
+
+\section{Linear growth with one degree fixed}\label{sec:linear}
+We now prove Theorem~\ref{thm:nrmain}. The preceding estimate
+controls all fractional matchings, but its dependence on the larger
+degree deteriorates with $d$. We use a supported coefficient of $G$
+to force a power of a restriction of $F$ to vanish. A second
+coefficient operation at the last nonvanishing power reduces the
+degree of $F$ by one.
+\subsection{Two identities in a squarefree quotient}
+
+\label{sec:nrpowers}
+Write $F|_U$ for restriction to sites in $U$. For $B\subseteq E$ expand uniquely as
+\[
+              F=\sum_{A\subseteq B} z_A F_A,\qquad
+              G=\sum_{A\subseteq B} z_A G_A,\qquad
+              z_A=\prod_{i\in A}z_i .
+\]
+Here $F_A,G_A$ are forms on $E\setminus B$. In particular $F_\varnothing=F|_{E\setminus B}$.
+
+\begin{lemma}\label{lem:nrcontent}
+If $FG=0$, then $F_\varnothing^{\,|A|+1}G_A=0$ for all $A\subseteq B$. In particular, if $B$ is a supported $n$-set of $G$ then
+\[
+                         (F|_{E\setminus B})^{n+1}=0 .
+\]
+\end{lemma}
+\begin{proof}
+The equation at the empty set is immediate. At a nonempty $A$ we have
+\[
+           F_\varnothing G_A=-\sum_{\varnothing\ne D\subseteq A} F_D G_{A\setminus D}.
+\]
+Multiply by $F_\varnothing^{|A|}$ and use induction on the right. For a supported $B$ the coefficient $G_B$ is a nonzero scalar.
+\end{proof}
+
+For a form $Q$ write $\ell(Q)=\max\{k:Q^k\ne0\}$, with $Q^0=1$ and $Q$ of positive degree. Thus $\ell(0)=0$. For $I\subseteq E$ and $i\in I$ let $D_i^I Q$ be the coefficient of $z_i$ in the expansion with respect to $I$. It collects the sets meeting $I$ in precisely $\{i\}$, with $i$ removed.
+
+\begin{lemma}\label{lem:nrlink}
+If $Q^{k+1}=0$, then
+\[
+                   (D_i^I Q)(Q|_{E\setminus I})^k=0
+                        \qquad (i\in I).
+\]
+\end{lemma}
+\begin{proof}
+Take the coefficient of $z_i$ in the expansion of $Q^{k+1}$ with respect to $I$. It is $k+1$ times the displayed product. This coefficient calculation does not assume that ordinary differentiation acts on the quotient.
+\end{proof}
+
+If $T$ supports $Q^k$ and $I$ avoids $T$, the second factor in the lemma is nonzero and still supported at $T$. We may take a generic linear combination of the first factors with support the union of their supports, since the field is infinite.
+
+\subsection{Disjoint supported sets outside a witness}
+
+\label{sec:nrmatch}
+A matching of a family of sets consists of pairwise disjoint members. A set supports a form if its coefficient is nonzero.
+
+\begin{lemma}\label{lem:nrlinear}
+Suppose a nonzero linear form $L$ annihilates a nonzero degree-$n$ form $G$. If $L$ uses $s$ sites, each supported set of $G$ uses at least $\lceil s/2\rceil$ of them. Thus $s\le2n$, and at most $n$ sites of $L$ lie outside any fixed supported set of $G$.
+\end{lemma}
+\begin{proof}
+Rescale the active variables to coefficients one. On those variables use the inner product making the squarefree monomials orthonormal, after embedding the finitely generated field of coefficients in $\CC$. Multiplication by the sum is $U$, and its adjoint $D$ deletes one variable in all possible ways. On degree $j$ the difference $DU-UD$ equals $(s-2j)I$ by cancellation of distinct indices. Hence $U$ is injective for $j<s/2$. Apply this separately to the coefficient at each monomial in the other sites.
+\end{proof}
+
+\begin{proposition}\label{prop:nrmatching}
+If $B$ supports $G$, a matching of supported $m$-sets of $F$ disjoint from $B$ has size at most $a_m n$.
+\end{proposition}
+\begin{proof}
+The case $m=1$ is Lemma~\ref{lem:nrlinear}. Put $Q=F|_{E\setminus B}$ and $k=\ell(Q)\le n$ by Lemma~\ref{lem:nrcontent}. Assume $k>0$ and choose $T$ supporting $Q^k$. It has size $mk$. At most $mk$ members of the matching meet $T$. From each remaining member choose one site, and let $I$ consist of the chosen sites.
+
+If there are any remaining members, a generic linear combination of $D_i^I Q$ is a nonzero form of degree $m-1$ supported on each of the corresponding shortened members. The members are disjoint, so each loses exactly one site. By Lemma~\ref{lem:nrlink} this form annihilates $(Q|_{(E\setminus B)\setminus I})^k$, of degree $mk$ and supported at $T$. Induction bounds the remaining number by $a_{m-1}mk$. The sum is at most $a_m n$.
+\end{proof}
+
+The same argument only needs $Q^{k+1}=0$ and a supported $T$ of $Q^k$ for the last step. In particular every matching in the support of $Q$ avoiding $T$ has size at most $a_{m-1}mk$ for $m\ge2$.
+
+\subsection{An exact transversal bound for a vanishing power}
+
+\label{sec:nrgraph}
+Write $\tau(Q)$ for the minimum number of sites meeting the support of a single form. When $Q$ is quadratic this is the vertex cover number of a graph $\Gamma$. For any $2k$-set $T$, the coefficient of $Q^k$ at $T$ is $k!$ times the sum of products of edge weights over all perfect matchings of $T$. This sum is the hafnian of the induced symmetric matrix.
+
+\begin{theorem}\label{thm:nrhaf}
+If $Q$ is quadratic and $\ell(Q)=k$, then
+\[
+                           \tau(Q)\le4k .
+\]
+For every $k$ equality is possible over $\QQ(\sqrt{-3})$.
+\end{theorem}
+\begin{proof}
+Fix $T$ supporting $Q^k$ and a maximal independent set $I$ of the graph on $E\setminus T$. Put $P=E\setminus(I\cup T)$. Each vertex of $P$ has a neighbour in $I$. A generic linear combination of $D_i^I Q$ therefore gives a linear form using every site of $P$. It annihilates $(Q|_{P\cup T})^k$ by Lemma~\ref{lem:nrlink}. If $P$ is nonempty, apply Lemma~\ref{lem:nrlinear} with witness $T$. The number of active sites outside $T$ is at most $2k$, so $|P|\le2k$. The set $P\cup T$ is a cover.
+
+For equality, on five sites take a quadratic $Q_*$ with all four edges to site five of weight one. On the first four vertices give the three opposite pairs of edges respective weights $1,\omega,\omega^2$, where $\omega$ is a primitive cube root. Then $Q_*^2=0$. The four-site matching sums are either $1+\omega+\omega^2$ or $1+\omega^2+\omega^4$. All ten edges occur. On $k$ disjoint blocks take $Q$ to be the sum of the $k$ copies. Its $k$th power is $k!$ times their nonzero product and its next power vanishes. Its support needs four vertices per block.
+\end{proof}
+
+The proof also gives the following local version. If $I$ avoids $T$, and for each $i\in I$ the linear form $D_i^I Q$ annihilates $(Q|_{E\setminus I})^k$ with a common supported $T$, then at most $2k$ sites outside $I\cup T$ have a neighbour in $I$. Here one does not need $Q^{k+1}=0$ globally.
+
+\subsection{Bounding both supports in degrees two and n}
+
+\label{sec:nrjoint}
+Assume $m=2$. For each supported $n$-set $B$ of $G$ consider $\ell(F|_{E\setminus B})$. Let $k$ be their maximum and choose a maximizing $B$. Then $k\le n$. Fix $T$ supporting the $k$th power of this restriction, so $|T|=2k$ and $T\cap B=\varnothing$. Put $W=E\setminus T$.
+
+\begin{proposition}\label{prop:nrjoint}
+With this notation $\tau(F,G)\le4k+n+1$.
+\end{proposition}
+\begin{proof}
+Let $I$ be a maximum independent set of the graph of $F$ on $W$. Put $P=W\setminus I$, a minimum cover of the graph on $W$. Then
+\[
+                                |P|\le 2k+n .
+\]
+Indeed apply the construction in Theorem~\ref{thm:nrhaf} to the graph on $E\setminus B$ with witness $T$. It covers the graph on $W\setminus B$ with at most $2k$ sites, and $B$ costs another $n$.
+
+If $G|_I=0$, the cover $T\cup P$ suffices. If all supported sets in $I$ have a site in common, adding that one site suffices. Assume henceforth that the family in $I$ is nonempty with empty intersection.
+
+For each $i\in I$ there is a supported $B_i\subseteq I$ avoiding $i$. Maximality of $k$ gives
+\[
+                       (F|_{E\setminus B_i})^{k+1}=0 .
+\]
+Take the coefficient of the singleton $i$ with respect to $I\setminus B_i$ in this last restriction. After all the other sites of $I$ have been removed this gives
+\[
+                      (D_i^I F)(F|_{T\cup P})^k=0
+                                \quad(i\in I).
+\]
+The second factor is the same for every $i$ and has a nonzero coefficient on $T$. Each site of $P$ has a neighbour in $I$. The local version of Theorem~\ref{thm:nrhaf} now improves the bound to $|P|\le2k$.
+
+Finally some vertex $v$ outside $I$ has a neighbour in $I$. Otherwise $I$ consists of global isolates, and the union of any edge with any supported set in $I$ has a unique nonzero allocation. Restrict $FG=0$ to $I\cup\{v\}$. The neighbour form $\sum_{i\in I} f_{vi}z_i$ annihilates $G|_I$. By Lemma~\ref{lem:nrlinear} its length $s$ is at most $2n$ and any $\lfloor s/2\rfloor+1$ of these neighbours meet all the supported sets in $I$. This costs at most $n+1$ more sites, as claimed.
+\end{proof}
+
+\subsection{Four sites per unit of the larger degree}
+
+\label{sec:nrblocks}
+For even $n=2t$ take $n$ copies $Q_1,\dots,Q_n$ of the five-site form from Theorem~\ref{thm:nrhaf} on disjoint blocks. Put
+\[
+           F=\sum_{j=1}^n Q_j,\qquad
+           G=\prod_{j=1}^{t}(Q_{2j-1}-Q_{2j}) .
+\]
+Each sum $Q_{2j-1}+Q_{2j}$ kills the corresponding difference. Disjoint variables ensure $G\ne0$. Every supported set of $G$ contains an edge of $F$. Thus the exact cover number is $4n$.
+
+For odd $n\ge3$ start with the even example at $n-1$. Add a disjoint four-site block carrying the quadratic $Q_0$ with opposite weights $1,1,-2$, and let $L$ be the sum of its four variables. Replace $F$ by $F+Q_0$ and $G$ by $GL$. Since $Q_0L=0$, the product is zero. Every supported set of the new second form still contains an edge in the original blocks. The exact cover number is $4(n-1)+3=4n-1$.
+
+These constructions use cross intersections of size two. Section~\ref{sec:ind} will explain the smaller answer when this is forbidden.
+
+\paragraph{Completing the proof in all degrees.}
+For $m=1$ the support of the linear form itself hits every supported set of $G$, and has size at most $2n$ by Lemma~\ref{lem:nrlinear}. The case $n=1$ follows by symmetry. The case $m=2$ follows from Proposition~\ref{prop:nrjoint}. For $m\ge3$ take any $B$ supporting $G$. As before $Q=F|_{E\setminus B}$ has $\ell(Q)=k\le n$. Choose $T$ supporting $Q^k$. After deleting $B$ and $T$ the remaining supported sets of $F$ have matching number at most $a_{m-1}mk$ by Section~\ref{sec:nrmatch}. The union of a maximal matching hits every remaining set. Hence $F$ has a cover of size at most
+\[
+                    n+mk+m^2 a_{m-1}k .
+\]
+Shrink this to an inclusion-minimal cover $C$ and let $J=E\setminus C$. If $G|_J\ne0$, pick $v\in C$. Minimality ensures $F|_{J\cup\{v\}}=z_v F'$ with $F'\ne0$ of degree $m-1$ on $J$. Thus $F'(G|_J)=0$ and the inductive bound $c_{m-1}n$ covers the remaining second support. Interchanging the functions gives the symmetric bound.
+
+The finite reduction of Section~1 now completes the proof of Theorem~\ref{thm:nrmain}.
+
+
+\section{Pairs against independent sets}\label{sec:ind}
+We prove Theorem~\ref{thm:inmain}. Throughout this section
+$\Gamma$ is the graph of $F$ alone and $G$ is supported on its
+independent $n$-sets. We combine the load bound with a colouring
+of the graph and then analyze equality in the rounding step.
+
+\begin{lemma}\label{lem:inmatch}
+If $w_e\ge0$ are weights on edges of $\Gamma$ with total weight
+at each site at most one, then $\sum_e w_e\le2n$.
+\end{lemma}
+\begin{proof}
+Use just these edges in Theorem~\ref{thm:bamain}.
+Here $m=2$ and $d=1$, so $2\sum_e w_e\le4n$.
+\end{proof}
+
+\subsection{The restriction to an independent set}\label{sec:instar}
+\begin{lemma}\label{lem:inI}
+If $U$ is independent and $v\notin U$, then
+\[
+                 \left(\sum_{i\in U} f_{vi} z_i\right) G|_U=0 .
+\]
+If $G|_U$ is nonzero on every $n$-set of $U$, $|U|=a\ge n$, and $v$ has at least one neighbour in $U$, then the number $s$ of these neighbours satisfies
+\[
+                         2(a-n)\le s\le2n .
+\]
+\end{lemma}
+\begin{proof}
+Take the coefficient of $z_v$ in the product restricted to $U\cup\{v\}$. In the second assertion the smallest possible number of neighbours among an $n$-set in $U$ is $\max(0,n-a+s)$. It is at least $\lceil s/2\rceil$ by Lemma~\ref{lem:nrlinear}. This proves both estimates.
+\end{proof}
+
+For a linear form on four active sites annihilating a quadratic, scale the linear coefficients to one. On those four sites the quadratic has zero sum on each triangle. Summing gives zero total and then zero incident sum at each vertex. Opposite pairs therefore have equal coefficients $a,b,c$ with $a+b+c=0$.
+
+\subsection{Three colours outside isolated four-cliques}
+
+\label{sec:incolour}
+\begin{lemma}\label{lem:incolour}
+The graph $\Gamma$ is four-colourable. After removing connected components isomorphic to $K_4$, the remaining graph is three-colourable.
+\end{lemma}
+\begin{proof}
+Fix an independent $n$-set $B$ with $g_B\ne0$. Partition the remaining vertices by their neighbours in $B$. Write $D$ for those with no neighbour, $S_i$ for those with unique neighbour $i\in B$, and $H$ for those with at least two neighbours.
+
+Use the equation on $B\cup\{x,y\}$. Apart from the pair $xy$, any contributing edge must join one of $x,y$ to $B$. Its residual set must be independent. Thus $D$ and $H$ are each independent and there is no edge between $S_i$ and $S_j$ for $i\ne j$. In the last case, removing $x$ together with its unique neighbour would leave $y$ with its own neighbour, and conversely.
+
+Fix $i$, put $R=B\setminus\{i\}$, and use $U_i=\{i\}\cup D\cup S_i$. Write $a_x=g_{R\cup\{x\}}/g_B$ on $U_i$, so $a_i=1$. No vertex of $U_i$ sees $R$. The equations on $R$ together with three sites of $U_i$ give
+\[
+                   \left(\sum_{x\in U_i}a_x z_x\right)F|_{U_i}=0 .
+\]
+If $S_i\ne\varnothing$, this quadratic is nonzero. For distinct $s,t\in S_i$ and any $h\in H$ we have
+\[
+            f_{st}=-a_s f_{it}-a_t f_{is},\qquad
+            f_{hs}=-a_s f_{hi}.
+\]
+The second identity uses that $h$ cannot replace a single member of $B$ in an independent set.
+
+Let $T_i=\{s\in S_i:a_s\ne0\}$. If $s,t\in T_i$ are adjacent, then no $h\in H$ sees $i$. Indeed the equation on $R\cup\{s,t,h\}$ reduces to
+\[
+             a_s f_{ht}+a_t f_{hs}=-2a_s a_t f_{hi}=0 .
+\]
+The term for the pair $st$ leaves $h$ with a neighbour in $R$, and an edge from $h$ into $R$ would leave the edge $st$.
+
+Colour $B\cup D$ with colour one and $H$ with colour two. In each nonempty $S_i$ the sites outside $T_i$ are independent and see no vertex of $H$, so may take colour two. If $|T_i|\le1$, give its possible vertex colour three. If $|T_i|\ge2$, the linear form on $U_i$ has length at least three. Thus Lemma~\ref{lem:nrlinear} applied to the edges $is$ forces $S_i=T_i$ and $|S_i|\le3$. For size two use colour three for both if nonadjacent. Otherwise neither sees $H$, and colours two and three suffice.
+
+For size three, the linear form has exactly four active sites. Since all three pairs incident to $i$ are present, the opposite-pair observation gives a complete graph on $\{i\}\cup S_i$. It has no neighbour in $D$ by Lemma~\ref{lem:nrlinear}, none in $H$ by the previous equations, and no other possible external neighbours. These isolated components alone require a fourth colour.
+\end{proof}
+
+\paragraph{The elementary graph decomposition.}
+Choose an independent set $I$ maximizing $|I|-|N(I)|$, where $N(I)$ is the open neighbourhood. Put $P=N(I)$ and $Z=E\setminus(I\cup P)$, with $h=|P|$, $z=|Z|$. The set $I$ can be empty. There is a matching of $P$ into $I$, and $\Gamma[Z]$ admits a fractional matching of total weight $z/2$.
+
+Indeed a subset of $P$ with fewer neighbours in $I$ than its size would allow deletion of these neighbours from $I$ and increase the difference. Hall's theorem gives the first matching. In the graph on $Z$ no independent subset has positive difference, since it could be added to $I$. In fact every subset $X\subseteq Z$ has at least $|X|$ neighbours in $Z$, counting vertices of $X$ adjacent to other vertices of $X$. Otherwise $X\setminus N_Z(X)$ is independent and has fewer neighbours than vertices. Hall's theorem in the bipartite double cover gives a permutation of $Z$ along edges. Giving every directed step weight $1/2$ and forgetting orientation supplies the claimed fractional matching. The two matchings use disjoint vertices. Hence Lemma~\ref{lem:inmatch} gives
+\[
+                             2h+z\le4n .
+\]
+
+\subsection{Rounding to an integer transversal}
+
+\label{sec:inbound}
+Use $I,P,Z,h,z$ from Section~\ref{sec:incolour}. We first prove the upper bound in Theorem~\ref{thm:inmain}.
+
+\paragraph{When $Z$ is nonempty.}
+Remove $P$ so $I$ consists of isolated sites. For every supported $n$-set $B$ avoiding $P$ let $R=B\cap I$. Keeping the exact monomial on $I$ indexed by $R$ gives a nonzero function of degree $k=n-|R|$ on $Z$ annihilated by $F|_Z$. The form $F|_Z$ is nonzero since $Z$ carries its perfect fractional matching. Consequently $k>0$. Lemma~\ref{lem:inmatch} for this smaller problem gives
+\[
+                           z/2\le2k .
+\]
+Every such $B$ must use at least $\lceil z/4\rceil$ vertices of $Z$. By Lemma~\ref{lem:incolour}, the graph on $Z$ has an independent set of at least that size. Choose only $\lceil z/4\rceil-1$ of them to leave uncovered, together with all of $I$. This leaves no edge and no second supported set. Hence
+\[
+        \tau\le h+z-\lceil z/4\rceil+1
+             \le h+3z/4+1\le3n+1-h/2 .
+\]
+Equality at $3n+1$ requires $h=0$ and $z=4n$. In that event every supported $n$-set lies in $Z$, and every independent $n$-set of $Z$ must be supported. Otherwise omitting it and $I$ would already give a transversal of size $3n$.
+
+\paragraph{When $Z$ is empty.}
+Here $h\le2n$, and $P$ is nonempty since $f\ne0$. If $G|_I=0$, taking $P$ suffices. Otherwise fix $v\in P$ with $s>0$ neighbours in $I$. Lemmas~\ref{lem:nrlinear} and~\ref{lem:inI} show that $s\le2n$ and every supported set within $I$ uses at least $\lceil s/2\rceil$ of these neighbours. It suffices to take $P$ and any $\lfloor s/2\rfloor+1$ neighbours. This proves $\tau\le3n+1$.
+
+Equality now requires $h=2n$ and $s=2n$ for every $v\in P$. All supported sets within $I$ must be contained in each such neighbourhood. Fix one neighbourhood $U$. If some $n$-set $T$ in it were missing, taking $P$ together with $U\setminus T$ would suffice. Thus all $n$-sets of $U$ occur. All the neighbourhoods therefore coincide with $U$.
+
+\subsection{Why the extremal supports have only two shapes}
+
+\label{sec:inextreme}
+We may assume $n\ge2$ for now. In the case $Z=\varnothing$ and $\tau=3n+1$ we just obtained $K_{2n,2n}$ between $P$ and $U$. There is no edge within $P$. Indeed its union with any supported $n$-set within $U$ would give a unique contributing pair, since removing a cross pair would leave a cross pair. The graph on $P\cup U$ has a perfect matching, so no second supported set uses outside vertices, by the coefficient argument of Section~\ref{sec:inbound} with this graph and the outside isolates. Every $n$-set in either part must occur by equality, giving case (a).
+
+In the remaining equality case $Z$ has size $4n$ and contains every used vertex. Let $U$ be a maximum independent set in $\Gamma[Z]$ of size $a\ge n$. If $a=n$, all components here must be $K_4$. Indeed any remaining nonempty three-colourable part gives an independent set strictly larger than one quarter of its size, by Lemma~\ref{lem:incolour}. This yields case (b).
+
+Suppose $a>n$. Every vertex outside $U$ in $Z$ has at least one neighbour in $U$ by maximality. It has at least two by Lemma~\ref{lem:inI}, since all $n$-sets of $U$ are supported. We claim that $Z\setminus U$ is independent. Suppose $x,y$ in this complement are adjacent. Denote their respective neighbourhoods in $U$ by $X,Y$.
+\begin{itemize}
+\item If $X,Y$ are comparable by inclusion, take an $n$-set $B$ of $U$ containing two common neighbours.
+\item Otherwise take $B$ containing one site of $X\setminus Y$ and one of $Y\setminus X$.
+\end{itemize}
+In the first case $x,y$ both see at least two vertices of $B$. In the second case each has a neighbour of $B$ not seen by the other. In either case no pair other than $xy$ in $B\cup\{x,y\}$ can leave an independent $n$-set. This contradicts $f_{xy}g_B\ne0$.
+
+Since both sides are independent, $a\ge2n$. Lemma~\ref{lem:inI} now gives $a=2n$, with every possible cross edge. This yields case (a) again.
+
+For $n=1$ equality requires four sites of the linear form $G$ by Lemma~\ref{lem:nrlinear}. Indeed one or two sites cover the entire family if the length is at most two, and three suffice at length three. On four sites the opposite-pair observation leaves exactly $K_4$ or $K_{2,2}$.
+
+\subsection{The functions at equality}
+
+\label{sec:inweights}
+In case (a) write the two parts as $U,V$. By Lemma~\ref{lem:inI} each row of the cross matrix is a linear annihilator of the full $n$-set function on the opposite part. On $2n$ sites any such nonzero annihilator has full support, by the same counting argument as in that lemma. Two independent linear annihilators would give a nonzero one with a missing site. Hence the cross matrix has rank one. The possibilities are exactly
+\[
+                  F=L_U L_V,\qquad G=G_U+G_V,\qquad
+                  L_U G_U=L_V G_V=0
+\]
+with the stated full supports. To realize these take $L_U,L_V$ to be sums of variables. On each part, for every pairing take the product of the $n$ differences within its pairs. This is killed by the sum of the variables. Every $n$-set occurs for some pairing, so a generic rational linear combination has full support. One may simply use successive powers of two as coefficients. A transversal needs all of one part and at least $n+1$ sites of the other.
+
+In case (b) write $F=\sum_j Q_j$ over the four-vertex components. A coefficient of $G$ at fixed choices in the other components is a linear form killed by $Q_j$, by taking the product coefficient of degree three in this component and one in each other component. Each such linear form has full support. Scale the variables in this component so one such form has all coefficients one. The three opposite-pair weights $a,b,c$ of $Q_j$ are nonzero with $a+b+c=0$. In the matrix for multiplication from singletons to triples, index the triples by their missing sites. The all-ones vector lies in the kernel, and the three balanced sign vectors constant on the respective opposite pairs have eigenvalues $2a,2b,2c$. Hence the kernel is one-dimensional. Applying this in every component gives precisely
+\[
+                     G=\lambda\prod_j L_j,\qquad
+                     Q_jL_j=0,\quad\lambda\ne0.
+\]
+Taking all $L_j$ to be sums and the weights to be $1,1,-2$ gives rational examples. Covering the graph requires at least three sites per component. With exactly three the remaining sites support $G$. One extra site suffices.
+
+On an arbitrary ground set use the finite reduction of Section~1. If the upper bound is attained, take a finite witness against $3n$ sites. Its $4n$ used vertices remain used in every finite enlargement. Each such enlargement still attains equality, so it cannot contain any further used vertices. This proves Theorem~\ref{thm:inmain} also for infinite sets.
+
+\paragraph{A numerical form near the maximum.}
+Suppose $\tau\ge3n+1-b$ on a finite ground set. In the notation of Section~\ref{sec:inbound}, if $z>0$ then
+\[
+          \frac h2+\frac34(4n-2h-z)\le b .
+\]
+In particular at most $2b$ sites are in $P$, $z\ge4n-4b$, and any supported $n$-set avoiding $P$ has at most $b$ sites outside $Z$.
+
+If $z=0$ and $0\le b<n$, then $G|_I\ne0$ and $h\ge2n-b$. Every vertex of $P$ sees at least $2(n-b)$ vertices of $I$ by the estimate with $s$. The union of all these neighbourhoods has at most $2n$ sites. Indeed a generic linear combination of the corresponding linear forms still annihilates $G|_I$ and has support the entire union. In particular, in this case a bipartite subgraph has parts of sizes between $2n-2b$ and $2n$, with at most $2b$ missing neighbours per vertex on the $P$ side. These numerical restrictions do not classify near-extremal coefficients.
+
+
+\section{The exact bound for two functions on pairs}\label{sec:pairs}
+We prove Theorem~\ref{thm:pzmain}. Reset $\Gamma$ to be the
+union of the two graphs and take $m=n=2$. In this section $K$
+may have positive characteristic. The proof uses neither
+rescaling by positive real numbers nor a field embedding.
+\paragraph{The two exceptional characteristics.}
+In characteristic three take $f$ to indicate all pairs within a large set $A$, and $g$ all pairs between $A$ and another disjoint set $B$. The only contributing four-sets have three sites in $A$ and one in $B$, with three allocations. In characteristic two take $f$ between $A,B$ and $g$ between $A,C$ for disjoint sets $A,B,C$ of equal size. Now the only contributing four-sets have two sites of $A$ and one from each of the other sets, with two allocations. Both constructions give unbounded cover numbers.
+
+Assume henceforth that $2$ and $3$ are invertible. By the
+finite reduction of Section~1, which is independent of the field,
+it suffices to work with two quadratics $F,G$ in $\mathcal R_E$
+on a finite set, satisfying $FG=0$.
+
+\paragraph{Method.}
+We look at the projective directions $(f_{ij}:g_{ij})$ at a vertex. When there are at least two directions its neighbours cover the entire graph. A relation between two linear and two quadratic forms then restricts the degree of the vertex. The boundary case reduces to an edge colouring of the complete graph on nine vertices. A square-zero form on five vertices explains the dependence on the field.
+
+\subsection{Multiplication by a linear form and a five-vertex obstruction}
+
+\label{sec:pzsquare}
+For a linear form $L$ let its length be the number of nonzero coefficients.
+We first record three elementary facts.
+
+\begin{lemma}\label{lem:pzlinear}
+If $L$ has length $s$, multiplication by $L$ is injective on forms of degree $j$ when $2j<s$ and $0\le j\le3$. If $LQ=0$ for a quadratic form $Q$ and $s=3$ or $4$, all pairs of $Q$ are inside the support of $L$. For $s=1,2$ all pairs of $Q$ meet that support.
+\end{lemma}
+\begin{proof}
+Scale the variables so the nonzero coefficients are one and first use only these $s$ variables. If the sum of the coefficients of a degree-$j$ form over the $j$-subsets of every $(j+1)$-set is zero, compare two such sets obtained by adjoining different sites $u,v$ to the same $j$-set. The differences $Q_{I\cup\{u\}}-Q_{I\cup\{v\}}$ on $(j-1)$-sets $I$ outside $u,v$ have zero sums on every $j$-set there. By induction they vanish, since $s-2>2(j-1)$. The case $j=0$ is immediate. Thus all coefficients agree by single exchanges, and their common value is zero since $j+1$ is invertible. Separate coefficients according to the exact monomial on variables outside the support. This proves all statements.
+\end{proof}
+
+\begin{lemma}\label{lem:pzscalar}
+If $Q^2=0$ for a quadratic form, its support is covered by at most four vertices. Four are needed only for a complete graph on five nonisolated vertices, and that case requires a primitive cube root of unity.
+\end{lemma}
+\begin{proof}
+Choose a vertex $v$ of positive maximum degree $d$ and write $Q=z_v L+W$. Then $LW=0$. Thus the neighbours of $v$ cover the graph. If $d\ge5$ the graph is a star. If $d=4$ all nonisolated vertices are among $v$ and its four neighbours. Without a complete graph there, three vertices cover the edges.
+
+In the complete case scale the four variables so that $L$ is their sum. The four triple equations in $LW=0$ force opposite pairs on those four sites to have equal coefficients, say $a,b,c$ with $a+b+c=0$. Indeed the total edge sum is zero by adding the equations, and hence every incident sum is zero. Comparing the sums at the two ends of a pair with those at the other two vertices gives equality on opposite pairs. The equation $W^2=0$ gives $a^2+b^2+c^2=0$. As $a\ne0$, the ratio $b/a$ satisfies $t^2+t+1=0$.
+\end{proof}
+
+\paragraph{Eight vertices in a cover.}
+With a primitive cube root $\omega$, the preceding construction works with $a,b,c=1,\omega,\omega^2$. Take two such forms $Q_1,Q_2$ on disjoint five-sets. Then
+\[
+                   F=Q_1+Q_2,\qquad G=Q_1-Q_2
+\]
+have zero product. Two complete graphs of order five require eight vertices in a cover.
+
+\paragraph{Seven vertices with disjoint supports.}
+For the example of Pouzet~\cite[Example 4.4]{PZ08}, take disjoint sets $A,B$ of size four. Write $L_A,L_B$ for their sums of variables and use opposite-pair values $1,1,-2$ in each four-set to form $W_A,W_B$. Then $F=W_A+W_B$ and $G=L_A L_B$ have zero product since $L_AW_A=L_BW_B=0$. The supports partition the edges of a complete graph on eight vertices. This rescaling of the example works in every characteristic allowed in this subsection.
+
+\subsection{Directions on the edges at one vertex}
+
+\label{sec:pzstars}
+Write $e_{ij}=(f_{ij},g_{ij})$ and
+\[
+               B(u,w)=u_1w_2+u_2w_1,\qquad
+               J(u_1,u_2)=(u_1,-u_2).
+\]
+A nonzero vector $p$ has orthogonal line $KJp$ for $B$. Its direction is called isotropic if $B(p,p)=0$, equivalently if it is a coordinate axis. Use directions as edge colours. A vertex is mixed if at least two directions occur on its incident edges.
+
+\begin{lemma}\label{lem:pzstar}
+If $v$ is mixed, its neighbours form a vertex cover. If no vertex is mixed then the cover number is at most eight, at most six in the absence of a primitive cube root. With disjoint supports and nonzero $F,G$ there must be a mixed vertex.
+\end{lemma}
+\begin{proof}
+For two non-neighbours $i,j$ distinct from $v$, the four-set with $v$ and any neighbour $k$ gives $B(e_{vk},e_{ij})=0$. Two independent choices force $e_{ij}=0$. This proves the cover assertion.
+
+With no mixed vertex every nontrivial connected component has a single direction. Directions on distinct components are orthogonal by using one edge in each. An isotropic direction would force the same direction on all components and one of the two forms would be zero. Thus there are at most two components with edges. On each the two forms are proportional and nonzero, so the underlying quadratic form has square zero. Apply Lemma~\ref{lem:pzscalar}.
+\end{proof}
+
+\paragraph{A useful clique restriction.}
+Suppose $K$ lacks a primitive cube root, or the two supports are disjoint. There is no monochromatic clique on five vertices. For a nonisotropic colour this follows from Lemma~\ref{lem:pzscalar}, as that colour cannot occur in the disjoint case. For an isotropic colour suppose $F$ contains every pair in the clique and $G$ contains none there. For each outside vertex, its linear form of $G$-edges into the clique annihilates the restriction of $F$ to it. Such a form must vanish. Indeed for length at least five use injectivity, for lengths three and four use containment in the support, and for smaller positive lengths use the existence of a pair outside the support in Lemma~\ref{lem:pzlinear}. Now a $G$-edge outside the clique together with a clique edge would contradict $FG=0$. This proves the restriction, also with the roles interchanged.
+
+\paragraph{A relation at $v$.}
+Write $F=z_v X+F_0$, $G=z_vY+G_0$, with the other forms independent of $z_v$. The equations are
+\begin{equation}\label{eq:pzsyzygy}
+                XG_0+YF_0=0,\qquad F_0G_0=0.
+\end{equation}
+For a mixed $v$ the linear forms $X,Y$ are independent. We shall often get
+\begin{equation}\label{eq:pzkoszul}
+                 (F_0,G_0)=(X,-Y)C
+\end{equation}
+for a linear form $C$. This is the elementary relation between the two linear forms. We first give the consequences and then establish when it holds.
+
+\subsection{When a direction occurs at least five times}
+
+\label{sec:pzmany}
+\begin{lemma}\label{lem:pzsquareprod}
+Suppose $XYC^2=0$ for linear forms with $X,Y$ both of length at least five and their combined support of size at least eight. Then $C^2=0$.
+\end{lemma}
+\begin{proof}
+If one length is at least seven, apply Lemma~\ref{lem:pzlinear} twice. Otherwise at least two indices lie in the support of $Y$ outside that of $X$. The form $YC^2$ can have no term involving a variable outside the support of $X$. To see this, separate by the outside monomial and use injectivity on degrees at most two.
+
+For each of those two indices $i$ remove its term from $Y,C$ to get $Y',C'$. The coefficient of $z_i$ shows
+\[
+                         C'(Y_iC'+2C_iY')=0.
+\]
+Suppose $C^2\ne0$. Then $C'\ne0$ and $C_i\ne0$, the latter since otherwise $Y_iC^2=0$. The second factor must vanish. Indeed two nonzero linear forms of zero product both have length at most two by Lemma~\ref{lem:pzlinear}, and the coefficients on pairs force their supports to coincide. Their span cannot contain $Y'$ of length at least four. It follows that $C_j/Y_j=-2C_i/Y_i$ for the second index $j$. Interchanging $i,j$ contradicts $3\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:pzfive}
+If $L$ has length at least five and $L^2 C^2=0$, then $C^2=0$.
+\end{lemma}
+\begin{proof}
+It suffices to prove this for length five. Indeed restrict to
+any five active variables of $L$ together with all its inactive
+variables. The restriction preserves $L^2C^2=0$. Every pair of
+sites survives some such restriction, so vanishing of $C^2$
+in all these restrictions implies its vanishing on the original
+set. Assume now that the length is five. Separate off the outside monomials as before. All coefficients of $C^2$ using an outside variable vanish by injectivity in degrees zero and one for multiplication by $L^2$. On the five sites scale $L$ to their sum and write $c_i$ for the coefficients of $C$. Put $T=\sum c_i$, $U=\sum_{i<j}c_ic_j$. The five equations are $U-c_i(T-c_i)=0$. Adding gives $3U=0$. Each $c_i$ is now zero or $T$. If $T\ne0$ and it occurs $r$ times, then $(r-1)T=0$ with $1\le r\le5$. Thus $r=1$ under the characteristic assumption.
+\end{proof}
+
+If~\eqref{eq:pzkoszul} holds with the lengths in Lemma~\ref{lem:pzsquareprod}, the second equation in~\eqref{eq:pzsyzygy} gives $XYC^2=0$. At most one variable occurs in $C$. Thus $v$ and at most one more vertex cover the graph.
+
+\begin{proposition}\label{prop:pzmany}
+If a direction occurs at least five times at a mixed vertex $v$, the graph has a cover of size at most seven.
+\end{proposition}
+\begin{proof}
+Write $(X,Y)=pL+qM$ in a basis of directions with the frequent direction represented by $p$. Let $A$ be its class of neighbours, $S$ all other neighbours, $s=|S|$. Thus $M$ has support $S$ and $L$ is nonzero at every site in $A$. Put $W=(F_0,G_0)$, $P=B(p,W)$, $Q=B(q,W)$. The first equation in~\eqref{eq:pzsyzygy} reads
+\[
+                              LP+MQ=0 .
+\]
+Modulo the ideal $(M)$, multiplication by $L$ is injective in degree two. Indeed group terms by degree in the variables from $A$. Multiplication of the highest such part by $L$ restricted to $A$ is injective by Lemma~\ref{lem:pzlinear}. The remaining variables have coefficients in a separate quotient since $M$ uses no variable from $A$. Consequently $P=MD$, $Q=-LD+H$, $MH=0$. Since $B(p,Jq)$ is nonzero and $B(q,Jp)=-B(p,Jq)$, this says
+\[
+                        W=(X,-Y)C+(Jp)H'
+\]
+with $C$ linear and $MH'=0$.
+
+For $s\ge5$ we have $H'=0$. Both original linear forms have length at least five. A coordinate vanishing on $p$ has support exactly $S$ and any other is present on $A$. Hence the preceding two-vertex bound applies.
+
+For $1\le s\le4$, delete $S$. The form $H'$ disappears since every term meets $S$. Now write $L_0,C_0$ for the restrictions of $L,C$. If $p$ is nonisotropic, the remaining forms are $p_1 L_0(z_v+C_0)$ and $p_2 L_0(z_v-C_0)$. Lemma~\ref{lem:pzfive} gives $C_0^2=0$, so the remaining graph is covered by two vertices.
+
+If $p$ is isotropic, take $p_2=0$ by symmetry. Then $G$ vanishes after the deletion. The $G$-edges from any $j\in S$ into the remaining vertices include $jv$. Their nonzero linear form annihilates the remaining $F$, by taking the coefficient with exactly that one variable from $S$. Since $F$ there contains a star with at least five leaves, Lemma~\ref{lem:pzlinear} forces the linear form to have length at most two. Its support covers the remaining graph. This proves the proposition.
+\end{proof}
+
+
+\subsection{Two chosen neighbours and a relation on triples}
+
+\label{sec:pzpivots}
+Keep the notation $p,q,L,M,W,P,Q$ of the preceding proof, now choosing any two independent directions at $v$. Choose neighbours $u,w$ whose actual vectors are $p,q$. Thus
+\[
+             L=z_u+\sum x_i z_i,\qquad M=z_w+\sum y_i z_i.
+\]
+The sums are over the remaining sites, excluding $v,u,w$. The nonzero pairs $(x_i,y_i)$ describe the remaining neighbours. Subtract $(MD,-LD)$ from $(P,Q)$ for a suitable linear form $D$. This removes both coefficients on $uw$ by the choices of $D_u,D_w$ and all coefficients $P_{wi}$ by the choices of $D_i$. The linear relation $LP+MQ=0$ is unchanged. We use only this relation until the subtracted term has been restored. For the resulting forms, still called $P,Q$, the coefficient on $uwi$ in $LP+MQ=0$ gives $Q_{ui}=0$.
+
+Writing $a_i=P_{ui}$ and $b_i=Q_{wi}$, the coefficients on $uij$ and $wij$ now give
+\[
+             P_{ij}=-x_i a_j-x_j a_i,\qquad
+             Q_{ij}=-y_i b_j-y_j b_i .
+\]
+The remaining equations after division by $-2$ are
+\begin{equation}\label{eq:pztrip}
+   a_i x_j x_k+a_j x_i x_k+a_k x_i x_j+
+   b_i y_j y_k+b_j y_i y_k+b_k y_i y_j=0
+\end{equation}
+for all triples of distinct remaining sites. Putting back the subtracted pair adds a term $(X,-Y)C$ to $W$, as in Proposition~\ref{prop:pzmany}.
+
+\begin{lemma}\label{lem:pzpairs}
+Let $r$ of the remaining sites have nonzero vectors $(x_i,y_i)$, with $r\ge6$. If each direction has multiplicity at most $r-4$ among them then all $a_i,b_i$ vanish.
+\end{lemma}
+\begin{proof}
+For any two distinct remaining sites $k,l$, after excluding them one can find two disjoint pairs of sites with independent vectors in each pair. Indeed among the nonzero vectors left, at least two are outside any one class. If some class has at least two entries, match two of them to two outside. Otherwise use any four.
+
+On each of the two pairs take a linear combination of its two coordinate evaluations which sends $x$ to zero and $y$ to one. Call the two functionals $U,V$. Apply them in the first two slots of~\eqref{eq:pztrip}, leaving a third site $j$ outside the two pairs. The supports are disjoint, so only equations on distinct indices are used. This gives
+\[
+                              b_j+(U b+V b)y_j=0 .
+\]
+In particular $b_j$ vanishes where $y_j=0$, and the ratios $b_j/y_j$ agree wherever defined by taking any $k,l$ for comparison. Thus $b=\lambda y$. Use the same equation with a site where $y_j\ne0$ left over to get $3\lambda=0$. Interchanging $x,y$ shows $a=0$.
+\end{proof}
+
+\paragraph{Consequences.}
+Suppose $\tau(\Gamma)\ge8$ and $v$ is mixed. Its degree $d$ is at least eight by Lemma~\ref{lem:pzstar}. Every direction occurs at most four times by Proposition~\ref{prop:pzmany}. Choose the two most frequent directions for $p,q$. If $d\ge10$, the multiplicity condition holds with $r=d-2$. For $d=9$, at most two classes had size four, and those have lost a site, so the remaining maximum is at most three. For $d=8$ with original maximum at most three, the remaining maximum is at most two. In each of these cases both $X,Y$ have length at least five and Lemma~\ref{lem:pzpairs} gives~\eqref{eq:pzkoszul}. Lemma~\ref{lem:pzsquareprod} then contradicts the cover number.
+
+Thus if a mixed vertex exists under $\tau(\Gamma)\ge8$, every mixed vertex has degree exactly eight, with a direction of multiplicity four. In particular $\tau(\Gamma)\le8$. Together with Lemma~\ref{lem:pzstar} this proves the field-independent upper bound.
+
+\subsection{Reduction to a colouring of nine vertices}
+
+\label{sec:pznine}
+For the sharpened bound assume either that $K$ has no primitive cube root or that the supports are disjoint. Suppose $\tau(\Gamma)\ge8$. A mixed vertex $v$ exists by Lemma~\ref{lem:pzstar}. Let $N$ be its eight neighbours. Choose $p$ of multiplicity four and $q$ any other incident direction, with $u,w$ as in Section~\ref{sec:pzpivots}. Write $A$ for the four neighbours of direction $p$, $D=N\setminus A$.
+
+\begin{lemma}\label{lem:pzfour}
+There are a linear form $C$ and quadratics $H_A,H_D$ supported on pairs inside $A,D$ respectively such that
+\begin{equation}\label{eq:pzfour}
+               W=(X,-Y)C+(Jq)H_A+(Jp)H_D .
+\end{equation}
+If the directions on $D$ are not all equal, $H_A=0$.
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:pztrip} the three sites $i\in A\setminus\{u\}$ have $y_i=0$, $x_i\ne0$. Those in $D\setminus\{w\}$ have $y_i\ne0$. Applying the two-pair operation of Lemma~\ref{lem:pzpairs} to two unused sites of the first kind paired with two of the second shows that $b_i=0$ on the first kind and on every non-neighbour. On non-neighbours $a_i=0$ as well, by using two sites of the first kind.
+
+On the three sites of the first kind, $\sum a_i/x_i=0$. For two such sites $i,j$ and one $k$ of the second kind we have
+\[
+                  a_k=-x_k(a_i/x_i+a_j/x_j).
+\]
+If any such $x_k$ is nonzero, the three ratios are equal and therefore zero. Then $a$ vanishes everywhere. If all these $x_k$ vanish, the $a_k$ vanish on the second kind and $P$ is supported inside $A$. In both cases $Q$ is supported inside $D$. Translating back from $P,Q$ to $W$ gives~\eqref{eq:pzfour}, since the term supported on $A$ is orthogonal to $q$ and that on $D$ is orthogonal to $p$.
+\end{proof}
+
+\begin{lemma}\label{lem:pzk9}
+After removing isolated vertices, $\Gamma$ is complete on nine vertices.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:pzfour} an outside site $i\notin N\cup\{v\}$ is joined to $k\in N$ with vector $C_i J e_{vk}$. Two outside sites have no edge. There cannot be two with $C_i,C_j\ne0$, since the equations on $i,j,k,l$ would give
+\[
+                   -2C_i C_j B(e_{vk},e_{vl})=0
+                   \qquad (k,l\in N,\ k\ne l).
+\]
+The eight vectors cannot be pairwise orthogonal. Two independent ones have no common nonzero orthogonal vector.
+
+If one such outside site exists, let $F_N,G_N$ be the restrictions to $N$. Using it in place of $v$ gives $XG_N-YF_N=0$, in addition to $XG_N+YF_N=0$. Thus $XG_N=YF_N=0$. The lengths of $X,Y$ are at least four. By Lemma~\ref{lem:pzlinear} any nonzero $G_N$ is supported on the four sites of $X$, with the same statement interchanging $F_N,Y$. If both are nonzero, these two four-sets are disjoint since their union is $N$. Then $F_NG_N\ne0$, impossible. Hence three vertices cover the internal edges and two others cover all remaining edges. This excludes the outside site.
+
+Only nine nonisolated vertices remain. Any nonedge among the nine would give a cover of size seven by deleting its two ends from the vertex set.
+\end{proof}
+
+\subsection{Why the other four edges also have a common colour}
+
+\label{sec:pztwo}
+We are in the complete graph on nine vertices. Every mixed vertex has an incident colour of multiplicity four and no greater multiplicity. We claim that at each such vertex the other four edges also have a common colour.
+
+Use $v,A,D$ as in Section~\ref{sec:pznine} and suppose instead that the four edges to $D$ have more than one colour. Lemma~\ref{lem:pzfour} gives $H_A=0$. If $p$ is isotropic take $p_2=0$ by symmetry. Deleting $D$ leaves $G$ zero and $F$ supported on a complete graph on five vertices. This contradicts the clique restriction of Section~\ref{sec:pzstars}.
+
+For nonisotropic $p$, scale $F,G$ independently and scale the four site variables so $X,Y$ have the same restriction $L=\sum_{i\in A}z_i$ to $A$. These operations preserve vanishing and coincidence of directions. Equation~\eqref{eq:pzfour} still has the form
+\[
+                 F_0=XC+\text{terms inside }D,\qquad
+                 G_0=-YC+\text{terms inside }D .
+\]
+For $i\in A$ denote the coefficients of $C$ by $c_i$, and use $c_j$ also for $j\in D$. No two distinct $i,k\in A$ have $c_i+c_k=0$, since this would remove the edge $ik$. By $F_0G_0=0$ the coefficients of $XYC^2$ involving at most one site of $D$ vanish. The coefficient on $A$ gives $\sum_{i<k\in A}c_i c_k=0$. Put $T=\sum_{i\in A}c_i$, so $\sum_{i\in A}c_i^2=T^2$. The coefficient on $(A\setminus\{i\})\cup\{j\}$, divided by two, gives
+\[
+                  (T-c_i)\big(2c_j-(X_j+Y_j)c_i\big)=0 .
+\]
+Indeed the pair sum on $A\setminus\{i\}$ is $-c_i(T-c_i)$.
+
+There must be a $j\in D$ with $X_j+Y_j\ne0$, since otherwise all four directions agree. Then all the $c_i$ on $A$ other than those equal to $T$ have a common value $d$. If $r$ are equal to $T$ we have
+\[
+              (r-1)T+(4-r)d=0,\qquad
+              (r-1)T^2+(4-r)d^2=0 .
+\]
+For $r=4$ the first equation already forces $T=0$. Otherwise elimination gives $3(r-1)T^2=0$ after multiplication by $4-r$. For $r\ne1$ all four values are zero. For $r=1$ three are zero. Both contradict the absence of a zero pair sum. This proves the claim.
+
+Thus every vertex sees a single colour or two colours four times each. We now use the restrictions across the two four-sets, including the terms supported inside either one.
+
+\subsection{Excluding the two possible colour patterns}
+
+\label{sec:pzend}
+The sets of colours at the nine vertices intersect pairwise. Each has one or two elements. Either there is a colour common to them all or the distinct sets are precisely
+\[
+                        \{p,q\},\quad\{p,r\},\quad\{q,r\}
+\]
+for three different colours. Indeed in the absence of a common colour, start with two distinct pairs with one colour in common. A set missing that common colour must contain both remaining colours. Any set meeting all three is one of the three pairs.
+
+\paragraph{Three pairs of colours.}
+Each of the three types has size at most four. The edges between two different types have the unique colour in their intersection and no vertex is monochromatic. Thus the sizes in increasing order are $1,4,4$ or $2,3,4$ or $3,3,3$. In the last case each type would have an internal graph regular of degree one on three vertices, which is impossible. In the first two cases the two smaller types together form a monochromatic clique on five vertices. In fact all their edges to the third type already use up the four occurrences of their other colour. This contradicts Section~\ref{sec:pzstars}.
+
+\paragraph{A common colour.}
+Any second colour at a vertex must occur at five or more vertices, because it occurs on four edges there. Distinct second colours would require disjoint sets of at least five vertices. Thus there are just two colours, represented at a mixed vertex $v$ by $p$ on $A$ and $q$ on $D$. Rescale its neighbours so the vectors at $v$ are literally $p,q$. From~\eqref{eq:pzfour},
+\[
+             e_{ij}=c_j Jp+c_i Jq\quad(i\in A,\ j\in D),\qquad
+             e_{ik}=(c_i+c_k)Jp+h_{ik}Jq\quad(i,k\in A,\ i\ne k)
+\]
+for $c_i=C_i$ and some scalars $h_{ik}$.
+
+If the $c_i$ on $A$ are constant, each $j\in D$ sees a common colour on the four edges to $A$. If that colour is $q$, it has at least five occurrences of $q$ counting $jv$, so it is monochromatic. If that colour is $p$, all its other edges have colour $q$. Thus $D$ together with $v$ is a monochromatic clique on five vertices. The same argument interchanges $A,D$. Hence both sets of values vary.
+
+Fix $i$ with $c_i\ne0$. Distinct values $c_j$ on $D$ give distinct directions of $c_j Jp+c_i Jq$, since $Jp,Jq$ are independent. Both allowed directions occur, so neither is the direction of $Jp$. Likewise neither is that of $Jq$. No $c_i$ or $c_j$ can therefore be zero, and each side takes exactly two distinct values. Write them as $a,a'$ and $b,b'$ on $A,D$ respectively. The four ratios $b/a,b'/a,b/a',b'/a'$ take only two values. The two rows of two ratios have distinct entries and are swaps of one another. Thus $(a'/a)^2=1$, so $a'=-a$. Choose $i,k$ with these two values. The displayed formula makes $e_{ik}$ zero or of direction $Jq$, both impossible.
+
+This rules out the complete graph in the sharpened case. The upper bounds, including the disjoint case, now follow. The examples in Section~\ref{sec:pzsquare} prove equality throughout Theorem~\ref{thm:pzmain}.
+
+
+\section{Scope and finite checks}
+
+The estimates in Sections~\ref{sec:load} and~\ref{sec:linear}
+are complementary. For pairs they leave a gap between
+$4n-\mathbf1_{\{n\ {\rm odd}\}}$ and $5n+1$ when $n>2$.
+The classification in Section~\ref{sec:ind} uses a cross
+intersection constraint. The examples in Section~\ref{sec:nrblocks}
+show exactly where that constraint is lost. Neither a uniform
+quadratic bound in $m+n$ nor an optimal leading constant for the
+unrestricted pair problem follows here.
+
+The auxiliary computations check examples and intermediate identities.
+All general arguments above are independent of them. Run
+\pkg{python -B checks/verify.py} from the directory of this paper.
+\begin{itemize}
+\item \pkg{balance.py} checks the contraction identity and load
+estimates in $462$ trials and verifies $17$ block examples.
+\item \pkg{nilrank.py} examines all $3^{10}=59049$ signed arrays
+with entries $0,1,-1$ on five vertices. It also checks $61173$
+single-site identities and the block examples for $2\le n\le6$.
+\item \pkg{independent.py} checks the graph decomposition through
+five vertices and the two equality constructions through $n=5$.
+With $n=2$ on eight used vertices, the $70$ surviving labelled
+graphs in its necessary-condition test split equally between
+the two equality patterns.
+\item \pkg{transversal.py} checks the extremal arrays in integer
+or Eisenstein arithmetic, the cover sizes and finite instances
+of the relations on triples and the colouring restrictions.
+\end{itemize}
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{PZ08}
+M. Pouzet.
+\href{https://www.numdam.org/article/ITA_2008__42_1_83_0.pdf}{When is the orbit algebra of a group an integral domain? Proof of a conjecture of P. J. Cameron}.
+\emph{RAIRO Theoretical Informatics and Applications} \textbf{42} (2008), 83--103.
+Theorem 1.3, Section 1.3.1 and Example 4.4.
+\end{thebibliography}
+\end{document}

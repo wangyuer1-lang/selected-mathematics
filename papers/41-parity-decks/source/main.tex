@@ -1,0 +1,689 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C50, 05C30, 05C76}
+% End of shared layout definitions.
+\newcommand{\DD}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{Two detection thresholds for parity graphs and a converse for tree constraints}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Two detection thresholds for parity graphs and a converse for tree constraints},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider an uncoloured parity graph over a connected simple
+base with $b$ vertices and $r$ vertices of degree at least three.
+We compare its two parity choices. Their ordinary induced decks
+first differ at order $b$. Keeping instead the characteristic
+polynomials of each card and its complement as a pair, the first
+difference occurs after exactly $r$ deletions. At this boundary
+we give a product of total walk counts with an explicit nonzero
+difference of sums, and a matching lower bound for the total
+walk length needed by such a product. We also prove a converse.
+Under a local isomorphism hypothesis a smallest inconsistent
+set of constraints determines the first ordinary deck difference.
+If the inconsistency is supported on a tree and every vertex
+class has minimum size, the parity construction on its tree
+edges is forced.
+\end{abstract}
+
+\section{Two ways to compare unlabelled cards}
+
+For a finite simple graph $G$ of order $n$, let $\DD_k(G)$ be
+the multiset of unlabelled induced subgraphs on $k$ vertices.
+We also use the multiset
+\[
+ \PP_d(G)=\{\!\{\,
+       (\chi_{G-S},\chi_{\overline{G-S}}):
+                            |S|=d\,\}\!\},
+ \qquad\chi_L(x)=\det(xI-A_L).
+\]
+Here $A_L$ is the adjacency matrix. Each pair belongs to the
+same deletion. The set $S$ and the names of all retained
+vertices are forgotten. The first comparison starts with a
+small retained set. The second starts with the whole graph
+and increases the number deleted.
+
+Let $B$ be connected and simple on $b\ge2$ vertices, with $m$
+edges, cycle rank $\beta=m-b+1$ and $r$ vertices of degree at
+least three, called branch vertices. Write $E(v)$ for the edges
+incident with $v$ and $d_v=|E(v)|$. At $v$ put an independent set
+\[
+       C_v=\{s\in\{1,-1\}^{E(v)}:\prod_{e\in E(v)}s_e=1\}.
+\]
+Choose signs $\tau_e$ on the edges. Across $e=uv$ join
+$s\in C_u$ to $t\in C_v$ exactly when $s_et_e=\tau_e$. There
+are no further edges. This is a form of the parity construction
+of Cai, F\"urer and Immerman~\cite{CFI}, using the uncoloured
+base construction in Roberson~\cite[Definition 3.1]{Rob}.
+In the vertex-parity convention one changes a fixed sign at
+vertices of odd prescribed parity to move the signs to the edges.
+Here $n=\sum_v 2^{d_v-1}$.
+
+Flipping two coordinates throughout a class permutes it and
+changes the corresponding two edge signs. Along a chain of
+incident edges, repeated flips change only the first and last
+sign. Connectivity implies that any assignments with the same
+product give isomorphic graphs by permutations within classes.
+Write $G^+,G^-$ for the choices with products $+1,-1$.
+
+\begin{theorem}\label{t:pair}
+The least $k$ with $\DD_k(G^+)\ne\DD_k(G^-)$ is $b$.
+At that order, for each $0\le j\le m$ the difference in numbers
+of cards with $j$ edges is $2^\beta(-1)^{m-j}\binom mj$.
+The least $d$ with $\PP_d(G^+)\ne\PP_d(G^-)$ is $r$.
+Moreover
+\begin{equation}\label{e:trade}
+ n+2-2b-r=2\beta+\sum_{d_v\ge3}(2^{d_v-1}-d_v-1)\ge0,
+\end{equation}
+with equality exactly for trees of maximum degree at most three.
+\end{theorem}
+
+The distinction between paired polynomials and the ordinary
+deck matters already for fourteen vertices. An example in
+Section~\ref{sec:examples} has $b=7$ and $r=2$. Its ordinary
+one-deletion decks differ even though its paired one-deletion
+decks coincide. We will also see why the sizes $2^{d_v-1}$
+are forced in an extremal tree problem.
+
+\section{The first ordinary deck difference}
+Group the choices of a retained set by their counts in the
+classes $C_v$. If a class is absent we can move the sign
+difference to one edge incident with that class. The permutations
+performing the move preserve the class counts. All induced
+subgraphs for those choices can therefore be paired by
+isomorphisms. This proves equality below order $b$. At $b$,
+after cancelling the same choices, one vertex is retained per
+class.
+
+For these transversals let $\eta_e=\tau_e s_e t_e$ on $e=uv$.
+An edge is present precisely when $\eta_e=1$. The product of the
+$\eta_e$ equals the product of the $\tau_e$. Flipping two
+coordinates of a selected vertex gives a bijection reversing
+exactly two incident signs in the outcome. Thus all $2^{m-1}$
+outcomes of the prescribed product have equal multiplicity.
+There are $2^{2m-b}$ transversals, giving multiplicity $2^\beta$.
+If $B[J]$ has all vertices of $B$ and edge set $J$, write $[L]$
+for the basis vector of an unlabelled graph type. In these
+coordinates the full difference is
+\begin{equation}\label{e:ordinary}
+ \DD_b(G^+)-\DD_b(G^-)
+       =2^\beta\sum_{J\subseteq E(B)}(-1)^{m-|J|}[B[J]] .
+\end{equation}
+Isomorphic terms have equal signs. Grouping by edge count gives
+the assertion, or equivalently the difference polynomial
+$2^\beta(z-1)^m$. The number of cards that must be replaced to
+make these multisets equal is $2^{m+\beta-1}$.
+
+The degree sum in $B$ gives $2-2\beta+\sum_{d_v\ge3}(d_v-2)$
+leaves. Substitution in $n$ proves \eqref{e:trade} and the
+equality assertion. In particular $b\le n-1$ if $n\ge4$.
+Counting smaller cards inside larger ones shows that the
+ordinary vertex deck distinguishes these examples in that range.
+
+\section{Deleting one vertex in each branching class}
+
+For $e$ incident with $v$ let $p_{v,e}$ be the column with
+entry $s_e$ at $s\in C_v$. Across $e=uv$ the adjacency block is
+\[
+     \tfrac12(\one_u\one_v^\top+
+                     \tau_e p_{u,e}p_{v,e}^\top).
+\]
+At a branch vertex all the sign columns are orthogonal to the
+constant column and to one another. For the sum of a single sign, flip its
+coordinate and a second one in the sum over even words. For
+a product of two distinct signs flip one of them and a third
+coordinate. Both sums vanish.
+
+\begin{lemma}\label{l:reflection}
+For each specification of deletion counts leaving at least
+one branching class intact, the paired polynomial multisets
+from the two graphs agree.
+\end{lemma}
+\begin{proof}
+Move the difference to an edge $e$ at such a class $C_v$.
+Reflect orthogonally by negating the direction $p_{v,e}$ on
+the intact class and fixing its orthogonal complement and all
+other coordinates. The reflection changes only the required
+sign in the adjacency blocks. The adjacency block inside $C_v$
+is zero. The reflection fixes the all-ones column, so it
+conjugates the complements as well. The preliminary permutations
+only reorder the deletion sets of the prescribed counts.
+\end{proof}
+
+This accounts for all $d<r$. At $d=r$ the only remaining case
+deletes one vertex in each branching class and no others.
+For now suppose $B$ is not a cycle. Multiply all words at each
+branch vertex by the deleted word coordinatewise. This permutes
+the class and moves the deletion to the all-positive word,
+changing edge signs with total product preserved.
+
+Partition the edges into maximal chains whose internal vertices
+have degree two and whose ends are leaves or branch vertices.
+A chain may return to its initial branch vertex, using distinct
+incidences at the two ends. A path gives just one chain. Write
+$a$ for the number of chains, $\ell_j$ for their lengths and
+$\lambda_j$ for the products of signs along them. At internal
+vertices a simultaneous change of the two signs moves signs
+along the chain. Thus the $\lambda_j$ determine the remaining
+graph up to the permutations being used.
+
+\begin{lemma}\label{l:chains}
+At the specified deletions every assignment of chain signs
+with the required product occurs $2^\beta$ times.
+\end{lemma}
+\begin{proof}
+For distinct chains meeting at a branch vertex, flip the
+corresponding two entries in the choice of deleted word. This
+pairs the assignments differing on those two chains. The graph
+of meetings of distinct chains is connected if there is more
+than one chain. There is consequently one common multiplicity.
+For $u$ leaves, contraction of the chains gives $\beta=a-r-u+1$.
+The number of deletion choices is $2^{2a-u-r}$. Divide by
+$2^{a-1}$ to obtain the claim, including the single chain.
+\end{proof}
+
+\section{A walk statistic at the exact boundary}
+Let $W_h(L)=\one^\top A_L^h\one$. For an $N$-vertex card $L$
+its paired polynomials determine all these numbers. Indeed the
+rank-one determinant identity applied to $xI-A_L+\one\one^\top$
+gives the formal expansion at infinity
+\[
+    1+\sum_{h\ge0} W_h(L)x^{-h-1}
+      =\frac{(-1)^N\chi_{\bar L}(-1-x)}{\chi_L(x)}.
+\]
+Write $m_h=\#\{j:\ell_j=h\}$. For a polynomial $f$ in walk
+counts put
+\[
+ \Delta_r f=\sum_{|S|=r} f(G^+-S)-\sum_{|S|=r} f(G^--S).
+\]
+
+\begin{theorem}\label{t:walk}
+Suppose $B$ is not a cycle. Every product $\prod_i W_{h_i}$
+with $\sum_i h_i<m$ has $\Delta_r=0$. At total length $m$,
+\begin{equation}\label{e:walk}
+  \Delta_r\left(\prod_{j=1}^a W_{\ell_j}\right)
+       =2^{a+\beta}(-1)^u\prod_{h\ge1}m_h! .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The intact-class terms cancel by Lemma~\ref{l:reflection}.
+On the remaining cards regard $W_h$ as a function of $a$
+independent signs. By Lemma~\ref{l:chains}, $\Delta_r f$ is
+$2^\beta\sum_{\lambda}(\prod_j\lambda_j)f(\lambda)$, i.e.,
+$2^{a+\beta}$ times the coefficient of the full product of signs
+in the multilinear expansion on the sign cube.
+
+Fix a projected walk in the base. If it omits an edge of chain
+$j$, changing $\lambda_j$ can be accomplished at the omitted
+edge, after relabelling at degree-two vertices only. This
+preserves the number of its lifts. Thus a monomial with sign
+support $J$ in $W_h$ requires $h\ge\sum_{j\in J}\ell_j$.
+A product contributing to the full support must use each sign
+at least once. Its total walk length is at least $m$.
+
+For one chain $j$ the coefficient of $\lambda_j$ in
+$W_{\ell_j}$ comes from traversals using every one of its
+edges once. Write $b_1,b_2$ for the sums of the surviving
+signs at its two end incidences, and $N_1,N_2$ for the surviving
+class sizes. Each $b_i$ is $+1$ at a leaf and $-1$ at a branch
+where the all-positive word was deleted. For one direction
+the number of lifts is
+\[
+                    (N_1N_2+\lambda_j b_1b_2)/2 .
+\]
+The signs propagate uniquely through each internal class of
+size two. The end choices are independent even if the chain
+returns to the initial class, since the walk is unrestricted.
+If the chain returns, a traversal can also start at an internal
+degree-two vertex. Such a traversal contributes a constant:
+move the difference to its first edge and exchange the two
+choices of starting vertex while keeping the final choice.
+The base is simple, so the returning chain has length at least
+three. The two end-to-end directions together give coefficient
+$b_1b_2$.
+
+In the product on the left of \eqref{e:walk} every contribution
+to full support must spend exactly the sum of the lengths of
+its signs at each factor. There is no overlap of sign supports
+and no factor can have empty support, since its length is
+positive. There are $a$ factors and $a$ signs. Hence each factor
+uses one sign, and they match in $\prod_h m_h!$ ways. The product
+of the end sums is $(-1)^{2a-u}=(-1)^u$, proving the formula.
+\end{proof}
+
+It follows that the paired multisets differ at $r$ when the
+base is not a cycle. For a cycle there are no branches. The two
+graphs are two $b$-cycles and one $2b$-cycle, respectively,
+as seen by following one circuit of signs. The multiplicity
+of the eigenvalue two counts components in a two-regular graph
+by the Laplacian kernel. This proves Theorem~\ref{t:pair} in all
+cases. The restriction in Theorem~\ref{t:walk} is necessary,
+since total walk counts coincide for regular graphs of the same
+degree and order.
+
+\section{The first inconsistent set of constraints}
+
+The ordinary deck argument has a converse under a precise
+hypothesis. Let two graphs $G,H$ be partitioned into nonempty
+classes indexed by the vertices of a simple graph $B$. The
+corresponding sizes $a_v$ are equal. Internal edges are allowed.
+Between classes only edges over $E(B)$ are allowed. For
+$F\subseteq E(B)$, restriction to $F$ retains all internal edges
+and the edges over $F$ only. Say that $F$ is feasible in a graph
+when one can choose a vertex per class with all pairs over $F$
+adjacent. Assume
+\begin{enumerate}
+\item $E(B)$ is feasible in $G$.
+\item For every $F$ feasible in $H$ the two restrictions to $F$
+are isomorphic by a map preserving all class names.
+\end{enumerate}
+Only the proof uses the names. No such names are given in the
+induced decks.
+
+\begin{theorem}\label{t:first}
+If $E(B)$ is infeasible in $H$, let $k$ be the minimum number
+of incident vertices of an infeasible edge set. Then $k$ is
+the first order at which the ordinary decks differ, even if
+only edge counts are retained at that order. Moreover $2k\le n+2$.
+In case of equality, a minimum such set chosen with the fewest
+edges is a spanning path. Its end classes have size one and all
+internal classes have size two.
+\end{theorem}
+\begin{proof}
+Below $k$ occupied classes, every restriction to the edges
+between these classes is feasible in $H$. The class-preserving
+isomorphism pairs all choices with the same counts per class.
+At order $k$ it remains to consider transversals on $k$ classes.
+Put $P_k(L;z)=\sum_{|W|=k}z^{|E(L[W])|}$. Write $N_L(U,F)$ for
+the number of transversals on $U$ satisfying $F\subseteq E(B[U])$.
+Expanding $z=1+(z-1)$ for every realized edge gives
+\[
+ P_k(G;z)-P_k(H;z)
+  =\sum_{|U|=k}
+    \sum_{\substack{F\subseteq E(B[U])\\ F\ {\rm infeasible\ in}\ H}}
+                                  N_G(U,F)(z-1)^{|F|}.
+\]
+Feasible sets have equal counts by the second hypothesis.
+Every displayed coefficient is positive by the first, and
+there is at least one term. In particular the difference at
+$z=2$ is strictly positive.
+
+Choose a witness with $k$ vertices and the fewest edges.
+Use $F$ also for the graph on these vertices, and write
+$q=|E(F)|$. All proper edge subsets are feasible. Thus $F$
+is connected, since solutions on separate components could be
+combined. Record the $q$ adjacency bits of a transversal on
+the participating classes. The difference of the counts
+$D(w)$ at any binary word has all proper marginals zero,
+by the class-preserving isomorphisms. Flipping one bit negates
+the difference. Hence
+\[
+            D(w)=c(-1)^{q-|w|},\qquad
+       \prod_{v\in V(F)}a_v\ge c\,2^{q-1}
+\]
+where $c=D(\one)>0$. The product bound follows by summing the
+positive differences. With $n_0$ vertices in nonparticipating
+classes this gives
+\[
+ n+2-2k\ \ge\ n_0+(q-k+1)+\log_2 c+
+          \sum_{v\in V(F)}(a_v-1-\log_2 a_v).
+\]
+Each term on the right is nonnegative. Equality requires a
+spanning tree, $c=1$, and each size one or two. The separator
+bound below forces this tree to be a path and all its internal
+classes to have size two. The two remaining classes must
+then be singletons.
+\end{proof}
+
+\begin{lemma}\label{l:sep}
+For the minimal witness of the preceding proof and every
+nonempty $Z\subseteq V(F)$, let $e(Z)=|E(F[Z])|$ and let $p(Z)$
+be the number of components of $F-Z$, with $p(V(F))=0$. Then
+\[
+                    \prod_{v\in Z} a_v\ge 2^{e(Z)+p(Z)-1}.
+\]
+In particular when $F$ is a tree,
+$a_v\ge 2^{\deg_F(v)-1}$ for every $v$.
+\end{lemma}
+\begin{proof}
+Choose representatives on $Z$ only. Record one adjacency bit
+for each edge of $F[Z]$. For each component of $F-Z$, record
+one more bit saying whether the choice extends through that
+component, satisfying both its internal edges and its edges to
+$Z$. These groups of constraints partition $E(F)$ into nonempty
+parts. The all-ones record occurs in $G$ and cannot occur in
+$H$, since the extensions on distinct components could then be
+combined. Upon omitting any bit the remaining constraints are
+a proper subset. A class-preserving isomorphism preserves the
+extension tests for those parts, hence all proper marginals
+agree. The alternating difference argument proves the bound.
+For a single vertex of a tree, $p(\{v\})=\deg_F(v)$.
+\end{proof}
+
+\section{When the local tree bounds are equalities}
+\begin{theorem}\label{t:rigidity}
+Suppose $F$ as above is a tree with $a_v=2^{\deg_F(v)-1}$
+at every vertex. On the tree edges the graphs are the two
+parity choices up to permutations within classes. Inside each
+class the rule for adjacency of two sign words depends only
+on their coordinatewise product and is the same on both sides.
+Between distinct nonadjacent tree vertices the classes are
+complete to each other or anticomplete, identically in the
+two graphs.
+\end{theorem}
+\begin{proof}
+At $v$ label each vertex by the signs $s_{v,e}$ of its branch
+extension tests in Lemma~\ref{l:sep}, with $+1$ for success.
+For $Z=\{v\}$ equality in the product bound means that each
+record of positive difference occurs exactly once in $G$ and
+never in $H$, and conversely for negative differences. Thus the
+sign words occur once each subject to
+$\prod_{e\ni v}s_{v,e}=\delta$, with $\delta=1$ in $G$ and
+$\delta=-1$ in $H$.
+
+For an edge $e=uv$, take $Z=\{u,v\}$. There are
+$\deg_F u+\deg_F v-1$ bits, and again equality holds. The
+extension tests on the branches away from $e$ are the very
+same bits as for single vertices. If $\gamma$ is $+1$ for
+adjacency and $-1$ otherwise, it follows that
+\[
+  \gamma\prod_{f\ni u,\ f\ne e}s_{u,f}
+         \prod_{g\ni v,\ g\ne e}s_{v,g}=\delta,
+          \qquad \gamma=\delta s_{u,e}s_{v,e}.
+\]
+Multiplying the words in each class of $H$ by a fixed word $b_v$
+of product $-1$ puts them in even form. The edge signs then
+become $-b_{u,e}b_{v,e}$ with overall product
+$(-1)^{|E(F)|+|V(F)|}=-1$.
+
+To check the additional adjacencies use the original even and
+odd labels. Remove one whole class $w$. On the remaining
+participating classes there is a class-preserving isomorphism
+by minimality of $k$ and the second hypothesis, using all base
+edges on these classes. At $v\ne w$ all branches except the one
+towards $w$ are intact. Their tests determine the corresponding
+signs of the image, and the remaining sign must be reversed.
+The image is unique.
+
+Omit in turn two distinct neighbours of $v$. Composing on the
+common class $v$ gives an internal automorphism flipping just
+the two indicated signs. These generate all even sign changes,
+acting transitively. Two ordered pairs in a class with the same
+coordinatewise product are carried to one another. An omission
+isomorphism transfers the same adjacency rule to $H$. Singletons
+need no argument.
+
+For nonadjacent tree vertices $u,v$ first omit a class strictly
+between them. If $u$ has another direction, omit instead a
+neighbour in that direction. The two maps agree on $v$ and
+their composition on $u$ flips the direction towards $v$ and
+the selected other direction. Varying the latter gives a
+transitive action on $u$ while fixing $v$ pointwise. For a
+singleton transitivity is automatic. Reverse the roles to
+obtain the same conclusion on $v$. Adjacency is therefore
+constant across the pair of classes, and the two graphs agree.
+All compositions here use only the indicated common classes.
+\end{proof}
+
+\subsection{When are the hypotheses automatic?}
+At each base vertex take a finite group $X_v$ with any simple
+internal graph invariant under left multiplication. For an
+oriented edge $e=uv$ take homomorphisms $f_e:X_u\to Y_e$ and
+$g_e:X_v\to Y_e$ to a finite group and fix $t_e\in Y_e$.
+Join $a,b$ when $f_e(a)=g_e(b)$ in $G$, and when
+$f_e(a)=t_e g_e(b)$ in $H$. Choosing identities solves $G$.
+If $(x_v)$ solves a set of edges in $H$, the map $a\mapsto x_v a$
+at each vertex turns the untwisted restrictions into the twisted
+ones, since
+\[
+            f_e(x_u a)=t_e g_e(x_v b)
+                      \quad\Longleftrightarrow\quad f_e(a)=g_e(b).
+\]
+No commutativity is used. The parity example uses the group of
+even words and the individual coordinate maps.
+
+The condition that one side is globally feasible prevents
+cancellation. On four singleton classes along a path, retain
+just edges one and two in one graph and edges one and three
+in the other. Local differences on single edges cancel in the
+unlabelled two-deck. The three-decks distinguish the graphs.
+
+For general equality constraints one can still bound the size
+of a minimal inconsistency without assuming any isomorphisms.
+Allow arbitrary maps from nonempty sets $X_v$ to alphabets
+$Y_e$ at the ends of edges, and require equal images. For a
+minimal infeasible set of $q$ edges on $k$ vertices put
+$N=\sum_v |X_v|$. In $\bigoplus_e\mathbb R^{Y_e}$ form the
+vector with blocks
+\[
+                     R(x)_e=e_{f_e(x_u)}-e_{g_e(x_v)},
+\]
+using unit coordinate vectors. For each edge choose a solution
+after removing just that edge. Its vector is nonzero in that
+block and zero in the others. These $q$ vectors are linearly
+independent. Their affine span has dimension $q-1$.
+But $R(x)$ is the sum of functions of the individual $x_v$,
+so the affine dimension is at most $\sum_v(|X_v|-1)=N-k$.
+Thus $N\ge k+q-1$. The argument alone gives no deck comparison.
+
+\section{Examples and checks}\label{sec:examples}
+Join two degree-three vertices and attach two leaves to each.
+Insert $l\ge1$ degree-two vertices along one leaf edge. Then
+$n=2l+12$, $b=l+6=n/2$ and $r=2$. Place the only changed sign
+on the final leaf edge. Its leaf class is a singleton, the next
+class has two vertices, and the change moves just one endpoint
+of one edge.
+
+With a different labelling the adjacency matrices even have
+equal squares. Put the change on the edge joining the branch
+vertices. Normalize its two incident sign columns by dividing
+by two. They span an invariant plane on which the two matrices
+act by the positive and negative of
+$\left(\begin{smallmatrix}0&2\\2&0\end{smallmatrix}\right)$.
+The matrices agree on the orthogonal complement.
+For $l=1$ the graphs have fourteen vertices and nineteen edges.
+The first ordinary difference by edge count is
+$(1,-6,15,-20,15,-6,1)$. The paired decks coincide before two
+deletions and require sixteen card replacements at two deletions.
+
+The number of branch vertices can grow while one endpoint
+move suffices. Subdivide one edge of a connected cubic base
+once, and attach a two-edge path to the new vertex. The new
+base has $r$ branch vertices and $b=r+2$, giving $n=4r+3$.
+Again the last edge provides the move. In general $r\le n/4$,
+with equality on cubic bases.
+
+The program accompanying this paper compares characteristic
+polynomials by integer recurrences, both before and at the
+predicted boundary. It checks \eqref{e:ordinary} after grouping
+by edge count and verifies \eqref{e:walk} by summing over
+deletions directly, including returning chains and parallel
+chains after contraction. It also checks products of shorter
+total length. The general proofs do not depend on the program.
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CFI}
+J.-Y.~Cai, M.~F\"urer and N.~Immerman.
+\href{https://doi.org/10.1007/BF01305232}{An optimal lower bound
+on the number of variables for graph identification}.
+\emph{Combinatorica} \textbf{12} (1992), 389--410.
+\bibitem{Rob}
+D.~E.~Roberson.
+\href{https://arxiv.org/abs/2206.10321}{Oddomorphisms and
+homomorphism indistinguishability over graphs of bounded degree}.
+arXiv:2206.10321, Definition 3.1.
+\end{thebibliography}
+\end{document}

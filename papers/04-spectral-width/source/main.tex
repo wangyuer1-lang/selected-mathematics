@@ -1,0 +1,861 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C50, 15A18, 05C31}
+% End of shared layout definitions.
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\setlength{\emergencystretch}{1.4em}
+\title{A sharp spectral width threshold for paired polynomial decks}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={A sharp spectral width threshold for paired polynomial decks},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On each vertex-deleted subgraph retain the characteristic
+polynomials of its adjacency matrix and that of its complement,
+keeping the two polynomials paired. We prove a sharp width
+threshold for reconstruction from this multiset. Let $E$ be
+the orthogonal complement of the all-ones walk space. If the
+spectrum on $E$ has diameter less than $2\sqrt2$, the paired
+deck determines the graph on at least three vertices. At
+equality there are nonisomorphic examples of every order at
+least seventeen and exponentially many answers along a sequence
+of orders. The examples and their complements are connected.
+Ordinary vertex-deleted subgraphs distinguish the examples.
+The proof of the strict bound uses integral spectral projections
+and an equality case supported on five vertices.
+\end{abstract}
+
+\section{Two kinds of vertex-deleted data}
+
+Let $G$ be a finite simple graph of order $n$ with adjacency
+matrix $A$, and let $\chi_G(x)=\det(xI-A)$. Its ordinary deck
+is the multiset of the isomorphism types of $G-v$, with one
+occurrence for each vertex. Consider the following coarser data,
+called the paired polynomial deck:
+\[
+ \PP(G)=\big\{\!\big\{(\chi_{G-v},\chi_{\overline{G-v}}):
+                                     v\in V(G)\big\}\!\big\}.
+\]
+The two entries for a vertex remain paired. Define
+\[
+ W=[\one,A\one,\ldots,A^{n-1}\one],\qquad
+ \WW=\im W,\qquad E=\WW^\perp.
+\]
+The vector $\one$ has all entries one. The spaces $\WW,E$ are
+invariant under $A$ by Cayley--Hamilton and symmetry. Write
+$\delta(G)$ for the diameter of $\spec(A|_E)$, taken to be zero
+when $E=0$. If an eigenvalue occurs on both spaces its occurrence
+on $E$ counts in this definition.
+
+\begin{maintheorem}\label{main}
+The paired polynomial deck has the following properties.
+\begin{enumerate}
+\item If $n\ge3$ and $\delta(G)<2\sqrt2$, then $\PP(G)$ determines
+$G$ among all finite simple graphs. In particular its ordinary
+deck determines it as well.
+\item For each $n\ge17$ there are two nonisomorphic graphs with
+$\delta=2\sqrt2$ and the same paired polynomial deck.
+\item For each $t\ge6$ there are at least $2^t$ nonisomorphic
+graphs of order $17t$ with one common paired polynomial deck,
+with spectrum on $E$ consisting precisely of $\pm\sqrt2$.
+Their common walk matrix has pairwise distinct rows.
+\end{enumerate}
+The graphs in the last two assertions and their complements are
+connected. They may be numbered to have identical $W$ and $A^2$,
+yet their ordinary decks are pairwise different within each family.
+\end{maintheorem}
+
+Hagos \cite{Hagos} proved recovery of the full characteristic
+polynomials from paired card data. The spectral width arguments
+of the Solved conjectures project \cite{width} give, in particular,
+a sufficient bound $2\sqrt{n/(n-1)}$ with strict inequality
+and an alternating-cycle method for changes of degree two.
+We give the walk and switching arguments explicitly. Two
+additional ingredients will matter below. A narrow spectrum
+of algebraic integers admits a separation by integral polynomials.
+At width $\sqrt5$ within a separated group, a row with four
+changes forces a five-cycle which can be relabelled internally.
+
+\section{The walk data determined by the pairs}
+\label{sec:input}
+
+Put $R=(xI-A)^{-1}$, $F=R\one$, $c=\one^\top R\one$,
+$r_v=R_{vv}$, and
+$\psi_G(x)=(-1)^n\chi_{\bar G}(-x-1)$. The matrix determinant
+lemma, cofactors, and the inverse of a partitioned matrix give
+\begin{equation}\label{res}
+ \psi_G=\chi_G(1+c),\qquad
+ r_v=\chi_{G-v}/\chi_G,\qquad c_{G-v}=c-F_v^2/r_v .
+\end{equation}
+For the last identity delete row and column $v$ from $R$ and
+subtract the outer product of the remaining entries of column
+$v$ with themselves divided by $r_v$. The result is
+$(xI-A_{G-v})^{-1}$, as is seen by multiplication.
+
+\begin{lemma}\label{walk}
+For $n\ge3$ the pairs determine $\chi_G,\psi_G$ and the row
+of $W$ attached to each occurrence of a card.
+\end{lemma}
+\begin{proof}
+Here is a direct proof of the polynomial recovery in \cite{Hagos}.
+Denote the corresponding card polynomials by $\chi_v,\psi_v$.
+Both $\chi_G$ and $\psi_G$ have derivative equal to the sum
+of their respective card polynomials, by differentiating the
+determinants of $xI-A$ and $xI-A+\one\one^\top$. Define the
+monic degree-$(n-1)$ polynomial $g_v=\chi_G F_v$ using the
+adjugate. By \eqref{res},
+\[
+           g_v^2=\chi_v\psi_G-\psi_v\chi_G,\qquad
+                       \sum_v g_v=\psi_G-\chi_G.
+\]
+For a competitor with aligned pairs, the corresponding full
+polynomials differ by constants $a,b$ respectively. The difference
+of the squares at $v$ is $b\chi_v-a\psi_v$ of degree at most
+$n-1$. Since the sum of the two $g_v$ polynomials has degree
+$n-1$ and leading coefficient two, their difference is the
+constant $(b-a)/2$. Summing gives $n(b-a)/2=b-a$, so $a=b$.
+Now $a(\chi_v-\psi_v)=0$, and the coefficient of $x^{n-2}$
+in $\psi_v-\chi_v$ is $n-1$. Hence $a=b=0$.
+
+The monic square root yields $g_v$ and therefore $F_v$. Its
+expansion at infinity starts with $1/x$ and has coefficient
+$(A^j\one)_v$ at $x^{-j-1}$, giving the desired row.
+\end{proof}
+
+We compare two adjacency matrices $A,B$ after matching equal
+pairs arbitrarily. They have the same $W$ and characteristic
+polynomial. Their actions on $\WW$ agree, since the image of
+the last walk column follows from the common characteristic
+polynomial. Thus $E$ and the characteristic polynomial on $E$
+are also common, and the width condition can be checked from
+the data. Put $D=A-B$. This symmetric integral matrix annihilates
+$\WW$, has zero diagonal and has entries in $\{-1,0,1\}$.
+
+\section{Separating changes by integral polynomials}
+\label{sec:split}
+
+Suppose the distinct eigenvalues on $E$ are partitioned into
+nonempty groups $S_i$. Suppose $p_i\in\mathbb Z[X]$ equals
+one on $S_i$ and zero on the other groups. On $E$ the matrices
+$p_i(A)$ and $p_i(B)$ are orthogonal projections; on $\WW$
+they agree. Their difference has operator norm at most one
+because the quadratic forms of two projections on unit vectors
+lie in $[0,1]$. It is integral and annihilates $\one$. A
+nonzero row would have norm at least $\sqrt2$, a contradiction.
+We obtain a common orthogonal decomposition $E=\bigoplus_i E_i$
+by the images on $E$. Write $P_i$ for the orthogonal projection
+onto $E_i$ in the full space.
+
+\begin{lemma}\label{integer}
+The difference matrices
+\[
+             D_i=DP_i=A p_i(A)-B p_i(B)
+\]
+are integral and symmetric. They sum to $D$ and have pairwise
+disjoint entry supports. Each nonzero entry agrees with that
+of $D$ at the same position.
+\end{lemma}
+\begin{proof}
+The displayed identity holds on both invariant spaces, giving
+integrality. The images of different $D_i$ are orthogonal. For
+a coordinate vector $e_v$ let $u_i=D_i e_v$ and $u=De_v$.
+Then
+\[
+    \|u_i\|^2=u_i^\top u\le\sum_j |(u_i)_j|
+                                    \le\sum_j (u_i)_j^2 .
+\]
+The bounds use $|u_j|\le1$ and integrality, respectively.
+Equality forces each nonzero coordinate of $u_i$ to be a unit
+of the same sign as the coordinate of $u$. Since the vectors
+sum to $u$, their supports are disjoint.
+\end{proof}
+
+For a group of width $w$ and midpoint $c$, put $K=D_i$.
+By the spectral theorem,
+\begin{equation}\label{norm}
+ \|K\|_{\op}\le w,\qquad
+ \|(A-cI)x\|,\ \|(B-cI)x\|\le (w/2)\|x\|\quad(x\in E_i).
+\end{equation}
+A transposition of $x,y$ with $e_x-e_y\in E_i$ is a reflection
+in that direction. It fixes $E_i^\perp$ pointwise and preserves
+$E_i$. Conjugating $A$ by such a permutation leaves all other
+groups and $\WW$ unchanged and preserves the spectral bounds.
+It also preserves the walk matrix because its columns belong
+to $\WW$. We may therefore use such permutations repeatedly.
+
+\section{Correcting one group}
+\label{sec:correct}
+
+\begin{theorem}\label{groups}
+If two simple graphs have the same walk matrix and characteristic
+polynomial, and the groups above each have width at most $\sqrt5$,
+then the graphs are isomorphic.
+\end{theorem}
+\begin{proof}
+Fix a group. The number $m$ of changes at a vertex $v$ in $K$
+is even since $K\one=0$. We have $(K^2)_{vv}=m$, and the other
+entries of $K^2e_v$ are integers summing to $-m$. Hence
+\begin{equation}\label{row}
+               m^2+m\le\|K^2e_v\|^2\le w^2 m .
+\end{equation}
+Only $0,2,4$ changes are possible.
+
+\paragraph{Two changes.}
+Suppose first that no row has four changes. The nonzero entries
+give disjoint simple even cycles, with signs alternating. On
+a cycle let $S,T$ be its two parity classes. The difference of
+the coordinate vectors of two vertices two steps apart is, up
+to sign, a column of $K$ at the intermediate vertex. Thus every
+difference within either parity class belongs to $E_i$.
+
+By Lemma~\ref{integer}, in the binary rectangle $A[S,T]$ the
+required change is to flip the alternating cycle of zeroes and
+ones. This is possible by a sequence of two-by-two switches
+\[
+            \begin{pmatrix}1&0\\0&1\end{pmatrix}
+                     \longleftrightarrow
+            \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Indeed the four-cycle is immediate. In a longer cycle take any
+chord joining a nonconsecutive row and column. The two odd
+paths between its ends have opposite first entries, each path
+ending with the entry it starts with. The chord completes one
+path to a shorter alternating cycle. Flip that cycle first and
+then the other, now alternating. This inductive procedure restores
+the chord and flips exactly the required entries.
+
+Every such switch is realized on the full graph by transposing
+its two rows $x,y$ as vertices. In fact
+\[
+                 \|(A-cI)(e_x-e_y)\|^2\le w^2/2<4 .
+\]
+Outside $x,y$ each differing neighbour contributes one, and
+the number of such neighbours is even because the degrees agree
+by orthogonality to $A\one$. The two selected columns already
+contribute two, so there are no other differences. Transposition
+therefore makes just the rectangle switch and its transpose.
+The bound remains valid after every transposition. This removes
+all alternating cycles.
+
+\paragraph{Four changes.}
+Suppose $v$ has four changes. Equality in \eqref{row} gives
+$w=\sqrt5$ and a five-element set $S$ containing $v$ with
+\[
+                    z=K^2e_v=5e_v-\one_S .
+\]
+Indeed the other entries have sum $-4$ and sum of squares four.
+Equality in the norm bound puts $Ke_v$ and $z$ in the sum of the
+$\pm\sqrt5$ eigenspaces of $K$. In particular $Kz=5Ke_v$.
+For a unit vector at the upper endpoint of $K$ the difference
+of the quadratic forms of $A$ and $B$ attains $w$, forcing the
+two individual forms to attain opposite endpoints. The vector
+is thus a common eigenvector. The lower endpoint gives the
+reversed conclusion. On these spaces $A+B=2cI$, so
+\begin{equation}\label{five}
+             2Az=2cz+5Ke_v,\qquad 2Bz=2cz-5Ke_v .
+\end{equation}
+
+At a coordinate outside $S$ the left side is even and $z$ is
+zero, so $Ke_v$ vanishes there. The four changes are therefore
+exactly $S\setminus\{v\}$. In $A[S]$ and $B[S]$ the vertex $v$
+has degree two. The $v$ coordinate of \eqref{five} gives $2c=-1$.
+For $y\in S\setminus\{v\}$ we have $K_{yv}=2A_{yv}-1$ and
+\[
+             2(5A_{yv}-\deg_{A[S]}y)=1+5(2A_{yv}-1).
+\]
+Thus every vertex has degree two on $S$, in either graph. Both
+induce five-cycles. For $y\notin S$, \eqref{five} gives
+$4A_{yv}=\sum_{x\in S\setminus\{v\}}A_{yx}$, and likewise for
+$B$. Each outside vertex sees all or none of $S$ in each graph.
+The answers may at this point differ between the two graphs.
+
+We have $K\one_S=0$ by $Kz=5Ke_v$. For $y\notin S$, $D[y,S]$
+is constant. By Lemma~\ref{integer} all nonzero entries of
+$K[y,S]$ would have this same sign, so $K[y,S]=0$. We show
+that the image of $K$ contains the entire zero-sum subspace
+on $S$. Order the vertices as $v$, its two positive and its
+two negative neighbours in $K$. If the within-pair entries are
+$p,q$ and the sum across the pairs is $b$, then
+$2+2p+b=-2+2q+b=0$, giving $p=-1$, $q=1$, $b=0$.
+The individual row sums now give
+\[
+ K[S,S]=
+ \begin{pmatrix}
+ 0&1&1&-1&-1\\
+ 1&0&-1&a&-a\\
+ 1&-1&0&-a&a\\
+ -1&a&-a&0&1\\
+ -1&-a&a&1&0
+ \end{pmatrix},\qquad a\in\{-1,0,1\}.
+\]
+On the span of $z,Ke_v$ the action is invertible because
+$Kz=5Ke_v$, $K(Ke_v)=z$. On the two pair differences its
+matrix is $\left(\begin{smallmatrix}1&2a\\2a&-1\end{smallmatrix}\right)$
+with determinant $-1-4a^2$. The planes are orthogonal and
+exhaust the zero-sum subspace. This proves the image assertion
+including the case $a=0$.
+
+Consequently every coordinate difference within $S$ belongs to
+$E_i$. Other group differences annihilate these vectors and
+therefore have identical columns on $S$. Their diagonals are zero,
+so they vanish on $S\times S$. Relabel the first five-cycle to
+match the second. No external adjacency of the first graph
+changes, and this operation removes precisely the discrepancy
+of the group on $S\times S$. At each such step the number of
+nonzero entries decreases. After finitely many steps only the
+alternating-cycle case remains. Correct all groups in turn to
+obtain the asserted isomorphism.
+\end{proof}
+
+\section{Algebraic integers in the short interval}
+\label{sec:arith}
+
+\begin{lemma}\label{short}
+If $\delta(G)<2\sqrt2$ and $E\ne0$, an integer translate of
+$\spec(A|_E)$ is contained in $\{-1,0,1\}$ together with at
+most one pair of roots of $X^2+\epsilon X-1$,
+$\epsilon\in\{-1,1\}$.
+\end{lemma}
+\begin{proof}
+The space $E$ has a rational basis since $W$ is integral.
+The restricted characteristic polynomial is rational and all
+its roots are algebraic integers, as eigenvalues of $A$.
+Thus the restricted spectrum contains every conjugate of each
+of its entries. Subtract a nearest integer $k$ to the midpoint
+of the interval. Each resulting $\alpha$ and its conjugates
+have absolute value less than $\sqrt2+1/2<2$.
+
+We recall the elementary root-of-unity argument. Take
+$u+u^{-1}=\alpha$. If $f$ is the monic minimal polynomial of
+$\alpha$, then $X^{\deg f}f(X+X^{-1})$ shows that $u$ is an
+algebraic integer. Every conjugate $u_j$ lies on the unit circle.
+The monic polynomials $\prod_j(X-u_j^l)$ for positive integers
+$l$ have integral coefficients bounded by the corresponding
+binomial coefficients. Their roots thus form a finite set, so
+two positive powers of $u$ coincide.
+
+For $u$ of order $N$, the conjugates of $\alpha$ are
+$2\cos(2\pi j/N)$ for $\gcd(j,N)=1$. To recall why all primitive
+roots occur, if a prime $p\nmid N$ gave distinct minimal
+polynomials $g,h$ for $u,u^p$, then $gh$ would divide $X^N-1$
+and $g$ would divide $h(X^p)$. Modulo $p$ the latter is
+$h(X)^p$. This would force a common factor of the reductions
+of $g,h$, contradicting squarefreeness of $X^N-1$ modulo $p$.
+Iteration gives all the primitive powers.
+
+For odd $N\ge7$ two conjugates are $2\cos(2\pi/N)$ and
+$-2\cos(\pi/N)$, whose difference is at least
+$4-5\pi^2/N^2>2\sqrt2$. For $4\mid N$ with $N\ge8$, use
+$j=1,N/2-1$ to get a difference $4\cos(2\pi/N)\ge2\sqrt2$.
+For $N=2m$ with $m$ odd, $-u$ is primitive of order $m$ and
+the conjugate set is negated. Orders one and two are excluded
+by the strict absolute bound. This leaves $3,4,5,6,10$.
+The orders $3,4,6$ give $-1,0,1$. For order five divide
+$1+u+\cdots+u^4=0$ by $u^2$ to get $\alpha^2+\alpha-1=0$.
+Order ten negates this pair. The two quadratic pairs together
+have width $1+\sqrt5>2\sqrt2$, so at most one occurs.
+\end{proof}
+
+\begin{proof}[Proof of the strict bound in Theorem~\ref{main}]
+Align the pairs by Lemma~\ref{walk}. If $E=0$ the two matrices
+are identical. Otherwise let $k$ be the integer subtracted in
+Lemma~\ref{short}. With only integral roots one group of width
+at most two suffices. With a quadratic pair let
+$f(X)=X^2+\epsilon X-1$. Since $f(-1)=-\epsilon$,
+$f(0)=-1$, $f(1)=\epsilon$, the integral polynomials
+\[
+                   1-f(X-k)^2,\qquad f(X-k)^2
+\]
+select the quadratic and integral groups respectively. Omit
+any empty group. The widths are at most $\sqrt5$ and two.
+Theorem~\ref{groups} proves the desired isomorphism.
+\end{proof}
+
+\section{Changing signs at the endpoint}
+\label{sec:examples}
+
+Suppose two adjacency matrices agree on $M^\perp$ and are
+negatives of each other on a common invariant space $M$
+orthogonal to $\one$, with $A^2=2I$ there. They have common
+walk matrix and common square. Moreover
+\[
+       A^{2s+1}-B^{2s+1}=2^s(A-B)\qquad(s\ge0).
+\]
+All power diagonals agree since the difference has zero
+diagonal. Traces and Newton's identities give equal characteristic
+polynomials. The Laurent expansions of $r_i,F_i,c$ in
+\eqref{res} are identical, so that formula gives identical
+paired cards at each position.
+
+\subsection{A family of graphs}
+
+For $m\ge1$ take two sets of size eight
+\[
+     X=\{x_{ije}:i,j,e\in\{0,1\}\},\qquad
+     Y=\{y_{abf}:a,b,f\in\{0,1\}\}
+\]
+and a set $Z$ of size $m$. Both $X$ and $Z$ are independent.
+Two vertices of $Y$ are adjacent just when their first bits
+differ. Each $Z$ vertex is joined to the vertices in $X,Y$
+whose last bit is one. The two signs in $G_m^\pm$ refer only
+to the block between $X$ and $Y$. Put
+\begin{align*}
+ h&=(-1)^{ia+j+b},& v&=(-1)^{jb+i+a+e+f},\\
+ q&=(-1)^{ia+i+a},& r&=(-1)^{jb+j+b+e+f},
+\end{align*}
+and set
+\begin{equation}\label{entries}
+             A^\pm_{x_{ije},y_{abf}}=(2-q+r\ \pm(h+v))/4 .
+\end{equation}
+Since $hv=qr$, we have $q=r$ if $h=v$, and $q=-r$ otherwise.
+Thus the entries are in $\{0,1\}$. For reference the two
+blocks, in lexicographic order, are
+\begin{center}
+\begin{tabular}{@{}ccc@{\qquad}ccc@{}}
+\toprule
+$X$ & $+$ & $-$ & $X$ & $+$ & $-$\\
+\midrule
+000&\texttt{10001101}&\texttt{00011011}&100&\texttt{11011011}&\texttt{10111101}\\
+001&\texttt{01001110}&\texttt{00100111}&101&\texttt{11100111}&\texttt{01111110}\\
+010&\texttt{00010111}&\texttt{01001101}&110&\texttt{01111101}&\texttt{11010111}\\
+011&\texttt{00101011}&\texttt{10001110}&111&\texttt{10111110}&\texttt{11101011}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rows and columns have sum four for first bit zero and six
+for first bit one. There are $56+8m$ edges. The graphs are
+connected since $Y$ is connected and every other vertex reaches
+$Y$. Their complements are connected since $X$ is then a clique
+seen by every other vertex.
+
+\subsection{The space on which the signs change}
+
+On either set of eight positions, using $i,j,e$ for the bits,
+define, for $s=0,1$,
+\begin{align*}
+ R_s(i,j,e)&=\ind_{\{i=s\}},&
+ U_s(i,j,e)&=\ind_{\{i=s\}}(-1)^j,\\
+ S_s(i,j,e)&=\ind_{\{j=s\}}(-1)^e,&
+ V_s(i,j,e)&=\ind_{\{j=s\}}(-1)^{i+e}.
+\end{align*}
+These eight columns form an orthogonal basis, each of squared
+norm four. Orthogonality between the first and second rows
+follows by summing over the last bit. In each row the remaining
+inner products vanish by disjointness of supports or cancellation
+over the free bit. Use superscripts $X,Y$ for the two sets and
+combine columns of each letter, as in $U^X=[U_0^X,U_1^X]$.
+Let $J_2$ be the two-by-two all-ones matrix and put
+\[
+       H=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+       L=\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}.
+\]
+Both square to $2I$. Expanding \eqref{entries} gives
+\begin{align*}
+ 4A^\pm[X,Y]={}&R^X(2J_2-L)(R^Y)^\top+S^X L(S^Y)^\top\\
+             &{}\pm U^X H(U^Y)^\top\pm V^X H(V^Y)^\top .
+\end{align*}
+The four terms before their signs are $2-q,r,h,v$ entrywise.
+The within-$Y$ edges use only the first-bit sums and the
+neighbour indicator of a $Z$ vertex on each side is
+$(R_0+R_1-S_0-S_1)/2$. Thus on the eight-dimensional space
+$M$ spanned by all the $U,V$ columns extended by zero, each
+letter gives the block
+\[
+                  \pm\begin{pmatrix}0&H\\H&0\end{pmatrix}.
+\]
+The two signs give equal action elsewhere, and $M$ is orthogonal
+to $\one$. The opening observation of this section proves equality
+of the paired cards, of $W$ and of the squares.
+
+\subsection{Determining the entire complementary spectrum}
+
+The zero-sum space on $Z$ has dimension $m-1$ and eigenvalue
+zero. The two columns $S_s^X-S_s^Y$ span an invariant space
+with action $-L$. Orthogonal to these spaces and $M$ is the
+seven-dimensional space $P$ with ordered basis
+\[
+ R^X_0,\ R^X_1,\ R^Y_0,\ R^Y_1,\
+              S^X_0+S^Y_0,\ S^X_1+S^Y_1,\ \one_Z .
+\]
+In these coordinates $\one$ is $w=(1,1,1,1,0,0,1)^\top$.
+The block formula and the neighbourhoods of $Z$ give the
+common matrix
+\[
+ Q_m=\begin{pmatrix}
+ 0&0&1&3&0&0&m/2\\
+ 0&0&3&3&0&0&m/2\\
+ 1&3&0&4&0&0&m/2\\
+ 3&3&4&0&0&0&m/2\\
+ 0&0&0&0&1&-1&-m/2\\
+ 0&0&0&0&-1&-1&-m/2\\
+ 2&2&2&2&-4&-4&0
+ \end{pmatrix}.
+\]
+For instance the last two entries $-4$ before the last
+diagonal count the two last-bit-one vertices for each middle
+bit on both sides, each with sign $-1$. The basis is orthogonal
+but has unequal lengths.
+
+For a $j$-by-$j$ matrix $Q$ write
+$\KK(Q,v)=[v,Qv,\ldots,Q^{j-1}v]$. Direct multiplication gives
+\begin{equation}\label{detm}
+ \det\KK(Q_m,w)=-18432m^2(3m^2-8m-8)(31m^2-40m-8).
+\end{equation}
+For reproducibility, this and the two determinant identities
+below can be obtained by setting $c_0=v$, $c_{i+1}=Qc_i$
+for $0\le i<6$ and taking the determinant of the seven columns.
+Appendix~\ref{check} gives exact code. The discriminants of the
+two quadratics in \eqref{detm} are $160$ and $2592$, both
+nonsquares. Thus $\WW=P$ for every positive integer $m$.
+The spectrum on $E$ consists of five copies each of $\sqrt2$
+and $-\sqrt2$ and $m-1$ zeroes.
+
+Every vertex of $X\cup Y$ is distinguished by its row of $W$.
+The first four basis columns of $P$ give the set and the
+first bit; among the next two, the nonzero position gives the
+middle bit and its sign gives the last bit. The final column
+identifies $Z$. A graph isomorphism must respect these rows,
+but $x_{000}y_{000}$ is an edge only for the plus sign. The
+graphs are nonisomorphic.
+
+\subsection{A statistic on a single ordinary card}
+
+By Lemma~\ref{walk} the card of $x_{000}$ has a unique walk row
+in each paired deck. Any match of the ordinary decks has to
+pair these two cards. The full degree of $y_{abf}$ is $8+2a+mf$.
+The common neighbours of $x_{000}$ are $y_{100},y_{111}$.
+The other two neighbours are $y_{000},y_{101}$ of degrees
+$8,10+m$ for the plus sign and $y_{011},y_{110}$ of degrees
+$8+m,10$ for the minus sign. Consequently the plus card has
+exactly one more vertex of degree seven than the minus card.
+This proves the second assertion of Theorem~\ref{main} with
+$n=16+m$ and explains why the ordinary decks differ.
+
+\section{Exponentially many graphs at the same width}
+\label{sec:many}
+
+\begin{lemma}\label{seed}
+For every integer $t\ge6$ there is a connected graph with
+adjacency matrix $C$ of order $t$ such that $\KK(C,\one)$ is
+invertible.
+\end{lemma}
+\begin{proof}
+A vector for a real symmetric matrix is cyclic, meaning that
+its Krylov matrix $\KK$ is invertible, exactly when all eigenvalues
+are simple and it has nonzero projection on every eigenline.
+The forward implication follows by projecting the powers, and
+the converse by polynomial interpolation on the distinct eigenvalues.
+
+On $0,\ldots,5$ use edges $02,12,13,14,24,35$. A direct
+calculation gives
+\[
+ \det\KK(C,\one)=8,\quad \det C=-1,\quad
+ \det(C+I)=1,\quad s=\one^\top(C+I)^{-1}\one=2 .
+\]
+Preserve cyclicity and the nonvanishing of the last three
+quantities by adding an isolated vertex and taking the complement.
+The new matrix is
+\[
+        B=\begin{pmatrix}J-I-C&\one\\\one^\top&0\end{pmatrix},
+\]
+where $J$ has all entries one. Adding the isolated vertex adds
+a new simple eigenvalue zero with nonzero projection of the
+all-ones vector. A space containing that vector is invariant
+under adjacency exactly when it is invariant under complementary
+adjacency, so cyclicity persists. If $B(x,a)^\top=0$, then
+$\one^\top x=0$ and $(C+I)x=a\one$, giving $as=0$ and $x=a=0$.
+The Schur complement at the last diagonal of $B+I$ is $-C$,
+so $B+I$ is invertible. Its last column is all ones, giving
+$\one^\top(B+I)^{-1}\one=1$. The new vertex is universal
+and the result is connected at every step.
+\end{proof}
+
+Place a copy of $G_1^\pm$ at each vertex of such a graph,
+choosing the signs independently. Use the base edges only
+between the respective single $Z$ vertices. All graphs are
+connected, as are their complements since the sixteen-vertex
+parts in distinct copies are completely joined in the complement
+and each $Z$ vertex sees the other parts there. On comparing two
+sign strings take the direct sum of the spaces $M$ in the copies
+where the signs differ. This space is orthogonal to the attachment
+coordinates, so the sign argument of Section~\ref{sec:examples}
+still applies. Thus the paired decks, walk matrices and squares
+are common.
+
+The spaces $M$ and the two-dimensional difference spaces in
+the copies are still invariant with spectrum in $\{\pm\sqrt2\}$.
+On the sum of the remaining seven-dimensional spaces the action
+and the all-ones vector have coordinates
+\[
+             I_t\otimes Q_1+C\otimes e_7e_7^\top,\qquad
+                            \one_t\otimes w .
+\]
+Each eigenvalue $\theta$ of $C$ gives a block
+$Q(\theta)=Q_1+\theta e_7e_7^\top$ with all-ones projection
+a nonzero multiple of $w$. Direct calculation yields
+\begin{align}
+ \det\KK(Q(\theta),w)
+    &=6144(4\theta^2+4\theta-39)(4\theta^2+20\theta+17),
+                                            \label{dett}\\
+ \det\KK(Q(\theta),e_7)&=-387072.            \label{dete}
+\end{align}
+The quadratics in \eqref{dett} have discriminants $640,128$.
+They are irreducible over the rationals and their monic versions
+have nonintegral constant terms, so none of their roots is an
+algebraic integer. Since $\theta$ is an algebraic integer the
+first determinant is nonzero.
+
+The spectra of two distinct blocks are disjoint. Otherwise the
+common root would annul both coefficients of the polynomial
+$\det(xI-Q_1)-\theta\,\mathrm{cof}_{77}(xI-Q_1)$ in $\theta$.
+In the normalized orthogonal basis the matrix is symmetric and
+the seventh basis vector, of norm one, is unchanged. By
+\eqref{dete} this vector is cyclic for $Q_1$. The seventh
+diagonal resolvent entry therefore has a pole at each eigenvalue,
+since each spectral weight is positive. Its numerator and
+denominator cannot have a common root, proving disjointness.
+
+Cyclicity on the individual blocks and interpolation across
+their disjoint spectra show that the walk space is the full
+sum of the $t$ spaces $P$. In particular the indicator of each
+copy belongs to that space. The rows of $W$ distinguish different
+copies and also distinguish all positions within each copy,
+as proved above for $m=1$. Thus an isomorphism between any
+two sign strings would fix every position, which is impossible
+at a differing sign. The spectrum on the orthogonal complement
+is exactly $\{\pm\sqrt2\}$. The degree-seven test still applies
+at any copy where the signs differ, because all new edges
+meet only the $Z$ vertices. This proves the last assertion
+of Theorem~\ref{main}.
+
+\section{Scope}
+
+The endpoint construction keeps far more than the spectra
+of individual deleted graphs, including the square of adjacency
+with a common numbering. Yet degree counts on a matched card
+distinguish the signs. The threshold in Theorem~\ref{main}
+is thus sharp for the paired polynomial deck. This argument
+does not give a width obstruction for reconstruction from
+isomorphism types of the cards.
+
+\appendix
+\section{Exact determinant checks}\label{check}
+
+For clarity the following Python code with SymPy verifies the
+three polynomial identities without floating point arithmetic.
+The companion program also generates the two graphs of order
+seventeen from \eqref{entries}, compares the 17 pairs of
+characteristic polynomials directly and counts degree-seven
+vertices on the distinguished cards.
+
+\begin{lstlisting}
+import sympy as s
+m,t = s.symbols("m t")
+w = s.Matrix([1,1,1,1,0,0,1])
+Q = s.Matrix([
+  [0,0,1,3, 0, 0, m/2], [0,0,3,3, 0, 0, m/2],
+  [1,3,0,4, 0, 0, m/2], [3,3,4,0, 0, 0, m/2],
+  [0,0,0,0, 1,-1,-m/2], [0,0,0,0,-1,-1,-m/2],
+  [2,2,2,2,-4,-4, t]])
+def krylov(A,z):
+    cols = [z]
+    for i in range(A.rows-1):
+        cols.append(A*cols[-1])
+    return s.Matrix.hstack(*cols)
+def det(A,z):
+    return s.factor(krylov(A,z).det(method="domain-ge"))
+p = -18432*m**2*(3*m**2-8*m-8)*(31*m**2-40*m-8)
+q = 6144*(4*t**2+4*t-39)*(4*t**2+20*t+17)
+assert s.expand(det(Q.subs(t,0),w)-p)==0
+assert s.expand(det(Q.subs(m,1),w)-q)==0
+assert det(Q.subs(m,1),s.eye(7)[:,6])==-387072
+\end{lstlisting}
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Hagos}
+E.~M.~Hagos.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r12}{The characteristic polynomial of a graph is reconstructible from the characteristic polynomials of its vertex-deleted subgraphs and their complements}.
+\emph{Electronic Journal of Combinatorics} \textbf{7} (2000), R12.
+
+\bibitem{width}
+Solved conjectures project, curated by C.~Davis and OpenAI Codex.
+\href{https://itsdavis.com/solved-conjectures/results/kelly-ulam-nonmain-spectral-width/proof/}{Kelly--Ulam reconstruction conjecture: spectral-width and balanced-change certificates}.
+Research note, 2026, Sections~1--2a.
+\end{thebibliography}
+\end{document}

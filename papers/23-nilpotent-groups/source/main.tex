@@ -1,0 +1,857 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05E18, 20D15, 11B30, 20C15}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\title{Multiset reconstruction on direct powers of finite nilpotent groups}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Multiset reconstruction on direct powers of finite nilpotent groups},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite group $F$, let $M(F)$ be the largest first polynomial degree of a linear character of prime-power order on a rational orbit of a subgroup. For groups of bounded exponent and bounded nilpotency class we prove that the multiset reconstruction number is $M(F)+o(\log |F|)$, uniformly as $|F|$ tends to infinity. This gives the limit conjectured by Radcliffe and Scott for every finite nilpotent group. Two ingredients are a bound on the degrees needed to fix a surviving set of coordinates under successive restrictions, and a passage from low ranks of commutator pairings to the vanishing of long commutators on large subgroups. We use the bounded-torsion covering theorem of Gowers, Green, Manners and Tao and the trilinear rank theorem of Lampert.
+\end{abstract}
+\section{The limit and a uniform estimate}
+
+\label{sec:nlmain}
+For a group $F$ acting by left translations on its own elements, the unknown multiset is a finitely supported function $x:F\to\ZZ_{\ge0}$. For finite $F$ we count the patterns of each order $j$ by
+\[
+                     \sum_{g\in F} x_{g i_1}\cdots x_{g i_j}.
+\]
+A position may occur more than once. Powers and falling factorials span the same successive spaces, so these data through degree $k$ are equivalent to counting copies of submultisets through size $k$, with the known multiplicity and stabilizer factors. Write $r_{\mathbb N}(F)$ for the least positive $k$ guaranteeing recovery up to translation.
+
+Radcliffe and Scott~\cite[Conjecture 1]{RS06} asked for existence and finiteness of $\lim_n r_{\mathbb N}(G^n)/n$ for groups of finite multiset reconstructibility. They noted the finite abelian case by work of Pebody~\cite{Peb04}. We prove this for every finite nilpotent $G$, including all finite $p$-groups. There is no bound imposed in advance on the class of the fixed group. The question in~\cite{RS06} also includes groups outside this family.
+
+\paragraph{A quantity that can be multiplied across independent actions.}
+Let $P\le F$ act on a finite-dimensional rational space, let $x$ be rational and let $\chi:P\to\CC^\times$ be a linear character trivial on the stabilizer of $x$. Define its cost as the least total degree of a polynomial with complex coefficients taking the value $\chi(g)$ at $gx$ for every $g\in P$. Write $M_p(F)$ for the maximal cost over all these choices with $\chi$ of $p$-power order. Include the trivial character and put $M(F)=\max_p M_p(F)$. Finite interpolation bounds the cost by $|F|-1$. Quotients of subgroups can be used by inflation.
+
+\begin{theorem}\label{thm:nlunif}
+For fixed $c$ and $m$, uniformly over finite groups of nilpotency class at most $c$ and exponent dividing $m$,
+\begin{equation}\label{eq:nlunif}
+      1+M(F)\ \le\ r_{\mathbb N}(F)
+           \ \le\ M(F)+o_{c,m}(\log |F|) \qquad(|F|\to\infty).
+\end{equation}
+In particular, for every nontrivial finite nilpotent $G$,
+\begin{equation}\label{eq:nllim}
+       \lim_{n\to\infty}\frac{r_{\mathbb N}(G^n)}{n}
+       = \max_{p\mid |G|}\ \sup_{j\ge1}\frac{M_p(G^j)}{j}<\infty .
+\end{equation}
+The limit for the trivial group is zero.
+\end{theorem}
+The formula is a supremum. It provides no general finite stopping time for computing the value. For example, applying the theorem to the unitriangular group of degree $b$ over $\FF_p$ allows each fixed $b$ and $p$, without taking any limit in these parameters.
+
+\paragraph{Structure of the proof.}
+For two multisets still indistinguishable above $M(F)$, passing to a subgroup can break an existing equivalence only at a degree already covered by $M(F)$. We use this to follow one set of coordinates where the two orbits must continue to differ. A subgroup can be selected if its indicator on the orbit is available by low-degree polynomials. Two estimates are needed.
+\begin{enumerate}[label=\arabic*.]
+\item Starting from a transitive set of coordinates of logarithmic size $o(\log |F|)$, we can make all the coordinates still being followed constant after restrictions of total degree $o(\log |F|)$. At each stage the orbit to follow can be chosen \emph{after} the subgroup is selected.
+\item After a restriction of cost at most an arbitrarily small fixed multiple of $\log |F|$, the span of the remaining orbit has logarithmic dimension $o(\log |F|)$. This is where the trilinear rank and covering theorems enter.
+\end{enumerate}
+An elementary representation argument connects these estimates. We work throughout with base-two logarithms, and take $m\ge2$.
+
+\section{Characters and a subgroup chain}
+
+\label{sec:nlchain}
+We record the elementary facts needed to use $M$. A character has cost at most $k$ exactly when
+\[
+         \sum_{g\in P}\overline{\chi(g)} f(gx)\ne0
+\]
+for some polynomial $f$ of degree at most $k$. Indeed character projection of that polynomial gives a nonzero multiple of the desired function. One may test monomials. At rational points in rational actions, all powers of a character by exponents coprime to its order have equal cost, by cyclotomic conjugation.
+
+\begin{lemma}\label{lem:nllow}
+For all finite groups,
+\[
+             M_p(F\times F')\ge M_p(F)+M_p(F'),
+          \qquad r_{\mathbb N}(F)\ge M(F)+1 .
+\]
+\end{lemma}
+\begin{proof}
+Use direct sums of the two witnesses on the product of the two subgroups. For the product character the displayed coefficient factors on monomials. This gives addition of first degrees.
+
+For a character of positive cost $h$ and order $q=p^a$, append $\QQ(\zeta_q)$ with $g$ acting by multiplication by $\chi(g)$. Compare $(x,1)$ and $(x,\zeta_p)$. These are inequivalent by triviality of the character on the stabilizer. Use the field embeddings as linear coordinates over $\CC$ on the new summand. Their monomials yield $\chi^u$ on the first orbit and $\zeta_p^u\chi^u$ on the second for some integer $u$. A change requires $p\nmid u$, hence a nonconstant new monomial and cost at least $h$ on the old coordinates to supply $\chi^{-u}$. All averages through $h$ therefore agree.
+
+Two different rational orbits remain different after mapping into the regular representation by $w\mapsto(\ell(g^{-1}w))_{g\in P}$, for a rational linear form $\ell$ injective on their union. Clear denominators and add a common constant to obtain strictly positive integers. This affine operation preserves agreement through $h$. Extend by zero to $F$. A pattern count vanishes unless every $i_1^{-1}i_j$ lies in $P$, in which case it reduces to the corresponding count on $P$. A translation matching the two supports would be in $P$. The bound at $M=0$ follows from the definition.
+\end{proof}
+
+For two distinct rational orbits write $k_P(x,y)$ for the first degree of a polynomial whose averages under $P$ differ. All such degrees are finite by interpolation. We use the following feature of nilpotent groups.
+
+\begin{lemma}\label{lem:nlchain}
+Let $H\le P\le F$ with $P$ finite nilpotent. Suppose two rational points in a rational representation of $P$ agree up to $P$ but differ up to $H$. Then $k_H(x,y)\le M(F)$.
+\end{lemma}
+\begin{proof}
+There is a chain from $H$ to $P$ with each term normal of prime index in the next. Indeed the first term of the upper central series of $P$ not contained in a proper subgroup gives an element outside it normalizing it. Enlarge inside the normalizer by a subgroup of prime order in the quotient and repeat.
+
+Let $B\lhd C$ be the first step where the two orbits merge. Write $y=ax$ for $a\in C$ generating $C/B$ modulo $B$. For $j<k_H(x,y)$ all $B$-invariant polynomials of degree at most $j$ agree at $x$ and $ax$ since $H\le B$. As $a$ normalizes $B$, the same holds at every two consecutive powers of $a$ applied to $x$. Hence every such polynomial is constant there. In some degree a $B$-average is nonconstant there since the $B$-orbits differ. A nonzero nontrivial Fourier coefficient on $C/B$ then gives a character of $C$ of prime order, trivial on the stabilizer and of cost at least $k_H(x,y)$. This proves the claim.
+\end{proof}
+
+\paragraph{Linear growth.}
+For fixed $c,m$ every function on an orbit of $P$ can be interpolated in degree $O_{c,m}(1+\log |P|)$. Here is a proof. On $s$ distinct points with at most $m$ values in each coordinate, all functions are spanned by the indicators of assignments on at most $\lfloor\log s\rfloor$ coordinates. A nonzero weight annihilating such tests on up to $j$ coordinates needs at least $2^{j+1}$ support points. For $j=0$ use zero total, and for $j>0$ split at a coordinate taking two values on the support and apply induction on its nonempty slices. Univariate interpolation gives degree at most $(m-1)\lfloor\log s\rfloor$.
+
+For a nontrivial nilpotent group let $Z$ be the last nontrivial lower central subgroup. Decompose a vector over $\CC$ into $Z$-weights and send $(v_\xi)$ to $(v_\xi^{\otimes m})$. This is equivariant and factors the action on the target through $P/Z$. Interpolate the indicator of a chosen image by induction on the class, paying a degree factor $m$. Within that fibre each nonzero vector component is fixed up to an $m$th root of unity. Apply the finite-coordinate argument and multiply by the indicator. The trivial group starts the induction. In particular $M(G^j)=O_G(j)$. Lemma~\ref{lem:nllow} now gives convergence of $M_p(G^n)/n$ to its supremum by superadditivity, by dividing $n$ into blocks of a fixed length and a remainder. A finite maximum over $p\mid |G|$ establishes \eqref{eq:nllim} once \eqref{eq:nlunif} is proved.
+
+\section{Indicators on the orbit and changes of group}
+
+\label{sec:nlselect}
+Fix a rational representation and a point $x$. For $H\le P$ let $a_P(H)$ denote the least degree of a polynomial $I$ satisfying
+\[
+                           I(gx)=\one_H(g)\qquad(g\in P).
+\]
+Allow value $+\infty$. Write $\mathcal V_b(P)$ for the space of complex functions on $P$ of the form $f(gx)$ with $\deg f\le b$. These spaces are invariant under left translates of the argument, closed under conjugation and nested, with $\mathcal V_b\mathcal V_{b'}\subseteq\mathcal V_{b+b'}$. Restriction to a subgroup preserves degree. We also use this notation for abstract spaces with these properties and containing constants, always defining the prices $a$ by membership of the indicator. On a quotient use those functions which factor through it. Restricting or lifting an available function in these operations keeps the same degree bound.
+
+\begin{lemma}\label{lem:nlmove}
+If $L\le H\le P$ then $a_P(L)\le a_P(H)+a_H(L)$. In the representation setting, let $a_P(H)=b<\infty$. If $k_P(x,y)>4b$, after moving $y$ by an element of $P$ the same polynomial selects $H$ on both orbits and
+\[
+                          k_H(x,y)\ge k_P(x,y)-b .
+\]
+\end{lemma}
+\begin{proof}
+Multiply the two indicators, using any extension of the second of the same degree to $P$. For the second assertion apply the translates $I(s^{-1}w)$ for $s\in P$. At each $w=gx$ they have values zero and one, are constant on each $sH$, and have sum one over representatives of the left cosets of $H$. These identities are polynomial equations of degree at most $2b$. The averages of the squared absolute residuals vanish at $x$, hence also at $y$. Thus at $y$ these coordinates indicate one coset too. Translate $y$ to match $x$. Multiplying a distinguishing polynomial on the two $H$-orbits by $I$ gives a distinguishing $P$-average with the difference scaled by $[P:H]^{-1}$.
+\end{proof}
+
+\paragraph{Selecting by characters.}
+If every character of a subgroup $D$ of the linear character group lies in $\mathcal V_b(P)$, its annihilator has price at most $b$ and index $|D|$. Use the mean of those characters and duality on the abelianization.
+
+
+\paragraph{Restriction of degree spaces.}
+When working with functions on an abstract group, the degree
+space on a subgroup is the space of restrictions of the available
+functions, with the same degree bound. In particular a function
+of this space has an extension of that degree. We do not recompute
+degrees using new generators on a subgroup. For a quotient, we
+first take the available functions constant on the fibres and then
+descend them. Lifting a subgroup indicator from the quotient
+selects the full inverse image with no change of degree. These
+conventions also apply to several successive group changes.
+
+\paragraph{Asymptotic convention.}
+We work along arbitrary sequences with $N\to\infty$, $\log |P|\le N$, bounded class $c$ and exponent dividing $m$. A bounded degree means one independent of $N$. A small index means one with logarithm $o(N)$, and an inexpensive restriction means one of price $o(N)$. An inexpensive restriction need not in general have small index. All uses of successive inexpensive restrictions below involve a bounded number of stages, or one optimization over subgroups. Subsequence arguments can be used whenever a quantity is claimed to be $o(N)$, by assuming a fixed positive lower bound on its ratio to $N$ along a subsequence.
+
+For a fixed real $C>0$ call the condition
+\begin{equation}\label{eq:nlthin}
+                   \log[P:H]\le C a_P(H)\qquad(H\le P)
+\end{equation}
+the price bound. Maximizing $\log[P:H]-C a_P(H)$ gives a subgroup of price at most $N/C$ satisfying the bound internally, by Lemma~\ref{lem:nlmove}. If we already have \eqref{eq:nlthin} and pass inexpensively to $K$, the index of $K$ is small. We can restore the price bound with $2C$ inside $K$ at further price $o(N)$. Indeed a maximizer $L$ in $K$ has
+\[
+    2C a_K(L)\le\log[K:L]\le C\big(a_P(K)+a_K(L)\big).
+\]
+In particular $a_K(L)\le a_P(K)$. The distinction between the initial $N/C$ and subsequent $o(N)$ prices is important.
+
+\section{Short sums and polynomial functions on a group}
+
+\label{sec:nlwar}
+We need a diameter estimate for images of multilinear maps. The maps may be unrelated.
+\begin{lemma}\label{lem:nlwar}
+Let $D$ be abelian of exponent dividing $m$, generated by the union of the images of $b$ multilinear maps into $D$ of arities at most $d$, where $d,m$ are fixed. Domains are products of finite abelian groups, which can vary with the map. An arity-zero map specifies a single element. For every positive integer $R$, every element of $D$ is a sum of at most
+\[
+                     \frac{\log|D|}{R}+O_{R,d,m}(b)
+\]
+values of these maps and their negatives. In particular if $\log|D|\le N$ and $b=o(N)$ the diameter is $o(N)$.
+\end{lemma}
+\begin{proof}
+While a line, obtained by varying just one input of one map, has image of size at least $2^R$ in the current quotient, factor by that image. Each step needs just one summand on lifting back, and there are at most $(\log|D|)/R$ steps.
+
+Consider one map in the final quotient. Every line image has size at most $2^R$. We show that the entire image generates a group of bounded order. For a fixed input tuple, replace the first variable by $L$ independent uniform samples of its domain. With probability at least $1-2^{2^R}2^{-L}$ the sampled values generate that line image, since the samples there are uniform and a proper subgroup has relative size at most $1/2$. Continue down a tree, replacing the next variable of each tuple by $L$ fresh uniform samples. Choose $L=L(R,d)$ so the sum of the failure bounds over at most $1+L+\cdots+L^{d-1}$ nodes is less than $1/2$. With probability at least $1/2$ the original value lies in the subgroup generated by the leaves. The distribution of the list of leaves is independent of the original tuple because each input has by then been replaced.
+
+Choose an inclusion-minimal generating list from the image. Each sublist of length $s$ generates at least $2^s$ elements by successive strict enlargement. For one random tree, in expectation at least half the chosen list lies in the subgroup of the leaves. This subgroup has size at most $m^{L^d}$. Thus the chosen list has bounded length, giving bounded order and bounded diameter. Arity zero is immediate. Sum over the maps, then let $R$ be arbitrarily large.
+\end{proof}
+
+\paragraph{Two degrees.}
+An available phase is a map $q:P\to\ZZ/m\ZZ$ for which $\exp(2\pi\ii q/m)$ belongs to $\mathcal V_b(P)$ for some specified $b$. This polynomial degree $b$ is separate from the difference degree of the map $q$. Put
+\[
+           \Delta_a q(g)=q(ag)-q(g).
+\]
+The difference degree is at most $d$ if every sequence of $d+1$ such differences gives zero. Degree at most $-1$ means the zero map. Translations preserve this degree, by conjugating the increments, and one difference lowers the degree by one. A bounded number of differences of an available phase of bounded price is again available in bounded degree by multiplication and conjugation.
+
+If the difference degree is at most $d\ge1$, its $d$-fold differences are constant functions, additive in each increment. Indeed replacing an increment by a product gives the sum of the two terms and one term of length $d+1$ by expanding translation operators. Thus the top differences factor in each variable through the abelianization. The functions
+\begin{equation}\label{eq:nltop}
+ g\longmapsto
+  \exp\!\big(2\pi\ii (u(g)-u(1))/m\big),\qquad
+         u=\Delta_{a_1}\cdots\Delta_{a_{d-1}}q
+\end{equation}
+are linear characters available in degree at most $2^{d-1}b$. As functions of the $d-1$ increments these characters form the image of a multilinear map, with arity zero allowed. Symmetry of the increments is not needed.
+
+\begin{corollary}\label{cor:nlfreeze}
+Given $o(N)$ available phases of uniformly bounded polynomial and difference degrees, an inexpensive restriction makes all of them constant.
+\end{corollary}
+\begin{proof}
+For the common difference degree bound $d\ge1$, take the subgroup of characters generated by \eqref{eq:nltop} for all the phases. Its logarithmic size is at most $N$. Lemma~\ref{lem:nlwar} and multiplication make the entire subgroup available in degree $o(N)$. Restrict to the annihilator. All $d$-fold differences of the restricted phases now vanish, since the remaining increment in each top difference belongs to the annihilator. Repeat with the lower degree.
+\end{proof}
+
+\section{Fixing coordinates while the positions change}
+
+\label{sec:nlfollow}
+The next lemma concerns functions on a group with the degree spaces of Section~\ref{sec:nlselect}. Its order of choices allows it to be used even when the relevant positions change during the argument.
+
+\paragraph{The rule of restriction.}
+We have an index set $I$ and subgroups $T_i\le P$ which are conjugate to one another. Their common index is small. Each $i$ carries a family of functions of bounded polynomial degree. At a restriction to $H$ we may lose indices. An arbitrary nonempty subset of the previous indices may be retained provided that the new groups $T_i\cap H$ are conjugate to one another in $H$. We keep all prescribed functions for each retained index, restricted to $H$. With one index there is no choice to make. At every step the indices are retained \emph{after} the group has been selected. All conclusions below are required only on the indices still retained at the end.
+
+\begin{lemma}\label{lem:nlfollow}
+For fixed class bound $c$ the following two assertions hold, each by a bounded number of inexpensive restrictions under this rule.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the functions at $i$ are invariant under left translation by $T_i$, we can make all retained functions constant.
+\item Suppose the functions at $i$ are available phases $q$ and $\Delta_t q$ has difference degree at most $e$ for every $t\in T_i$. Here $e\ge-1$ is fixed. We can make all retained phases have bounded difference degree.
+\end{enumerate}
+Bounds for the number of stages, the polynomial degrees of intermediate functions and the final difference degree in (b) depend only on $c,m,e$ and the initial degree bound. The total price is $o(N)$ uniformly when the initial log indices are $o(N)$.
+\end{lemma}
+
+We prove the assertions together by induction on $c$. A trivial group gives both. At a positive class bound put $Z=\gamma_c(P)$ where $\gamma_1(P)=P$ and $\gamma_{j+1}(P)=[P,\gamma_j(P)]$. If $Z=1$ use the previous class. Otherwise $Z$ is central. In calls to the previous class on $P/Z$ the groups on the indices are $T_i Z/Z$. A restriction there lifts to the preimage $H$ containing $Z$ at no increase of price. Indeed the available spaces there are the functions in our spaces that factor through the quotient. Retaining indices after lifting is legal because
+\[
+                (H\cap T_i) Z/Z = (H/Z)\cap(T_i Z/Z).
+\]
+Conjugacy of the subgroups on the left before adjoining $Z$ implies conjugacy after doing so. Upon returning from the call we use the actual intersections $H\cap T_i$. The same rule works with any central subgroup containing the last term required for the class drop.
+
+\paragraph{A subsidiary assertion on central differences.}
+Assume (a) and (b) in all smaller classes. Let $Z_0$ be any central subgroup with quotient of class at most $c-1$. Suppose the families of phases satisfy the hypothesis of (b) for an arbitrary fixed $e$, and in addition $\Delta_z q$ has difference degree at most $l$ for all $z\in Z_0$. We claim the conclusion of (b). We use induction on $l\ge-1$ \emph{simultaneously for all fixed $e$}. If $l=-1$, descend to $P/Z_0$ and use (b) in the smaller class.
+
+For $l\ge0$ we make the first differences in all directions have bounded difference degree. Begin with the directions of $Z_0$ and proceed downwards, from $\gamma_c$ to $\gamma_1$. At the step for $j$ the differences in directions of $\gamma_{j+1}$ are already of bounded difference degree, say at most $D$. All these statements use the current group. Earlier bounds remain valid upon restriction because $\gamma_s(H)\subseteq\gamma_s(P)$, and the central subgroup is replaced by its intersection with $H$.
+
+At each index take the enlarged family of all $q_a=\Delta_a q$ for $a\in\gamma_j(P)$. For $z\in Z_0$ we have $\Delta_z q_a=\Delta_a\Delta_z q$, of degree at most $l-1$. For $t\in T_i$ write $t^{-1}at=u a$ with $u\in\gamma_{j+1}(P)$. Directly,
+\begin{equation}\label{eq:nlcomm}
+       \Delta_t q_a(g)
+           =(\Delta_t q)(u a g)-(\Delta_t q)(g)
+                            +(\Delta_u q)(a g).
+\end{equation}
+This has degree at most $\max(e,D)$. Apply the subsidiary assertion at $l-1$ to this whole enlarged family. It supplies the bound on differences in directions of $\gamma_j$ required for the next step. In particular the final first differences in the remaining group are all of bounded degree, proving the claim. The number of families can grow without affecting the number of restriction steps. No conclusion about phases with a discarded index is needed.
+
+\paragraph{Proof of (a) at class $c$.}
+Let $f$ be one of the functions at $i$. Decompose it into its character components $f_\lambda$ under left translation by $Z$. These are still $T_i$-invariant since $Z$ is central. The functions $|f_\lambda|^2$ and $f_\lambda^m$ are $T_i Z$-invariant. On the quotient use (a) at class at most $c-1$ to make all of these functions constant. The new group contains $Z$. Each remaining $f_\lambda$ vanishes throughout that group or, after division by its value at the identity, is an available phase with values in the $m$th roots of unity. Its additive notation $q$ has $\Delta_t q=0$ on directions of the current $T_i$, and $\Delta_z q$ constant on directions of $Z$. The subsidiary assertion with $l=0$ makes every such phase have bounded difference degree.
+
+Denote the resulting group by $P'$ and put $Z'=P'\cap Z$. All nonzero components still transform by their respective characters of $Z'$ and are invariant under the current $T_i'$. Thus each such character is trivial on $Z'\cap T_i'$. These intersections coincide for all retained $i$, by centrality and the conjugacy rule. The logarithm of $[Z':Z'\cap T_i']$ is at most $\log[P':T_i']=o(N)$. Consequently from the full list we can choose $o(N)$ nonvanishing components whose characters generate the subgroup generated by the entire list. Apply Corollary~\ref{cor:nlfreeze} to the chosen phases. This particular operation can be performed as a single restriction, using the product of the successive indicators and remembering the chosen functions until the restriction is complete.
+
+In the new group $K$, each generator is trivial on $K\cap Z'$ by evaluating its constant, nonzero component at the identity and at an element of $K\cap Z'$. Hence every retained original $f$ is invariant there under $K\cap Z'$ as well as its current index subgroup. Apply (a) in the smaller class to $K/(K\cap Z')$. This proves (a). We only needed to annihilate the central characters. We did not assume that the values of a generating list determine the values of all components.
+
+\paragraph{Proof of (b) at class $c$.}
+Induct on $e$. For $e=-1$ use (a) just proved. Otherwise take the families of $\Delta_z q$ for $z\in Z$. Centrality gives $\Delta_t\Delta_z q=\Delta_z\Delta_t q$ of degree at most $e-1$. The induction on $e$ gives a bound $l$ on the degrees of all these central differences on the new group. Its intersection with $Z$ is central with quotient of class at most $c-1$. Apply the subsidiary assertion with this $l$. This completes the proof of Lemma~\ref{lem:nlfollow}. \hfill$\square$
+
+\paragraph{Dependencies.}
+The subsidiary assertion at class $c$ uses (b) at smaller class and its own lower $l$. Assertion (a) uses the subsidiary assertion and (a) at smaller class. Only then is (b) at the current class proved. All degrees and iteration counts are bounded by these finite inductions. The small ratios in the price estimate come from the log indices divided by $N$ and Lemma~\ref{lem:nlwar}, uniformly over choices of retained indices.
+
+\section{A restriction on visible linear characters}
+
+\label{sec:nlvisible}
+In this section assume \eqref{eq:nlthin}. The exponent and class bounds and $C$ are fixed. We need the following consequence of bounded-torsion additive combinatorics. In a finite abelian group of exponent dividing $m$ with logarithmic size at most $N$, let $S=-S$ contain zero. Then there is a subgroup $D$ and an integer $t$ with
+\begin{equation}\label{eq:nlshort}
+             D\subseteq tS,\qquad t+\log|(S+D)/D|=o(N).
+\end{equation}
+This follows from Theorem~\ref{thm:clshort}, whose proof uses the bounded-torsion covering theorem of Gowers, Green, Manners and Tao~\cite{GGMTtorsP}. The proof is included in this manuscript.
+The proof of this additive input is in Appendix~\ref{sec:clshort}, using the concentration estimate of Appendix~\ref{sec:cldual}.
+
+\begin{lemma}\label{lem:nlchars}
+The set of all linear characters of $P$ in $\mathcal V_b(P)$ has logarithmic size $o(N)$ for any fixed $b$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:nlshort} to this set, which is symmetric and contains the trivial character. All of $D$ is available at degree $bt$. The price bound gives $\log|D|\le Cbt$. Now count the occupied cosets.
+\end{proof}
+
+\begin{lemma}\label{lem:nlpoly}
+Let a family of available phases have uniformly bounded polynomial and difference degrees. At any prescribed subgroup $T\le P$, the number of distinct restrictions of the phases to $T$ that are homomorphisms has logarithm $o(N)$, counting the empty family as size one for this bound.
+\end{lemma}
+\begin{proof}
+Argue by induction on the difference degree bound $d$. At degree zero there is one possible homomorphism. At $d\ge1$, for each phase $q$ let $D_q$ be the subgroup generated by its top characters \eqref{eq:nltop}. These groups have bounded order. Indeed, putting $s=\log|D_q|$, the one-map estimate of Lemma~\ref{lem:nlwar} gives a price at most $B(s/R+O_{R,d,m}(1))$ for their annihilators, where $B$ bounds the polynomial degree of a top character. Hence $s\le CB(s/R+O_{R,d,m}(1))$. Take $R>2CB$.
+
+All possible top characters together have logarithmic count $o(N)$ by Lemma~\ref{lem:nlchars}. Since only a bounded number is needed to generate any $D_q$, there are $2^{o(N)}$ possibilities for $D_q$. If exponentially many distinct restrictions to $T$ were homomorphisms, on a subsequence we could keep $2^{\Omega(N)}$ of them with a common $D_q$. Restrict to its annihilator at bounded price. This reduces the difference degree by one. Restore the price bound with $2C$ as in Section~\ref{sec:nlselect}. Both restrictions have small index. When passing to $T\cap H$ for such a subgroup $H$, at most $[T:T\cap H]\le[P:H]$ homomorphisms can coalesce at one restriction, by counting the characters trivial on $T\cap H$. Thus exponentially many remain, contradicting induction. In this step $T$ need not have small index.
+\end{proof}
+
+\begin{proposition}\label{prop:nlvisible}
+Suppose $\log[P:T]=o(N)$, with no normality assumed. The number of distinct characters $\chi$ of $T$ for which one can find $f\in\mathcal V_b(P)$ with
+\[
+                   f(1)\ne0,\qquad f(tg)=\chi(t) f(g)
+                       \quad(t\in T,\ g\in P)
+\]
+has logarithm $o(N)$ at every bounded $b$.
+\end{proposition}
+\begin{proof}
+Choose one function for each character. With a single index use Lemma~\ref{lem:nlfollow}(a) on the $T$-invariant functions $f^m$. They become constant after an inexpensive restriction. Divide each $f$ by $f(1)$. The resulting phases have constant differences in the directions of the intersection with $T$. Use part (b) to obtain a uniform difference degree, and restore the price bound with $2C$. All these restrictions have small index by the original price bound. As in Lemma~\ref{lem:nlpoly} this loses a factor of at most $2^{o(N)}$ in the number of distinct characters. Apply that lemma on the final group.
+\end{proof}
+
+
+\section{Two estimates for pairings on finite abelian groups}
+
+\label{sec:nlpair}
+In this section all abelian groups are finite. For a biadditive pairing $b:X\times Y\to\TT$ into the circle, use logarithmic rank
+\[
+                 \rho(b)=\log|\im (X\to\widehat Y)|.
+\]
+It is the same in the opposite order by duality. More generally put $\rho(L)=\log|\im L|$ for a homomorphism. It is subadditive under addition. In particular the average of $b$ over both arguments is $2^{-\rho(b)}$.
+
+\paragraph{One argument held fixed.}
+We give a useful form of compression valid also over abelian groups with different cyclic lengths.
+\begin{lemma}\label{lem:nlmatrix}
+If $\mathcal M\le\operatorname{Hom}(X,Y)$, there exist subgroups $X_0\le X$ and $E\le Y$ such that $L(X_0)\subseteq E$ for all $L\in\mathcal M$ and
+\[
+             \log[X:X_0]+\log|E|\le4\E_{L\in\mathcal M}\rho(L).
+\]
+\end{lemma}
+\begin{proof}
+If the family is zero take $X_0=X$ and $E=0$. Otherwise choose $B\ne0$ in the family and put $U=\ker B$, $D=\im B$, $r=\log|D|$. Restrict to $U$ and reduce the target modulo $D$, writing $L'$ for the result. For each $L$, let $A=L(U)$ and $t=\log|A\cap D|$. The images of $L$ and $L+B$ both contain $A$. Modulo $A$ their difference has rank $r-t$, so
+\[
+      \rho(L)+\rho(L+B)\ \ge\ 2\log|A|+r-t
+                             = 2\rho(L')+r+t .
+\]
+Uniform $L$ induces a uniform member of the reduced family. Its mean rank has dropped by at least $r/2$. Apply induction there and lift the target subgroup. The two new logarithmic costs add $2r$, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:nlpivot}
+For a biadditive map $\beta:X\times Y\to D$, there are $u\in X$ and subgroups $X_0,Y_0$ with
+\[
+ \beta(X_0,Y_0)\subseteq\beta(u,Y),\qquad
+       \log[X:X_0]+\log[Y:Y_0]\le4\log|D|.
+\]
+\end{corollary}
+\begin{proof}
+For a uniform $u$, the chance that $\xi$ annihilates $\beta(u,Y)$ equals $2^{-\rho(\xi\circ\beta)}$. A union bound over the $|D|$ characters allows a choice of $u$ for which every such character has rank at most $\log|D|$. The corresponding maps from $X$ to $\widehat Y$ form a subgroup. Use Lemma~\ref{lem:nlmatrix}, taking $Y_0=E^\perp$. Duality gives the claimed containment.
+\end{proof}
+
+\paragraph{Three arguments.}
+We use Lampert's theorem that a trilinear form on vector spaces over a finite field has slice rank at most a constant times its analytic rank up to an additive constant~\cite[Theorem 1.2]{ThirdLampert}. Here is the precise consequence used below.
+
+\begin{lemma}\label{lem:nltri}
+Let $D,X,Y$ have exponent dividing a fixed $m$. If a trilinear pairing $B:D\times X\times Y\to\TT$ has average $2^{-o(N)}$, there are small-index subgroups in all three slots on whose product it is identically one.
+\end{lemma}
+\begin{proof}
+The average is real nonnegative. For fixed values of two variables, averaging the third gives the indicator that its character is trivial. Thus restriction to a subgroup in any slot cannot decrease the average, using that slot for the inner average. Nor can raising $B$ to an integer power decrease it.
+
+If the values are $p$th roots of unity for a prime $p$, the form factors through the quotients modulo $p$ in every slot. Its analytic rank in base $p$ is $o(N)$. In a slice decomposition of length $o(N)$, impose the kernel of each single-variable linear factor in its own slot. Pull these subspaces back. If the values have order dividing $p^e$, first do this for $B^{p^{e-1}}$, then apply the preceding observation about restrictions and induct on $e$. Apply the argument to each primary projection, which is a power of $B$. There are boundedly many steps.
+\end{proof}
+
+\section{From two inputs to a full commutator}
+
+\label{sec:nljacobi}
+Let $Q$ have class at most $s\ge2$ and exponent dividing $m$. Write
+\[
+          L_i=\gamma_i(Q)/\gamma_{i+1}(Q),\qquad Z=L_s=\gamma_s(Q).
+\]
+We use the usual graded Lie ring of the lower central series. The commutator of grades $i,j$ lies in grade $i+j$, with a biadditive bracket. Recall the verification. The three-subgroup consequence of the Hall--Witt identity gives $[\gamma_i,\gamma_j]\subseteq\gamma_{i+j}$ by induction on $i$, starting with $i=1$, and applying it to $Q,\gamma_{i-1},\gamma_j$ modulo $\gamma_{i+j}$. In this consequence the other two triple commutators suffice because all three subgroups are normal. The product identities for a commutator now give additivity modulo $\gamma_{i+j+1}$. The Hall--Witt identity on three representatives of grades $i,j,k$, reduced modulo $\gamma_{i+j+k+1}$, gives Jacobi since conjugations of the triple commutators disappear. We use the resulting derivation identity
+\[
+               [u,[v,w]]=[[u,v],w]+[v,[u,w]] .
+\]
+
+\begin{lemma}\label{lem:nljacobi}
+Let $D\le\widehat Z$. Suppose there are small-index $X_i\le L_i$ for $1\le i<s$ such that every $\lambda\in D$ annihilates all $[X_i,X_{s-i}]$. There are $D'\le D$ and $Q'\le Q$ of small index in their respective groups such that
+\[
+                             \lambda(\gamma_s(Q'))=1
+                                  \quad(\lambda\in D').
+\]
+Here $s$ is bounded.
+\end{lemma}
+\begin{proof}
+Keep subgroups $X_i$ and $D$ which may shrink by small indices. A bracket word means any binary parenthesization. Suppose all bracket words of total grade $s$ on at most $k$ inputs from their respective $X_i$ are annihilated by the current $D$, for lengths from two to $k$. This holds at $k=2$. We pass to $k+1$.
+
+For each ordered pair $i,j$ with $i+j<s$ consider the map
+\[
+              X_i\times X_j\longrightarrow L_{i+j}/X_{i+j},
+                        \qquad (x,y)\longmapsto[x,y]+X_{i+j}.
+\]
+Its target has logarithmic order $o(N)$. Corollary~\ref{cor:nlpivot} gives a fixed $u=u_{ij}\in X_i$ such that after small-index restrictions of the inputs each $[x,y]$ is congruent to some $[u,z]$ modulo the \emph{old} $X_{i+j}$, where $z$ belongs to the old $X_j$. In addition for each fixed $u$, impose on the remaining variables of grade $t$ with $i+t<s$ the condition
+\[
+                              [u,x_t]\in X_{i+t}
+\]
+using the old target. This costs small index by biadditivity. Require also that the new characters annihilate $[u,L_{s-i}]$. This costs small index in the old $D$, since the restrictions of its characters here factor through $L_{s-i}/X_{s-i}$ in the second argument. Intersect these restrictions for all pairs, using the same old groups for the entire step.
+
+In a bracket on $k+1$ inputs choose two sibling leaves $x,y$ of grades $i,j$. Replace their bracket by $[u,z]$. The difference uses a single old $X_{i+j}$ input instead of the two leaves, so is annihilated by induction. Write $F(z,x_1,\ldots,x_{k-1})$ for the remaining word with $z$ in the place of that pair. The word after replacement is
+\[
+      [u,F(z,x_1,\ldots,x_{k-1})]
+           -\sum_{\nu=1}^{k-1}
+                F(z,x_1,\ldots,[u,x_\nu],\ldots,x_{k-1}).
+\]
+The first term is annihilated by the new condition on characters. In every summand the bracket with $u$ lies in the required old subgroup. There are $k$ inputs, all in old subgroups, so the induction hypothesis applies. This proves the step. In particular the proof does not presume that a large subgroup of a higher layer contains all the brackets of a large subgroup of grade one.
+
+After reaching $k=s$, take $Q'$ to be the preimage of the last $X_1$ in $Q$. Its $\gamma_s$ is generated by the length-$s$ commutators of its elements. In grade $s$ these are the bracket words just treated, with no higher term. This proves the lemma.
+\end{proof}
+
+\section{A large family of central characters}
+
+\label{sec:nlcenter}
+Use the setting of Section~\ref{sec:nljacobi}, with $\log|Q|\le N$. Let $S\subset\widehat Z$ satisfy $\log|S|\ge\eta N$ for some fixed $\eta>0$. Suppose that for each $\lambda\in S$ there is a nonzero complex representation of $Q$ of dimension $2^{o(N)}$ on which $Z$ acts by $\lambda$. The bound on dimension is uniform in $\lambda$.
+
+\begin{proposition}\label{prop:nlcenter}
+There is a subgroup $Q'\le Q$ of small index and a subset $S_0\subseteq S$ with
+\[
+      |S_0|\ge 2^{-o(N)}|S|,\qquad
+      (\lambda-\mu)(\gamma_s(Q'))=1\quad (\lambda,\mu\in S_0),
+\]
+using additive notation for products of characters.
+\end{proposition}
+\begin{proof}
+For each $i+j=s$ and $\lambda\in S$, consider the pairing
+\[
+                      b_\lambda:L_i\times L_j\to\TT,\quad
+                      (x,y)\longmapsto\lambda([x,y]).
+\]
+Its rank is $o(N)$. In the representation for $\lambda$, the matrices of lifts of $x$ are nonzero eigenvectors under conjugation by the lifts of $y$, with the prescribed character or its inverse. Distinct characters give independent vectors. Hence their number is at most the square of the dimension. The conjugating elements need not commute on the whole matrix space. The common eigenvectors with distinct eigenvalue functions are independent, as one sees by applying an operator to a shortest dependence.
+
+\paragraph{Obtaining a dense part.}
+Let $B=S\cup(-S)\cup\{0\}$ and let $u_N$ bound all the displayed ranks with $u_N=o(N)$. Choose integers $h\to\infty$ so slowly that $2^{h+1}(1+u_N)=o(N)$. By telescoping over $B,2B,\ldots,2^hB$, one set $A=2^j B$ with $0\le j<h$ satisfies $|A+A|\le2^{N/h}|A|$. By the bounded-torsion covering theorem~\cite[Theorem 1.1]{GGMTtorsP}, $A$ is covered by $2^{o(N)}$ cosets of a subgroup $D$ of size at most $|A|$. A largest occupied coset contains at least $2^{-o(N)}|D|$ members of $A$. Subtract one such member from these to obtain at least that many elements of $D$ whose ranks for all the pairings above are at most $2^{j+1}u_N=o(N)$.
+
+\paragraph{Averaging over the subgroup.}
+For each $i+j=s$ the trilinear pairing on $D\times L_i\times L_j$ has average
+\[
+                    \E_{\lambda\in D}2^{-\rho(b_\lambda)}
+                              \ \ge\ 2^{-o(N)} .
+\]
+Lemma~\ref{lem:nltri} and intersection for the bounded list of pairs give small-index subgroups of these layers and of $D$ satisfying Lemma~\ref{lem:nljacobi}. The resulting $Q'$ has small index. The final subgroup $D'\le D$ still has small index in $D$. Since $S\subseteq A$, the number of $D'$-cosets meeting $S$ is at most $2^{o(N)}$. Take $S_0$ from one of them. This last step uses the cover of $S$, not a density assumption about $S$ in its original span.
+\end{proof}
+
+\section{Bounding the span of the orbit}
+
+\label{sec:nlspan}
+We can now turn the price bound into a dimension bound. The subgroup in the next proof need not itself be selectable.
+
+\begin{theorem}\label{thm:nlspan}
+Under \eqref{eq:nlthin} for a group of bounded class and exponent with $\log|P|\le N$,
+\[
+                          \log\dim_{\CC}\mathcal V_b(P)=o(N)
+\]
+for each fixed $b$.
+\end{theorem}
+\begin{proof}
+More generally take any subgroup $T\le P$ of small index and a left-translation-invariant subspace $V$ of restrictions of $\mathcal V_b(P)$ to $T$. We prove the bound for nonzero $V$ by induction on the class $s$ of the effective image $Q$ of $T$ on $V$, where the action is by translation of arguments. Functions in $V$ factor through $Q$. We allow any bounded $b$ in the induction.
+
+The trivial action only gives constants. For an abelian image all the functions are spanned by linear characters of $T$. Each such character can be represented on all of $P$ by an available function with the required $T$ transformation law. Indeed lift a polynomial representative of its restriction and project by averaging its left translates under $T$ against the character. The restriction to $T$ is unchanged. Apply Proposition~\ref{prop:nlvisible}.
+
+For $s\ge2$, let $Z=\gamma_s(Q)$. Write $V=\bigoplus_{\lambda\in S}V_\lambda$ for its nonzero $Z$-weight spaces, with $f(zg)=\lambda(z)f(g)$ in $V_\lambda$. Centrality makes each $V_\lambda$ invariant under $Q$. The space
+\[
+          W=\spn\{ f\overline{f'}: f,f'\in V_\lambda,\ \lambda\in S\}
+\]
+is translation invariant, has polynomial degree at most $2b$, and has action factoring through $Q/Z$. By induction its logarithmic dimension is $o(N)$. Also
+\[
+                             \dim V_\lambda\le\dim W.
+\]
+In fact for a basis of $V_\lambda$ the vectors of evaluations span a space of dimension $\dim V_\lambda$. Choose that many independent evaluation vectors. Their outer products are independent matrices, by applying the dual linear functionals on the two sides. The entries of these matrices are evaluations of the products defining $W$, proving the inequality.
+
+If $\log\dim V$ is not $o(N)$, pass to a subsequence on which $\log|S|\ge\eta N$ for some $\eta>0$. The representations on the $V_\lambda$ or their duals have central characters $\lambda$ and uniformly subexponential dimensions. Use Proposition~\ref{prop:nlcenter} to obtain $Q'$ and $S_0$, and let $T'$ be the preimage of $Q'$ in $T$. Fix $\mu\in S_0$. For every $\lambda\in S_0$ choose $f_\lambda\in V_\lambda$ nonzero at the identity, possible by translation. Restrict
+\[
+                       f_\lambda\overline{f_\mu}\qquad(\lambda\in S_0)
+\]
+to $T'$ and take the span of their $T'$-translates. The new space has polynomial degree at most $2b$. The image of $\gamma_s(T')$ in $Q$ is $\gamma_s(Q')\le Z$, acting trivially on all these products and hence on their translates. The class has decreased. But the new nonzero functions are eigenvectors with characters $(\lambda-\mu)|_{Z\cap Q'}$. At most $[Z:Z\cap Q']\le[Q:Q']$ of the original characters can give each restriction. Thus this new space still has exponential dimension. Since $T'$ has small index in $P$, this contradicts induction. The result for $\mathcal V_b(P)$ follows by taking $T=P$.
+\end{proof}
+
+In a linear action the dimension of the span of $\{gx:g\in P\}$ equals the dimension of the functions supplied by linear forms, by taking the rank of the evaluation matrix. In particular under the price bound the logarithm of this dimension is $o(N)$ if $x\ne0$.
+
+\section{Completing the uniform bound}
+
+\label{sec:nlfinish}
+We need small sets of rational coordinates. The following proof explains why the use of complex phases in the middle of the argument causes no loss of rationality.
+
+\begin{lemma}\label{lem:nlcoord}
+Every rational representation of a finite nilpotent group $P$ of exponent dividing $m$ on a space of dimension $d>0$ embeds equivariantly in a rational permutation representation whose individual orbits of positions have size at most $md$.
+\end{lemma}
+\begin{proof}
+The complex dual is spanned by linear forms with orbit size at most $md$. To see this, decompose into complex irreducibles. A complex irreducible of a finite nilpotent group has a basis of lines permuted transitively, as seen by induction. Pass to the faithful image. If it is abelian the assertion is immediate. Otherwise choose a noncentral element central modulo the center, giving an abelian normal subgroup generated by this element and the center. Its weight spaces are permuted transitively by irreducibility. There is more than one weight since the chosen element does not act as a scalar. The action on one weight space by its stabilizer is irreducible, since the distinct translates of any invariant subspace give a direct sum invariant under the whole group. Apply induction in the smaller stabilizer and translate the resulting lines. A vector spanning one line has at most $m$ scalar multiples on the same line in its orbit. This proves the size bound.
+
+For each subgroup of index at most $md$ the fixed space in the dual is defined over $\QQ$. These fixed spaces together span the complex dual by the preceding argument. Thus rational forms fixed by such subgroups span the rational dual. Take a finite spanning list and include their orbits, using separate lists for different orbits if needed. Evaluation defines the embedding.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nlunif}]
+It remains to prove the uniform upper bound. Suppose along a sequence $N=\log|F|\to\infty$ that two rational orbits have
+\[
+                         k_F(x,y)>M(F)+\epsilon N
+\]
+for some fixed $\epsilon>0$. This includes any possible violation among integer arrays since averages of all polynomials through a degree are given by the moments. Take $C>10/\epsilon$. By Section~\ref{sec:nlselect}, select $P\le F$ of price at most $N/C$ satisfying \eqref{eq:nlthin}. Move $y$ as in Lemma~\ref{lem:nlmove}. In $P$ and during any bounded number of subsequent inexpensive restrictions, after the corresponding moves we have
+\[
+                         k(x,y)>M(F)+\epsilon N/2
+\]
+for large $N$. In particular equivalence under an earlier group cannot be lost on any rational projection equivariant for that earlier group. Indeed, a first loss would contradict Lemma~\ref{lem:nlchain} applied to the projected points. More explicitly this applies at any later step to a projection retained from the earlier group. All intervening moves of $y$ are inside that earlier group.
+
+The span of the orbit of $x$ under $P$ is rational. It also contains $y$, since otherwise an averaged squared linear form vanishing on the span would distinguish them. It has dimension $d>0$ with $\log d=o(N)$ by Theorem~\ref{thm:nlspan}. Embed it by Lemma~\ref{lem:nlcoord}. This equivariant injection keeps the two orbits distinct, and high-degree agreement persists by pullback of polynomials. The initial orbits of positions all have logarithmic size $o(N)$.
+
+\paragraph{Choosing a set of positions.}
+Among the orbits of positions choose an inclusion-minimal list on which the projected points differ up to $P$. Keep just this list and mark one of its orbits $I$. On deleting $I$ the projections agree up to $P$. At each $i\in I$ the function $g\mapsto(gx)_i$ is invariant under left translation by its position stabilizer $T_i$, of index $|I|$. These stabilizers are conjugate.
+
+Apply Lemma~\ref{lem:nlfollow}(a) with these functions. At each restriction to $H$ move $y$ by Lemma~\ref{lem:nlmove}. The positions outside the old marked orbit still give equivalent projections under $H$, by Lemma~\ref{lem:nlchain} and the high first degree. The full retained list still gives inequivalent projections since the group only shrank. Thus an inclusion-minimal new list of $H$-orbits giving inequivalence must contain at least one $H$-orbit inside the previous marked orbit. Mark any such orbit and keep the new minimal list. The stabilizers on the new marked orbit are the intersections with $H$ and are conjugate in $H$. This is a legal response in the lemma.
+
+One can implement the whole sequence in the space of the initial list, using the degree spaces on that fixed representation. Deleting a block is only a choice of projection for the inequivalence test. In particular the indicators constructed earlier or from larger sets of positions are still available. A distinguishing average on a projected list pulls back to the full space.
+
+At the end all coordinates on the final marked orbit are constant on the remaining orbit of $x$. They have the same constant values on the orbit of $y$ by equality of the averages of their squared deviations from these constants. The marked orbit could therefore be deleted without losing inequivalence, contradicting minimality. This proves the upper bound. Lemma~\ref{lem:nllow} and the linear bound in Section~\ref{sec:nlchain} give the other assertions.
+\end{proof}
+
+\section{An exact character cost and two groups of class three}
+
+\label{sec:nlex}
+The first example computes the parameter in the limit formula. The next two examples have noncentral commutators and illustrate different steps in the proof.
+
+
+\begin{proposition}\label{prop:elementary}
+For $F=(\mathbb Z/p\mathbb Z)^d$ and $p$ prime, $M_p(F)=d$.
+In particular the limit in~\eqref{eq:nllim} is $d$.
+\end{proposition}
+\begin{proof}
+Restrict a rational action to any subgroup $P\le F$.
+After complexification write the given point as the sum of its
+nonzero weight components. Its stabilizer is the common kernel
+of the corresponding characters. The characters trivial on
+that stabilizer are exactly their span in the dual vector space.
+For a weight occurring at the point, applying a suitable linear
+form to its component realizes the character in degree one.
+All its nonzero scalar multiples have the same cost by cyclotomic
+conjugation, since the action and the point are rational.
+A basis chosen from the weights therefore realizes every required
+character by multiplying at most $\dim P\le d$ linear forms.
+
+For equality let $F$ act on $\QQ(\zeta_p)^d$ with element
+$(a_1,\ldots,a_d)$ acting by coordinatewise multiplication by
+$(\zeta_p^{a_1},\ldots,\zeta_p^{a_d})$. Take the point with every
+coordinate one. In the embedding coordinates of the $d$ summands
+a monomial of degree less than $d$ omits a summand, so has zero
+Fourier coefficient at the character
+$\zeta_p^{a_1+\cdots+a_d}$. The product of one coordinate from
+each summand realizes that character, proving equality. Apply
+the same computation to $F^j$ in~\eqref{eq:nllim}.
+\end{proof}
+
+This example evaluates the first occurrence of a character.
+Equation~\eqref{eq:nlunif} compares it with a separating degree
+only up to a lower-order error. The finite-degree question for
+abelian groups is treated in~\cite{Peb04}.
+
+\paragraph{A coordinate whose differences have length three.}
+In the group $P$ of upper unitriangular four-by-four matrices over $\FF_2$, let $q(g)=g_{14}$ and take the sign $(-1)^{q(g)}$ as a function on $P$. Include its left translates among the available degree-one functions, as in the regular orbit. Direct multiplication gives
+\begin{align*}
+ \Delta_a q(g)&=a_{14}+a_{12}g_{24}+a_{13}g_{34},\\
+ \Delta_b\Delta_a q(g)&=a_{12}(b_{24}+b_{23}g_{34})+a_{13}b_{34},\\
+ \Delta_d\Delta_b\Delta_a q(g)&=a_{12} b_{23} d_{34}.
+\end{align*}
+All sums are in $\FF_2$. Read the character $(-1)^{g_{34}}$ by choosing $a=1+E_{12}$ and $b=1+E_{23}$ in the second line. Its positive fibre has size $32$. There $g_{24}$ is additive, and the first line with this $a$ supplies its sign. Its zero fibre inside the previous group has size $16$. Finally $g_{14}$ itself is additive on this subgroup. Setting it to zero leaves $8$ elements. This is one route through Corollary~\ref{cor:nlfreeze}, without an assertion that these are the cheapest available choices.
+
+\paragraph{An example on sixteen positions.}
+On the group of symmetries of an octagon write the elements as $(a,e)$, $0\le a<8$, $0\le e<2$, acting on vertices by $t\mapsto a+(-1)^e t$. List the elements in order of $e$ then $a$. Let
+\[
+                      u=(4,8,0,0,-4,-8,0,0)
+\]
+and compare $x_{a,e}=10+u_a+(-1)^e$ with $y_{a,e}=10+u_a-(-1)^e$. The sum of $u$ is zero and $u_{a+4}=-u_a$. In an expanded monomial a difference requires an odd number of sign factors. The two orientations then subtract. Terms with an odd number of $u$ factors vanish by the half-turn. With zero or two $u$ factors the two orientations agree, using symmetry of the two-point sum. Thus agreement holds through four. Four copies of $(0,0)$ and one of $(1,0)$ give respectively $4632352$ and $4656928$ at order five. This is a statement about the first degree for this pair.
+
+\paragraph{Scope of the checks.}
+The script \pkg{checks/cost.py} computes the first degrees of all the characters in the elementary example for three primes and five dimensions. The script \pkg{checks/nilpotent.py} verifies the two class-three examples, the subgroup chain on the group of order $64$, and small cases of the multilinear and pairing arguments. No enumeration is used for Theorem~\ref{thm:nlunif}. The main logical requirements in applying it are a fixed exponent bound, a fixed class bound, the order of choices in Lemma~\ref{lem:nlfollow}, and rational input in Lemma~\ref{lem:nllow}. The argument gives neither a finite formula for each individual $M_p$ nor a conclusion for arbitrary finite groups.
+
+
+
+
+\appendix
+\section{A large spectrum forces concentration in a coset}
+
+\label{sec:cldual}
+The following argument uses bounded-torsion polynomial Freiman--Ruzsa, in the covering form of Gowers, Green, Manners and Tao~\cite[Theorem 1.1]{GGMTtorsP}. For each fixed $m$, a nonempty set $B$ in a finite abelian group of exponent dividing $m$ with $|B+B|\le K|B|$ is covered by at most $(2K)^{C_m}$ cosets of a subgroup of size at most $|B|$. One may use a fixed multiple of $m$ as the torsion parameter, so the version stated with parameter larger than two also suffices. This is the only external additive structure theorem needed in the proof. Our use of successive spectra is related to the approach to approximate duality by Ben-Sasson, Lovett and Ron-Zewi~\cite{CLdual}. We include the estimates, since we need the trade between the length of a sum and the number of cosets.
+
+\begin{lemma}\label{lem:clpaths}
+Let $B$ have size $s>0$. If at least $\alpha s^2$ ordered differences of members of $B$ lie in a set of size at most $Ks$, where $0<\alpha\le1$ and $K\ge1$, some subgroup $D$ of size at most $s$ has a coset containing at least $s(\alpha/(2K))^{O_m(1)}$ members of $B$.
+\end{lemma}
+\begin{proof}
+Put the differences on a bipartite graph with two copies of $B$. A pair of left vertices is bad if it has fewer than $\lambda s$ common neighbors, where $\lambda=\alpha^2/256$. The neighborhood $A$ of a uniform right vertex has expected squared size at least $\alpha^2s^2$ and expected number of bad ordered pairs at most $\lambda s^2$. Thus for a choice of $A$, its squared size minus $128$ times the bad count is at least $\alpha^2s^2/2$. Remove vertices with more than $|A|/4$ bad partners in $A$. At least half remain in a set $B'$. Each ordered pair in $B'$ has at least $|A|/2$ intermediates in $A$ forming good pairs with both endpoints. Thus it has at least $|A|(\lambda s)^2/2$ walks of length four between its endpoints.
+
+For each difference in $B'-B'$ fix one pair realizing it. The four successive edge differences, oriented consistently from left to right, determine the difference by alternating addition, and with the chosen starting vertex determine the whole walk. Therefore
+\[
+             |B'-B'|\cdot |A|(\lambda s)^2/2\le(Ks)^4 .
+\]
+To pass to sums, choose a nonempty $X\subseteq B'$ minimizing $c=|X-B'|/|X|$. Then $|X-B'+C|\le c|X+C|$ for every finite $C$. Indeed insert translates $X+t$ for $t\in C$ one at a time. If the part already covered is $Y+t$ with $Y\subseteq X$, at most $|X-B'|-|Y-B'|\le c(|X|-|Y|)$ points are new after subtracting $B'$. Taking $C=-B'$ yields $|B'+B'|\le c^2|X|$. Since $|B'|\gg\alpha s$, the asserted covering theorem applied to $B'$ and pigeonholing give the result.
+\end{proof}
+
+Let $A$ be a finite abelian group killed by $m$, written additively, and $T\subseteq A$ nonempty. For $0<\theta\le1$ put
+\[
+  \Sigma_\theta(T)=\{\xi\in\widehat A:|\E_{x\in T}\xi(x)|\ge\theta\}.
+\]
+\begin{lemma}\label{lem:clspec}
+Suppose $\log|A|\le N$, $\log|\Sigma_\theta(T)|\ge bN$ and $0<\lambda<1$. There is a subgroup $A_0\le A$ and a translate of it satisfying
+\[
+ \log[A:A_0]\ge bN-L,\qquad
+       |T\cap(x+A_0)|\ge |T|2^{-L},
+\quad L=C_m'\big(\lambda N+2^{\lceil1/\lambda\rceil+1}
+                      \log(2/\theta)\big).
+\]
+\end{lemma}
+\begin{proof}
+Start with $\theta_0=\theta$ and set $\theta_{j+1}=\theta_j^2/2$. The increasing spectra have at least one step $0\le j\le\lceil1/\lambda\rceil$ with size ratio at most $2^{\lambda N}$. Write $B=\Sigma_{\theta_j}(T)$, $s=|B|$. Multiply each character in $B$ by a unit complex constant making its mean over $T$ real and positive. The mean squared modulus of the sum is at least $\theta_j^2s^2$. On expanding, at least $\theta_j^2s^2/2$ ordered pairs have difference in the next spectrum, by the triangle inequality.
+
+Apply Lemma~\ref{lem:clpaths} in $\widehat A$. Some coset of $D$, $|D|\le s$, contains $s\,2^{-L_0}$ or more of $B$, with $L_0=O_m(\lambda N+\log(2/\theta_j))$. Thus $A_0=D^\perp$ has the desired index. For the indicated coset $\xi_0+D$,
+\[
+ \theta_j^2 2^{-L_0}
+  \ \le\ \E_{\xi\in\xi_0+D}|\E_{x\in T}\xi(x)|^2
+  \ \le\ \Pr_{x,y\in T}(x-y\in A_0)
+  \ \le\ \max_z |T\cap(z+A_0)|/|T| .
+\]
+The middle inequality follows by orthogonality with $x,y$ independent. Since $\log(2/\theta_j)=2^j\log(2/\theta)$, increasing $C_m'$ proves both estimates.
+\end{proof}
+
+\section{A subgroup of short words and a small quotient support}
+
+\label{sec:clshort}
+Put $E(N)=N/\log\log(16+N)$. Here $tS$ means sums of $t$ elements, with repetitions. We need both containment of a subgroup in a short sumset and few occupied cosets modulo that same subgroup.
+
+\begin{theorem}\label{thm:clshort}
+Let $A$ be abelian of exponent dividing a fixed $m\ge2$, $\log|A|\le N$. For every $S=-S$ with $0\in S$ there exist $D\le A$ and a positive integer $t$ such that
+\[
+             D\subseteq tS,\qquad
+             t+\log|(S+D)/D|=O_m(E(N)).
+\]
+\end{theorem}
+\begin{proof}
+Take $N$ sufficiently large and write
+\[
+ \epsilon=1/\log\log N,\quad R=\sqrt{\log N},\quad
+ \tau=\epsilon/(4R),\quad s=\lceil\tau N\rceil .
+\]
+Among $r=1,2,4,\ldots$ with $r\le R$ some $T=rS$ satisfies $\log(|T+T|/|T|)\le 3\epsilon N$, by telescoping and $\log|A|\le N$.
+
+Starting with $A$ and $T$, restrict the set to a coset of a smaller group, translating to that group at each step. We arrange that the log loss in set size at each restriction is at most $\epsilon$ times the log drop in group size. Denote a current group and set by $A',T'$.
+
+First, if a nontrivial character has bias at least $1-\beta$ on $T'$, for $\beta=c_m\epsilon$ with a sufficiently small positive constant, restrict to a largest fibre. The fraction lost is at most $2\beta/(1-\cos(2\pi/m))$. Indeed the squared modulus of the mean is the mean real part of the quotient at two independent inputs. Distinct values reduce this real part by at least $1-\cos(2\pi/m)$. The largest fibre mass is at least the sum of squared fibre masses. This gives the required log loss since the index is at least two.
+
+Next put
+\[
+       b=\beta\tau,\qquad \theta=2^{-2/\tau},
+       \qquad \lambda=\epsilon b/(8(1+C_m')) .
+\]
+If $\log|\Sigma_{\theta}(T')|\ge bN$, apply Lemma~\ref{lem:clspec} in $A'$, still with the original $N$. Here $L\le\epsilon bN/2$ for large $N$. In fact
+\[
+  1/\lambda=O_m\big(\sqrt{\log N}\,(\log\log N)^3\big)=o(\log N)
+\]
+and $\log(2/\theta)=1+2/\tau$, so the second term in $L$ is $N^{o(1)}$. The log drop in group size is at least $bN/2$ and the log loss in set size meets the requirement. After either restriction test again from the start. Strict decrease of group size terminates this procedure.
+
+In the final group $D$ write $U$ for the remaining set. It lies in a translate of $T$ with $|U|\ge 2^{-\epsilon N}|T|$. The sum over nontrivial characters of $|\E_U\xi|^{2s}$ is at most
+\[
+          2^{bN}(1-\beta)^{2s}+2^N \theta^{2s}<1 .
+\]
+The first term tends to zero since $s\ge\tau N$ and $b=\beta\tau$. Fourier inversion of $s$ independent differences now gives positive probability at every member of $D$. In particular $D\subseteq s(U-U)\subseteq 2srS$. Also, translating a copy of $U$ back into $T$ and adding one representative from $S$ in each occupied coset gives disjoint subsets of $T+T$. Thus
+\[
+          |(S+D)/D|\le |T+T|/|U|\le 2^{4\epsilon N},
+          \qquad 2sr\le 2(\tau N+1)R .
+\]
+These are the two asserted estimates.
+\end{proof}
+The allowed number of summands grows with $N$. This form makes no assertion that a bounded number of summands works with this index loss.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{RS06}
+A. J. Radcliffe and A. D. Scott.
+\href{https://people.maths.ox.ac.uk/scott/Papers/actions.pdf\#page=14}{Reconstructing under group actions}.
+\emph{Graphs and Combinatorics} \textbf{22} (2006), 399--419. Conjecture 1.
+\bibitem{Peb04}
+L. Pebody.
+\href{https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/reconstructibility-of-finite-abelian-groups/AC34CE37E4EADC905C023A24E93C9951}{The reconstructibility of finite abelian groups}.
+Combin. Probab. Comput. 13 (2004). Directed integer multiset reconstruction.
+\bibitem{GGMTtorsP}
+W. T. Gowers, B. Green, F. Manners and T. Tao.
+\href{https://afst.centre-mersenne.org/articles/10.5802/afst.1839/}{Marton's conjecture in abelian groups with bounded torsion}.
+\emph{Ann. Fac. Sci. Toulouse Math.} 35 (2026).
+\href{https://arxiv.org/pdf/2404.02244\#page=1}{Theorem 1.1 in the preprint}.
+
+\bibitem{CLdual}
+E. Ben-Sasson, S. Lovett and N. Ron-Zewi.
+\href{https://arxiv.org/abs/1111.5884}{An additive combinatorics approach to the log-rank conjecture in communication complexity}.
+2011 preprint. See the argument from polynomial Freiman--Ruzsa to approximate duality.
+
+\bibitem{ThirdLampert}
+A. Lampert.
+\href{https://arxiv.org/pdf/2404.19704\#page=2}{Slice rank and analytic rank for trilinear forms}.
+Discrete Analysis 2025:25, 6 pp., Theorem 1.2.
+\end{thebibliography}
+\end{document}

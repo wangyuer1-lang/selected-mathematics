@@ -1,0 +1,51 @@
+Integrated checks passed, 18 tasks, 50 comparisons
+Five-graph linear obstruction YES
+Exact critical pairing dimensions YES
+Scalar pruning count and maximum depth YES
+Weighted rooted inputs and classes YES
+Weight assignments and fixed-tree orbits YES
+Lowering inputs and legacy leaf layers YES
+Full tensor pruning cases YES
+Distinct E for all small graph classes YES
+Antiderivative sharpness pairs YES
+Rooted classes through order ten YES
+rooted_recursion YES
+bounded_products YES
+unique_maximum YES
+cut_jet_witness YES
+two_marked_first_cut YES
+root_branch_product YES
+unique_maximum YES
+cycle_mark_extraction YES
+classified_forests_and_U YES
+complete_original_cycle_erasure YES
+all_intermediate_marked_deletion_layers YES
+Unicyclic catalogue counts YES
+Equal U and forest witness YES
+Middle-layer witness YES
+Cyclically ordered attachment sizes YES
+Number of hypergraph isomorphisms YES
+Common exposure word coefficients YES
+All free-tree separation classes YES
+Rooted-tree and rooted-unicyclic classes YES
+All same-order same-size comparison graphs YES
+Eligible unicyclic graph classes YES
+Remaining unicyclic classes YES
+Eligible and boundary collisions YES
+Graph/Lie/shuffle/cograph/derivative counts YES
+First three-edge sharpness order YES
+Independent U equality and E inequality YES
+Direct exposure residues at first point YES
+Distinct exposure evaluations for every graph through order nine YES
+Full P3 word coefficients YES
+P4 and star coefficients of [0,0,0,3] YES
+Direct word-to-connected-set extraction YES
+Branch-interchange pairs, isomorphic cases, singleton cases YES
+Complete common U coefficient table YES
+Preorder decoding and ordered pairing entries YES
+Two star orders and complete P5 connected-set polynomial YES
+Infinitesimal and exponential identities on binary word pairs YES
+Full quotient tensors before erasure: cases and signed terms YES
+Singleton gluing, swap identities, and isomorphic cases YES
+Complete reduced shuffle expansion YES
+Coverage ranks recover every adjacency YES

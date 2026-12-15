@@ -1,0 +1,1709 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05B40, 05C65, 94B05, 43A75}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mi}{M_h^{\rm int}}
+\newcommand{\ms}{M_h^{\rm sgn}}
+\newcommand{\muq}{M_h}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ds}{\displaystyle}
+\title{How many cosine sums determine a phase vector up to reversal?}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={How many cosine sums determine a phase vector up to reversal?},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose the individual cosines of \(n\) angles are known.
+We seek a fixed list of further cosines, each involving at most
+\(r\) angles, that determines the vector up to simultaneous
+negation. We require any two inequivalent answers to differ
+in at least \(h\) entries of the list. If \(r=o(n)\), the minimum
+length is asymptotic to
+\[
+ \frac{n(n-1)}{r}\max\left\{1,\frac{h}{r-1}\right\}
+\]
+uniformly in \(h\ge1\). The same leading term holds for arbitrary
+integer coefficients and for sums over subsets. For all widths
+we give bounds within an absolute factor and obtain a second
+sharp asymptotic when \(h/r\to\infty\). At distance one the
+minimum for width three is \(\lfloor n^2/3\rfloor\), by a reduction
+to tight triple systems. At width three and distance
+\(h\ge n-2\) we obtain an exact formula from the minimum
+excess of a pair covering. Choosing the list after seeing the
+individual cosines reduces the worst-case cost to \(n-1\).
+At distance \(h\ge2\) the generic fixed-list cost is
+\(\lceil nh/r\rceil\).
+Our proofs use integral generation, sparse random matrices over
+all prime fields, and independently relabelled transversal designs.
+\end{abstract}
+\section{The cost of resolving orientations}\label{sec:intro}
+Consider an ordered vector
+\(\theta\in\TT^n\), where \(\TT=\RR/(2\pi\ZZ)\).
+We are given the exact baseline
+\((\cos\theta_i)_{i=1}^n\). This leaves signs to determine.
+We identify \(\theta\) with \(-\theta\) and allow no other
+identifications. An extra measurement is a real number
+\[
+ C_v(\theta)=\cos\left(\sum_{i=1}^n v_i\theta_i\right)
+ \quad(v\in\ZZ^n),\qquad \wt(v)=|\supp v|.
+\]
+The width bound is \(\wt(v)\le r\). For a subset measurement
+\(v\) is its zero--one incidence vector. Its width is the number
+of angles added together. In the integer model an occurrence
+of \(7\theta_i\), for instance, uses just one coordinate.
+
+\begin{definition}
+For \(2\le r\le n\) and integer \(h\ge1\), let \(M_h(n,r)\)
+be the minimum length of a list of subset measurements of width
+at most \(r\) with the following property. If two vectors have
+the same baseline and are inequivalent, at least \(h\) of the
+listed entries differ. The list is fixed before seeing the
+baseline. Write \(\ms(n,r)\) and \(\mi(n,r)\) for the alternatives
+allowing coefficients in \(\{0,\pm1\}\) and \(\ZZ\), respectively.
+Write \(M(n,r)=M_1(n,r)\).
+\end{definition}
+Repetitions are allowed and counted separately. For \(h=1\)
+they are unnecessary. Distance \(h\) permits any \(h-1\) erasures.
+More generally, correction of \(e\) arbitrary errors and \(t\)
+known erasures of extra entries is equivalent to distance
+at least \(2e+t+1\). Indeed one can erase \(t\) discrepancies
+and split up to \(2e\) remaining discrepancies between two
+candidate answers. The reverse implication follows by the
+triangle inequality for Hamming distance. The baseline is
+always reliable. This distance model concerns exact symbols.
+
+\begin{theorem}[Minimum measurement counts]\label{thm:main}
+Set
+\begin{equation}\label{eq:scale}
+ D(n,r,h)=\frac{n(n-1)}{r}\max\left\{1,\frac{h}{r-1}\right\}.
+\end{equation}
+For all the indicated parameters,
+\begin{equation}\label{eq:unif}
+ D(n,r,h)\le \mi(n,r)\le \ms(n,r)
+ \le M_h(n,r)\le192D(n,r,h).
+\end{equation}
+The following sharper estimates hold as \(n\to\infty\), with
+\(M_h\) replaceable in both by either of the other two minima.
+\begin{align}
+ r=o(n)\quad&\Longrightarrow\quad
+ M_h(n,r)=(1+o(1))D(n,r,h),\label{eq:sparse}\\
+ h/r\to\infty\quad&\Longrightarrow\quad
+ M_h(n,r)=(1+o(1))h\max\left\{4,\frac{n(n-1)}{r(r-1)}\right\}.
+ \label{eq:far}
+\end{align}
+The first estimate holds along every sequence with \(r=o(n)\)
+and arbitrary \(h\ge1\).
+\end{theorem}
+
+In particular \(M(n,r)=\Theta(n^2/r)\) over the entire range,
+with leading constant one when \(r=o(n)\).
+For fixed \(r\), protection against \(r-2\) erasures costs
+no additional leading term. The conclusion permits a lower-order
+increase in the length. The factor 192 in \eqref{eq:unif} is
+an explicit convenience for the finite bound.
+
+\begin{theorem}[Small widths and timing]\label{thm:timing}
+The following values hold for all three coefficient models.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=.25em]
+\item With a fixed list,
+\[
+ M_h(n,2)=h\binom n2,\qquad
+ M(n,3)=\lfloor n^2/3\rfloor \quad(n\ge3).
+\]
+\item For a fixed list required to work only at generic phases
+and \(h=1\), the minimum is
+\(\lceil(n-1)/(r-1)\rceil\).
+\item If the list may be chosen after seeing the baseline, the
+worst-case minimum at \(h=1\) is \(n-1\). Even fully sequential
+choices cannot lower this worst-case number.
+\end{enumerate}
+\end{theorem}
+
+Here generic means outside a finite union of proper translated
+subtori. For a concrete comparison, with 100 angles and width
+three the three costs are 3,333 fixed measurements for all
+phases, 50 fixed measurements for generic phases and 99
+baseline-dependent measurements for all phases. The cost in
+each case excludes the 100 individual cosines.
+
+\paragraph{Motivation and context.}
+Averaging a Fourier product with its reflected version records
+its real part. At known amplitude this is a cosine, as in
+dihedral signal recovery \cite{EK}. A companion article \cite{W}
+asks how high an order is needed if every correlation through
+that order is available. Here we ask how many individual cosine
+measurements to choose. We assume independent phase coordinates
+and a specified measurement family. In applications a cosine may
+be a Fourier entry assembled from many spatial observations.
+
+The real-frame complement property \cite{BCE} motivates a
+partition test. On the torus it is important to generate the
+integer lattice. The parity part of this test connects the
+problem to binary intersecting codes \cite{Sc,CK}, and width
+three leads exactly to the partition-crossing problem of
+\cite{ABN,DLRT,AT,BT}. We use the published triple-system result
+and the known minimum binary code lengths explicitly.
+The random constructions below have to handle modular
+obstructions in addition to parity.
+
+\paragraph{Plan.}
+Sections~\ref{sec:test}--\ref{sec:small} establish the exact
+tests and Theorem~\ref{thm:timing}.
+Section~\ref{sec:dense} proves \eqref{eq:unif} and the dense
+case of \eqref{eq:far}. Sections~\ref{sec:fixed}
+and~\ref{sec:growing} establish \eqref{eq:sparse} for fixed
+and growing widths. Section~\ref{sec:verify} gives finite
+certificates and the scope of the results. Logarithms are
+natural unless a base is specified.
+
+\section{The exact test and its consequences}\label{sec:test}
+
+For a row list \(\mathcal V=(v_1,\ldots,v_m)\) and a vector \(x\)
+in an additive group with one component per coordinate, write
+\[
+ I(x)=\{j:v_j\cdot x\ne0\}.
+\]
+In particular the group may be \(\TT\) or a prime field.
+Only indices of extra rows occur in \(I(x)\).
+We write \(v|_A\) for projection to a set \(A\) of coordinates.
+
+\begin{proposition}[Two disjoint supports]\label{prop:test}
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=.25em]
+\item The list has distance at least \(h\) in the sense of
+Section~\ref{sec:intro}.
+\item For all nonzero \(x,y\in\TT^n\) with disjoint supports,
+\(|I(x)\cap I(y)|\ge h\).
+\item The same inequality holds for every choice of primes
+\(p,q\), nonzero \(x\in\FF_p^n,\ y\in\FF_q^n\) with disjoint
+supports. The two primes are allowed to differ.
+\item After deleting any fewer than \(h\) rows, for every
+partition of the remaining indices into \(P,Q\) and every
+partition of the coordinates into nonempty \(A,B\), one has
+\[
+ \langle v_j|_A:j\in P\rangle_{\ZZ}=\ZZ^A
+ \quad\text{or}\quad
+ \langle v_j|_B:j\in Q\rangle_{\ZZ}=\ZZ^B .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Given two candidates \(\theta,\phi\), put
+\(x=\theta-\phi,\ y=\theta+\phi\). The two individual cosines
+at a coordinate agree exactly when at least one of the corresponding
+components of \(x,y\) vanishes. Inequivalence means both vectors
+are nonzero. At row \(v_j\) the two readings differ precisely
+when \(j\in I(x)\cap I(y)\). Conversely any such \(x,y\) arise
+by taking real representatives and setting
+\(\theta=(y+x)/2,\ \phi=(y-x)/2\). This proves (i)--(ii).
+
+If (ii) fails, delete the common active rows and assign each
+remaining row to a side that it annihilates. Extend the disjoint
+supports to a partition. Neither side can generate the indicated
+integer lattice. Conversely a proper subgroup of \(\ZZ^A\)
+has a nonzero annihilating vector over some prime field. For
+deficient rational rank one can use the field of two elements.
+For full rank use a prime divisor of the index, by integer
+diagonal reduction. Thus failure of (iv) gives a failure of
+(iii). Finally any finite-field witness gives a circle witness
+by \(x_i\mapsto 2\pi x_i/p,\ y_i\mapsto 2\pi y_i/q\).
+\end{proof}
+
+A useful feature of the proof is that passing to a prime field
+can shrink a support. The test quantifies over all disjoint
+nonempty supports, so no simultaneous preservation of particular
+supports is needed.
+
+\begin{example}[Parity alone can fail]\label{ex:five}
+Use coordinates \(1,\ldots,5\). Measure all six pairs among
+\(2,3,4,5\) and the four sums of coordinate 1 with three of
+the other four. In any obstruction the last four coordinates
+cannot contain entries of both supports, by the pair rows.
+The only possible split has coordinate 1 against some of the
+last four. The projected four rows there form \(J_4-I_4\),
+where \(J_d\) is the all-ones matrix. Its determinant has
+absolute value three. It is invertible modulo two, but the
+vector of ones is killed modulo three. There is a genuine
+ambiguity.
+\end{example}
+
+\begin{example}[The two primes can be forced to differ]\label{ex:mixed}
+Divide seven coordinates into \(A,B\) of sizes three and four.
+Take all pairs within either part, all two-subsets of \(A\)
+with a singleton of \(B\), and all three-subsets of \(B\) with
+a singleton of \(A\). In any obstruction the two supports must
+lie in different parts. A nonzero entry on the other side forces
+the equations
+\[
+ (J_3-I_3)x_A=0,\qquad (J_4-I_4)y_B=0 .
+\]
+All entries on either side must be equal, and the common entries
+are killed by two and three, respectively. Thus every test with
+\(p=q\) succeeds. Taking the two constant nonzero vectors over
+\(\FF_2\) and \(\FF_3\) gives a failure in
+Proposition~\ref{prop:test}.
+\end{example}
+
+In both examples an explicit angle pair is obtained by setting
+the angles in the first part to \(\pi/2\) and those in the
+second to \(\pi/3\), then reversing only the first part.
+In the five-coordinate example the first part is \(\{1\}\).
+A cross pair changes its reading from \(-\sqrt{3}/2\) to
+\(\sqrt{3}/2\). In fact adding any one cross pair repairs
+the list for \emph{every} baseline. The equations above force
+each side of an obstruction to be nonzero and constant on
+its whole part, so the added pair hits both. For the stated
+seven-coordinate baseline, direct enumeration gives 60
+distinct lists on 64 sign classes before the repair and 64
+after it.
+
+\begin{proposition}\label{prop:first}
+Among subset lists, five is the smallest dimension in which
+the parity test can miss an obstruction and seven the smallest
+in which all same-prime tests can miss one. This holds at
+distance one.
+\end{proposition}
+\begin{proof}
+Any square zero--one matrix of order \(d\) has determinant
+bounded in absolute value by
+\((d+1)^{(d+1)/2}/2^d\). Border it by ones, replace the original
+block by \(J_d-2M\), subtract the border row from the other
+rows and apply Hadamard's inequality to the bordered sign
+matrix. In orders one and two the bound gives absolute
+determinant at most one, and in order three at most two.
+In a failing partition with at most four coordinates each
+side has size at most three. Both deficiencies are therefore
+visible modulo two. With at most six coordinates at least one
+side has size at most two. Failure there forces deficient
+rational rank, so any prime from the other side works.
+Examples~\ref{ex:five} and~\ref{ex:mixed} give equality.
+\end{proof}
+
+\subsection{Counting incidences and pairs}
+
+\begin{proposition}[Lower bounds]\label{prop:lower}
+Every list with distance at least \(h\) satisfies
+\begin{align}
+ m&\ge\frac{n(n+h-2)}r,\qquad
+ m\ge\frac{h n(n-1)}{r(r-1)},\label{eq:inc}\\
+ m&\ge 4h\left(1-2(3/4)^n+2^{-n}\right).\label{eq:randomlower}
+\end{align}
+These bounds apply even to arbitrary integer coefficients.
+\end{proposition}
+\begin{proof}
+For each \(i\), the rows using \(i\) must generate the lattice
+of the remaining \(n-1\) coordinates after removal of any
+\(h-1\) rows. Indeed, if generation fails, take a nonzero
+annihilator on the remaining coordinates and put a circle
+element of infinite order on \(i\) alone. Thus at least
+\(n+h-2\) rows use \(i\). Each pair must occur together in
+at least \(h\) rows, by taking the two singleton supports.
+Summing the two requirements gives \eqref{eq:inc}.
+
+For \eqref{eq:randomlower}, assign each coordinate independently
+to the first support, the second, or neither, with probabilities
+\(1/4,1/4,1/2\). Take value one on each support over \(\FF_2\).
+Both are nonempty with probability \(1-2(3/4)^n+2^{-n}\).
+For a row with \(s>0\) odd entries, the probability of odd
+intersection with both supports is
+\((1-2^{1-s})/4\), by expanding the two parity indicators.
+It is zero for a row with no odd entries. Taking expectations
+proves the claim.
+\end{proof}
+
+\subsection{Generic and adaptive observations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:timing}(ii)--(iii)]
+For a fixed list, connect coordinates that occur together
+in a row. If the resulting graph is disconnected, negating
+one component preserves all readings and is generically
+inequivalent. If it is connected, any nonconstant sign
+choice splits a row between the two signs. Equality on that
+row would require at least one of its two nonempty signed
+parts to have angle sum in \(\pi\ZZ\), a proper constraint.
+There are only finitely many rows and sign choices. Hence
+connectivity is exactly the generic test. One row reduces the
+number of components by at most \(r-1\). A common coordinate
+and successive groups of at most \(r-1\) other coordinates
+give the matching construction.
+
+For the baseline-dependent rule, call \(i\) active if
+\(|\cos\theta_i|<1\). If there are any active coordinates,
+choose one as a reference and measure its sum with every other
+active coordinate. The identity
+\[
+ \cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta
+\]
+then fixes all relative signs. Inactive coordinates are already
+determined. Conversely, on the baseline of all zeros the
+angles are independently \(\pm\pi/2\), giving \(2^{n-1}\)
+inequivalent possibilities. Any integer row has at most two
+possible readings there, since the parity of the sum of its
+coefficients fixes whether the reading is zero or a sign.
+A binary decision tree of depth below \(n-1\) cannot succeed.
+\end{proof}
+
+\begin{remark}
+This argument also gives the exact adaptive cost at distance
+one for the worst baseline with precisely \(s\) active entries,
+namely \(\max(0,s-1)\), by fixing the inactive angles at zero.
+\end{remark}
+
+\subsection{Protecting generic and baseline-dependent lists}
+
+Let \(G_h(n,r)\) denote the fixed-list minimum when the
+distance requirement is imposed only on generic inputs and
+all competing answers with the same baseline. Write
+\(A_h(n,r)\) for the worst, over baselines, of the minimum
+list length for that baseline, requiring distance \(h\)
+between every two inequivalent answers. The whole list may
+depend on the baseline and is chosen before any extra reading.
+The next statements hold in all three coefficient models.
+
+\begin{proposition}\label{prop:timing}
+For \(h\ge2\) we have
+\begin{align}
+ G_h(n,r)&=\lceil nh/r\rceil,\label{eq:generic}\\
+ \max\left\{n+h-2,\left\lceil\frac{nh}{2\lfloor r/2\rfloor}
+ \right\rceil\right\}&\le A_h(n,r)\le\lceil nh/2\rceil .
+ \label{eq:adaptive}
+\end{align}
+In particular \(A_2(n,r)=n\) at every width, and
+\(A_h(n,r)=\lceil nh/2\rceil\) for \(r=2,3\) and \(h\ge2\).
+\end{proposition}
+\begin{proof}
+By the generic sign argument, distance \(h\) is equivalent
+to every nontrivial cut being crossed by at least \(h\)
+row supports, counting repetitions. The singleton cuts give
+the lower bound in \eqref{eq:generic}.
+
+For width two use \(\lfloor h/2\rfloor\) copies of a cycle,
+with two copies of the single edge as the cycle for \(n=2\).
+For odd \(h\) add the pairs
+\[
+ \{i,i+k\},\quad 0\le i<n-k,\qquad k=\lfloor n/2\rfloor,
+\]
+numbering vertices from zero in cyclic order. A cut with
+at least four changes of side around the cycle already has
+enough edges. For a cut with two changes, its smaller side
+is an interval of length at most \(k\). The added pairs
+cover all vertices and their endpoints have cyclic distance
+\(k\), so at least one pair crosses that cut. This proves
+the width-two bound, including multiplicities. For comparison,
+Harary's construction \cite{H} attains the corresponding
+simple-graph bound with vertex connectivity \(h<n\).
+
+For \(r\ge3\) put \(m=\lceil nh/r\rceil\). At position
+\(j\) take the interval of \(r\) consecutive vertices
+starting there with multiplicity
+\[
+ \lfloor(j+1)m/n\rfloor-\lfloor jm/n\rfloor.
+\]
+These multiplicities extend periodically. Any \(t\) consecutive
+starts have total multiplicity at least \(\lfloor tm/n\rfloor\).
+Choose two distinct changes of side around a nontrivial
+cut. The starts whose intervals contain a given change as
+an internal step form \(r-1\) consecutive positions.
+If the two sets of starts overlap, their union contains
+\(r\) consecutive positions, giving at least \(h\) rows.
+If disjoint, they give at least
+\(2\lfloor(r-1)m/n\rfloor\ge 2\lfloor2h/3\rfloor\ge h\),
+where the last inequality holds for integers \(h\ge2\).
+This proves \eqref{eq:generic}.
+
+For \eqref{eq:adaptive}, use the width-two construction on
+the active coordinates only, with no rows if there are fewer
+than two. A pair of active angles distinguishes any flip of
+just one of their signs, by the cosine addition identity.
+For the lower bounds use the all-zero baseline. A list
+still distinguishes \(2^{n-1}\) answers after erasing any
+\(h-1\) rows, with at most two values per surviving row.
+Hence its length is at least \(n+h-2\). Also a row with
+an odd number of odd coefficients gives identically zero.
+A row with an even number of odd coefficients distinguishes
+a single sign flip exactly at those odd positions. There
+are at most \(2\lfloor r/2\rfloor\) of them. Counting over
+the \(n\) single flips gives the other lower bound.
+\end{proof}
+
+For example \(G_2(100,3)=67\) and \(A_2(100,3)=100\).
+Both protect against one lost extra reading. At distance
+one the corresponding numbers are 50 and 99.
+
+\section{Triple systems and binary codes}\label{sec:small}
+
+Reduce any integer row modulo two and write \(S_v\) for the
+set of its odd positions. Adjoin a distinguished vertex \(*\)
+to the \(n\) coordinates and replace the row by the odd set
+\[
+ E_v=\begin{cases}
+ S_v,&|S_v|\ \text{odd},\\
+ S_v\cup\{*\},&|S_v|\ \text{even}.
+ \end{cases}
+\]
+For every partition of the \(n+1\) vertices into three nonempty
+parts there must be at least \(h\) sets \(E_v\) meeting each
+part in an odd number of vertices. Indeed, take the two parts
+avoiding \(*\) as the two binary supports. The parity on the
+third part then follows from odd total size.
+
+When \(r\) is odd all these sets have size at most \(r\).
+The sets through a fixed vertex, with that vertex removed,
+are even subsets of the other \(n\) vertices. After any fewer
+than \(h\) deletions their binary span must be the even-weight
+subspace. Otherwise some vector other than zero and the all-ones
+vector is orthogonal to the span and gives a forbidden split
+of those \(n\) vertices. This yields the improvement
+\begin{equation}\label{eq:rootlower}
+ m\ge \frac{(n+1)(n+h-2)}r\quad (r\text{ odd}).
+\end{equation}
+
+\begin{proposition}[Exact reduction for width three]\label{prop:triple}
+Let \(n\ge3\). All three minima at width three equal the
+smallest number of triples, counted with multiplicity, on
+\(n+1\) vertices such that every partition into three nonempty
+parts admits at least \(h\) transversal triples.
+\end{proposition}
+\begin{proof}
+Under the preceding reduction the only useful sets at width
+three have size three, and odd intersection means exactly one
+vertex in each part. Conversely, delete \(*\) from each triple
+that contains it and use the resulting pair or triple as a
+subset measurement. For any two disjoint nonempty supports take
+them as parts one and two, and put all remaining vertices
+including \(*\) in part three. A transversal row uses exactly
+one active coordinate of each support. It therefore contributes
+to both active sets over the circle regardless of the values.
+Apply Proposition~\ref{prop:test}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:timing}(i)]
+At width two, the pair lower bound is attained by taking
+each pair \(h\) times. At width three and distance one,
+Proposition~\ref{prop:triple} reduces the problem to the
+minimum size of a tight triple system, in the terminology
+of \cite{ABN}. The known exact value on \(N\ge3\) vertices is
+\(\lceil N(N-2)/3\rceil\), by \cite{DLRT,AT}, also recorded
+in \cite[p.~3]{BT}. Taking \(N=n+1\) gives
+\(\lceil(n^2-1)/3\rceil=\lfloor n^2/3\rfloor\).
+\end{proof}
+
+\subsection{An exact range for width three and prescribed distance}
+
+Write \(N=n+1\), \(B=\binom N2\). For an integer \(h\) let
+\(e_N(h)\) be the least number of edges in a loopless multigraph
+ \(P\) on these \(N\) vertices satisfying
+\begin{equation}\label{eq:excess}
+ \deg(v)\equiv h(N-1)\pmod2\quad\text{at every vertex},\qquad
+ |E(P)|+hB\equiv0\pmod3,
+\end{equation}
+Equivalently, for even \(h(N-1)\) choose the member
+of \(\{0,2,4\}\) with the required residue. For odd \(h(N-1)\)
+choose the member of \(\{N/2,N/2+1,N/2+2\}\) with that residue.
+Indeed, in the first case one edge is impossible and doubled
+edges give the two nonzero choices. In the second case \(N\)
+is even. Use a perfect matching, a three-edge star with a matching
+on the remaining vertices, or a matching together with a doubled
+edge. The degree lower bound is \(N/2\).
+
+\begin{theorem}\label{thm:tripleexact}
+For \(n\ge3\) and \(h\ge n-2\), all three width-three models satisfy
+\[
+           M_h(n,3)=\frac{h\binom{n+1}{2}+e_{n+1}(h)}{3}.
+\]
+In particular, \(M_h(4,3)=8\) at \(h=2\), even though rounding
+the elementary pair count would give only seven.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:triple} we may work with multisets of
+triples. A partition with two singleton classes forces every
+pair to occur at least \(h\) times. Place an edge on each pair
+for each occurrence beyond \(h\). This excess graph satisfies
+\eqref{eq:excess}, since each triple contributes three pairs
+and adds two at each of its vertices. This proves the lower bound.
+
+We use two classical design results. For any positive integer
+\(r\), a covering of all pairs by triples with multiplicity at
+least \(r\) exists with precisely \(e_N(r)\) excess edges, as
+in the minimum-cover theorem stated in \cite[Theorem~2.3]{Ch}.
+Also, there is a packing of triples with no repeated pair
+leaving precisely \(e_N(-1)\) pairs unused
+\cite[Table~1]{BB}. The packing statement is also obtained from
+the leave version of the same theorem. For \(r=0\) the empty
+cover has zero excess. What remains to verify is the constraint
+for every partition, which a pair covering alone need not meet.
+
+Let \(h=t(N-2)+r\), \(0\le r<N-2\). Adding the complete triple
+system once adds \(N-2\) to all pair counts. Thus the congruences
+in~\eqref{eq:excess} give \(e_N(h)=e_N(r)\). First suppose
+\(r\le N-4\), so \(t\ge1\). Use \(t\) complete systems and
+a minimum \(r\)-cover. For a partition with part sizes
+\(a\le b\le c\) other than two singletons, we have
+\(abc\ge2(N-3)\). To minimize the product, transfer units
+from the smaller parts to the largest until \(a=1,b=2\).
+Consequently the complete systems alone give at least
+\[
+              2t(N-3)\ \ge\ t(N-2)+r=h
+\]
+transversals. This proves the assertion in this case.
+
+For \(r=N-3\), set \(u=t+1\), so \(h=u(N-2)-1\).
+From \(u\) complete systems remove one copy of the packing.
+The pair counts are sufficient and the excess is its leave,
+of size \(e_N(-1)=e_N(h)\). In a partition of sizes
+\(a\le b\le c\), at most \(ab\) transversal triples are removed,
+since each pair from the first two parts occurs at most once
+in the packing. The remaining number is at least \(uabc-ab\).
+Here
+\[
+ abc-(N-2)=(ab-1)(c-1)+(a-1)(b-1)\ge ab-1
+\]
+because \(N\ge4\) implies \(c\ge2\). Hence \(uabc-ab\ge h\).
+The two constructions both attain the lower bound.
+\end{proof}
+
+Some smaller distances require more measurements. For example,
+at \(n=4,h=1\) it would give four, whereas the exact value is
+five. The separate script \texttt{triple\_range.py} builds
+examples from packings and coverings and tests every partition
+on the small ground sets specified there.
+
+\paragraph{A coding lower bound.}
+Let \(\ell_2(n)\) be the shortest length of a binary linear
+code of dimension \(n\) in which any two nonzero codewords
+have intersecting supports. These are exactly the minimal
+binary codes, since disjoint supports are equivalent to proper
+containment after adding one of the two words to the other
+\cite{Sc,CK}. Append the rows of the measurement matrix modulo
+two to the \(n\) coordinate rows. Their evaluation on binary
+inputs gives such a code. The coordinate rows handle overlapping
+inputs, and Proposition~\ref{prop:test} handles disjoint ones.
+Consequently
+\begin{equation}\label{eq:code}
+ \mi(n,r)\ge\ell_2(n)-n.
+\end{equation}
+At distance one without a width constraint, the binary test
+alone attains this bound by choosing an information set in a
+shortest code. The integer tests are a further condition.
+
+\begin{table}[ht]
+\centering
+\caption{Exact distance-one lengths from \eqref{eq:code} and
+the verified lists in Section~\ref{sec:verify}. The last columns
+give widths sufficient for the stated length. They do not assert
+necessity of those widths.}\label{tab:short}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(n\)&\(\ell_2(n)\)&Extra rows&Subset width&Signed width\\
+\midrule
+2&3&1&2&2\\
+3&6&3&2&2\\
+4&9&5&3&3\\
+5&13&8&3&3\\
+6&15&9&4&4\\
+7&20&13&4&4\\
+8&24&16&5&4\\
+\bottomrule
+\end{tabular}
+\end{table}
+The binary lengths in Table~\ref{tab:short} are taken from
+\cite[Table~2]{CK}. For the larger entries the published
+lower bounds include computational classification. We provide
+the angle measurements for the upper bounds, together with a
+finite integer check. None of the asymptotic proofs use these
+tabulated lengths.
+
+\section{A finite bound and high redundancy}\label{sec:dense}
+
+For a matrix over the integers, if some \(s\)-row square minor
+of order \(s\) is nonzero, its absolute value is at least
+\(p^{s-t}\) whenever the matrix has rank \(t<s\) modulo \(p\).
+Indeed integer row additions, row swaps and multiplication of
+rows by units modulo \(p\) reduce the last \(s-t\) rows of
+the minor to zero modulo \(p\). The determinant then has the
+stated divisibility. We will use this elementary observation
+several times.
+
+\begin{lemma}[Finite descriptions of a failure]\label{lem:cert}
+Let \(m\ge d\) independent rows in \(\{0,1\}^d\) have a common
+distribution. Restrict attention to pairs of disjoint nonempty
+supports in a given collection. Suppose for each such pair and
+any vectors nonzero throughout those supports over two fields,
+each either a prime field or \(\QQ\), a fresh row is active
+on both with probability at least \(\gamma\).
+Then the probability that some prime-field pair on these
+supports has fewer than \(h\) common active rows is at most
+\begin{equation}\label{eq:certificate}
+ (12\e m/d)^d\,\bP\{\bin(m-d,\gamma)<h\}.
+\end{equation}
+Here a binomial variable with zero trials is identically zero.
+\end{lemma}
+\begin{proof}
+Suppose failure occurs on supports \(A,B\). Assign all rows
+except their common active rows to sides on which they vanish,
+breaking ties arbitrarily. For each side, use only the columns
+of its support. We show that the assigned rows can be certified
+to vanish against a vector of full support using at most the
+number of columns in selected rows and one of finitely many
+field choices.
+
+Suppose the original side uses \(\FF_p\). Choose a basis of
+its assigned rows modulo \(p\), and extend this to a rational
+row basis among the assigned rows. This is possible since
+independence modulo \(p\) implies rational independence.
+If the two ranks agree, the rational kernel of the selected
+rows has a vector of full support. Indeed, no coordinate unit
+lies in the rational row span. Such membership would persist
+modulo \(p\) by solving with a maximal minor nonzero modulo \(p\),
+contrary to the given full-support vector. A rational vector
+space is not a finite union of proper linear subspaces, so a
+single kernel vector suffices. It annihilates all assigned rows.
+
+If the rank drops, \(p\) divides a nonzero maximal square minor
+of the selected rows. Take a prescribed such minor, for instance
+the first in lexicographic order. Modulo each prime divisor
+consider the kernel of the selected rows. The original prime
+is included, and the chosen rows span all assigned rows modulo
+that prime. For each admissible field choose a single full-support
+kernel vector by a fixed rule when one exists. This choice uses
+only the selected rows. For \(a\) columns the number of field
+choices, including \(\QQ\), is at most \(2^a\), since a nonzero
+minor has absolute value at most \(a^{a/2}\) and
+\(1+(a/2)\log_2 a\le2^a\).
+
+There are at most \(3^d\) ordered support pairs and at most
+\(2^d\) field choices in total for a given pair and selection.
+At most \(d\) rows are selected, each with one of two side
+labels. The number of such choices is at most
+\[
+ \sum_{j=0}^d\binom mj2^j\le(2\e m/d)^d,
+\]
+by evaluating the binomial expansion at \(d/(2m)\).
+For each selection expose only those rows. The remaining rows
+are independent. Every assigned row still vanishes on at least
+one of the two chosen vectors for the successful description,
+so fewer than \(h\) remaining rows can hit both. A union bound
+proves \eqref{eq:certificate}.
+\end{proof}
+
+\begin{lemma}[A local list]\label{lem:local}
+On \(d\ge2\) coordinates one can obtain distance \(h\) with
+at most \(40d+16(h-1)\) subset measurements.
+\end{lemma}
+\begin{proof}
+Take \(m=40d+16(h-1)\) rows of independent fair bits. For any
+nonzero field vector, conditioning on all but a single nonzero
+coordinate gives probability at least \(1/2\) of a nonzero
+reading in that field. Disjoint supports give independence,
+so use \(\gamma=1/4\) in Lemma~\ref{lem:cert}. For
+\(X\sim\bin(m-d,1/4)\),
+\[
+ \bP(X<h)\le4^{h-1}\EE[4^{-X}]=4^{h-1}(13/16)^{m-d}.
+\]
+With \(z=(h-1)/d\), the logarithm of the bound in
+\eqref{eq:certificate} divided by \(d\) is at most
+\[
+ \log(480\e)+39\log(13/16)
+ +z\big(0.4+\log4+16\log(13/16)\big)<0,
+\]
+using \(\log(1+0.4z)\le0.4z\). Hence some list works by
+Proposition~\ref{prop:test}. Useless rows can be removed.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:unif}]
+The lower bound follows from Proposition~\ref{prop:lower}.
+Set \(b=\lfloor r/2\rfloor\) and partition the coordinates
+into \(t=\lceil n/b\rceil\ge2\) groups of size at most \(b\).
+On the union of every two groups use Lemma~\ref{lem:local}.
+Every pair of nonempty disjoint supports meets some such union
+in two nonempty sets, whether or not they meet a common group.
+The number of rows is at most
+\[
+ 40n(t-1)+8(h-1)t(t-1).
+\]
+Since \(t-1\le(n-1)/b\), \(t\le3n/(2b)\), \(r/b\le3\) and
+\(r(r-1)/b^2\le6\), the two terms are bounded by \(120D\)
+and \(72D\), respectively.
+\end{proof}
+
+\subsection{Rows conditioned on the width bound}
+
+Suppose independent bits with success probability \(p\le1/2\)
+form a random row. For a vector supported on \(a\) coordinates
+over any field, the probability of a nonzero dot product is
+at least
+\begin{equation}\label{eq:coin}
+ \frac{1-(1-2p)^a}{2}.
+\end{equation}
+Use independent selectors of probability \(2p\), then assign
+a fair bit on selected positions. Conditional on selecting some
+support position, expose all bits except one such position.
+This gives \eqref{eq:coin}. For two disjoint supports the
+unconditioned events are independent. Conditioning the row to
+have weight at most \(r\) decreases any event probability by
+at most the probability that the weight exceeds \(r\).
+
+\begin{proposition}\label{prop:far}
+If \(r/n\) is bounded away from zero and \(h/n\to\infty\), then
+\eqref{eq:far} holds.
+\end{proposition}
+\begin{proof}
+The lower bound follows from \eqref{eq:inc} and
+\eqref{eq:randomlower}. Put \(b=\min(1/2,r/n)\) and fix
+\(0<\varepsilon<1/4\). Use the row distribution just described
+with \(p=(1-\varepsilon/8)b\), conditioned on weight at most
+\(r\). The discarded probability is exponentially small in
+\(n\) by a binomial tail bound. Any two disjoint nonzero field
+vectors are hit together with probability at least \(p^2-o(1)\).
+Choose \(m=\lceil(1+\varepsilon)h/b^2\rceil\).
+The mean in the binomial term of \eqref{eq:certificate} exceeds
+\((1+\varepsilon/3)h\) for large \(n\).
+Its lower tail is \(\exp(-\Omega_\varepsilon(h))\), while
+the logarithm of the prefactor is \(O(n\log(m/n))=o(h)\).
+Letting \(\varepsilon\) decrease to zero proves the claim.
+\end{proof}
+
+For clarity, the elementary probability bounds used here and
+below follow from
+\[
+ \bP(X\ge a)\le\e^{-\lambda a}(1-u+u\e^\lambda)^N
+ \quad(X\sim\bin(N,u),\ \lambda>0)
+\]
+and the corresponding inequality with \(\lambda<0\) for a
+lower tail. In particular fixed relative deviations from a
+binomial mean \(\mu\) have probability at most
+\(\exp(-c\mu)\) with \(c>0\) depending only on the deviation.
+The lower-tail bound remains valid for sequential trials whose
+conditional success probabilities are at least \(u\), by
+iterating the conditional exponential-moment inequality.
+
+\section{Fixed width and distance}\label{sec:fixed}
+
+In this section fix \(r\ge3\) and \(L\ge r-1\). Our aim is
+\begin{equation}\label{eq:fixed}
+ M_L(n,r)\le\left(\frac{L}{r(r-1)}+o(1)\right)n^2 .
+\end{equation}
+To see the source of the constant, split the coordinates into
+\(r\) groups. Once tests inside each group are provided, it
+suffices to test disjoint supports such that no group meets
+both. We call such supports \emph{separated by the groups}.
+A row is \emph{simple for \(A,B\)} if it meets each of these
+sets exactly once. Such a row hits both vectors for every
+choice of their nonzero values.
+
+\begin{lemma}[Across the groups]\label{lem:cross}
+Let the \(r\) groups have \(q\) coordinates each, with
+\(q\equiv1\bmod (r-1)!\). There exist \(Lq^2+o(q^2)\) subset
+rows of width at most \(r\) that hit every nonzero pair of
+prime-field vectors on supports separated by the groups at
+least \(L\) times.
+\end{lemma}
+
+\begin{proof}[Derivation of \eqref{eq:fixed} from the lemma]
+Let \(q\) be the least integer at least \(n/r\) satisfying the
+congruence. Add zero coordinates to reach \(rq\) positions.
+Deleting these positions from the constructed rows is harmless
+since we can extend both vectors by zeros. For large \(n\)
+we have \(r\le q<n\). Inside each group take \(M_L(q,r)\)
+rows. If some group meets both supports these internal rows
+suffice. Apply the lemma to the remaining cases. Thus
+\[
+ M_L(n,r)\le rM_L(q,r)+Lq^2+o(q^2).
+\]
+The upper limit \(c=\limsup M_L(n,r)/n^2\) is finite by
+\eqref{eq:unif}. Since \(q=n/r+O_r(1)\), it satisfies
+\(c\le c/r+L/r^2\), as required.
+\end{proof}
+
+\subsection{Three groups}
+
+For \(r=3\), label the groups by copies of \(\ZZ/q\ZZ\) and
+take the triples
+\[
+ (u,v,u+v+j),\qquad u,v\in\ZZ/q\ZZ,\quad 0\le j<L.
+\]
+For each position \(x\) add \(L\) copies of a pair joining it
+to any one position in a different group. This adds \(3Lq\)
+rows. For separated nonempty supports, one support lies in
+just one group. Take \(x\) in this support. The other support
+is a subset of the two remaining groups. If it fills them both,
+the added pairs work.
+
+Otherwise consider the graph of triples through \(x\) with
+\(x\) removed. After relabelling it consists of \(L\) consecutive
+cyclic matchings between the two remaining groups. A simple
+triple through \(x\) is precisely an edge crossing the cut
+given by the other support. Write \(U,V\) for its two parts
+in the two copies of \(\ZZ/q\ZZ\). The cut size is
+\(\sum_{j=0}^{L-1}|(U+j)\mathbin{\triangle}V|\).
+If the sizes differ this is at least \(L\). Otherwise \(U,V\)
+are nonempty proper subsets of equal size. Each nonzero term
+is at least two. If at most one term vanishes we get
+\(2(L-1)\ge L\). If two vanish then \(U,V\) are invariant
+under a common nontrivial subgroup of translations (take
+\(q>L\)). Each nonzero term is then at least four. Consecutive
+terms cannot both vanish, since \(U\) is proper and nonempty.
+This gives at least \(4\lfloor L/2\rfloor\ge L\), proving
+Lemma~\ref{lem:cross} for \(r=3\).
+
+\subsection{Transversal layers for four or more groups}
+
+Assume \(r\ge4\), so \(L\ge3\). A layer consists of \(q^2\)
+rows with one position in each group. The positions in groups
+\(i=0,\ldots,r-1\) have labels
+\[
+ u+i v\pmod q,\qquad u,v\in\ZZ/q\ZZ .
+\]
+Every pair of positions in different groups specifies a
+unique row, since each nonzero difference of group indices
+is a unit modulo \(q\). Independently for each layer and
+each group assign the labels to its positions by a uniform
+random permutation. Take \(L\) such layers. Independently
+select each pair of positions in different groups with
+probability \(\rho\in(0,1)\), and add \(L\) copies of every
+selected pair. With probability tending to one, this adds
+at most \(2\rho L\binom r2 q^2\) rows.
+
+Write \(a=|A|\le b=|B|\) and \(s=a+b\) for separated supports.
+Choose \(C>6/\rho\). With probability tending to one, every
+choice with \(a\ge C\log q\) has a selected pair between
+\(A\) and \(B\). Indeed the failure probability for given
+sizes is at most
+\[
+ (rq)^{a+b}(1-\rho)^{ab}
+ \le \exp\{2b\log(rq)-\rho ab\},
+\]
+which is summable over these sizes with sum tending to zero.
+We handle the remaining sizes in three steps.
+
+\paragraph{Small total size.}
+Suppose \(s\le6C\log q\). Call a choice bad if it has fewer
+than \(L\) simple rows in the layers together. For \(s=2\)
+there are exactly \(L\). For \(s\ge3\) we claim that the
+probability of being bad for prescribed supports is at most
+\begin{equation}\label{eq:grow}
+ \exp\{O_{r,L}(s\log(s+1))\}\,
+ (q-s)^{-[L(s-2)+1]/2}.
+\end{equation}
+In layer \(j\) let \(u_j\) be the number of simple rows.
+Take the complete bipartite graph on \(A,B\) and delete the
+\(u_j\) edges for which the unique row is simple. It has at
+most \(1+u_j\) components, counting isolated vertices. Every
+remaining edge belongs to the complete bipartite graph
+contributed by a row with at least three positions in
+\(A\cup B\) and at least one in each side.
+
+In each component reveal the label of one seed position.
+Grow the revealed set using the intersections of these latter
+rows with \(A\cup B\). At each step choose an intersection
+containing a revealed position and at least one new position.
+Such steps exist until the component is exhausted, by
+connectivity. To bound their probability, prescribe a schedule
+of seeds and intersections first. Require only the incidences
+in this schedule, ignoring other constraints. If two or more
+positions of an intersection are known, they determine the
+row. Each of the \(w\) new positions then has at most one
+acceptable label among at least \(q-s\). If just one is known,
+reveal one new position freely and force the other \(w-1\),
+where \(w\ge2\). Either way the conditional probability is
+at most \((q-s)^{-w/2}\). This exposure uses only revealed
+labels, so the unused labels in each group stay uniform.
+
+There are at most \(s\) steps and seed choices per layer
+counted together, each specifying at most \(r\) positions
+and their roles. The total number of schedules is bounded
+by the exponential factor in \eqref{eq:grow}. At least
+\(s-1-u_j\) positions in layer \(j\) are added after seeds.
+Summing over the independent layers and using
+\(\sum_j u_j\le L-1\) proves \eqref{eq:grow}.
+
+There are at most \((2rq)^s\) support choices. As \(L\ge3\),
+the expected number of bad choices at size \(s\) is at most
+\(q^{(5-s)/2+o(1)s}\), with the error uniform up to
+\(6C\log q\). The sum is \(o(q^2)\). With probability tending
+to one the number to repair is \(o(q^2)\), by Markov's
+inequality. Add \(L\) copies of one cross pair for each.
+
+\paragraph{Intermediate size.}
+We now have \(a<C\log q\), \(s>6C\log q\), so \(b>5a\).
+Suppose \(b\le\eta q\) for a sufficiently small fixed
+\(\eta>0\). Fix \(x\in A\). In each layer the \(q\) rows
+through \(x\) form \(q\) bins, each containing one position
+from every other group. Reveal the positions of \(A\), then
+the positions of \(B\). In a group meeting \(B\) the allocation
+to bins is a uniform injection, independent across groups
+and layers conditional on the pivot labels. Call an arrival
+a collision if its bin already contains another position
+of \(A\) besides \(x\), or an earlier arrival from \(B\).
+Its conditional probability is at most \(s/(q-b)\).
+
+Counting \(B\)-positions in a bin with another \(A\)-position
+charges one collision per arrival. A bin with no other
+\(A\)-position and \(k\ge2\) arrivals charges \(k-1\ge k/2\).
+Thus fewer than \(L\) simple rows at \(x\) require at least
+\((Lb-L+1)/2\) collisions. For fixed supports the probability
+is at most
+\[
+ 2^{Lb}\left(\frac{s}{q-b}\right)^{(Lb-L+1)/2}.
+\]
+The number of support choices at given sizes is at most
+\(\binom{rq}{s}2^s\le(K_r q/b)^{5b/4}\) for a constant
+\(K_r\). Uniformly here \(b\to\infty\) and
+\((Lb-L+1)/2\ge7b/5\) for large \(q\). Multiplying the bounds
+gives at most \((K_{r,L}(b/q)^{3/20})^b\). Choose \(\eta\)
+so that the base is below \(1/2\). The sum over these \(a,b\)
+tends to zero.
+
+\subsection{Large supports in the rows through one position}
+
+We finish the proof of Lemma~\ref{lem:cross} when \(a<C\log q\)
+and \(b\ge\eta q\). Here the existence of simple rows alone
+would be too strong a requirement. Fix a pivot \(x\in A\).
+Delete its group from the rows through \(x\) in the \(L\)
+layers. The resulting incidence matrix \(H_x\) has \(Lq\) rows
+and \(kq\) columns with \(k=r-1\). Each layer partitions the
+\(k\) other groups into \(q\) bins by independent uniform
+permutations, conditional on the pivot label. The distribution
+of these bins does not depend on that label.
+
+\begin{lemma}\label{lem:links}
+With probability tending to one, simultaneously for all \(x\)
+and all primes \(\ell\), the nullity of \(H_x\) over \(\FF_\ell\)
+is \(o(q)\).
+\end{lemma}
+\begin{proof}
+First fix \(\ell\). For a candidate kernel vector prescribe
+the counts of the \(\ell\) symbols in each group. Let \(N_i\)
+be the number of arrangements with those counts in group \(i\).
+There are \(\prod_{i=1}^k N_i\) candidates of the prescribed
+types. In one layer, after revealing every group except one
+with largest \(N_i\), zero bin sums determine the entire
+arrangement of that last group. The probability of success is
+at most \(1/\max_i N_i\). Since \(L\ge k\), the expected number
+of surviving vectors of those types is at most one. Thus
+\[
+ \EE|\ker_{\FF_\ell} H_x|\le(q+1)^{k\ell}.
+\]
+For any fixed \(\delta>0\), Markov's inequality gives probability
+at most \((q+1)^{k\ell}\ell^{-\delta q}\) for nullity
+at least \(\delta q\). This suffices for all \(rq\) pivots
+and any fixed finite set of primes.
+
+Include the prime two. On the resulting event each rational
+rank is at least \(kq-\delta q\). Choose a nonzero minor of
+that rank. It has absolute value at most \(k^{kq/2}\) by the
+row norms. For \(\ell>k^{k/(2\delta)}\) the rank drop is at
+most \(\delta q\) by the divisibility observation in
+Section~\ref{sec:dense}. Include all smaller primes in the
+original finite set. This gives a uniform bound \(2\delta q\)
+with probability tending to one for every fixed \(\delta>0\).
+Letting \(\delta\) decrease sufficiently slowly proves the lemma.
+\end{proof}
+
+\begin{lemma}[Counting supports]\label{lem:count}
+Let \(H\) be an integer matrix with \(d=O(q)\) columns and
+bounded entries. If its nullity over every prime field is at
+most \(t=o(q)\), then the union over all primes of the sets of
+supports of its kernel vectors has cardinality \(\exp(o(q))\).
+\end{lemma}
+\begin{proof}
+For a fixed field and a kernel vector \(z\), take a basis
+among the coordinate units at the zero positions of \(z\)
+modulo the row space of \(H\). Write \(J\) for the indices
+chosen. At most \(t\) units are needed. Adjoin them as rows
+to obtain \(H_J\). The zero positions are exactly the indices
+\(i\) for which the unit \(e_i\) belongs to its row space,
+by the basis property and orthogonality to \(z\).
+
+For fixed \(J\), take one nonzero minor of maximal rational
+rank for \(H_J\) and each of the \(d\) matrices obtained by
+appending one \(e_i\), with empty determinant one. Except at
+primes dividing their product, all ranks agree with the
+rational ranks. Thus there is just one resulting set of
+indices away from those primes. By Hadamard's inequality
+the product has \(O(q^2\log(q+1))\) distinct prime factors.
+There are at most \(\sum_{j\le t}\binom dj=\exp(o(q))\)
+choices of \(J\), proving the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:cross}]
+Assume the event of Lemma~\ref{lem:links}. If two vectors
+as above have fewer than \(L\) common hits, delete from
+\(H_x\) the rows containing another member of \(A\), and also
+the common hits at \(x\). Each other member occurs with \(x\)
+at most once per layer, so at most \(L(a-1)+L-1=O(\log q)\)
+rows are deleted. On every remaining row the first vector
+has nonzero sum, contributed by \(x\) alone. The second must
+therefore be in the kernel of the reduced matrix, over its
+own prime field.
+
+The number of possible deletions is \(\exp(O(\log^2 q))\).
+The nullities increase by at most the number of deletions.
+By Lemma~\ref{lem:count}, over all pivots, deletions and primes,
+there are only \(\exp(o(q))\) candidate pairs \((x,B)\).
+For each with \(|B|\ge\eta q\) the probability of no selected
+pair joining \(x\) to \(B\) is at most \(\exp(-\rho\eta q)\).
+The pair selection was independent of the layers, so a union
+bound excludes all these failures with probability tending
+to one.
+
+Combining the size ranges gives a construction of length
+at most \(Lq^2+2\rho L\binom r2 q^2+o(q^2)\) for every fixed
+\(\rho>0\). Letting \(\rho\) decrease to zero gives the
+asserted asymptotic bound.
+\end{proof}
+
+\section{Growing width below linear scale}\label{sec:growing}
+
+Assume now \(r\to\infty,\ r=o(n)\) and \(r-1\le L=O(r)\).
+Fix \(0<\varepsilon<1/4\) and take
+\begin{equation}\label{eq:growsample}
+ p=(1-\varepsilon/8)r/n,\qquad
+ m=\left\lceil(1+\varepsilon)\frac{L n(n-1)}{r(r-1)}
+ \right\rceil .
+\end{equation}
+Sample \(m\) independent rows, each consisting of Bernoulli
+\(p\) bits conditioned on weight at most \(r\). The probability
+discarded before conditioning is \(\exp(-\Omega_\varepsilon(r))\)
+or smaller, even after prescribing one or two positions to
+be present. In particular
+\[
+ m/n\longrightarrow\infty,\qquad L=o(n),\qquad
+ mp^2=\Theta(L),\qquad mp\ge(1+3\varepsilon/4)n
+\]
+for all sufficiently large \(n\).
+
+The number of rows through a fixed pair has mean at least
+\((1+\varepsilon/2)L\). The expected number of pairs occurring
+fewer than \(L\) times is at most \(n^2\exp(-c_\varepsilon L)\).
+Add \(L\) copies of each such pair. The expected added length
+is \(o(m)\), since \(r^2\exp(-c_\varepsilon L)\to0\). With
+probability tending to one the cost is \(o(m)\).
+We show that this repair suffices with probability tending
+to one. As before write \(a=|A|\le b=|B|\), \(s=a+b\), now
+for arbitrary disjoint nonempty supports. Fix a sufficiently
+small constant \(\tau>0\) depending on \(\varepsilon\).
+
+\subsection{When both supports have appreciable sampling probability}
+
+If \(pa\ge\tau\), both supports have this property. By
+\eqref{eq:coin} a fresh row hits any such pair of field vectors
+with probability at least
+\[
+ \left(\frac{1-\exp(-2\tau)}2\right)^2-o(1).
+\]
+Use Lemma~\ref{lem:cert} with \(d=n\) and a fixed positive
+lower bound on this expression. The logarithm of its prefactor
+is \(O(n\log(m/n))=o(m)\), while \(L=o(m)\) makes the binomial
+tail at most \(\exp(-\Omega_\tau(m))\). This treats the first
+range simultaneously over all primes.
+
+\subsection{A small support opposite a large one}
+
+We need a rank estimate that permits kernel vectors on small
+sets, for instance at columns that have not been sampled.
+
+\begin{lemma}\label{lem:thin}
+Let \(d\le n\) and take \(n+2\lfloor\varepsilon n/8\rfloor\)
+independent rows of \(d\) Bernoulli \(p\) entries conditioned
+on weight at most \(r-1\), with the parameters of
+\eqref{eq:growsample}. Except with probability at most
+\(\exp(-c n)\), the kernel over every prime field contains
+no vector of support size at least \(\tau/p\), where
+\(c>0\) depends only on \(\varepsilon,\tau\).
+\end{lemma}
+\begin{proof}
+Let \(u=(1-\exp(-2\tau))/4>0\). For large \(n\) the chance
+of a nonzero dot product against any one vector of the
+indicated size, over a prime field or \(\QQ\), is at least
+\(u\) by \eqref{eq:coin}. Fix \(0<\delta<\varepsilon u/100\)
+and put \(N=\lfloor\varepsilon n/8\rfloor\).
+
+\paragraph{First \(n\) rows.}
+Over a specified field, a subspace of codimension at least
+\(\delta n\) fixes at least \(\delta n\) pivot entries once
+the others are exposed. Thus, while the row span has such
+codimension, the conditional probability that the next row
+does not increase the rank is at most
+\[
+ \frac{(1-p)^{\delta n}}{\bP\{\bin(d,p)\le r-1\}}
+ \le 2\exp(-p\delta n)=o(1).
+\]
+If the final codimension exceeds \(\delta n\), more than
+\(\delta n\) failures were needed while this estimate held.
+A union bound over failure positions gives probability at
+most \(2^n(2\exp(-p\delta n))^{\delta n}\). Apply it over
+\(\QQ\) and all primes at most \(n^{1/\delta}\).
+For larger primes use a nonzero maximal rational minor of
+these rows. Its absolute value is at most \(n^{n/2}\), so
+the rank drop is at most \(\delta n/2\) by divisibility.
+Outside an event of probability \(\exp(-\Omega(n))\) all
+the initial nullities are at most \(2\delta n\).
+
+\paragraph{Next \(N\) rows.}
+Work over \(\QQ\). As long as there is a kernel vector with
+at least \(\tau/p\) nonzero entries, choose one using only
+previous rows. The rank increases with conditional probability
+at least \(u\). Once there is no such vector, additional rows
+cannot create one. Count all trials after this stopping point
+as successes. Since \(2\delta n<uN/2\) for large \(n\), the
+probability of a remaining large vector is exponentially
+small by the sequential lower-tail bound.
+
+The union of the supports of a rational vector space is itself
+the support of one vector in the space, by avoiding a finite
+union of proper subspaces. Thus the union of rational kernel
+supports now has size below \(\tau/p\). Fix a nonzero maximal
+rational minor of the rows observed so far. Every prime not
+dividing it has the same rank. All coordinate units in the
+rational row span remain in the modular span at such primes,
+by solving using that minor. Hence the same support bound
+holds for these primes.
+
+\paragraph{Last \(N\) rows.}
+The chosen minor has only \(O(n\log n)\) distinct prime factors.
+Conditional on the previous rows they are fixed. For each
+of them repeat the rank-increase argument on this last,
+independent batch starting with nullity at most \(2\delta n\).
+The union bound costs a polynomial factor, proving the lemma.
+\end{proof}
+
+Now suppose \(pa<\tau\le pb\). There are \(\exp(o(n))\)
+choices of \(A\), since \(\tau/p=o(n)\). A row meets \(A\)
+exactly once with probability at least
+\[
+ ap(1-p)^{a-1}(1-o(1))\ge p(1-\tau)(1-o(1)).
+\]
+The first inequality uses the binomial tail outside \(A\)
+conditional on a single selected position in \(A\). Choose
+\(\tau<\varepsilon/16\). With failure probability
+\(\exp(-\Omega_\varepsilon(n))\) for each \(A\), there are
+at least \(K=\lceil(1+\varepsilon/2)n\rceil\) such rows.
+
+Condition on their index set and take the first \(K\). Off
+\(A\) they are independent with the law of Lemma~\ref{lem:thin}.
+Every one is active on the first vector. Erase any fewer than
+\(L\) of them. As \(L=o(n)\) there are \(\exp(o(n))\) choices
+of the erased indices, and enough rows remain for the lemma.
+Apply it to the first required number of surviving rows and
+take the union bound over \(A\) and erasures. There is then
+no kernel vector on the other side of size at least \(\tau/p\),
+simultaneously over all primes. This precludes fewer than
+\(L\) common hits in this range.
+
+\subsection{Two small supports}
+
+It remains to consider \(pb<\tau\), hence \(sp<2\tau\).
+If a pair across the two supports was repaired, its \(L\)
+copies work. Otherwise each of the \(ab\) pairs already
+occurs at least \(L\) times in the sampled rows. When
+\(ab=1\) this suffices. If \(ab\ge2\) but there are fewer
+than \(L\) simple rows, at least \(Lab-L+1\ge Lab/2\)
+cross-pair incidences occur in rows containing at least three
+positions of \(A\cup B\). Some \(x\in A\) accounts for at
+least \(Lb/2\) of these incidences.
+
+Fix \(A,B,x\). For one row let \(Y\) count the selected
+positions in \((A\cup B)\setminus\{x\}\). Set
+\[
+ Z=\ind_{\{x\ {\rm selected}\}}Y\ind_{\{Y\ge2\}},\qquad
+ w=sp,\qquad \lambda=\tfrac12\log(1/w).
+\]
+For the conditioned row, bound the excess over one in its
+exponential moment by twice the unconditioned excess. This
+is valid since the conditioning event has probability at
+least \(1/2\) and the excess is nonnegative. Thus
+\[
+ \EE\e^{\lambda Z}
+ \le 1+2p\sum_{k\ge2}\frac{(w\e^\lambda)^k}{k!}
+ \le 1+K_0pw
+\]
+for an absolute constant \(K_0\), since \(w\e^\lambda=\sqrt w\).
+The sum of the \(Z\)'s over the rows bounds from above the
+indicated incidences at \(x\). Independence, \(b\ge s/2\)
+and \(mp^2=O(L)\) give
+\begin{equation}\label{eq:tiny}
+ \bP\left\{\sum_{j=1}^m Z_j\ge Lb/2\right\}
+ \le \exp\left\{K_1Ls-\frac{Ls}{8}\log(1/w)\right\}.
+\end{equation}
+At fixed \(s\) there are at most
+\(s2^s\binom ns\le(K_2 r/w)^s\) choices, with constants
+independent of \(\tau\). Take \(2\tau\) small enough that
+\(K_1\le\log(1/(2\tau))/32\). Since \(L\ge r-1\to\infty\),
+\(\log(K_2r)=o(L)\). For large \(n\) the union bound at
+size \(s\) is therefore at most
+\(\exp\{-Ls\log(1/w)/32\}\). Its sum over \(s\ge3\) tends
+to zero.
+
+This completes the growing-width construction. After the
+pair repairs it has distance \(L\) by
+Proposition~\ref{prop:test}. Letting \(\varepsilon\) decrease
+to zero in \eqref{eq:growsample} gives
+\[
+ M_L(n,r)\le(1+o(1))\,\frac{L n(n-1)}{r(r-1)} .
+\]
+
+\subsection{Joining the ranges}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+First let \(r=o(n)\) and \(h/r\) be bounded. Set
+\(L=\max(r-1,h)\), so the displayed leading term is
+\(D(n,r,h)\). Along any subsequence one can pass to a further
+subsequence with either \(r,L\) fixed or \(r\to\infty\).
+Use \eqref{eq:fixed} in the former case, the growing-width
+construction in the latter, and the pair formula for \(r=2\).
+
+If \(r=o(n)\) and \(h/r\to\infty\), repeat a distance-\((r-1)\)
+list \(\lceil h/(r-1)\rceil\) times. The rounding factor tends
+to one. Since every sequence of positive ratios \(h/r\) has
+a bounded subsequence or a subsequence tending to infinity,
+these arguments and the lower bound give \eqref{eq:sparse}
+without a restriction on \(h\).
+
+Finally, if \(h/r\to\infty\), pass along any subsequence to
+one on which \(r/n\) has a limit. At limit zero use
+\eqref{eq:sparse}. At positive limit use
+Proposition~\ref{prop:far}. This proves \eqref{eq:far}.
+All lower bounds used here hold for the integer model, and
+all upper bounds use only subsets.
+\end{proof}
+
+\section{Finite certificates and scope}\label{sec:verify}
+
+Here are the extra rows for Table~\ref{tab:short}. For subsets
+the mask of \(S\subseteq[n]\) is \(\sum_{i\in S}2^{i-1}\).
+For example mask 11 adds angles 1, 2 and 4. The cases \(n=2,3\)
+use all pairs.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\(n\)&Subset masks\\
+\midrule
+4&\(3,5,10,13,14\)\\
+5&\(3,5,10,13,19,22,24,28\)\\
+6&\(11,15,18,30,33,39,52,57,60\)\\
+7&\(6,26,41,45,51,52,60,69,75,77,86,90,116\)\\
+8&\(5,53,77,86,87,118,120,122,162,169,170,178,181,198,206,233\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(n=8\) the following signed list has width four. Each
+string is one row, written from coordinate 1 to coordinate 8.
+A dot denotes zero.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\verb|...+.+.-|&\verb|...-+.++|&\verb|..-..+..|&\verb|.+..--+.|\\
+\verb|+-....+-|&\verb|..-+-..-|&\verb|++..-..-|&\verb|.-++.+..|\\
+\verb|.-..+...|&\verb|+--...-.|&\verb|..+-.+..|&\verb|+.+.+.+.|\\
+\verb|...-.-++|&\verb|-...++.+|&\verb|++--....|&\verb|+.....+.|\\
+\end{tabular}
+\end{center}
+
+\paragraph{Origin of the binary patterns.}
+For \(n=6,7,8\) the starting points are the binary generator
+matrices in \cite[Section~4, pp.~13--14]{CK}. Number the columns
+from one. Choose an ordered basis of columns, express every
+other column in that basis, and use these binary coordinate
+vectors as rows. The basis positions in the dimension-six
+matrix are \((14,4,1,11,9,3)\). In the fourth displayed
+dimension-seven matrix they are \((18,7,6,16,14,8,4)\).
+In the first dimension-eight matrix use
+\((18,5,10,9,11,13,15,23)\). The signed list uses the second,
+even, dimension-eight matrix with basis
+\((1,3,11,12,13,14,17,19)\), followed by a search over signs.
+The integer checks below are needed even when the binary
+condition holds.
+
+\paragraph{An unresolved entry.}
+Replacing every minus in the signed list by a plus fails.
+For instance take the first support to be \(\{7\}\), and
+the second vector to be \((0,2,1,0,2,2,0,1)\) modulo three.
+Every row containing 7 kills that vector. Removing mask 44
+from this unsigned list and inserting masks 88 and 228 gives
+a valid list of length 17. Consequently
+\[
+ 16\le M(8,4)\le17,\qquad
+ M_1^{\rm int}(8,4)=M_1^{\rm sgn}(8,4)=M(8,5)=16.
+\]
+Thus the possibility of a strict advantage for signed rows
+remains open in this example.
+
+\subsection{Two ways to check a finite list}
+
+\begin{proposition}[Shorter-side enumeration]\label{prop:algorithm}
+If distance \(h\) fails, there is a witness in
+Proposition~\ref{prop:test}(iii) with first support \(A\)
+of size \(d\le\lfloor n/2\rfloor\) such that one of the
+following holds.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=.2em]
+\item The first vector is the binary indicator of \(A\).
+\item Its restriction to \(A\) is proportional modulo a prime
+\(p\) to the vector of signed maximal minors of \(d-1\)
+projected rows. The prime divides a nonzero determinant
+obtained by appending a further projected row to those rows.
+\end{enumerate}
+For \(d=1\) the vector of empty minors is \((1)\).
+\end{proposition}
+\begin{proof}
+Minimize the total support size of a failing pair, and use
+its smaller support first. Let \(H\) consist of all rows
+annihilating the first vector, restricted to \(A\). Its rank
+modulo the first prime \(p\) is \(d-1\). Otherwise a kernel
+of dimension at least two contains a nonzero vector with
+a prescribed coordinate zero. Substitution can only shrink
+the active row set, contradicting minimality.
+
+If the rational rank is below \(d\), the binary kernel is
+nonzero as well. By minimality any nonzero vector there must
+use all of \(A\) and gives case (i). If the rational rank
+is \(d\), choose \(d-1\) rows independent modulo \(p\).
+Their cofactor vector spans the modular kernel. They extend
+to a rational basis using one more row of \(H\), giving a
+nonzero determinant divisible by \(p\).
+\end{proof}
+
+For a candidate first vector, project its active rows onto
+the complement of \(A\). After every deletion of at most
+\(h-1\) such rows the remainder must generate the full integer
+lattice. Indeed a failure gives a second nonzero vector on
+that complement with fewer than \(h\) common hits. Conversely
+a witness supplies the deletion set by taking its common hits.
+Zero projections can always be ignored. It suffices to try
+deletions of maximum allowed size, or all rows if fewer are
+available. This is the procedure in
+\texttt{checks/observations.py}. It uses integer
+Euclidean row operations and reports a pair of modular
+vectors whenever the test fails.
+
+A second program, \texttt{check\_minors.py}, tests distance
+one without using those routines. It tries every full-support
+first vector normalized at its first position, over the prime
+two and all primes up to a determinant bound in dimension
+\(d\). Use \(d^{d/2}\) for signed rows and the bordered bound
+of Proposition~\ref{prop:first} for subsets. These primes
+suffice by Proposition~\ref{prop:algorithm}. For each active
+pattern it tests that the greatest common divisor of the
+full-size minors on the other side is one. This is equivalent
+to full rank there modulo every prime. A pattern containing
+a previously certified pattern needs no further test.
+
+\begin{table}[ht]
+\centering
+\caption{Exact checks for the lists. Column three counts
+integer span tests in the first program. The last two columns
+count normalized vectors and distinct tests after containment
+pruning in the second.}\label{tab:checks}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+List & Rows & Span tests & Vectors & Minor tests\\
+\midrule
+\(n=2\) &1&2&2&2\\
+\(n=3\) &3&3&3&3\\
+\(n=4\) &5&10&10&10\\
+\(n=5\) &8&15&15&15\\
+\(n=6\) &9&41&41&41\\
+\(n=7\) &13&63&63&63\\
+\(n=8\), subsets, width 5 &16&225&722&421\\
+\(n=8\), signed, width 4 &16&339&212402&485\\
+\(n=8\), subsets, width 4 &17&270&722&389\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both programs accept all the lists of Table~\ref{tab:checks}
+and reject Examples~\ref{ex:five} and~\ref{ex:mixed}. These
+computations certify feasibility. The lower bounds for the
+small optimal lengths use the external code lengths in
+Table~\ref{tab:short}. The accompanying scripts do not repeat
+the code classification.
+
+\subsection{What the model leaves open}
+
+The estimates determine the leading cost below linear width
+and in the high-redundancy regime. At \(r\) proportional to
+\(n\) and \(h=1\) they leave a constant-factor gap. Even when
+\(r=n\) the question of how close the torus optimum is to
+\(\ell_2(n)-n\) remains. The constructions are existence
+arguments. An efficient deterministic construction at the
+same leading cost, together with an efficient decoder, would
+strengthen the results.
+
+A particular correlation problem can constrain the allowed
+integer rows, identify angles under additional symmetries,
+or supply only linear combinations of the cosines. Applying
+the bounds in that setting requires a separate reduction.
+Our results count extra exact scalar cosines for ordered
+phase coordinates. They do not establish a general graph
+reconstruction theorem or a stability bound for small
+real-valued perturbations.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ABN}
+J.~L.~Arocha, J.~Bracho and V.~Neumann-Lara.
+\emph{On the minimum size of tight hypergraphs}.
+\href{https://www.matem.unam.mx/~roli/investigacion/articulos/OntheMinimum.pdf}{Journal
+of Graph Theory \textbf{16} (1992), 319--326}.
+
+\bibitem{AT}
+J.~L.~Arocha and J.~Tey.
+\emph{The size of minimum 3-trees}.
+\href{https://doi.org/10.1002/jgt.20197}{Journal of Graph
+Theory \textbf{54} (2007), 103--114}.
+
+\bibitem{BB}
+R.~F.~Bailey and A.~C.~Burgess.
+\emph{Generalized packing designs}.
+\href{https://arxiv.org/abs/1107.4120}{arXiv:1107.4120},
+Table~1.
+
+\bibitem{BCE}
+R.~Balan, P.~G.~Casazza and D.~Edidin.
+\emph{On signal reconstruction without phase}.
+\href{https://math.umd.edu/~rvbalan/PAPERS/MyPapers/AbsValFrame_ACHAarticle.pdf}{Applied
+and Computational Harmonic Analysis \textbf{20} (2006), 345--356}.
+
+\bibitem{BT}
+C.~Bujt\'as and Zs.~Tuza.
+\emph{Partition-crossing hypergraphs}.
+\href{https://arxiv.org/abs/1802.09622}{arXiv:1802.09622}, 2018.
+
+\bibitem{Ch}
+J.~Chaffee.
+\href{https://etd.auburn.edu/handle/10415/4291}{\emph{3-Cycle
+Systems and Structure within Graph Decompositions}}.
+Ph.D. dissertation, Auburn University, 2014, Theorem~2.3.
+
+\bibitem{CK}
+V.~Chubenko and S.~Kurz.
+\emph{Divisible minimal codes}.
+\href{https://arxiv.org/abs/2312.00885v3}{arXiv:2312.00885v3}, 2025.
+
+\bibitem{DLRT}
+K.~Diao, G.~Liu, D.~Rautenbach and P.~Zhao.
+\emph{A note on the least number of edges of 3-uniform
+hypergraphs with upper chromatic number 2}.
+\href{https://doi.org/10.1016/j.disc.2005.12.020}{Discrete
+Mathematics \textbf{306} (2006), 670--672}.
+
+\bibitem{EK}
+D.~Edidin and J.~Katz.
+\emph{The reflection invariant bispectrum: signal recovery in the
+dihedral model}.
+\href{https://arxiv.org/abs/2408.09599}{arXiv:2408.09599}, 2024.
+
+\bibitem{H}
+F.~Harary.
+\emph{The maximum connectivity of a graph}.
+\href{https://doi.org/10.1073/pnas.48.7.1142}{Proceedings
+of the National Academy of Sciences \textbf{48} (1962), 1142--1146}.
+
+\bibitem{Sc}
+M.~Scotti.
+\emph{On the lower bound for the length of minimal codes}.
+\href{https://doi.org/10.1016/j.disc.2023.113676}{Discrete
+Mathematics \textbf{347} (2024), 113676}.
+
+\bibitem{W}
+Y.~Wang.
+\emph{From continuous ambiguity to unique recovery in reflection-averaged correlations}. Selected Papers,
+no.~30, 2026.
+\end{thebibliography}
+\end{document}

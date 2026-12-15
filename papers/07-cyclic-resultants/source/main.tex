@@ -1,0 +1,963 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{11G10, 14G15, 11C08}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\newtheorem{example}[theorem]{Example}
+\title{Cyclic resultants on a circle and point counts of abelian varieties}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Cyclic resultants on a circle and point counts of abelian varieties},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a real monic polynomial of degree $2g$ whose roots on a
+circle of radius $\sqrt q>1$ occur in pairs $\alpha,q/\alpha$.
+The first $g$ cyclic resultants determine every such polynomial in
+every dimension exactly when
+$q\ge ((223+70\sqrt{10})/27)^2$. At integer $q\ge271$ the inverse
+on integral inputs has polynomial bit complexity. For abelian
+varieties over sufficiently large finite fields, four initial point
+counts are optimal in dimensions five and six, and five in
+dimension seven. We prove these assertions using a reflection
+identity for the logarithmic coefficients, a change of orientation
+in odd dimensions and a divisibility test for integral coefficients.
+\end{abstract}
+
+\section{Two ways to count the observations}
+For an abelian variety $A$ of dimension $g$ over $\FF_q$,
+write $P$ for the monic characteristic polynomial of Frobenius.
+Its $2g$ roots $\alpha_i$ have modulus $\sqrt q$ and pair as
+$\alpha,q/\alpha$. The formula
+\[
+  \#A(\FF_{q^m})=\prod_{i=1}^{2g}(1-\alpha_i^m)
+                =\prod_{\zeta^m=1} P(\zeta)
+\]
+turns recovery of the isogeny class from extension-field counts
+into recovery of a polynomial from products. We use the standard
+Frobenius dictionary as in Chidambaram and Keller~\cite{CKpoint}.
+
+There are two natural quantifiers. If $g$ measurements are
+allowed in dimension $g$, which base parameters work simultaneously
+in all dimensions? If the dimension is fixed and the base field may
+grow, how many measurements can we save? The first question has
+an exact answer for the larger class with real coefficients. For
+the second, the integrality of the coefficients changes the problem
+even though the measurements have the same formula.
+
+\section{A dimension-free transition}
+
+\label{sec:sharp}
+Fix a real $q>1$. For every $g\ge1$ consider the real polynomials
+\[
+ P(X)=\prod_{\nu=1}^g(X^2-2\sqrt q\,t_\nu X+q),\qquad -1\le t_\nu\le1.
+\]
+Repetitions are allowed. The data are the first $g$ cyclic resultants
+\[
+ C_m=\prod_{\zeta^m=1}P(\zeta)
+     =q^{mg}\prod_{\nu=1}^g(1-2s^m T_m(t_\nu)+s^{2m}),\qquad s=q^{-1/2},
+\]
+where $T_m(\cos\theta)=\cos(m\theta)$. All $C_m$ are positive. This is a multiset problem on an interval. There are $g$ unknown locations and $g$ aggregated observations.
+
+\begin{theorem}[Exact real threshold]\label{thm:sharp}
+Define
+\[
+       q_*=\left(\frac{223+70\sqrt{10}}{27}\right)^2
+                =270.85776207\ldots .
+\]
+The labeled data determine $P$ for every dimension $g$ and every input above if and only if $q\ge q_*$. In this range the measurement labels may be discarded. If $1<q\le16$, uniqueness fails already in dimension three. If $16<q<q_*$, it fails in every sufficiently large odd dimension. The failures occur with distinct locations strictly inside the interval.
+\end{theorem}
+
+\begin{theorem}[Effective recovery]\label{thm:sharpalg}
+Given $g$, an integer $q\ge271$ and exact integer data promised to come from an integral $P$ as above, all coefficients can be recovered deterministically in time polynomial in $g$ and $\log q$. This applies to the first $g$ extension-field point counts of any $g$-dimensional abelian variety over $\FF_q$.
+\end{theorem}
+
+The second statement uses the usual Frobenius polynomial dictionary. Chidambaram and Keller~\cite{CKpoint} obtain first-$g$ recovery over sufficiently large fields and ask about polynomial dependence on $g$ in Remark 7.12. The public proof of Lin~\cite{LinWeil} gives deterministic polynomial bit time for $q\ge65536g^2$. For earlier logarithmic reconstruction see Kedlaya~\cite{KedWeil}. Our question here is the exact absolute transition in the larger real class. The negative part of Theorem~\ref{thm:sharp} has \emph{no integrality assertion}. It does not establish an optimal field bound for abelian varieties.
+
+Chidambaram and Keller also define $N(g)$ as the least $m$ such that the first $m$ counts suffice for \emph{every} abelian variety of dimension $g$ over $\mathbb F_q$ for all sufficiently large $q$. This time the integrality of the coefficients matters.
+
+\begin{theorem}[Small dimensions and a general obstruction]\label{thm:cksmall}
+With that definition,
+\[
+      N(5)=N(6)=4,\qquad N(7)=5,\qquad 5\le N(8)\le6.
+\]
+In every dimension $g\ge2$ that is not a power of two, $N(g)\le g-1$.
+\end{theorem}
+
+The values at five and six answer Question 7.8 of~\cite{CKpoint}. The lower bound in dimension eight follows by monotonicity from dimension seven. We also realize the particular dimension-eight difference given in Remark 7.10 there. For Question 7.9 we obtain $\liminf N(g)/\sqrt g\ge\pi/\sqrt6$, leaving the scale of $N(g)/g$ open. The known value $N(4)=4$ from~\cite[Proposition 7.6]{CKpoint} is used below.
+
+
+\paragraph{Structure of the proof.}
+We first invert the contributions of proper divisors to the
+logarithms of the observations. A derivative formula for the
+remaining tail yields both a uniform norm bound and, below the
+transition, a matrix with one dominant eigenvalue of adverse sign.
+Sections~\ref{sec:integrality}--\ref{sec:separate} start anew
+from the integrality of the polynomial, with $g$ fixed. They
+require only the model and the elementary bounds on individual
+counts. They can be read independently of the inversion algorithm.
+
+\section{Removing the contributions of divisors}
+Put
+\[
+ L(z)=\prod_{\nu=1}^g(1-2t_\nu z+z^2)=\sum_{j=0}^{2g}a_j z^j,\qquad
+ \log L(z)=\sum_{j\ge1} f_j z^j
+\]
+using the branch zero at $z=0$. Then $a_j=a_{2g-j}$ and $f_j=-2\sum_\nu T_j(t_\nu)/j$. In particular $|f_j|\le 2g/j$. The coefficient of $X^{2g-j}$ in $P$ is $q^{j/2}a_j$.
+
+Use $x=(f_1,\ldots,f_g)$ as coordinates. Conversely, for any vector $x$ one can define $L_x$ by computing $\exp(\sum_{i=1}^g x_i z^i)$ through degree $g$ and reflecting to degree $2g$. For this polynomial write $f_\ell(x)=[z^\ell]\log L_x$. The series is initially formal. At a valid input it converges for $|z|<1$. Set
+\begin{align*}
+ b_m&=\frac{1}{m}\log(C_m/q^{mg})=\sum_{h\ge1}f_{hm}s^{hm},\\
+ y_i&=s^{-i}\sum_{k\le g/i}\mu(k)b_{ik}
+       =x_i+\mathcal E_i(x),\\
+ \mathcal E_i(x)&=\sum_{\substack{\ell>g\\ i\mid\ell}}
+          c_{i,\ell}s^{\ell-i} f_\ell(x),\qquad
+ c_{i,\ell}=\sum_{\substack{k\mid \ell/i\\ik\le g}}\mu(k).
+\end{align*}
+Here $\mu$ is the Möbius function. The first equality for $b_m$ follows by expanding the logarithms or by averaging over the $m$th roots of unity. In the second line, the full divisor sums eliminate the other indices through $g$. For $\ell=hi>g$, $|c_{i,\ell}|\le\lfloor h/2\rfloor$ since only proper divisors occur. If $h=2$ the coefficient is one.
+
+\begin{lemma}[Reflection formula]\label{lem:sharpref}
+Write $a_n=[z^n]L_x$, with zero outside $[0,2g]$, and $d_n=[z^n]L_x^{-1}$, with $d_n=0$ for $n<0$. For $\ell>g$,
+\[
+ R_{\ell j}:=\frac{\partial f_\ell}{\partial x_j}
+   =\sum_{r\ge1} d_{\ell-g-r}\big(a_{g-j-r}-a_{g-j+r}\big).
+\]
+\end{lemma}
+\begin{proof}
+Through degree $g$ the derivative of $L_x$ is $z^jL_x$. Above $g$ it is the reflection of its lower part. Consequently the coefficient of degree $g+r$ in $\partial_jL_x-z^jL_x$ is $a_{g-j-r}-a_{g-j+r}$ for each $r\ge1$, including degrees beyond $2g$. Divide by $L_x$ and read the coefficient.
+\end{proof}
+
+For $0<w<v<1$ with $w^2=sv$ define
+\[
+        \lambda=w/v,\qquad \eta=wv,\qquad
+        A_n=a_n v^n,\quad B_n=d_n w^n .
+\]
+Scale the derivative of $\mathcal E$ by the diagonal entries $v^i$. The resulting matrix $K$ has entries
+\begin{equation}\label{eq:sharpkernel}
+ K_{ij}=\lambda^g\!
+ \sum_{\substack{\ell=hi>g}}
+ c_{i,\ell}\lambda^{\ell-2i}\!
+ \sum_{r\ge1} B_{\ell-g-r}
+ \big(\eta^r A_{g-j-r}-\lambda^r A_{g-j+r}\big).
+\end{equation}
+Indeed $K_{ij}=v^{i-j}\partial_j\mathcal E_i$ and substitution gives the displayed powers. All series converge absolutely when $L_x$ has no zero in $|z|\le w$. Differentiation is justified by analyticity on a slightly larger closed disk, since $s<w$.
+
+\section{The upper bound and its moment interpretation}
+Use
+\[
+ v_0=(7-2\sqrt{10})/3,\qquad w_0=(13-4\sqrt{10})/3,
+ \qquad s_*=q_*^{-1/2}=w_0^2/v_0.
+\]
+For $s\le s_*$ we can use \emph{fixed} $v=v_0,w=w_0$ in~\eqref{eq:sharpkernel}, multiplying each summand by $(s/s_*)^{\ell-i}$. This factor has modulus at most one. Direct substitution gives
+\[
+  \lambda\frac{(1+v)^2}{(1-w)^2}=1,\quad
+  .116<w<.117,\quad .225<v<.226,\quad
+  \lambda<.520,\quad \eta<.027 .
+\]
+The following estimate uses the maximum row sum norm, denoted by $\|\cdot\|_\infty$.
+
+\begin{lemma}\label{lem:sharpnorm}
+At every valid input of dimension $g\ge2$ and $s\le s_*$, $\|K\|_\infty<.92$.
+\end{lemma}
+\begin{proof}
+Every root of $L$ has modulus one. The coefficient sequences $|A_n|/(1+v)^{2g}$ and $|B_n|(1-w)^{2g}$ are therefore bounded termwise by the probability sequences
+\[
+ \alpha_n=\binom{2g}{n}\frac{v^n}{(1+v)^{2g}},\qquad
+ \beta_n=\binom{2g+n-1}{n}(1-w)^{2g}w^n
+\]
+with the usual zero extensions. Multiplying the two normalizing constants cancels $\lambda^g$ in~\eqref{eq:sharpkernel}. For each shift of the subscript of $\alpha$, summing over $j$ costs at most one.
+
+For $h\ge3$, $|c_{i,hi}|\lambda^{(h-2)i}\le .541$, using
+$\lfloor h/2\rfloor (.52)^{h-2}\le .541$. For $h=2$ the bound is one. At fixed $i,r$ the indices $hi-g-r$ are distinct. An atom of $\beta$ has mass at most $(1-w)^4<.611$. Indeed $\beta$ is the convolution of $2g$ geometric laws with ratio $w$. The first four convolved have largest mass at zero, since successive ratios are at most $4w<1$. Further convolution cannot increase the maximum. Thus the sum over $h$ costs at most $.541+.459\cdot.611<.822$. Finally
+\[
+             S:=\frac{\eta}{1-\eta}+\frac{\lambda}{1-\lambda}<1.112 .
+\]
+Summing over $r$ bounds the norm by $.822S<.92$.
+\end{proof}
+
+\paragraph{Why the local calculation suffices globally.}
+Write $U_{j-1}(\cos\theta)=\sin(j\theta)/\sin\theta$ with polynomial continuation at the endpoints. At strictly increasing locations the Jacobian of $x$ has entries $-2U_{j-1}(t_\nu)$. Its determinant is nonzero by the Vandermonde formula. The map from $\log C_m$ to $y_i$ is triangular with positive diagonal. The determinant of $I+K$ is positive by Lemma~\ref{lem:sharpnorm} and continuation from $I$. It follows that the first $g$ functions
+\[
+     \psi_m(t)=\frac{d}{dt}\log(1-2s^m T_m(t)+s^{2m})
+\]
+have nonsingular evaluation matrix on \emph{any} $g$ distinct points of the closed interval. For $g=1$ this holds directly. Applying the argument in every smaller dimension gives the same property for every initial segment. In particular these functions form a complete Chebyshev system in the distinct-point sense.
+
+Suppose two multisets of $g$ points give the same observations. Let $G(t)$ be the difference of their cumulative counting functions, extended by zero to both sides of the interval. Integration by parts gives $\int_{-1}^1 G(t)\psi_m(t)\,dt=0$ for every $m\le g$. Unless $G$ vanishes, its nonzero intervals, ignoring gaps, have at most $g-1$ sign changes. Indeed the variation is at most $2g$, each switch costs at least two and the start and finish each cost at least one. Choose one separator per change, allowing a common endpoint of successive intervals. If there are $k$ separators, form the evaluation determinant of the first $k+1$ functions at these fixed separators and one moving point. Its sign switches exactly at the separators, since the determinant on increasing tuples is continuous and never zero. After one overall change of sign it agrees with $G$ wherever $G$ is nonzero, up to finitely many endpoints. Its integral against $G$ is positive, a contradiction. Hence the multisets coincide.
+
+Finally $C_m$ lies between $(q^{m/2}-1)^{2g}$ and $(q^{m/2}+1)^{2g}$. The intervals are strictly ordered for $q>4$, which recovers the labels in the stated range.
+
+\begin{corollary}[Arbitrary masses]\label{cor:sharpmass}
+For $q\ge q_*$, a measure on $[-1,1]$ supported on at most $g$ points is determined by its mass and the integrals of $\log(1-2s^m T_m(t)+s^{2m})$ for $1\le m\le2g-1$. Signed real masses are allowed.
+\end{corollary}
+\begin{proof}
+A nontrivial linear combination of the constant and the first $j-1$ logarithms has at most $j-1$ distinct zeros, by Rolle's theorem and the derivative property just proved. On the union of the two supports use the resulting nonsingular square evaluation matrix with $j\le2g$.
+\end{proof}
+
+\section{A polynomial bit algorithm}
+We now use the same matrix to invert the data. This also gives a second global uniqueness argument, without counting sign changes. Take $g\ge2$ and $s\le s_*$ and use the fixed $v_0,w_0$ above. For vectors set $\|h\|_v=\max_i v^i|h_i|$. For power series put $|H|_r=\sum_n |H_n|r^n$, a submultiplicative norm.
+
+Let $x$ be the true vector, $y=x+\mathcal E(x)$ the vector computed from the data, and put $R=2g(.12)^{g+1}$. For $\ell=hi>g$,
+$v^i s^{\ell-i}\le w^\ell\lambda^{\ell-2i}$, and $|c_{i,\ell}f_\ell|\le g/i$. Thus
+\[
+                \|y-x\|_v\le g\,w^{g+1}/(1-w)<.57 R .
+\]
+
+\begin{lemma}[Room to iterate]\label{lem:sharproom}
+Throughout the closed ball of radius $R$ about $x$, the map $\mathcal E$ is defined and Lipschitz with constant $.96$ in $\|\cdot\|_v$.
+\end{lemma}
+\begin{proof}
+Write $\Delta L=L_{x+h}-L_x$ with $\|h\|_v\le R$. Through degree $g$ the change is the truncation of $L_x(\exp(\sum h_i z^i)-1)$. Reflection costs at most a factor $1+r^2$ at radius $r<1$. Hence
+\begin{align*}
+ \frac{|\Delta L|_v}{(1+v)^{2g}}
+   &\le (1+v^2)(e^{gR}-1)<.015,\\
+ |\Delta L/L_x|_w
+   &\le(1+w^2)\left(\frac{1+w}{1-w}\right)^{2g}
+           \big(\exp(R\lambda/(1-\lambda))-1\big)<.021 .
+\end{align*}
+For clarity, $gR$ decreases from its value at two. In the second line the bound decreases as well, since $R(g+1)/R(g)\le .18$ and $.18(1.12/.88)^2<1$, using convexity of the exponential minus one. At two the stated inequalities follow with $v<.226,w<.12,\lambda<.52$, for example by $e^u-1\le u/(1-u)$.
+
+The inverse series exists throughout $|z|\le w$. The geometric series bounds
+\[
+       |L_{x+h}^{-1}-L_x^{-1}|_w (1-w)^{2g}
+                          <.021/(1-.021)<.022 .
+\]
+In the proof of Lemma~\ref{lem:sharpnorm} we may now add sequences of total mass $.015$ and $.022$ to the two majorants. For the additional terms we bound the factors $|c_{i,\ell}|\lambda^{\ell-2i}$ by one. The resulting derivative norm is bounded by
+\[
+                  S(.822+.015+.022+.015\cdot.022)<.96 .
+\]
+The segment between any two points of this ball stays inside it. Integration along the segment proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpalg}]
+For $g=1$ recover the lone trace by subtraction. Otherwise sort the counts and use the iteration
+\[
+                 x^{(0)}=y,\qquad x^{(n+1)}=y-\mathcal E(x^{(n)}).
+\]
+The ball in Lemma~\ref{lem:sharproom} is centered at the unknown answer. The algorithm needs neither this center nor a membership test. The starting estimate and the contraction prove that the exact iterates stay in the ball.
+
+Here are bit details for rounding the iteration. Take
+\[
+     B=16g(1+\lceil\log_2 q\rceil),\qquad \tau=2^{-B}.
+\]
+It suffices to compute the initial vector and each update to unweighted coordinate error at most $\tau/100$. In particular, given the current rounded input, the update is compared with the exact map at \emph{that} input. Since $\tau<R/10$, induction keeps the iterates in the ball. After $40(B+1)$ updates the error in $\|\cdot\|_v$ is below $\tau$. Indeed the accumulated rounding error is at most $\tau/4$ and $.96^{40}<1/4$.
+
+At the final vector $x+h$, the first bound in Lemma~\ref{lem:sharproom} with $R$ replaced by $\tau$ implies that the error in the coefficients after rescaling is at most
+\[
+       q^{g/2}v^{-g}(1+v^2)(1+v)^{2g}(e^{g\tau}-1)<1/4
+\]
+through degree $g$. For instance $v^{-1}(1+v)^2<7$ and $e^{g\tau}-1\le2g\tau$. Round these coefficients to integers and reflect with the factors $q^{g-j}$ to obtain the remaining ones.
+
+We detail why the required updates have polynomial bit cost.
+\begin{enumerate}[leftmargin=1.6em]
+\item The integers $C_m$ have $O(g^2(1+\log q))$ bits by the displayed intervals. To compute $y$, scale each positive rational log argument by a power of two into $[1,2]$. Use
+$\log z=2\sum_{j\ge0} u^{2j+1}/(2j+1)$ with $u=(z-1)/(z+1)$ there, including for $\log 2$. The ratio is bounded by $1/9$ in absolute value. The loss from $s^{-i}$ and the finite sums requires only $O(g\log q+\log(g+1))$ additional bits beyond the target, with a further logarithmic allowance for the scaling exponents. One may use exact rational partial sums and bisection for $\sqrt q$.
+\item On the ball, $|\log L_{x+h}|_w\le -2g\log(1-w)-\log(1-.021)<g$. The first term comes from the valid root expansion and the second from $\log(1+\Delta L/L_x)$. Truncating the series for $\mathcal E_i$ at $M\ge g$ therefore costs at most
+\[
+         g q^{g/2}\sum_{\ell>M}\ell(.52)^\ell
+\]
+in absolute coordinate error. Take $M=10(B+1)$, for which this is below $\tau/1000$.
+\item Keep inputs to each update on a dyadic grid of mesh $2^{-B-12}$, rounding only after evaluation. With $a_0=1$, compute $n a_n=\sum_{j=1}^n j x_j a_{n-j}$ for $n\le g$ and reflect. Then use
+\[
+       n f_n=n a_n-\sum_{j=1}^{n-1}j f_j a_{n-j}
+\]
+through $M$, taking $a_n=0$ above $2g$. Both steps can be done exactly over the rationals. With $D=2^{B+12}$, denominators of $a_n$ divide $D^g g!$ by the exponential expansion. If $H=D^g g!$, denominators of $f_n$ divide $n! H^n$ by the logarithm expansion. Numerators have polynomial bit length by the norm estimates, or directly by the same expansions. The remaining powers of $s$ belong to $\QQ(\sqrt q)$ with polynomial bit length. Their contribution can be rounded by rational bisection to the stated tolerance, including the case of square $q$. Intermediate rounding of $y$ need only use the same mesh and the preceding series with error below $\tau/1000$.
+\end{enumerate}
+There are polynomially many operations on polynomially many bits. The algorithm uses no test for the promise that the data come from the specified class.
+\end{proof}
+
+\paragraph{An alternative uniqueness proof.}
+If two real inputs give $y$, the same exact iteration converges to both coordinate vectors by the two ball estimates. They are equal. This use of fixed point iteration requires no integral rounding. The derivative argument above additionally applies to arbitrary unknown masses with more observations.
+
+\section{Failure below the threshold}
+We give details because loss of a contraction estimate, by itself, says nothing about nonuniqueness. We will exhibit two opposite Jacobian signs on the open simplex of ordered distinct locations.
+
+\begin{lemma}[Orientation]\label{lem:sharporient}
+An injective smooth map from an open convex subset of $\RR^g$ to $\RR^g$ cannot have opposite nonzero Jacobian signs.
+\end{lemma}
+\begin{proof}
+Join the two points by a segment and enclose it in a bounded smooth domain with closure inside the open set. Under an injective map the images of the segment and boundary have positive distance. Take a smooth compactly supported probability density in a sufficiently small ball and translate it along the image of the segment. Integrate its pullback as a volume form over the domain. The integral is constant, since the derivative of a translated volume form is an exact form with primitive zero near the image of the boundary. Explicitly, for center velocity $u$ the primitive is minus the contraction of the translated volume form with the constant vector $u$, so Stokes' theorem applies. At each endpoint, by the inverse function theorem, injectivity and a small enough radius, the integral is exactly the Jacobian sign. This proves the lemma.
+\end{proof}
+
+\paragraph{The small parameters $1<q\le16$.}
+In dimension three put $b=s/(1+s^2)$, $X=2bt$ and $Y=X/(1+X)$. Thus $4/17\le b<1/2$ and $Y$ increases with $t$. Divide the three functions $\psi_1,\psi_2,\psi_3$ by $\psi_1$, then rescale the rows by nonzero constants. The result is
+\[
+              1,\qquad Y,\qquad
+              F(Y)=\frac{X^2-b^2}{1+X+X^2-3b^2}.
+\]
+This follows by factoring the denominators of $\psi_2,\psi_3$ by $1-2st+s^2$. Direct differentiation gives
+\[
+ F''(Y)=\frac{2(1+X)^3}{(1+X+X^2-3b^2)^3}
+ \left[
+ \begin{aligned}
+  &18b^4X+3b^4+2b^2X^3-3b^2X^2\\[-2pt]
+  &{}-18b^2X-5b^2-X^3+3X+1
+ \end{aligned}\right].
+\]
+The prefactor is positive. At $X=b$ and $X=-b$ the signs are respectively those of $1-5b^2$ and $5b^2-1$. For equality use $X=0$, where $3b^4-5b^2+1>0$. Thus there is always positive curvature. For $b\ge1/4$ the value at $X=-1/2$ is negative, with $F''=2/[9(4b^2-1)]$. For $4/17\le b\le1/4$ the bracket at $X=-2b$ is
+\[
+        -\big(52b^5+9b^4-44b^3+5b^2+6b-1\big)<0,
+\]
+since $5(4/17)^2+6(4/17)-1-44/64>0$. A strict endpoint sign persists just inside. Three distinct nearby points in each curvature interval give opposite determinant signs by divided differences. Lemma~\ref{lem:sharporient} applies.
+
+\begin{example}[A rational collision]\label{ex:sharprational}
+Take $q=3$ and $P=X^3 h(X+3/X)$ for each of
+\[
+             h_1(T)=T(T+2)(T+3),\qquad
+             h_2(T)=h_1(T)-\frac{10}{91}(T^2-16).
+\]
+The second changes sign across each consecutive pair in $-17/5,-3,-1,0$. Both have three distinct roots in $(-2\sqrt3,2\sqrt3)$. The first three counts are $168,1344,14112$ for both. The fourth are $559104$ and $529324032/1183$. The second polynomial does not have integral coefficients.
+\end{example}
+
+\section{The transition in high odd dimensions}
+Assume $s_*<s<1/4$. All limits in this part fix $s$ and take $g$ to infinity through odd integers. We tune the number of locations at $-1$ to produce one eigenvalue of substantial negative size. The remaining error has operator norm tending to zero. The argument uses only binomial and negative binomial probabilities.
+
+\begin{lemma}[Choice of radii]\label{lem:sharpradii}
+There are $s<w<v<1$ and $0<p<1$ with $v=w^2/s$ such that
+\[
+       \lambda D^p=1,\qquad
+       4p\frac{v}{1+v}+2p\frac{w}{1-w}=1,
+       \qquad D=\left(\frac{1+v}{1-w}\right)^2,\qquad \lambda=w/v .
+\]
+\end{lemma}
+\begin{proof}
+For $w$ between $s$ and $\sqrt s$ set $v=w^2/s$. Maximize
+\[
+                p(w)=\frac{\log(w/s)}{2\log((1+v)/(1-w))}.
+\]
+At the left endpoint it is zero. At the right endpoint $r=\sqrt s<1/2$ its derivative is negative, since
+$\log(2/(1-r))<-\log(r)/(1-r)$. The two sides agree at $1/2$, the left increases and the right decreases. Hence a maximum is interior. Its value is positive and the derivative equation gives the second identity.
+
+For $p<1$ it suffices to check $\log(\lambda D)>0$. At $s=s_*$ the expression
+\[
+           H(s,w)=2\log\frac{s+w^2}{\sqrt{s w}(1-w)}
+\]
+for $\log(\lambda D)$ has minimum zero over $0<w<1$. Indeed its derivative in $\log w$ is $-1+4v/(1+v)+2w/(1-w)$, strictly increasing, and the value and derivative at $w=w_0$ vanish. For fixed $w$ the derivative in $\log s$ is $(1-v)/(1+v)$, positive when $s>w^2$. If $w^2\le s_*$ this gives strict positivity. Otherwise start at $s=w^2$, where $H=\log(4w/(1-w)^2)>0$ because $w>\sqrt{s_*}>3-2\sqrt2$. This proves the lemma.
+\end{proof}
+
+\paragraph{Two node configurations.}
+At the first configuration use $L(z)=1+z^{2g}$, which has distinct interior locations. In~\eqref{eq:sharpkernel}, the sums of the absolute entries of $A$ and $B$ are $1+v^{2g}$ and $(1-w^{2g})^{-1}$. The multipliers $|c_{i,\ell}|\lambda^{\ell-2i}$ are bounded by a constant depending only on $\lambda<1$. Thus $\|K\|_\infty=O(\lambda^g)$ by summing first over $j$ and then the distinct indices $\ell-g-r$. In particular $\det(I+K)>0$ for large $g$.
+
+For the second configuration take a fixed constant $J>0$, to be chosen large, and put
+\[
+       H=\left\lceil pg+\frac{\log(J\sqrt g)}{\log D}\right\rceil ,
+   \qquad L(z)=(1+z)^{2H}(1+z^{2(g-H)}).
+\]
+For large $g$, $0<H<g$. The first factor puts $H$ locations at $-1$. The second gives $g-H$ interior locations $\cos((2j-1)\pi/(2(g-H)))$. Set
+\[
+ C=\lambda^gD^H,\qquad J\sqrt g\le C\le DJ\sqrt g.
+\]
+Define independent random variables $X,Y$ by
+\[
+ \alpha_k=\Pr(X=k)=\binom{2H}{k}\frac{v^k}{(1+v)^{2H}},\qquad
+ \beta_k=\Pr(Y=k)=\binom{2H+k-1}{k}(1-w)^{2H}w^k .
+\]
+They have means $2Hv/(1+v)$ and $2Hw/(1-w)$. We extend the probabilities by zero to all integers. Let column vectors $a,b$ be
+\[
+              a_j=\alpha_{g-j},\qquad b_i=\beta_{2i-g},
+                    \qquad 1\le i,j\le g .
+\]
+
+\begin{lemma}[One dominant matrix term]\label{lem:sharprankone}
+For this second configuration, in the Euclidean operator norm,
+\[
+       K=(-1)^g C\,\kappa\,b a^{\mathsf T}+E,\quad
+       \|E\|_2=o(1),\qquad
+       \kappa=\frac{\lambda}{1+\lambda}-\frac{\eta}{1+\eta}>0 .
+\]
+Also $\|a\|_2,\|b\|_2=O(g^{-1/4})$ and $a^{\mathsf T}b\ge c/\sqrt g$ for all sufficiently large $g$, with $c>0$ depending only on $s$ and the chosen radii.
+\end{lemma}
+\begin{proof}
+We record the norm estimates explicitly. By Stirling's bounds the maximum atom in either law is $O(g^{-1/2})$. Each law is unimodal by the ratio of consecutive probabilities. Its full sequence has Euclidean norm $O(g^{-1/4})$, and the sum of the absolute first differences is twice the maximum atom. Thus a shift by $r$ changes the sequence by $O(rg^{-1/2})$ in Euclidean norm, even after taking subsequences. In addition, every atom within a fixed multiple of $\sqrt g$ of the corresponding mean is bounded below by a positive constant times $g^{-1/2}$. To see the latter estimates without a limit theorem, Stirling's formula gives order $g^{-1/2}$ at the nearest integer to the mean. The consecutive ratios there and within $O(\sqrt g)$ are $1+O(g^{-1/2})$. Multiplying at most $O(\sqrt g)$ such ratios gives factors bounded above and below. The modes are within $O(1)$ of the means by those same ratio formulas.
+
+The scaled coefficient arrays $A/(1+v)^{2H}$ and $B(1-w)^{2H}$ differ in $\ell^1$ from $\alpha_n$ and $(-1)^n\beta_n$ by at most
+\[
+                    v^{2(g-H)},\qquad
+                    w^{2(g-H)}/(1-w^{2(g-H)}),
+\]
+respectively. This follows by multiplying the generating functions by the extra factor $1+z^{2(g-H)}$ or its inverse. Both errors decay exponentially. In~\eqref{eq:sharpkernel} the remaining outside factor is $C=O(\sqrt g)$. Replacing the arrays by these signed probability sequences costs exponentially little in operator norm, as follows even by bounding each entry and multiplying by $g$. Likewise all terms with $h\ge3$ cost exponentially little, because $\ell-2i\ge\ell/3>g/3$ and $|c_{i,\ell}|\le \ell$.
+
+Only $\ell=2i$ remains, with $c_{i,2i}=1$ when $2i>g$. When $2i\le g$ all relevant $\beta_{2i-g-r}$ vanish. The terms, divided by $(-1)^g C$, are
+\[
+     \sum_{r\ge1}(-1)^r\beta_{2i-g-r}
+        \big(\eta^r\alpha_{g-j-r}-\lambda^r\alpha_{g-j+r}\big).
+\]
+For each $r$ these are products of a column and a row. Remove the shifts by $r$ in the three probability subscripts. The operator error after restoring $C$ is bounded by a constant times
+\[
+      C\sum_{r\ge1}(\eta^r+\lambda^r) r g^{-1/2}g^{-1/4}=o(1)
+\]
+using the shift estimates. The remaining scalar sum is $\kappa$ as claimed, strictly positive since $\lambda>\eta$.
+
+Finally $a^{\mathsf T}b=\Pr(2X+Y=g)$. Indeed the summand with $X=g-i$ then has $Y=2i-g$, and no possible pair is omitted. The radii equation gives
+$2\E X+\E Y=g+O(\log g)$. There are order $\sqrt g$ integers within $\sqrt g$ of $\E X$, each paired with an integer within $3\sqrt g$ of $\E Y$ for large $g$. Both means grow linearly and these integers lie inside the supports. Each product has a lower bound of order $1/g$, proving the stated lower bound. The constants can be taken independent of the fixed $J$, since $H/g\to p$ and any fixed additive change to $H$ is eventually within the stated windows.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:sharp}]
+Choose $J$ so large that $J\kappa c>2$. For large odd $g$, $\det(I+E)>0$. By the rank-one determinant identity,
+\[
+ \det(I+K)=\det(I+E)
+       \big(1-C\kappa\,a^{\mathsf T}(I+E)^{-1}b\big)<0 .
+\]
+In fact replacing the inverse by $I$ costs $o(1)$ in the last factor by the two Euclidean norm bounds and $C=O(\sqrt g)$. The matrix $K$ depends continuously on the locations even at repetitions, since it differentiates in the logarithmic coordinates. The negative sign therefore persists after perturbing the repeated endpoints to distinct interior locations. On this open ordered simplex the Jacobian from locations to $x$ has one fixed nonzero sign, and the transformation from counts to $y$ has positive determinant. The two configurations give opposite signs for the Jacobian of the observation map. Lemma~\ref{lem:sharporient} proves noninjectivity. Together with the three-dimensional argument and upper bound this proves the exact transition.
+\end{proof}
+
+\section{Finite checks and the role of the base parameter}
+\label{sec:testforms}
+The accompanying \pkg{checks/sharp.py} verifies the rational example and tests an accelerated implementation of the fixed point iteration. This implementation uses decimal arithmetic with extra digits and early stopping. A candidate is accepted only after all integer resultants have been recomputed and its trace polynomial has passed two exact tests. For $P=X^g h(X+q/X)$ let $p_i$ denote the power sums of the roots of $h$, with $p_0=g$. The tests require the matrices
+\[
+     (p_{i+j})_{0\le i,j<g},\qquad (4q p_{i+j}-p_{i+j+2})_{0\le i,j<g}
+\]
+to be positive semidefinite. The first excludes a nonreal conjugate pair by interpolating a real polynomial with values $\ii,-\ii$ there and zero at other distinct roots. Once all roots are real, the second excludes any outside the interval by isolating one distinct root at a time. Multiplicities contribute positive weights. Conversely, roots inside the interval imply both tests directly. Twelve tests include endpoints, repeated roots and shuffled inputs. At $q=271,g=24$ the last input has 1402 decimal digits and the check succeeds after 13 updates. The implementation's trial precisions are not needed for the bit bound in Theorem~\ref{thm:sharpalg}.
+
+There is an independent check of the orientation effect. After positive scalings and removal of a common row sign, the confluent evaluation at the endpoint $\varepsilon=\pm1$ has entries
+\[
+ \sum_{d\ge1}\varepsilon^{dm-1-j}s^{(d-1)m}\binom{dm+j}{2j+1},
+         \qquad 1\le m\le g,\quad 0\le j<g .
+\]
+Indeed these are the Taylor coefficients of the $U_{dm-1}$ series after dropping $2^j$. For $\sqrt q$ integral the sums are rational by finite differences of the polynomial in $d$. Outward dyadic interval elimination certifies the following determinant signs. The pairs are examples, with no assertion of minimal dimension.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ q&9&49&64&81&100&121&144&169&196&289\\
+ g&3&5&7&9&13&15&21&29&41&9\\ \hline
+ -1&-&-&-&-&-&-&-&-&-&+\\
+ +1&+&+&+&+&+&+&+&+&+&+
+\end{array}
+\]
+
+\paragraph{An unknown integer $q$.}
+When the input promises $g\ge3$ and $q\ge271$ integral, $q$ itself need not be supplied. The largest observation is $C_g$ and $C_g^{1/(2g)}$ lies within one of $q^{g/2}$. Consecutive values of the latter differ by more than two. A binary search with integer comparisons after squaring recovers $q$. For $g=2$ this can fail. Set $Q=65536$. At $q=Q$ take the trace polynomial $T^2-1$, and at $q=Q+1$ take $T^2-(2Q+4)$. Both pairs of roots are within their respective intervals. In both cases $C_1=(Q+1)^2-1$ and $C_2=C_1^2$.
+
+\section{Integrality and a divisibility test}\label{sec:integrality}
+We return to the second question, with $q$ an integer and the
+measurement indices fixed. The first coefficient that can differ
+between two rivals confines their largest normalized differences
+to a short interval of indices. This produces a rank test in which
+the rows are indexed by the available extensions.
+In this part $g$ is fixed. We use $a_j$ for the coefficients
+of $P$ itself, with no normalization by powers of $\sqrt q$.
+We require these coefficients to be integral. For a finite set $S$ of positive measurement indices let
+\[
+        B(S,J)=(\mathbf1_{m\mid j})_{m\in S,\ j\in J},
+      \qquad J_k=\{k,k+1,\ldots,\min(2k,g)\}.
+\]
+\begin{theorem}[Divisibility criterion]\label{thm:ckmatrix}
+If $B(S,J_k)$ has full column rank over $\QQ$ for every $1\le k\le g$, the labeled counts with indices in $S$ determine every integral polynomial in the class of Theorem~\ref{thm:sharp} for all sufficiently large $q$ depending on $g$. It is enough that
+\[
+              \sqrt q>16g\,4^g\,g! .
+\]
+The conclusion holds for a multiset of counts as well. The bound here is only for the rank test with possibly fewer than $g$ observations. The full first $g$ observations have the absolute bound of Theorem~\ref{thm:sharp}.
+\end{theorem}
+\begin{proof}
+Write $P(X)=\sum_{j=0}^{2g}a_j X^{2g-j}$, so $a_0=1$, $a_{2g-j}=q^{g-j}a_j$ for $j\le g$ and $|a_j|\le\binom{2g}{j}q^{j/2}$. Put
+\[
+  P^*(z)=q^{-g}P(z)=1+\sum_{j=1}^g a_jq^{-j}z^j
+               +\sum_{j=0}^{g-1}a_j q^{-g}z^{2g-j}.
+\]
+For a rival polynomial with coefficients $\tilde a_j$ set $u_j=(a_j-\tilde a_j)q^{-j}$, $U=\max_{1\le j\le g}|u_j|$. On the unit circle
+\[
+     |P^*-1|,\ |\widetilde P^*-1|\le \varepsilon=4^g q^{-1/2},\qquad
+     P^*-\widetilde P^*=\sum_{j=1}^g u_j z^j+E(z),\quad
+        |E(z)|\le gU/q .
+\]
+Indeed the coefficient paired with $u_j$ for $j<g$ is $q^{j-g}u_j$. Take $\varepsilon<1/2$. On the disk of radius $\varepsilon$ about one, the derivative of $\log w-w$ has modulus at most $2\varepsilon$. Thus
+\[
+ \left|\log P^*(z)-\log\widetilde P^*(z)-\sum_{j=1}^g u_j z^j\right|
+              \le 4g\varepsilon U+gU/q .
+\]
+The sum of the logarithms over the $m$th roots of unity is real by conjugation. If the counts agree, averaging gives
+\[
+               \left|\sum_{m\mid j,\ 1\le j\le g} u_j\right|
+                       \le 5g\varepsilon U,\quad m\in S.
+\]
+Suppose $U>0$ and let $k$ be the first differing coefficient. Integrality implies $U\ge q^{-k}$. For $j>2k$ the size bound gives $|u_j|\le2\varepsilon U$. In particular the maximum is attained in $J_k$ under the stated bound, and
+\[
+             \|B(S,J_k)u_{J_k}\|_\infty\le 7g\varepsilon U .
+\]
+A nonsingular square minor on these columns has integral determinant of absolute value at least one. The maximum row sum of the absolute inverse entries is at most $|J_k|!$ by the cofactor formula. Hence $U\le7g\,g!\,\varepsilon U<U$, a contradiction. The same sorting argument handles shuffled counts.
+\end{proof}
+
+\paragraph{The upper bounds at five, six and seven.}
+For $g=6$ use $S=\{1,2,3,4\}$. The windows starting at $k=1,2$ lie in $[1,4]$, where the divisibility matrix is triangular with diagonal one. All the other windows lie in $[3,6]$. On this latter interval the columns are
+\[
+ \begin{array}{c|rrrr}
+              &3&4&5&6\\\hline
+   1&1&1&1&1\\
+   2&0&1&0&1\\
+   3&1&0&0&1\\
+   4&0&1&0&0
+ \end{array}
+\]
+and are independent. This also works in dimension five. For $g=7$ use the first five rows. Up to $k=3$ the same minors suffice. For $k\ge4$ the relevant columns are among $4,5,6,7$, independent by rows $4,5,3,1$ in that order. Thus $N(7)\le5$. Monotonicity of $N$ follows by taking a product of both members of any collision with the same elliptic curve, as in~\cite[Section 7]{CKpoint}. Together with $N(4)=4$ this proves both equalities in Question 7.8.
+
+\paragraph{Why a power of two is exceptional.}
+With $S=\{1,\ldots,g-1\}$ the full matrix on columns $1,\ldots,g$ has one-dimensional kernel. A generator is
+\[
+             v_j=\begin{cases}\mu(g/j),&j\mid g,\\0,&j\nmid g,\end{cases}
+\]
+by the divisor sum for the Möbius function. Its last nonzero entry is at $g$, and its first is at $g/\operatorname{rad}(g)$ where $\operatorname{rad}$ denotes the product of the distinct prime divisors. A nonzero restriction supported in a window $[k,2k]$ would require $\operatorname{rad}(g)\le2$. This proves the assertion for every non-power of two. When $g$ is a power of two the test fails for $k=g/2$. Failure of this sufficient test does not imply that a collision exists.
+
+\paragraph{Extension to interrupted observations.}
+The proof uses one equation for each available index. It applies to any collection of row sets for which the indicated minors exist. For example if there are $M$ specified indices and every set of $M-e-2c$ surviving rows passes the test, labeled recovery is possible after $e$ known erasures and at most $c$ arbitrary replacements. Any two possible sources would agree in at least that many positions. If each reading keeps only its value, the disjoint intervals for $q>4$ still assign an unchanged common entry to the same index. The same sufficient condition therefore works after shuffling and deleting $e$ entries.
+
+\section{Two families with four equal counts}
+\label{sec:ckeight}
+For $1\le j<g$ put $E_j=X^{2g-j}+q^{g-j}X^j$, $E_0=X^{2g}+q^g$, and put $E_g=X^g$ with no factor of two. Consider $P_\pm=H\pm D$ in each of the next constructions.
+
+\paragraph{Dimension seven.}
+Take powers $q$ of primes $p\ge5$, and let
+\begin{align*}
+ H={}&E_0-E_2+E_3+qE_4+(q^2+2)E_5+(q^2+1)E_6+(3q^2+1)E_7,\\
+ D={}&-2E_5+2(q^2+1)E_7 .
+\end{align*}
+The middle coefficients reduce to $3$ and $-1$ modulo $p$.
+
+\paragraph{Dimension eight.}
+For odd $q$ take
+\begin{align*}
+ H={}&E_0+qE_2+(q^2+1)E_4+q^3 E_6+
+                   (2q^4-q^3+q^2-q+1)E_8,\\
+ D={}&\tfrac12\big(-(q+1)E_5+(q^3+1)E_7\big).
+\end{align*}
+The coefficients are integral. The middle coefficients are both one modulo $p$. The difference $P_+-P_-=2D$ is exactly the direction in~\cite[Remark 7.10]{CKpoint}.
+
+\begin{proposition}\label{prop:ckfamilies}
+In each dimension the two polynomials have the same first four cyclic resultants for every indicated $q$. For all sufficiently large such $q$ they are the characteristic polynomials of two non-isogenous ordinary abelian varieties. In particular $N(7)\ge5$.
+\end{proposition}
+\begin{proof}
+For both families $D(1)=D(-1)=0$. At $\mathrm i$, the value $H(\mathrm i)$ is real and $D(\mathrm i)$ is purely imaginary. In dimension seven the imaginary part of $H(\mathrm i)$ vanishes because
+\[
+     -(q^4+1)+(q^2+2)(q^2+1)-(3q^2+1)=0 .
+\]
+Thus the products at the two primitive fourth roots agree. It remains to treat a primitive cube root $\omega$. Write the residue of $H$ modulo $X^3-1$ as $h_0+h_1 X+h_2 X^2$, and define $d_j$ similarly for $D$. Since $\sum d_j=0$,
+\[
+    \Rea\big(H(\omega)\overline{D(\omega)}\big)
+           =\tfrac32(h_0d_0+h_1d_1+h_2d_2).
+\]
+The following identities give zero in each case.
+\[
+\begin{array}{c|ll}
+   &g=7 & g=8\\ \hline
+ h_0 &q^7+q^4+q^3+q^2+q+1 &q^8+q^5+q^2+1\\
+ h_1 &q^4+3q^2+q+1 &q^6+q^4+q^3+1\\
+ h_2 &-q^5+q^4+3q^2+3 &q^7+2q^4-q^3+q^2+1\\[1pt]
+ (d_0,d_1,d_2)
+ &2(-1,q^2+1,-q^2)&\tfrac{q^3+1}{2}(1,q,-q-1)
+\end{array}
+\]
+This verifies the equality of the third counts. The first four counts are products over exactly the root orders just checked.
+
+For the root condition, normalize by $X=\sqrt q\,Y$ and divide by $q^g$. The resulting polynomials are real and palindromic. In dimension seven they tend coefficientwise to $Y^{14}+1$. In dimension eight the limit divided by $Y^8$ is
+\[
+        (z^2-2)(z^2+z-1),\qquad z=Y^2+Y^{-2}.
+\]
+The latter quartic has four distinct roots in $(-2,2)$. Both limiting polynomials in $Y$ therefore have only simple roots on the unit circle and none at $1,-1$. For large $q$ each such root has exactly one nearby root, counted with multiplicity. The involution $Y\mapsto1/\overline{Y}$ takes a nearby root to another root tending to the same limit. Uniqueness forces them to coincide. Hence the roots have modulus exactly one after normalization.
+
+The ordinary Honda--Tate criterion, for instance~\cite[Theorem 2.1]{HondaPoint}, now applies by integrality, $q$-symmetry, root modulus and the middle coefficients computed above. The two polynomials differ and so the isogeny classes differ. This works for arbitrarily large prime powers. Combined with the matrix test and monotonicity, this gives the claimed value in dimension seven and the lower bound in dimension eight.
+\end{proof}
+
+\paragraph{A pair one can check over $\mathbb F_5$.}
+At $g=7,q=5$ write $P_\pm=X^7 h_\pm(X+5/X)$. The trace polynomials are
+\begin{align*}
+ h_+(T)&=T^7-36T^5+T^4+380T^3+5T^2-1049T-72,\\
+ h_-(T)&=T^7-36T^5+T^4+380T^3+9T^2-1049T-216 .
+\end{align*}
+At $-89/20,-4,-3,-1,0,3,4,22/5$ both alternate in sign starting negative. These eight rational numbers all lie strictly inside the Weil interval $[-2\sqrt5,2\sqrt5]$, so both polynomials have seven real roots there. The first four point counts are
+\[
+    77190,\quad 5741546580,\quad 491672650233240,\quad 38384320266833808960 .
+\]
+The fifth counts separate the two polynomials. In the same order they are
+\[3034210180651901097598950,\qquad 3053677395492984203829750.\]
+
+For $g=8,q=9$ the trace polynomials from the formulas above alternate in sign at $-6,-21/4,-4,-2,0,2,4,21/4,6$, starting positive. Their first four counts agree and the fifth differ. The file \pkg{checks/pointcounts.py} evaluates the sign tests using rational arithmetic, obtains each count from a determinant of multiplication modulo $X^m-1$ and checks the polynomial identities in $q$ by exact interpolation. Neither finite example alone supplies a lower bound valid for arbitrarily large fields.
+
+\section{Breaking a rank obstruction in dimension eight}
+We show that $N(8)\le6$, even though the sufficient rank test fails for seven rows. The proof combines the first-order test, integrality of logarithmic coefficients, and the individual cyclotomic norms.
+
+\begin{proposition}\label{prop:ckeightupper}
+For sufficiently large integer $q$ the first six counts separate all integral degree-sixteen polynomials with the prescribed pairing and root modulus.
+\end{proposition}
+\begin{proof}
+Suppose there are distinct rivals $P_+,P_-$ for a sequence $q\to\infty$. Use $a_j^\pm$ for their coefficients in descending order, $\Delta a_j=a_j^+-a_j^-$, and $a_j$ for the midpoint. Write $P_\pm^*=q^{-8}P_\pm$ in the variable $z$ as in Theorem~\ref{thm:ckmatrix}. All estimates are along this sequence with dimension fixed.
+
+\paragraph{The first difference.}
+The argument of the rank test rules out a first difference at any $k$ except four. For $k\le3$ all relevant columns lie in $[1,6]$. For $k\ge5$ the columns $5,6,7,8$ are separated by rows $5,3,4,1$ in order. At $k=4$ columns four and eight coincide in the first six rows. Let $e=\Delta a_4\ne0$.
+
+Write $\log P_+^*-\log P_-^*=\sum_{j\ge1} c_j z^j$. The reciprocal roots have modulus $q^{-1/2}$, so $|c_j|\le32q^{-j/2}/j$. The first three coefficients vanish. For $m\le6$ we have $b_m=\sum_{m\mid j}c_j=0$, giving $c_m=O(q^{-m})$. In particular $e=q^4 c_4$ is a bounded nonzero integer.
+Now $b_2-b_4-b_6=0$ gives $c_{10}=O(q^{-6})$, since all terms below 12 other than $c_2,c_{10}$ cancel. Thus $b_5=0$ gives $c_5=O(q^{-6})$. As $q^5 c_5=\Delta a_5-e a_1$ is integral, $c_5=0$ eventually. Also $b_1-b_2-b_3-b_5=0$ gives $c_7=O(q^{-11/2})$, since the remaining terms below 11 are $c_1-c_6-c_{10}$.
+
+In $P_+^*=P_-^*\exp(\sum c_j z^j)$ only linear terms of the exponential correction contribute through degree seven. Hence $\Delta a_7=O(q^{3/2})$ by the bounds on $c_4,c_6,c_7$ and $a_1,a_3$. The first two counts give equality at $1$ and $-1$, so
+\[
+      \Delta a_7=-(q^2-q+1)\Delta a_5.
+\]
+Integrality forces $\Delta a_5=\Delta a_7=0$ and $a_1=0$. The difference at $\ii$ is real and both real parts are positive for large $q$. Equality of the fourth counts implies equal moduli there, hence equality. Together with equality at $1$ this yields $\Delta a_6=0$ and $\Delta a_8=-(q^4+1)e$. In particular $a=a_2$ is bounded, since $q^6 c_6=-e a_2$. We have proved
+\[
+     P_+-P_-=eD,\qquad D=X^{12}+q^4X^4-(q^4+1)X^8.
+\]
+
+\paragraph{The third and sixth counts force evenness.}
+Let $H=(P_++P_-)/2$ and let $\omega$ be a primitive cube root. By dividing by the common factors at orders one, two and three as needed, the two norms at $\omega$ and $-\omega$ agree separately. Consequently the even and odd parts of $H(\omega)$ are each orthogonal in the real plane to
+$D(\omega)=1+q^4\omega-(q^4+1)\omega^2$, where the parts refer to powers of $X$. For $h_0+h_1\omega+h_2\omega^2$ orthogonality is precisely
+\[
+                   h_0+q^4h_1-(q^4+1)h_2=0.
+\]
+The odd part gives, after division by $q+1$,
+\[
+   q^4a_3+A a_7=(q^4+1)(q^2-q+1)a_5,\qquad
+   A=q^4-q^3+q^2-q+1.
+\]
+Equivalently
+\[
+    A(a_7-q^2a_5+a_3)=-(q-1)\big(a_5+(q^2+1)a_3\big).
+\]
+The common odd coefficients are integral. Since $\gcd(A,q-1)=1$ and the last bracket is $O(q^{7/2})$, that bracket vanishes. Then $a_7=-(q^4+q^2+1)a_3$. The size bound on $a_7$ gives $a_3=a_5=a_7=0$.
+
+\paragraph{The remaining family is discrete.}
+Put $u=q^2$, $b=a_4$, $c=a_6$, $d=a_8$ and $w=e/2$. Now $P_\pm(X)=p_\pm(X^2)$ with
+\[
+ \begin{aligned}
+   p_\pm(Z)={}&Z^8+a(Z^7+u^3Z)+(b\pm w)(Z^6+u^2 Z^2)\\
+          &{}+c(Z^5+uZ^3)+\big(d\mp w(u^2+1)\big)Z^4+u^4 .
+ \end{aligned}
+\]
+The even orthogonality condition is
+\[
+ (u^2+1)(d+a(u^3+1))=u^4+u^2+(u^4+1)b+(u^2+u)c.
+\]
+Thus $t=(2b+(u-1)c)/(u^2+1)$ is a half-integer and
+\[
+              d=u^2+(u^2-1)b+c+t-a(u^3+1).
+\]
+Initially $t=O(\sqrt u)$, since $b=O(u),c=O(u^{3/2})$. As $d=O(u^2)$ and $a$ is bounded, we have $b/u-a\to0$. The quotient
+\[
+          \frac{2b-2t}{u-1}=(u+1)t-c
+\]
+is a half-integer. Its difference from $2a$ tends to zero, so eventually
+\[
+             b=t+a(u-1),\qquad c=t(u+1)-2a.
+\]
+The equation for $d$ now forces $t=O(1)$, as its coefficient is $u^2+u+1$. We may pass to a subsequence on which $a,t,w$ are fixed and $w\ne0$.
+
+\paragraph{The fifth count contradicts the family.}
+Squaring permutes the fifth roots of unity. Write $F(p)=\prod_{\zeta^5=1,\ \zeta\ne1}p(\zeta)$. Then $F(p_+)=F(p_-)$, so their difference divided by $2w$ must vanish identically as a polynomial in $u$. For transparency, if $R_i$ is the sum of coefficients of $p$ in degrees congruent to $i$ modulo 5, then
+\[
+ F(p)=\det\big(R_{i-j}-R_{4-j}\big)_{0\le i,j<4}
+\]
+with cyclic subscripts, by multiplication modulo $1+Z+Z^2+Z^3+Z^4$. Substituting the preceding expressions into this four-by-four determinant gives the following coefficients of $(F(p_+)-F(p_-))/(2w)$.
+\[
+\begin{array}{c|cc}
+  &\text{power of }u&\text{coefficient}\\\hline
+ \text{unrestricted}&13&5a\\
+ &12&-5t\\ \hline
+ a=t=0&10&5(w^2-1)\\
+ &8&5(w^2+1)
+\end{array}
+\]
+The first two force $a=t=0$. The last two cannot vanish together. The file \pkg{checks/eight.py} checks this determinant expansion in the integer polynomial ring. This proves the proposition and completes the proof of
+Theorem~\ref{thm:cksmall}.
+\end{proof}
+
+\section{A lower bound for arbitrary lists of extensions}\label{sec:separate}
+Let $S$ be a finite nonempty set of measured indices. Let $\mathcal U$ be the union of the sets of $m$th roots of unity for $m\in S$, and put
+\[
+              L=|\mathcal U|=\sum_{d\mid m\ \text{for some }m\in S}\varphi(d).
+\]
+Consider the stronger experiment in which one receives the separate complex evaluations $P(\zeta)$ on $\mathcal U$, with their labels. This experiment can distinguish at least as much as the counts, which retain only products. Its largest ambiguity has a sharp growth law.
+
+\begin{theorem}[Pointwise evaluation]\label{prop:cklower}
+Fix $g,S$. For all sufficiently large $q$, if $g<2L$, the separate evaluations determine every integral polynomial in our class. If $g=2L+h$ with $h\ge0$, over powers of primes $p\ge5$ the largest number of distinct ordinary isogeny classes with the same evaluations is
+\[
+                           \Theta_{g,S}(q^{h(h+1)/4}).
+\]
+At $h=0$ there are at least three classes with the same evaluations. Thus for $g\ge2L$ the counts in $S$ cannot suffice for all large fields.
+\end{theorem}
+\begin{proof}
+Write $P(X)=X^gH(X+q/X)$ with $H$ a monic integral polynomial of degree $g$. This follows by subtracting multiples of $X^g(X+q/X)^j$ from the leading terms and using the symmetry for the rest. All roots of $H$ are in $[-2\sqrt q,2\sqrt q]$. Define
+\[
+               V(T)=\prod_{\zeta\in\mathcal U}(T-\zeta-q/\zeta).
+\]
+It is integral by Galois invariance and integrality of each root. These roots are distinct, since any two distinct numbers with the same trace under $X\mapsto X+q/X$ have product $q$. Equal evaluations imply $H_1-H_2=V E$ with $E$ integral of degree at most $g-L-1$, or zero.
+
+For every $x\in[-2,2]$ one has $|H_i(\sqrt q\,x)|\le (4\sqrt q)^g$ and $|V(\sqrt q\,x)|\ge(q-1-2\sqrt q)^L$ for large $q$. Therefore $\sup_{|x|\le2}|E(\sqrt q\,x)|=O_{g,S}(q^{g/2-L})$ on the real interval. Interpolation at a fixed set of $g+1$ distinct real points gives
+\[
+             |[T^j]E|\le C_{g,S} q^{(g-2L-j)/2}.
+\]
+Thus every coefficient with $j>g-2L$ vanishes eventually. When $g\ge2L$, compare all candidates to one fixed member and count the remaining integer choices. The product bound is $O_{g,S}(q^{h(h+1)/4})$.
+
+For the lower bound take $P_0=X^{2g}+q^g+2X^g$ with trace polynomial $H_0$, and vary $H=H_0+VE$. The scaled polynomial $q^{-g/2}H_0(\sqrt q\,x)$ is $2T_g(x/2)+2q^{-g/2}$, where $T_g(\cos\theta)=\cos(g\theta)$. At the $g+1$ points $x=2\cos(j\pi/g)$ the first term alternates between $2$ and $-2$. Also $q^{-L}V(\sqrt q\,x)$ tends uniformly on this interval to a constant in $\{1,-1\}$, by inversion invariance of $\mathcal U$.
+
+If $h=0$ take $E=-1,0,1$. For $h>0$ take
+\[
+       E(T)=\sum_{j=0}^{h-1}e_j T^j,\qquad
+       |e_j|\le \delta q^{(h-j)/2},\quad e_j\in\ZZ,
+\]
+where $\delta>0$ is fixed so that $2\delta\sum_{j=0}^{h-1}2^j<1$. For large $q$ all choices preserve the alternating signs, so every $H$ has $g$ distinct roots inside the required interval. All give monic integral polynomials with the same evaluations.
+
+Modulo $p$, the middle coefficient of $X^g H(X+q/X)$ is $2+V(0)E(0)$, and $V(0)\equiv\pm1\bmod p$ by reduction of the integral product. For $h=0$ all three are units. For $h>0$ omit one residue class of $e_0$ modulo $p$, losing at most a constant factor. The ordinary criterion realizes all remaining choices. Distinct $E$ give distinct isogeny classes, proving the lower bound.
+\end{proof}
+
+Taking $S=\{1,\ldots,m\}$ gives
+\[
+           g\ge2\sum_{d\le m}\varphi(d)\quad\Longrightarrow\quad N(g)>m,
+       \qquad \liminf_{g\to\infty}\frac{N(g)}{\sqrt g}
+                          \ge\frac{\pi}{\sqrt6}.
+\]
+Indeed $2\sum_{d\le m}\varphi(d)-1$ counts ordered coprime pairs in $[1,m]^2$. Divisor inversion gives $\sum_{k\le m}\mu(k)\lfloor m/k\rfloor^2=6m^2/\pi^2+O(m\log(2m))$. This lower bound does not decide the limit of $N(g)/g$ in Question 7.9.
+
+\paragraph{What the stronger experiment costs.}
+For the first $m$ extensions, the least $m$ which always suffices for the experiment with separate evaluations, over sufficiently large fields, is exactly
+\[
+          \min\left\{m:2\sum_{d\le m}\varphi(d)>g\right\}
+                       \ \sim\ \frac{\pi}{\sqrt6}\sqrt g .
+\]
+In comparison, on the original product data the same formula supplies only a lower bound. For instance, in dimension seven separate evaluations already suffice through order three, whereas the counts require five. This gap measures an actual loss caused by combining values at different roots of unity.
+
+Here are small examples at the boundary $g=2L$. The three choices $E=-1,0,1$ are tested in each row.
+\[
+ \begin{array}{c|rrrrrr}
+   m&1&2&3&4&5&6\\\hline
+   L&1&2&4&6&10&12\\
+   g&2&4&8&12&20&24\\
+   q&5&5&25&25&125&25
+ \end{array}
+\]
+The file \pkg{checks/eight.py} constructs the integral polynomials, checks that the differences reduce to zero modulo $X^j-1$ for every $j\le m$, and verifies each ordinary example by the two trace forms described in Section~\ref{sec:testforms}. No claim of smallest $q$ is made.
+
+\section{What remains open}
+In the real class the transition is uniform in the dimension.
+The first dimension of failure for a given $q$ may be
+smaller than the ones exhibited by the change of orientation.
+The construction below the transition need not be integral, so
+it gives no matching lower bound on the base field size for
+abelian varieties. In the arithmetic problem even the question
+whether $N(8)$ is five or six survives the present estimates.
+The exponent for separate evaluations describes the information
+lost before taking products. The additional loss under products
+is still to be quantified as the dimension grows.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CKpoint}
+S. Chidambaram and T. Keller.
+\href{https://arxiv.org/abs/2606.28989v2}{Point counts of abelian varieties over finite fields determining their zeta function}, July 2026.
+See \href{https://arxiv.org/pdf/2606.28989v2\#page=2}{Theorem 1.1},
+\href{https://arxiv.org/pdf/2606.28989v2\#page=13}{Proposition 7.6},
+\href{https://arxiv.org/pdf/2606.28989v2\#page=14}{Questions 7.8 and 7.9, Remark 7.10} and
+\href{https://arxiv.org/pdf/2606.28989v2\#page=16}{the end of Remark 7.12}.
+\bibitem{LinWeil}
+R. Lin. \href{https://github.com/GoGoKo699/Sparse-Weil-Reconstruction/blob/aa6179d41a0c3fc132de4950764ff547755f7963/research/first_g_reconstruction_v1/THEOREM.md}{First-$g$ reconstruction with a quadratic field-size threshold}.
+Sparse Weil Reconstruction, commit \pkg{aa6179d41a0c}, Section 1 and proof.
+\bibitem{KedWeil}
+K. S. Kedlaya. \href{https://arxiv.org/abs/math/0411623}{Quantum computation of zeta functions of curves}, 2004 preprint.
+
+\bibitem{HondaPoint}
+R. van Bommel, E. Costa, W. Li, B. Poonen and A. Smith.
+\href{https://math.mit.edu/~poonen/papers/allorders.pdf\#page=5}{Abelian varieties of prescribed order over finite fields}, Theorem 2.1.
+\end{thebibliography}
+\end{document}

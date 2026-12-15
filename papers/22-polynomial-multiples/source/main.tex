@@ -1,0 +1,978 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{94B05, 68Q17, 05E18, 12E10}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\title{Low-weight polynomial multiples and the fibres of translation counts}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Low-weight polynomial multiples and the fibres of translation counts},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Over every fixed finite field, deciding whether a polynomial admits
+a nonzero multiple of bounded degree and weight is NP-complete.
+This holds for a squarefree self-reciprocal divisor, with an exact
+degree constraint below twice its degree. Counting normalized
+solutions is $\#\mathrm P$-complete under parsimonious reductions.
+We relate this problem to translation counts of sets in finite
+metabelian groups. We realize every Boolean circuit fibre as the
+complete set of translation classes with the same counts through a
+specified order, even allowing finitely supported real competitors.
+An affine space at the preceding order is cut down by one Hamming
+weight. One more order gives uniqueness. For two compact descriptions
+differing in a single column, equality of counts is coNP-complete.
+The complexity statements for sets use a polynomial and a list of
+levels. The expanded sets can be exponentially larger.
+\end{abstract}
+
+\section{Two questions about short products}
+
+Let $P$ be a polynomial with nonzero constant coefficient.
+How small can the Hamming weight of $PQ$ be when $Q$ has
+bounded degree? Can one choose $P$ to prescribe exactly which
+short multipliers are visible at a given weight threshold?
+The first question concerns the complexity of finding even one
+low-weight multiple. The second permits the construction of sets
+whose translation data have prescribed ambiguities. We answer
+both questions by working with ordinary products, without cyclic
+reduction of exponents.
+
+\subsection{The bounded polynomial multiple problem}
+
+\label{sec:lmmain}
+Fix a finite field $\FF_q$ of characteristic $p$. Use ordinary polynomial multiplication. Given a nonzero $P\in\FF_q[z]$ of degree $m$, an integer $n>m$ and an integer $w\ge1$, ask whether
+\begin{equation}\label{eq:lmtask}
+       0\ne K,\qquad P\mid K,\qquad \deg K<n,\qquad
+                         \mathrm{wt}(K)\le w
+\end{equation}
+can hold, where the weight is the number of nonzero coefficients. The input $P$ is given by its coefficient list. Take $n$ in unary, or restrict $n$ to a fixed polynomial bound in $m$. A normalized solution has $K(0)=1$.
+
+\begin{theorem}\label{thm:lmmain}
+The decision problem~\eqref{eq:lmtask} is NP-complete for every fixed finite field. This holds under the following simultaneous restrictions.
+\begin{enumerate}[label=(\roman*)]
+\item $m<n<2m$, $P$ is monic, $P(0)=1$,
+\item $P$ is self-reciprocal and squarefree,
+\item the solution must have $K(0)=1$ and $\deg K=n-1$.
+\end{enumerate}
+Counting normalized solutions is $\#\mathrm{P}$-complete under parsimonious reductions, with or without the exact degree requirement. In the binary case the same holds when counting \emph{all} solutions of~\eqref{eq:lmtask}.
+\end{theorem}
+
+Our hard instances have an additional property. Every solution of~\eqref{eq:lmtask}, even when its degree and constant term are unrestricted subject to that display, has both extreme coefficients nonzero at positions $0,n-1$ and is self-reciprocal. Thus no choices of shift inflate the count. The main step is a deterministic construction of the polynomial itself from any linear code.
+
+\subsection{Which answer sets can occur?}
+
+\label{sec:uarmain}
+Choose a group $G$. For a finitely supported real function $X$ on $G$ write
+\[
+ D_j(X)(g_1,\ldots,g_j)=\sum_{g\in G}\prod_{\ell=1}^j X(gg_\ell).
+\]
+Allow repeated arguments. Let $\calF_r(X)$ be the set of left translation classes of all such real functions $Y$ with equal $D_1,\ldots,D_r$. A set denotes its indicator. We ask how the possible answers can depend on the data.
+
+\begin{theorem}\label{thm:uarbool}
+Given a Boolean circuit $f:\{0,1\}^h\to\{0,1\}^b$, one can choose a finite metabelian group, sets $X(x)$ for all inputs and a common order $r\ge5$, with bijections
+\[
+  f^{-1}(f(x))\longrightarrow\calF_r(X(x)),
+             \qquad y\longmapsto [X(y)].
+\]
+Every answer has a canonical binary label after translation. At order $r-1$ the admissible labels form an affine subspace. At order $r$ one Hamming weight cuts out the indicated fibre. At order $r+1$ each set has a unique answer. All constructions, encoding and decoding of labels take polynomial time in the circuit description and the labels themselves. We also give a version with quotient $\ZZ$.
+\end{theorem}
+
+Here a compact group description consists of a binary polynomial specifying a linear action, an interval length and, for finite groups, an integer in binary. The set is given by the levels of one hyperplane per column. Polynomial size refers to this format. In particular, a bijection of fibres has to exclude all unexpected answers even though we never list all the points.
+
+
+\subsection{Relation to earlier work}
+The finite-field problem above is the decision form of MIN-PM in Section 3 of \c{T}iplea and L\u{a}z\u{a}rescu~\cite{LMTL}. Their paper gives a strict reduction to an optimization problem on affine equations and investigates a probabilistic converse experimentally. See also El Aimani and von zur Gathen~\cite{LMAvG} for the earlier question of hardness. Here the converse direction for complexity is supplied by an exact decision reduction. The weight is rescaled and translated. We do not assert a strict optimization reduction preserving each objective value.
+
+One direction is elementary. The columns given by the shifts of $P$ through $n-1-m$ generate a length-$n$ linear code. Its minimum distance is the minimum weight in~\eqref{eq:lmtask} without the last inequality. Hardness of minimum distance in general~\cite{LMVardy} does not by itself give hardness on this restricted family. We give the reverse transformation. In particular the shifted copies never wrap around. Cyclic codes with a prescribed divisor of $z^n-1$ are a different restriction.
+
+Our two other ingredients have known precedents. We use the field-power sampling construction in~\cite{UARaghp} and the balanced-code rank-one test of Bhattiprolu, Guruswami and Ren~\cite{LMBGR}. We include proofs of the needed estimates to specify precisely which counts, errors and field sizes the reduction uses. The link with translation counts is given in Lemma~\ref{lem:uarrule}.
+
+
+\paragraph{Organization.}
+Section~\ref{sec:interval} identifies an exact polynomial test
+for the counts on an interval of affine hyperplanes.
+Section~\ref{sec:program} prescribes the test weights on an explicit
+list and keeps all other multipliers above the threshold. This
+gives the fibre realization theorem and a distinction between
+counting answers and comparing two descriptions.
+Section~\ref{sec:embedded} instead encodes every message of
+an arbitrary linear code in one polynomial. The list of messages
+can now be exponentially large. Section~\ref{sec:hardness} turns
+this construction into a reduction that preserves the number of
+accepting assignments. Finally Section~\ref{sec:twosets}
+uses the polynomial test to compare two translation records.
+
+\section{From translation counts to polynomial masks}\label{sec:interval}
+\subsection{A finite group and a label for each orbit}
+
+\label{sec:uarinterval}
+Fix a prime $p$, a monic polynomial $P$ over $\FF_p$ of degree $m\ge1$ with $P(0)\ne0$, and an integer $k\ge1$. Write
+\[
+ n=m+k,\qquad V=\FF_p[z]/(P),\quad T=V^*,\qquad v_i=z^i\bmod P.
+\]
+Every $v_i$ is nonzero. Multiplication by $z$ is an invertible map $J$ on $V$. Its inverse transpose $A$ acts on $T$ and satisfies $v_{i+c}(A^cu)=v_i(u)$.
+
+Take $H=\ZZ$ or $H=\ZZ/N\ZZ$ where $N>3n$ and $A^N=1$. For instance
+\[
+                  N=(3n+1)\prod_{i=0}^{m-1}(p^m-p^i)
+\]
+works by counting ordered bases and using the group order. Its bit length is $O(\log n+m^2\log p)$. In $G=T\rtimes_A H$ use the law
+\[
+                  (u,c)(w,i)=(u+A^cw,c+i).
+\]
+Both factors are abelian, so $G$ is metabelian. Given $a\in\FF_p^n$, let
+\[
+ X_a=\{(w,i):i\in I=\{0,\ldots,n-1\},\ v_i(w)=a_i\}.
+\]
+The vector $s\in\FF_p^k$ called its syndrome is
+\begin{equation}\label{eq:uars}
+                     s_j=\sum_{i=0}^{m}P_i a_{i+j}
+                         \quad(0\le j<k).
+\end{equation}
+Here $P_i$ denotes the coefficient at $i$. The polynomials of degree $<n$ giving relations among the $v_i$ are exactly the multiples of $P$. Thus the rows in~\eqref{eq:uars} form a basis of that relation space. The map is onto by solving successively for $a_m,\ldots,a_{n-1}$ with zero initial levels. Its kernel consists precisely of $(v_i(u))_{i\in I}$ as $u$ runs over $T$, by dimension. No nonzero quotient shift preserves $I$. Hence a syndrome gives exactly one translation class of these sets.
+
+\subsection{Why every matching function is one of these sets}
+
+\label{sec:uaralign}
+Take order $l\ge4$. Every real answer $Y$ is an indicator since the repeated arguments give
+\[
+                     \sum_{g}Y(g)^2(Y(g)-1)^2=0 .
+\]
+The column masses have the same total and two-point counts as those of $X_a$, by summing over lifts of the second argument. Put $M=p^{m-1}$. These masses have sum $nM$ and sum of squares $nM^2$.
+
+Only differences in $I-I$ occur between occupied columns. After centering at an occupied column, lift all occupied positions to $[-(n-1),n-1]$. Their ordinary diameter is at most $n-1$, since a difference of size $d$ between $n$ and $2(n-1)$ has $N-d>n-1$ in the finite case. There are at most $n$ columns. Cauchy--Schwarz requires at least $n$, and equality forces all masses to be $M$. Translate the support to $I$.
+
+For any list of $j<l$ arguments, write $c_b$ for the restricted count with quotient shift $b$, summed over $u\in T$. Append a slot in column $t$ and sum its kernel argument. The result is
+\[
+                         M\sum_b c_b\one_I(t+b).
+\]
+The possible $b$ lie in a translate of $I$, by the first argument. On such a set of shifts the interval translates are linearly independent. Indeed, after shifting, their union lifts to an interval of length $2n-1$ without wrap. Successive left endpoints give a triangular system. Hence every restricted count through order $l-1$ is fixed, including $b=0$.
+
+In each column the restricted pair overlap at every $w\in\ker v_i$ equals the entire mass $M$. Equality of the two sets under this translation follows. Each occupied column is a union of cosets of $\ker v_i$ of total size exactly one such coset. This gives $X_{a'}$ and excludes all other real competitors. The argument is a short interval version of the normal-subgroup approach in~\cite{RS06}.
+
+\subsection{What one polynomial product reports}
+
+\label{sec:uarmask}
+A mask is $Q\in\FF_p[z]$ with $Q(0)=1$ and $d=\deg Q<k$. Let $\mathrm{wt}$ count nonzero coefficients. Define
+\[
+                   L_Q(s)_j=\sum_{i=0}^d Q_i s_{i+j}
+                              \quad (0\le j<k-d).
+\]
+A histogram records the multiplicity of each field element, with no order on the positions.
+
+\begin{lemma}\label{lem:uarrule}
+For $l\ge4$ the answers correspond bijectively to the syndromes agreeing with the following reports for every mask.
+\[
+\begin{array}{cl}
+ \mathrm{wt}(PQ)<l & \text{the full list }L_Q(s)\text{ in order},\\
+ \mathrm{wt}(PQ)=l & \text{the histogram of }L_Q(s),\\
+ \mathrm{wt}(PQ)>l & \text{no test}.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Choose any feasible placement of the arguments in $I$ as origin. All other placements use ordinary shifts within $I$, since $N>3n$. For arguments $(w_i,j_i)$ a shift $c$ tests
+\[
+                  v_{j_i+c}(u)=a_{j_i+c}-v_{j_i}(w_i).
+\]
+Repeated positions either give a level-independent inconsistency or may be collapsed. The system has the same relation space and rank $e$ at every placement. Its count is $p^{m-e}$ if consistent, zero otherwise. A relation on fewer than $l$ positions is known at each placement by Section~\ref{sec:uaralign}. Indeed varying the kernel arguments tests membership of arbitrary right-hand sides in the affine translate of the image. Pairing with the relation gives its value.
+
+On $l$ positions, if the relations have dimension at least two they are spanned by shorter ones. Choose two independent coordinate functionals on that space.
+Their kernels are distinct hyperplanes, whose sum is the whole
+relation space. Each kernel consists of relations omitting one
+coordinate. In particular even a full-support mask in this case
+has its value determined at each placement by the shorter
+relations, so that its histogram is also known. If there is a unique relation up to scale using all $l$ positions, write it as $PQ$ up to shift and scalar. Its shifts run through exactly $0,\ldots,k-1-d$. The test is that $L_Q(s)_c$ equals a prescribed element, freely selectable by varying one argument. Summing gives its multiplicity times $p^{m-e}$. These cases recover all required reports and decide all counts.
+\end{proof}
+
+
+\section{Prescribing a family of answers}\label{sec:program}
+\subsection{Exact balance on a chosen list}
+
+\label{sec:uarbalance}
+For clarity we record the sampling calculation. We adapt the field-power construction of Alon, Goldreich, H{\aa}stad and Peralta~\cite{UARaghp} by excluding a short list of exceptional first coordinates.
+
+\begin{lemma}\label{lem:uarbalance}
+Given $H\ge1$, an explicit list of $F$ nonzero linear forms on $\FF_p^H$, and an integer $D\ge2$, a deterministic multiset of $S$ vectors has the following properties. The listed forms are uniform, and on any nonzero linear form every value has frequency within $1/D$ of $1/p$. More precisely the distribution is uniform mixed with a point mass at zero of proportion $<1/D$. The size and construction time are polynomial in $p,H,F,D$.
+\end{lemma}
+\begin{proof}
+Let $K$ be the smallest extension of $\FF_p$ with $|K|>H(F+D)$. Fix a nonzero $\FF_p$-linear functional $\lambda:K\to\FF_p$. From $K$ delete all roots of the listed polynomials
+\[
+                        \sum_{i=0}^{H-1} f_i X^i
+\]
+with $f$ a listed row. The surviving set $B$ has size $>HD$. For every $(a,b)\in B\times K$ take the vector
+\[
+                 \bigl(\lambda(ba^i)\bigr)_{0\le i<H}.
+\]
+For any row $g\ne0$ the resulting scalar is uniform for fixed $a$ and varying $b$ unless the polynomial of $g$ vanishes at $a$. The latter event gives zero and occurs at most $H-1$ times among $B$. This also proves exact balance as claimed.
+
+We have $|K|\le pH(F+D)$. One can construct an extension in the indicated time by enumerating monic polynomials of the required degree and testing divisibility by all monic factors of degrees up to half. Existence of a finite field of each prime-power order suffices. The number of sample vectors is $S=|B||K|$.
+\end{proof}
+
+The lemma also bounds the error for affine tests, now with the exceptional mass at the constant term. No independence among distinct tests is required.
+
+\subsection{Putting designated masks at the observing order}
+
+\label{sec:uarprogram}
+\begin{theorem}\label{thm:uarprogram}
+Let $\calA,\calB$ be disjoint explicit lists of distinct masks of degrees $<k$. In deterministic time polynomial in $p,k$ and the list lengths we can give a monic $P$ of positive degree with nonzero constant term, and $r\ge5$, such that
+\[
+ \mathrm{wt}(PQ)
+ \begin{cases}
+ \le r-2 & (Q\in\calA),\\
+ = r & (Q\in\calB),\\
+ > r & (\text{all other masks}).
+ \end{cases}
+\]
+\end{theorem}
+
+The last line includes exponentially many masks. The proof controls them simultaneously using a single distribution of seed words. For a listed mask of degree $d$ set
+\[
+                 b_Q=d+3\quad(Q\in\calA),\qquad
+                 b_Q=d+1\quad(Q\in\calB).
+\]
+Use $b_Q=0$ for unlisted masks. Let $b=\sum b_Q$ and $L=4k(b+2)$. Write $W=\sum_{j=0}^{L-1}w_j z^j$. At $b$ centers $4k,8k,\ldots,4kb$, assign each listed mask $Q$ to $b_Q$ centers. At each such center $c$ impose one homogeneous equation
+\[
+                        [z^c]\,QW=\sum_{j=0}^d Q_j w_{c-j}=0 .
+\]
+These rows have disjoint supports and can be solved for $w_c$. The remaining $H=L-b$ symbols are free.
+
+\begin{lemma}\label{lem:uarforced}
+For every mask $R$ of degree $e$, precisely $b_R$ among the $L+e$ coefficient forms of $RW$ vanish identically on the free symbols.
+\end{lemma}
+\begin{proof}
+Each row is nonzero before imposing equations. Even at a boundary its window includes an endpoint of $R$. Boundary rows are disjoint from the assigned windows. A row of width at most $k$ in the span of the equations must be a multiple of a single assigned row, by the gaps. In the interior its two extremal positions identify the degree and center. The normalized endpoint then gives precisely the assigned mask.
+\end{proof}
+
+\subsection{A deterministic word with a gap}
+
+\label{sec:uarsizes}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:uarprogram}]
+On the free symbols list every nonzero coefficient form occurring for a mask in $\calA\cup\calB$. There are at most
+\[
+                   (L+k)(|\calA|+|\calB|)
+\]
+such forms. Apply Lemma~\ref{lem:uarbalance} with $D=2(L+k)$. For each of the $S$ samples, fill out its seed word by solving the equations. Concatenate the seed words with $k$ zero symbols between consecutive words. Multiplication by a mask has disjoint output intervals on these blocks, even allowing for initial and trailing zero symbols in each seed. Trim the outer zeros of the entire word and scale to make the result monic. Neither operation changes any product weight. Call the result $P$.
+
+Put $C=S(1-1/p)$, an integer since the sample size is a multiple of $p$. For a listed $Q$ the weight is exactly
+\[
+                \mathrm{wt}(PQ)= C(L+d-b_Q)
+                =\begin{cases}
+                      C(L-3)& (Q\in\calA),\\
+                      C(L-1)& (Q\in\calB).
+                   \end{cases}
+\]
+For every unlisted $R$ of degree $e$, Lemmas~\ref{lem:uarbalance} and~\ref{lem:uarforced} give
+\[
+          \mathrm{wt}(PR)\ \ge\ C(L+e)(1-1/D)>C(L-1).
+\]
+Take $r=C(L-1)$. The estimates also apply to $Q=1$ in whichever category it occurs. They show that $P$ exists and has positive degree, since $C\ge2$ and $L\ge8$. Its length is at most $S(L+k)$, polynomial in the stated parameters.
+\end{proof}
+
+In particular, order $r-1$ fixes precisely the ordered responses of $\calA$. Order $r$ adds the histograms of $\calB$. If $1\in\calB$, order $r+1$ gives the whole syndrome. This last assertion needs no estimate on the unlisted masks beyond the displayed strict inequality.
+
+\subsection{Arbitrary lists of anonymous linear observations}
+
+\label{sec:uarhist}
+\begin{theorem}\label{thm:uarhist}
+Let $U$ be a nonempty affine subspace of $\FF_p^h$. On $x\in U$ observe specified ordered affine functions and any finite number of reports, each the histogram of a list of affine functions of $x$. There is a common group, a common order and a map $x\mapsto X(x)$ as in Section~\ref{sec:uarinterval} inducing bijections from every fibre onto the entire corresponding set of answers. The description size and construction time are polynomial in $p$ and the explicit input length.
+\end{theorem}
+\begin{proof}
+Pad every list to a common length $w\ge2$ with zeros. Use a syndrome beginning and ending with $w$ zeros. In its interior store $x$ itself and the lists of affine values in consecutive blocks, one per report. Add a dummy zero if needed. Its length $k$ is polynomial. The image is given by explicit affine equations on the interior and the fixed zeros.
+
+To impose equations, include $1+z^{k-1}$ and $1+z^{k-2}$ in $\calA$. For every desired affine equation on interior entries with linear part $R(z)$ supported on $1,\ldots,k-2$, include
+\[
+                           1+R(z)+z^{k-1}
+\]
+in $\calA$. Do this also for all interior guard zeros and for all ordered outputs. Subtracting the first response fixes each linear part to its value at the reference syndrome. The two responses of the second mask then fix both endpoints individually, since positions $1$ and $k-2$ are zero.
+
+For a report beginning at position $t$ put $1+z^t+z^{k-w}$ in $\calB$. Its $w$ responses are precisely the list, since the two outside terms see only zeros. These masks are distinct and disjoint from $\calA$. Remove any duplicates within $\calA$. Apply Theorem~\ref{thm:uarprogram}. Every answer gives the prescribed interior and both guards. The stored $x$ makes the correspondence injective, and Lemma~\ref{lem:uarrule} gives surjectivity.
+\end{proof}
+
+\subsection{Forbidding local assignments with one count}
+
+\label{sec:uarcsp}
+Let the variables be $u\in\FF_p^a$. A constraint forbids one specified tuple $\alpha\in\FF_p^e$ on a list of $e\ge1$ coordinates, denoted $v$. We allow any number of these constraints, as well as affine equations and ordered affine outputs. For a fixed satisfying reference let the outputs take its values.
+
+\begin{theorem}\label{thm:uarcsp}
+The solution set with the fixed outputs is exactly a reconstruction fibre of the form in Theorem~\ref{thm:uarhist}. One may take $\calB=\{1\}$. The only additional statistic required at order $r$ is the number of nonzero syndrome entries. The construction has size polynomial in $p,a$, the affine data and the sum of $p^e$ over the forbidden tuples.
+\end{theorem}
+\begin{proof}
+In the syndrome interior, store for each variable $u_j$ all the $p$ entries $u_j+c$ for $c\in\FF_p$, including the original variable. Together they give a fixed uniform histogram. For each forbidden tuple store the list
+\[
+                        \lambda\cdot(v-\alpha),
+                  \qquad 0\ne\lambda\in\FF_p^e.
+\]
+If $v=\alpha$ this entire list is zero. Otherwise every nonzero element occurs $p^{e-1}$ times and zero occurs $p^{e-1}-1$ times. Hence each violation causes a strictly positive loss of $(p-1)p^{e-1}$ in the total number of nonzero entries. Every satisfying assignment has exactly the same full histogram.
+
+Put two zeros at each end. Use the ordered masks of Section~\ref{sec:uarhist} to impose the affine encoding, the fixed equations and the ordered outputs. Use just $Q=1$ for the remaining histogram. Theorem~\ref{thm:uarprogram} and Lemma~\ref{lem:uarrule} now give the claimed bijection. Among labels meeting the ordered constraints, equality of the weight to its reference value already implies equality of the entire histogram.
+\end{proof}
+
+At order $r-1$ only the affine part survives. The argument works with repeated variables in a constraint. Coordinates on which no constraint is imposed retain all their choices.
+
+\subsection{Circuits, witnesses and unlabelled solutions}
+
+\label{sec:uarcircuits}
+\begin{proof}[Proof of Theorem~\ref{thm:uarbool}]
+Use binary gates of fan-in at most two. Keep input variables and a variable for every gate output. Forbid the incorrect local tuples of each gate. There are at most four forbidden tuples per gate, each on at most three coordinates. Make the circuit outputs the ordered affine outputs. An input has exactly one satisfying extension to the gate variables, by induction in a topological order. Every input supplies a reference, with the same $P$, group and $r$ for the whole circuit.
+
+Theorem~\ref{thm:uarcsp} gives the bijections, including the two adjacent orders. To encode a reference, evaluate the circuit, fill the syndrome and solve~\eqref{eq:uars}. To decode a syndrome, read the stored inputs. These operations and the group arithmetic have polynomial cost in the compact description.
+\end{proof}
+
+The same argument works with any fixed prime alphabet, using truth tables for the gates. An alphabet of another finite size can also be stored in binary, with out-of-range codes rejected.
+
+\begin{corollary}\label{cor:uarfinite}
+Every partition of a finite nonempty set is realized simultaneously as whole reconstruction fibres of ordinary sets for a common group and order.
+\end{corollary}
+\begin{proof}
+Give each object a distinct binary code. Use its part as output, and use separate outputs for every unused code. A truth table gives a finite circuit. Apply the theorem to the valid inputs.
+\end{proof}
+
+For a problem originally posed up to a symmetry, use one code per orbit. If efficient canonical representatives are unavailable, this last step may cost enumeration. For instance, simple graphs of fixed size can be represented by minimal adjacency strings under relabelling, with any anonymous report as output. This yields a formal transfer of fibres. It does not supply an efficient graph canonization algorithm or prove a graph reconstruction conjecture.
+
+\subsection{One group per input length}
+
+\label{sec:uarcount}
+Consider the problem of counting the answers other than the supplied set, always modulo translation. We specify a polynomially recognizable family on which its complexity is exact.
+
+Fix a standard length-$b$ encoding of Boolean circuits with at most $b$ inputs. Use a polynomial-size evaluation circuit $E_b(u,x)$ that reads $b$ program bits $u$, tests well-formedness and accepts exactly padded satisfying inputs. Padding bits of $x\in\{0,1\}^b$ must be zero. Such an evaluator can scan gates in order, selecting predecessors by testing their indices against all earlier indices. Use the circuit
+\[
+ (u,t,x)\ \longmapsto\
+ \bigl(u,\ [t=0\ \text{and}\ x=0]\ \lor\
+              [t=1\ \text{and}\ E_b(u,x)=1]\bigr).
+\]
+Compile this circuit once for each $b$, using deterministic choices throughout. Supply the reference $X(u,0,0)$.
+
+\begin{corollary}\label{cor:uarcount}
+On this family, deciding whether another answer exists is NP-complete. Counting additional answers is $\#\mathrm{P}$-complete under parsimonious reductions. The group, polynomial, interval and order are fixed for each $b$.
+\end{corollary}
+\begin{proof}
+The first output fixes $u$. The second is one at the reference. There is one solution with $t=0$, and exactly one additional orbit per satisfying assignment with $t=1$. The count is thus exactly the number of satisfying assignments. Use the standard circuit counting theorem~\cite{UARtrev}. For membership, one can give the instance by $u$ or by the generated description including $b$ in unary. In the second format, read $u$ from its stored syndrome coordinates and regenerate the reference and group to check the format. Give malformed descriptions zero extra answers. Guessing $x$ then has one accepting computation per extra answer.
+\end{proof}
+
+For unrestricted compact inputs this proves hardness for the extra-answer problem. The distinct task of comparing two specified descriptions is addressed in Section~\ref{sec:twosets}. A point list for the reference alone has $(m+k)p^{m-1}$ elements, so the same reduction makes no claim about hardness measured in that list length.
+
+\subsection{A six-bit example with all masks checked}
+
+\label{sec:uarexample}
+Take $p=2$, $k=6$ and
+\[
+ P=1+z+z^4+z^5+z^6+z^7+z^{10}+z^{13}+z^{17}.
+\]
+The $32$ normalized masks correspond to odd integers from $1$ through $63$ by binary expansion with the constant term in the least significant bit. Their product weights in that order are
+\[
+\begin{array}{rrrrrrrrrrrrrrrr}
+9&10&14&15&10&11&11&12&10&7&11&12&11&12&16&13\\
+12&13&13&10&13&14&14&11&13&10&14&11&14&15&15&8 .
+\end{array}
+\]
+Use a reference with syndrome $(0,1,0,1,1,1)$. At order eight, mask $19$ gives the two equations
+\[
+               s_0+s_1+s_4=0,\qquad s_1+s_2+s_5=0 .
+\]
+Mask $63$ has one placement, so its histogram fixes the total parity to zero. These three equations give exactly
+\[
+                      s=(x,y,z,y,x+y,y+z).
+\]
+There are eight choices. At order nine the new mask $1$ gives the Hamming weight. For bits $a,b$, the triple $(a,b,a+b)$ has weight two if $a\lor b$ holds and zero otherwise. Splitting the six entries into two such triples gives
+\[
+              \mathrm{wt}(s)=2[x\lor y]+2[y\lor z].
+\]
+The reference has weight four. The five answers are the four inputs with $y=1$ and the single input $(1,0,1)$. Order ten reads all six entries of $s$ and leaves just the reference.
+
+This example uses $23$ columns with $2^{16}$ points each. Its short polynomial is a separate explicit certificate. It is much smaller than the general construction above.
+
+\subsection{A shorter construction for small parameters and checks}
+
+\label{sec:uarverify}
+For small $k$ there is a direct alternative to the sampling step. Use the free seed symbols of Section~\ref{sec:uarprogram}. List every nonzero form for every mask. Send the $H$ free coordinate forms to vectors in $\FF_p^a$ so that each listed form has nonzero image. Order the coordinates naturally. If at most $M$ forms have a prescribed last nonzero coordinate, choose $p^a>M$. At each step each form ending there rules out just one vector, so a greedy assignment works.
+
+A free coordinate affects its original position and at most one solved center. For each mask either position contributes to at most $k$ rows. Hence $M\le 2k p^{k-1}$. Dot the assigned vectors against every element of $\FF_p^a$. All nonzero forms are now exactly uniform. Concatenation gives the same prescription with $S=p^a$ and zero bias. This procedure is exponential in $k$ but needs relatively few samples for small $k$.
+
+
+\section{Embedding the low-weight messages of a code}\label{sec:embedded}
+
+We now work over any fixed finite field $\FF_q$ of characteristic
+$p$. Instead of writing down all desired multipliers, we encode
+the rows of a generator matrix. Reflection about the middle of a
+block permits a multiplier to read a row without seeing a free
+symbol. The rows that can be read in this way are tested
+simultaneously. A second reflection, applied to the polynomial
+itself, enforces squarefreeness.
+\subsection{From a generator matrix to a single polynomial}
+
+\label{sec:lmembed}
+Write $G:\FF_q^h\to\FF_q^a$ for an injective linear map with rows $g_1,\ldots,g_a$, where $1\le h\le a$. A projective message is a nonzero $x\in\FF_q^h$ up to nonzero scalar. Normalize its first nonzero coordinate to one. Put $k=2h$. Use ascending coefficient order, and form
+\[
+                    (x_1,\ldots,x_h,x_h,\ldots,x_1).
+\]
+Remove the same number of zeros from both ends until the first symbol is nonzero. This coefficient list defines $Q_x$. The projective messages correspond bijectively to the self-reciprocal polynomials of odd degree $d<k$ with constant term one. Indeed centered padding to length $k$ inverts this operation.
+
+\begin{theorem}\label{thm:lmembed}
+Given $G$, one can construct a polynomial $P$ with $P(0)=1$, degree $m>k$, and positive integer thresholds $w_t$ for $0\le t\le a$ such that
+\[
+ \{Q: Q(0)=1,\ \deg Q< k,\ \mathrm{wt}(PQ)\le w_t\}
+              =\{Q_x: \mathrm{wt}(Gx)\le t\}.
+\]
+The construction is deterministic and polynomial-time for fixed $q$. It gives $m=O_q(k^8(a+1)^3)$.
+\end{theorem}
+
+The products on the left give exactly the normalized solutions with degree less than $m+k$. In particular the entire cumulative projective weight distribution of the code is present in a single list of thresholds for one polynomial. Conversely, an arbitrary nonzero multiple can be normalized by dividing out its lowest power of $z$ and its lowest nonzero coefficient, since $P(0)=1$. This only lowers its degree and keeps its weight.
+
+The restriction to self-reciprocal messages is an internal feature of the construction. The left side of the theorem quantifies over \emph{all} masks.
+
+\subsection{A word of affine forms}
+
+\label{sec:lmblocks}
+Use
+\[
+             B=4k(a+1),\qquad L=(2B+1)k,\qquad H=k+h.
+\]
+Take a list $b_1,\ldots,b_B$ of rows in $\FF_q^h$ with $2k$ copies of each row of $G$. Fill the remaining slots with zero rows. Thus for all $x$,
+\begin{equation}\label{eq:lmrows}
+               |\{j:b_j x\ne0\}|=2k\,\mathrm{wt}(Gx).
+\end{equation}
+
+Let $u_1,\ldots,u_k,y_1,\ldots,y_h$ be free symbols. Define the length-$k$ words
+\[
+ \begin{split}
+ U&=(u_1,\ldots,u_k),\\
+ C(b)&=(y_1,\ldots,y_h,\ b_h-y_h,\ldots,b_1-y_1).
+ \end{split}
+\]
+In $C(b)$, $b_i$ denotes an entry of the row $b$. Assemble a length-$L$ word of affine forms in $H$ variables,
+\begin{equation}\label{eq:lmseed}
+                  W=U\, C(b_1)\, U\, C(b_2)\, U\,\cdots\, U\, C(b_B)\, U .
+\end{equation}
+Here juxtaposition means concatenation with exactly one $U$ between adjacent row blocks. Interpret this word as the coefficients of a polynomial. Each guard $U$ uses the very same free symbols. The row blocks also reuse the same $y$ symbols. A window of at most $k$ consecutive positions cannot touch two guards or two row blocks.
+
+For $h=2$, the row $(a,b)$ gives the block
+\[
+                              (y_1,y_2,b-y_2,a-y_1).
+\]
+Reading against $(c,d,d,c)$ gives $ca+db$. Reading against a pair of unequal coefficients at two reflected positions leaves a free symbol. The next lemma checks all shifts of all short polynomials, including those which never touch the ends of a row block.
+
+\subsection{A uniqueness lemma for the center}
+
+\label{sec:lmforced}
+A mask $Q$ means $Q(0)=1$ and $d=\deg Q< k$. Regard the $L+d$ coefficients of $WQ$ at indices $0,\ldots,L+d-1$ as affine forms on $\FF_q^H$.
+
+\begin{lemma}\label{lem:lmforced}
+For $Q=Q_x$, exactly $B$ of these forms are constant. Their values are $b_1x,\ldots,b_Bx$, one per row block. For every other mask no coefficient is constant.
+\end{lemma}
+
+\begin{proof}
+At output position $j$ the weights on $W$ are the reversed coefficients of $Q$ on $[j-d,j]$, zero elsewhere. If $j<d$, the term with coefficient $Q_0$ uses a guard symbol at $j$. If $j\ge L$, the term with coefficient $Q_d$ uses a guard symbol at $j-d$. In either case this symbol occurs once in the window. The form is nonconstant. For any untruncated window, a nonzero coefficient on a guard likewise rules out constancy.
+
+We are left with a nonempty support inside a single row block. Pad the reversed coefficients by zeros to fill the block at the given placement. For the coefficient of every $y_i$ to vanish, the two weights at each reflected pair must be equal. This is sufficient as well. The padded vector is therefore symmetric. Its leftmost and rightmost nonzero indices relative to the block sum to $k-1$ and differ by $d$. Since $k$ is even, $d$ is odd. The placement is forced. Removing the zeros gives a self-reciprocal mask, hence $Q=Q_x$.
+
+Conversely $Q_x$ has exactly that placement in every row block. Its reversal is itself. Pairing the equal weights against the two entries of each pair gives $b_jx$ there. This proves both the count and the values.
+\end{proof}
+
+It is important that masks of smaller degree are allowed. A centered shorter mask represents a message that starts with zeros. There is still a single center per row block.
+
+\subsection{Bounding every other coefficient at once}
+
+\label{sec:lmsample}
+Set $\rho=1-1/q$. For an integer $J\ge1$ and real $\epsilon>0$ take an extension $F/\FF_q$ with $|F|>J/\epsilon$ and a nonzero $\FF_q$-linear functional $\lambda:F\to\FF_q$. Use the following multiset in $\FF_q^J$:
+\[
+          v(\alpha,\beta)=
+           \bigl(\lambda(\beta\alpha^i)\bigr)_{0\le i<J},
+                        \qquad (\alpha,\beta)\in F^2.
+\]
+The constant power is one also at $\alpha=0$. This is the field-power sample of~\cite{UARaghp}, in its finite-field form.
+
+\begin{lemma}\label{lem:lmsample}
+On this multiset the fraction of nonzero values of any nonconstant affine form lies within $\epsilon$ of $\rho$. For nonzero homogeneous forms it lies between $(1-\epsilon)\rho$ and $\rho$.
+\end{lemma}
+\begin{proof}
+Let the linear part have coefficients $f_i$ and put $f(X)=\sum_i f_iX^i$. At fixed $\alpha$ the linear part is $\lambda(\beta f(\alpha))$, uniform for varying $\beta$ unless $f(\alpha)=0$. There are at most $J-1$ exceptional $\alpha$. On those the form equals its constant term. This proves both bounds.
+\end{proof}
+
+In~\eqref{eq:lmseed} take $J=H$, $\epsilon=1/(16(L+k))$ and the smallest possible extension size. Put $S=|F|^2$. Concatenate the $S$ resulting words with $k$ zero symbols between consecutive words. Multiplication by any mask has disjoint output intervals on different words. Trim the exterior zeros of the concatenation and divide by its first nonzero symbol. The resulting polynomial is $P$. These operations preserve all product weights. The construction is nonzero since $u_1$ takes nonzero values.
+
+This step enumerates the sample exactly. No random choices or simultaneous success probabilities enter the reduction.
+
+\subsection{All thresholds and the output length}
+
+\label{sec:lmgap}
+\begin{proof}[Proof of Theorem~\ref{thm:lmembed}]
+Write $A=\rho(L-B)$ and $W_P(Q)=\mathrm{wt}(PQ)$. From Lemmas~\ref{lem:lmforced} and~\ref{lem:lmsample}, and~\eqref{eq:lmrows}, we obtain
+\begin{equation}\label{eq:lmgap}
+ \frac{W_P(Q)}S=
+ \begin{cases}
+ A+\rho d+2k\,\mathrm{wt}(Gx)+\eta_Q & Q=Q_x,\\
+ \rho(L+d)+\eta_Q &\text{otherwise},
+ \end{cases}
+             \quad |\eta_Q|<1/16 .
+\end{equation}
+Indeed the error sums over fewer than $L+k$ coefficient positions. Define
+\[
+                         w_t=S(A+2kt+k).
+\]
+This is integral since $q$ divides $S$. For $\mathrm{wt}(Gx)\le t$ the margin below $w_t$ exceeds $15S/16$, since $\rho d\le k-1$. For $\mathrm{wt}(Gx)\ge t+1$ the excess is greater than $(k-1/16)S$. In the other case $\rho B\ge2k(a+1)$ gives the same lower bound on the excess for every $t\le a$. This proves the desired identity.
+
+For $Q=1$ the second line of~\eqref{eq:lmgap} applies. Thus $m+1\ge S(\rho L-1/16)$ and $m>k$. On the other hand
+\[
+        |F|\le16qH(L+k),\qquad m+1\le S(L+k)
+                       =O_q(k^8(a+1)^3).
+\]
+For fixed $q$ one can construct $F$ by enumerating monic polynomials of the required extension degree and testing divisibility by monic polynomials through half that degree. This is polynomial in $|F|$. Fix orders on the elements and use a coordinate projection for $\lambda$. Listing all coefficient words and thresholds takes deterministic polynomial time.
+\end{proof}
+
+This proves a deterministic reduction from the decision version of minimum distance. To impose the additional restrictions and count witnesses exactly, we use two more steps.
+
+\subsection{Reflection of the polynomial}
+
+\label{sec:lmreciprocal}
+Let $P,m,k,S,w_t$ be as in the construction. Define
+\[
+ \begin{split}
+       D&=p(m+k),\qquad M=2D,\qquad k'=p(k-1)+1,\\
+       P^\circ(z)&=P(z^p)+z^{D-1}(1+c z+z^2)+z^{2D}P(z^{-p}).
+ \end{split}
+\]
+The polynomial $P^\circ$ has degree $M$, equals its reciprocal and has both extreme coefficients one. Its derivative is $z^{D-2}(z^2-1)$, since $p$ divides $D$. Choose $c\in\FF_q$ so that $P^\circ$ does not vanish at $1$ or $-1$. Each distinct point forbids one value of $c$ because the coefficient of $c$ there is nonzero. There are at most two forbidden values for odd $q$ and one for even $q$. Thus $P^\circ$ is squarefree. The new degree bound $n=M+k'$ satisfies $M<n<2M$.
+
+\begin{lemma}\label{lem:lmreciprocal}
+The normalized masks $Q$ of degree $<k'$ satisfying $\mathrm{wt}(P^\circ Q)\le 2w_t$ are exactly $Q_x(z^p)$ with $\mathrm{wt}(Gx)\le t$.
+\end{lemma}
+\begin{proof}
+Write $Q=\sum_{i=0}^{p-1}z^i E_i(z^p)$. All $E_i$ have degree $<k$ if nonzero, and $E_0(0)=1$. The three components of $P^\circ Q$ have disjoint supports, since $pm+k'-1=D-p<D-1$ for the first component, while the middle one
+ends by $D+k'<2D-pm$, the start of the last component. Within each outside component the different residues modulo $p$ do not mix. For $E\ne0$ write $E^*(z)=z^{\deg E}E(z^{-1})$. Reversal preserves weight, whence
+\begin{equation}\label{eq:lmreciprocal}
+ \mathrm{wt}(P^\circ Q)=\mathrm{wt}((1+cz+z^2)Q)
+       +\sum_{i:E_i\ne0}\bigl(W_P(E_i)+W_P(E_i^*)\bigr).
+\end{equation}
+The last identity uses $P(z^{-1})E(z)$ and reversal up to a monomial. Exterior zeros in $E_i$ can always be trimmed when evaluating $W_P$.
+
+Each $W_P$ in this sum exceeds $S(A-1/16)> w_a/2$ by~\eqref{eq:lmgap}, since $A=\rho(L-B)>2ka+k+1$. Hence two nonzero residues already exceed $2w_t$. If only $E_0$ occurs, the condition of being a centered mask $Q_x$ is preserved by reversal up to scalar. Any other mask and its reversal exceed $w_t$ separately. For $E_0=Q_x$ both weights agree. For this last case the middle component has weight at most $3k$, since $Q_x$ has at most $k$ nonzero terms. This cannot close the margin $2(15S/16)$ on the low side. This proves the lemma.
+\end{proof}
+
+
+\section{A reduction preserving the number of solutions}\label{sec:hardness}
+\subsection{Counting messages by rank}
+
+\label{sec:lmrank}
+For completeness, the following form of the rank-one test from~\cite{LMBGR} records the exact set of low-weight messages. Let $\calS$ be a linear space of symmetric $\ell\times\ell$ matrices over $\FF_q$ specified by homogeneous linear equations. Take a matrix $E$ of $N$ rows and $\ell$ columns whose rows are the sample of Lemma~\ref{lem:lmsample} with $J=\ell$ and $\epsilon=1/(8q)$, using the smallest possible extension size. Thus $N=O_q(\ell^2)$ and
+\[
+   d_0=(1-\epsilon)\rho N\ \le\ \mathrm{wt}(Ev)\ \le\
+        \rho N\quad (v\ne0).
+\]
+In particular $E$ has full column rank. Encode a matrix $X\in\calS$ by the $N^2$ entries of $EXE^t$. This is an injective linear map, preserving rank by a left inverse of $E$.
+
+\begin{lemma}\label{lem:lmrank}
+A nonzero $X\in\calS$ gives a word of weight at most $t=(\rho N)^2$ exactly when it has rank one.
+\end{lemma}
+\begin{proof}
+For rank one the encoded matrix is the outer product of two nonzero words in the image of $E$, so the upper bound follows. For rank at least two take two independent rows of the encoded matrix. Their transposes belong to the image of $E$. Their union of supports has size at least $(1+1/q)d_0$. Indeed take the $q+1$ projectively distinct combinations. Each has weight at least $d_0$, and each position in the union is nonzero on exactly $q$ of them. All nonzero columns have weight at least $d_0$. Hence the total is at least
+\[
+        (1+1/q)d_0^2>(\rho N)^2,
+\]
+using $(1+1/q)(1-1/(8q))^2>1$. The threshold is integral because $q$ divides $N$.
+\end{proof}
+
+Choosing a basis of $\calS$ now gives an injective generator matrix $G$ of length $a=N^2$ and dimension $h=\dim\calS$ when this space is nonzero.
+
+\subsection{Pinning the first coordinate}
+
+\label{sec:lmcircuit}
+Take a Boolean circuit with AND, NOT and optional constant gates. Use indices $1,\ldots,\ell-1$ for its input bits and gate values, and add index $0$. Let $\calS$ consist of symmetric matrices $X$ with
+\[
+                 X_{ii}=X_{0i}\quad(1\le i<\ell),
+                  \qquad X_{0,\mathrm{out}}=X_{00},
+\]
+and one of the following linear equations for each gate.
+\[
+ \begin{array}{ll}
+ c=a\ \mathrm{AND}\ b &: X_{0c}=X_{ab},\\
+ c=\mathrm{NOT}\ a &: X_{0c}=X_{00}-X_{0a},\\
+ c=\delta,\ \delta\in\{0,1\} &: X_{0c}=\delta X_{00}.
+ \end{array}
+\]
+This is the homogeneous quadratic encoding of a circuit, written on a symmetric matrix as in~\cite{LMBGR}.
+
+Every nonzero symmetric rank-one matrix is $\gamma vv^t$ with $\gamma\ne0$, since the two factors of a rank-one factorization must be proportional. The diagonal equations give $v_i(v_i-v_0)=0$, so $v_0\ne0$ and $v_i/v_0\in\{0,1\}$. After normalizing $X_{00}=1$ all gate relations become exactly the Boolean rules, over every characteristic. Conversely each accepting input gives a unique such matrix, since all gate values are determined.
+
+If $X\mapsto X_{00}$ is nonzero on $\calS$, choose linear coordinates whose first coordinate is $X_{00}$. This is ordinary elimination. The projective messages below the threshold of Lemma~\ref{lem:lmrank} now all have $x_1\ne0$. If the functional vanishes identically, no satisfying assignment exists. In this case use the fixed code $G=(1)$ and threshold $t=0$ instead. Its list of low nonzero messages is empty.
+
+This treatment requires no algorithm for finding a satisfying input. In particular, a matrix with $X_{00}=1$ found by elimination need not be rank one.
+
+\subsection{The exact reduction}
+
+\label{sec:lmconclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:lmmain}]
+Apply the construction of Sections~\ref{sec:lmrank}--\ref{sec:lmcircuit} and then Lemma~\ref{lem:lmreciprocal}. Each accepting assignment gives one normalized product
+\[
+                         K=P^\circ(z) Q_x(z^p)
+\]
+at threshold $2w_t$, and these are all the normalized products below or at this threshold. For every such product, $x_1\ne0$. Hence $\deg Q_x=k-1$, the displayed $K$ has degree $M+k'-1=n-1$, and both factors are self-reciprocal.
+
+For any solution without the normalization, strip its initial zeros and rescale. Because the normalized solution already has degree $n-1$, there could have been no initial zeros. The only remaining factor is a nonzero field scalar. There is one such factor in the binary case and $q-1$ in general.
+
+Circuit satisfiability is NP-complete, and counting accepting assignments is $\#\mathrm{P}$-complete under parsimonious reductions~\cite{UARtrev}. All steps above take deterministic polynomial time. A guessed polynomial with exactly $n$ coefficient slots can be tested by division, degree, normalization when required, and weight, in polynomial time. Use one canonical encoding per field element, rejecting unused binary codes. This proves membership and all the stated hardness claims.
+\end{proof}
+
+The conclusion concerns exact decision and counting. The large common term $A$ in~\eqref{eq:lmgap} prevents a direct transfer of multiplicative inapproximability. The proof allows general reducible polynomials. It makes no claim about irreducible inputs, a fixed small weight bound, or random instances. In particular it does not assess the difficulty of any specific application.
+
+\subsection{Very small degree slack and additive error}
+
+\label{sec:lmadditive}
+\begin{corollary}\label{cor:lmadditive}
+Fix $0<\delta<1$. The hardness in Theorem~\ref{thm:lmmain} persists with $n-m\le m^\delta$. On these squarefree self-reciprocal inputs, approximating the minimum weight with absolute error at most $n^{1-\delta}$ is NP-hard.
+\end{corollary}
+\begin{proof}
+Use the same original data $P,m,k,w_t$, and let $b=m+k$. Before forming $P^\circ$ replace $P$ by
+\[
+               P_J(z)=P(z)\sum_{j=0}^{J-1}z^{jb}.
+\]
+All products with masks of degree $<k$ now have $J$ disjoint copies and precisely $J$ times their old weight. The degree is $Jb-k$. In Lemma~\ref{lem:lmreciprocal} use $D=pJb$ and threshold $2Jw_t$. Every term in the sum of~\eqref{eq:lmreciprocal} scales by $J$. The middle component, with its newly chosen $c$, contributes at most $k'+2$. Thus for sufficiently large $J$ the promised low products lie at least $J$ below the new threshold, and all others at least $J$ above it, by the strict margins in Section~\ref{sec:lmgap}. For the statement about a minimum, normalize any candidate first. The yes case has a multiple below the lower margin, and in the no case every normalized mask exceeds the upper margin.
+
+Choose $J=(10pb)^c$ for a fixed integer $c>2/\delta$. The new degree $m'=2pJb$ and bound $n'=m'+k'$ satisfy
+\[
+           k'\le (m')^\delta,\qquad (n')^{1-\delta}<J .
+\]
+Indeed $k'\le pb$ and $n'\le 5pJb$. The separation distinguishes the two cases even under the allowed additive error. The construction remains polynomial for each fixed $\delta$, and the count of normalized witnesses is unchanged.
+\end{proof}
+
+For every fixed integer $n-m$ one can simply enumerate the masks in polynomial time. The corollary allows this difference to grow.
+
+\subsection{A certificate using eight masks}
+
+\label{sec:lmtoy}
+Take $q=2$, $G(x,y)=(x,y,y)$ and $k=4$. The messages $10,01,11$ have weights $1,2,3$ after applying $G$. Their reflected masks in coefficient order are $1001,11,1111$. For the second message, the zeros on the two ends have been deleted.
+
+As a short independent illustration take the polynomial with coefficient list
+\[
+                    10011011111100100111111011001 .
+\]
+It is self-reciprocal of degree $28$ and has $\gcd(P,P')=1$. Set $n=32$. Direct multiplication gives all products up to translation of their coefficient list.
+\[
+\begin{array}{@{}lrrl@{}}
+\toprule
+\text{mask in coefficient order}&\deg Q&\mathrm{wt}(PQ)&\text{message}\\
+\midrule
+1&0&19&\\
+11&1&14&01\\
+101&2&18&\\
+111&2&21&\\
+1001&3&10&10\\
+1101&3&17&\\
+1011&3&17&\\
+1111&3&16&11\\
+\bottomrule
+\end{array}
+\]
+At thresholds $10,14,16$ the normalized counts are $1,2,3$, respectively. For unnormalized products these counts are $1,4,5$, because the degree-one mask can start at any of three positions. This distinction explains why Section~\ref{sec:lmcircuit} pins the first coordinate in the counting reduction.
+
+The example is a small instance realizing the order of these three weights. It was found separately. The proof of Theorem~\ref{thm:lmembed} gives a uniform construction for arbitrary matrices.
+
+
+\section{Comparison of two compact sets}\label{sec:twosets}
+
+Return to the binary case of Section~\ref{sec:interval}. Fix
+$P(0)=1$ and write $m=\deg P$ and $n=m+k$ with $m,k\ge1$.
+The input consists of $P$, two level strings $a,a'\in\FF_2^n$
+and an order $r\ge4$. Use $H=\ZZ$ or the finite cyclic quotient
+of order $(3n+1)|\mathrm{GL}_m(2)|$ from that section. Compare
+all counts $D_1,\ldots,D_r$ of $X_a$ and $X_{a'}$.
+
+\begin{corollary}\label{cor:lmrecon}
+Equality of these counts is coNP-complete, even with $a=0$ and
+$a'=e_0$, the vector with a single one at position zero.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:uarrule}, inequality has a witness of length
+at most $k$. Supply a normalized mask $Q$ and check that the lists
+$L_Q$ differ in order when $\mathrm{wt}(PQ)<r$, or that their
+histograms differ when $\mathrm{wt}(PQ)=r$. The two syndromes,
+the mask product and both lists can be computed in polynomial
+time directly from the input.
+
+For the two specified strings the syndromes are $0$ and $e_0$
+in the space of length $k$. The second list begins with one
+and otherwise consists of zeros for every normalized mask.
+Thus inequality holds exactly when some normalized product
+has weight at most $r$. Take $P$ and the threshold of the hard
+binary instances of Theorem~\ref{thm:lmmain}. Those thresholds are
+at least four. This proves the hardness claim.
+\end{proof}
+
+On this family counting normalized masks witnessing inequality
+is also $\#\mathrm P$-complete. These masks are witnesses of a
+different kind from the additional orbits in
+Corollary~\ref{cor:uarcount}. Both results concern compact descriptions of sets.
+The polynomial multiple problem itself uses dense strings.
+
+\section{Finite verification}
+The script \pkg{checks/verify.py} runs both checks in this section.
+They use the Python standard library.
+\subsection{Realizing fibres}
+The first check compares the output of \pkg{universal.py} with the record \pkg{universal.json} in the \pkg{checks/expected} directory. The program enumerates all $64$ syndromes in Section~\ref{sec:uarexample}, tests the local formula over three fields and checks all $256$ truth tables on three bits. The greedy version constructs entire polynomials of degrees $27587$ and $3194$ over the binary and ternary fields, respectively, and multiplies them by every mask.
+
+For three binary instances the program also checks the larger deterministic construction of Theorem~\ref{thm:uarprogram} symbolically. For a nonzero coefficient form with polynomial $g$, the roots in $\FF_{2^a}$ are represented by
+\[
+                       \gcd(g(X),X^{2^a}-X).
+\]
+The degree counts distinct roots. Take the least common multiple of these divisors for the designated rows, then subtract intersections with this excluded root set for each other row. This gives all product weights without generating the long concatenation. The tests are finite checks of the construction.
+\subsection{The coding construction}
+
+\label{sec:lmchecks}
+The command \pkg{python -B checks/low_multiples.py} reproduces the calculations and checks the record in \pkg{checks/expected/low_multiples.json}. It uses only the standard library. The program uses the following separate tests.
+
+\begin{enumerate}
+\item It enumerates all fifteen nonzero masks in Section~\ref{sec:lmtoy}, including all shifts, and checks the derivative by the Euclidean algorithm.
+\item For small instances it replaces the field sample by the full set of $q^H$ free vectors, with zero error. It constructs five polynomials of degrees $33268$, $139445$, $2694$, $6394$ and $379068$. The alphabets have $2,2,3,4,3$ elements. For the first four it also constructs the reflected squarefree version and multiplies by all $171$ normalized masks across those instances. The characteristic-three test is relevant: the middle three coefficients in Section~\ref{sec:lmreciprocal} make the derivative computation valid in odd characteristic as well.
+\item For the polynomial-size sample itself, the program computes every binary affine form by evaluating at zero and at the coordinate vectors. For a nonzero linear part with coefficient polynomial $f$, the exceptional first coordinates in $\FF_{2^e}$ are counted by
+\[
+                       \deg\gcd(f(X),X^{2^e}-X).
+\]
+When the constant term is one, such an exceptional coordinate contributes all ones instead of all zeros. The exact weights are checked for all $168$ normalized masks across three matrices. The largest sample size in this test is $2^{40}$, handled without writing out the sample.
+\item The rank-one calculation is checked on an AND gate over fields with $2,3,4,5$ elements. The binary test also encodes each of the sixteen Boolean functions of two variables by its multilinear polynomial and checks all projective messages against its truth table.
+\end{enumerate}
+
+These calculations help audit indexing, boundary terms, characteristic and counting conventions. The asymptotic assertions follow from the proofs. The reductions give worst-case decision and counting results, with no average-case hardness assertion.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{RS06}
+A. J. Radcliffe and A. D. Scott.
+\href{https://people.maths.ox.ac.uk/scott/Papers/actions.pdf}{Reconstructing under group actions}.
+\emph{Graphs and Combinatorics} \textbf{22} (2006), 399--419.
+\bibitem{UARaghp}
+N. Alon, O. Goldreich, J. H{\aa}stad and R. Peralta.
+\href{https://doi.org/10.1002/rsa.3240030308}{Simple constructions of almost $k$-wise independent random variables}.
+Random Structures and Algorithms 3 (1992).
+See \href{https://www.wisdom.weizmann.ac.il/~oded/PSX/aghp.pdf}{Construction 3}.
+\bibitem{UARtrev}
+L.~Trevisan. \href{https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf}{CS278: Computational Complexity}.
+Berkeley lecture notes (2001). See Theorem 31 and the circuit encoding.
+
+\bibitem{LMTL}
+F. L. \c{T}iplea and S.-M. L\u{a}z\u{a}rescu.
+\href{https://arxiv.org/abs/2410.10224}{On the Low Weight Polynomial Multiple Problem}.
+arXiv:2410.10224v1 (2024). See Sections 3, 4.2 and 5.
+\bibitem{LMAvG}
+L. El Aimani and J. von zur Gathen.
+\href{https://eprint.iacr.org/2007/423}{Finding Low Weight Polynomial Multiples Using Lattices}.
+Cryptology ePrint Archive 2007/423 (2007).
+\bibitem{LMVardy}
+A. Vardy.
+\href{https://doi.org/10.1109/18.641542}{The intractability of computing the minimum distance of a code}.
+IEEE Transactions on Information Theory 43 (1997), 1757--1766.
+\bibitem{LMBGR}
+V. Bhattiprolu, V. Guruswami and X. Ren.
+\href{https://eccc.weizmann.ac.il/report/2025/029/download/}{PCP-free APX-hardness of nearest codeword and minimum distance}.
+ECCC TR25-029 (2025). See Proposition 5, Lemma 11 and the rank-one test.
+\end{thebibliography}
+\end{document}

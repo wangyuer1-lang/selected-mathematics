@@ -1,0 +1,57 @@
+-- all_cubics.py
+Field sieve and primitive seeds verified: {'total': 296714, 'explicit': 1932, 'early': 292820, 'exact': 1962}
+Additional failures through Q=121: 254 remaining after imposing normality: 225
+residual 3,4,13,1,2
+residual 4,5,21,2,0 4
+residual 5,6,31,3,3 5 6
+residual 7,9,57,6,0 2 3 4 6 7
+residual 9,10,91,2,2 9
+residual 11,12,133,8,1 2 5 6 7 8 9 10
+residual 13,15,183,4,2 4 6 13
+residual 16,17,273,2,6 7
+residual 19,21,381,1,6
+residual 23,24,553,6,2 3 10 11 14 18
+residual 25,27,651,3,3 25 26
+residual 31,33,993,4,5 9 22 26
+residual 37,39,1407,4,18 21 35 36
+residual 43,45,1893,3,18 23 31
+residual 53,54,2863,1,54
+residual 61,63,3783,2,31 62
+residual 121,123,14763,1,10
+row 100 Q=419 time=0.1 s
+row 200 Q=1033 time=0.2 s
+row 300 Q=1747 time=0.4 s
+row 400 Q=2521 time=0.6 s
+row 500 Q=3481 time=0.9 s
+row 600 Q=4481 time=1.4 s
+row 700 Q=5683 time=2.0 s
+row 800 Q=6899 time=2.8 s
+row 900 Q=8467 time=3.8 s
+row 1000 Q=10111 time=5.1 s
+row 1100 Q=12401 time=7.0 s
+row 1200 Q=15193 time=9.5 s
+row 1300 Q=18013 time=13.2 s
+residual 20021,20022,12012600,1,20022
+row 1400 Q=21991 time=18.4 s
+row 1500 Q=27337 time=25.5 s
+row 1600 Q=34501 time=36.5 s
+row 1700 Q=45061 time=52.8 s
+row 1800 Q=61381 time=78.6 s
+row 1900 Q=109561 time=133.7 s
+residual 120121,120123,72072600,2,120121 120122
+residual 135661,135663,81396600,1,135661
+residual 175561,175563,105336600,1,175561
+residual 185641,185643,111384600,2,185641 185642
+residual 197341,197343,118404600,1,197342
+Fields: 1932, residual fields: 23
+Fixed pair (-1, 1) checked against the full exception list.
+PASS. {'fields': {'total': 296714, 'explicit': 1932, 'early': 292820, 'exact': 1962}, 'classes': 37614390, 'steps': 4749838397, 'large': 1891, 'residual_classes': 61, 'residual_fields': [3, 4, 5, 7, 9, 11, 13, 16, 19, 23, 25, 31, 37, 43, 53, 61, 121, 20021, 120121, 135661, 175561, 185641, 197341], 'extra_cubics': [[20021, 1, [1, 7, 13, 18, 20, 21, 23, 26, 35, 36, 47, 48, 52, 54, 57, 59]], [120121, 0, [7, 13, 20, 23, 26, 31, 46, 49, 52, 53, 55, 68, 76, 82, 88, 91, 95]], [120121, 1, [1, 4, 13, 19, 20, 25, 26, 43, 46, 47, 49, 50, 52, 53, 76, 92]], [135661, 0, [5, 7, 10, 22, 23, 25, 26, 34, 41, 49, 50, 52, 83]], [175561, 0, [2, 5, 10, 11, 16, 22, 23, 34, 38, 46, 47, 97, 101, 107]], [185641, 0, [1, 4, 10, 13, 16, 17, 28, 34, 40, 41, 55, 59, 65, 77]], [185641, 1, [1, 4, 5, 7, 10, 13, 16, 17, 19, 20, 22, 31, 32, 82]], [197341, 1, [1, 2, 8, 16, 20, 25, 26, 31, 43, 44, 65, 73, 83]]]}
+-- artin_lines.py
+3 [[5, 288], [11, 68], [15, 8], [16, 288], [34, 68], [38, 8]]
+5 [[24, 4320], [37, 4320], [72, 840], [74, 2184], [118, 444], [124, 24], [133, 840], [143, 2184], [179, 420], [201, 48]]
+11 [[210, 373248], [2136, 159048], [492, 49296], [7960, 188844], [868, 81600], [6814, 24816], [7550, 5760], [13676, 2952], [1868, 216], [2625, 373248], [1401, 159048], [1437, 49296], [7855, 188844], [3283, 81600], [2509, 24816], [4925, 5760], [551, 2952], [3023, 216]]
+PASS. Every nonzero scale at p=3,5,11 and n=6, and all sieve comparisons.
+-- artin_audit.py
+Independent power and coverage tests passed: 3
+Independent power and coverage tests passed: 5
+Independent power and coverage tests passed: 11

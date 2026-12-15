@@ -1,0 +1,12 @@
+-- boxes.py
+p = 2 ranks tested 1 free choices 1
+p = 3 ranks tested 2 free choices 3
+p = 5 ranks tested 4 free choices 10
+p = 7 ranks tested 6 free choices 21
+p = 11 ranks tested 10 free choices 55
+p = 13 ranks tested 12 free choices 78
+p = 17 ranks tested 16 free choices 136
+p = 19 ranks tested 18 free choices 171
+-- prime_rank.py
+PASS. Products: 16066 Normal lists: 30122
+Grid: {'grid_size': 320, 'nonfree': 223, 'scalar': 13, 'tests': [0, 8]}

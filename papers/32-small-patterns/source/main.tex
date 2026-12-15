@@ -1,0 +1,1719 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C30, 05C85, 05E18}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\alt}{\mathfrak A}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vct}[1]{\mathbf e(#1)}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\sh}{\mathbin{\sqcup\!\sqcup}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\spanQ}{\operatorname{span}_{\Q}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\md}{\operatorname{mod}}
+\title{What vertex-exposure words determine on six and seven vertices}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={What vertex-exposure words determine on six and seven vertices},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reveal distinct vertices in order and at each step count neighbours
+already present. How much of the local structure of the graph
+can be inferred from all such records? Eleven steps suffice to
+count every induced pattern on at most six vertices by fixed
+rational polynomial formulas. Ten steps can fail even for an
+induced six-cycle. At seven vertices some counts are lost even
+with complete records. Of the \(1\,044\) individual counts, we
+give linear seven-step formulas for \(388\), certify failure
+for \(456\) by explicit switches, and leave \(200\) undecided.
+For ordinary subgraph counts the first failure by edge count
+occurs at nine edges. Our proofs combine a shuffle logarithm
+for edge subsets, signed graph constructions and reproducible
+finite rank certificates. For general motif parameters we also
+prove that determination by a fixed finite list of prefix
+lengths implies polynomial determination.
+\end{abstract}
+
+\section{How many steps are enough?}
+
+All graphs are finite and simple, including the empty graph.
+For an ordered list of \(j\) distinct vertices of \(G\), the
+\(i\)-th letter of its word is the number of neighbours of
+the \(i\)-th vertex among the preceding \(i-1\) vertices.
+Let \(P_w(G)\) count lists with word \(w\), and let
+\[
+         E_G=\sum_{|w|=n}P_w(G)\,w,\qquad n=|V(G)|.
+\]
+The empty word is 1. We use \(P_1=1\) for that word and
+\(P_{(0)}=n\) for the one-letter word. A prefix sum in
+\(E_G\) divided by \((n-j)!\) gives \(P_w(G)\) for
+\(|w|=j\le n\), and longer words have count zero.
+
+Write \(N_H(G)\) for the number of vertex subsets inducing
+a copy of \(H\). A motif parameter is a finite rational
+linear combination of these functions. Assign cost \(|w|\)
+to a variable \(P_w\) and use weighted total degree for the
+cost of a polynomial, with constants of cost zero.
+The polynomial closure question asks whether
+every motif parameter determined by \(E_G\) has a fixed
+polynomial expression in the prefix counts, valid at all
+orders. This is a question about unrestricted input graphs,
+even if \(H\) belongs to a special class.
+
+\begin{theorem}[Finite prefix formulas]\label{main}
+Every \(N_H\) with \(|V(H)|\le6\) has a rational polynomial
+formula of cost at most 11 in the \(P_w\). The formulas are
+uniform in \(G\).
+\end{theorem}
+
+For instance, one may ask for the number of six-element
+subsets inducing a chordless cycle. The six-step exposure
+matrix has 156 columns but rank only 152. Rank deficiency alone is not a proof of failure for nonlinear
+recovery. We therefore give actual graphs as well.
+Theorem~\ref{main} proves that a fixed
+amount of further information suffices. No injectivity
+hypothesis about \(E_G\) is required. Indeed, the full
+record can agree for nonisomorphic connected graphs
+\cite{collision}.
+
+\begin{theorem}[Sharpness]\label{sharp}
+There are two simple graphs, each on \(13\,515\,090\) vertices,
+having equal \(P_w\) for all \(|w|\le10\), whose induced
+six-cycle counts differ by four. Each component has at most
+nine vertices and maximum degree at most four. There is also a
+connected pair on one more vertex. In particular, eleven is
+necessary even if arbitrary functions of the first ten steps
+are allowed.
+\end{theorem}
+
+Let \(V_k\) be the span of the \(N_H\) on at most \(k\)
+vertices. For \(d\ge0\) let \(B_{k,d}\) consist of those
+members of \(V_k\) determined by all \(P_w\) of length at most
+\(d\), without restricting the form of the computation.
+Write \(L_{k,d}\) for the part of \(V_k\) expressible by
+polynomials of cost at most \(d\).
+
+\begin{theorem}[The complete six-vertex filtration]\label{fil}
+For \(d\ge6\) the two spaces \(L_{6,d}\) and \(B_{6,d}\) are equal.
+Their dimensions, together with those for earlier observations,
+are as follows.
+\[
+\begin{array}{c|rrrrrr|rrrrrr}
+ d&0&1&2&3&4&5&6&7&8&9&10&\ge11\\\hline
+ \dim B_{6,d}&1&7&16&31&55&97&206&206&207&208&208&209
+\end{array}
+\]
+\end{theorem}
+
+All three theorems use finite computations. We give
+the formulas, the matrices, the construction of graph pairs
+and independently checkable files. In particular the upper
+bound comes from an algorithm to generate fixed rational
+formulas without interpolating separately at each order.
+
+
+\paragraph{Why stop at six?}
+There are two logically different ways that a short observation
+can fail. Some counts become available if we reveal more vertices.
+Others can change even when \emph{every} word count is fixed.
+Section~\ref{sec:seven} gives the precise first orders for the
+second type of failure. The proof of Theorem~\ref{fil} is
+completed in Section~\ref{sec:closure}, after the general
+polynomial reduction has been established. All finite
+calculations used in the arguments have certificates in the
+accompanying check directories.
+
+\section{Two ways to group the observations}
+
+\subsection{The algebra of small subgraphs}
+Let \(s_H(G)\) count copies of a prescribed graph \(H\) as
+a subgraph, allowing additional host edges. A copy comprises
+a vertex set and a chosen set of edges on it, up to the usual
+unlabelled convention. In particular isolates of the pattern
+are chosen vertices. If \(H\) has no isolates, the chosen
+edge set already specifies all vertices of the copy.
+
+Both \(s_H\) and \(N_H\), over unlabelled \(H\), are bases of
+the motif space. At each order,
+\begin{equation}\label{tri}
+          s_H=\sum_{|V(K)|=|V(H)|}s_H(K)N_K
+\end{equation}
+is unit triangular by edge count. The \(N_K\) are independent
+by evaluating on graphs of increasing order. For background
+on graph motif parameters see~\cite{blaser}.
+
+\begin{lemma}\label{poly}
+The motif algebra is a polynomial ring over \(\Q\) in the
+\(s_H\) for nonempty connected \(H\), and \(V_k\) has the
+monomial basis of weighted degree at most \(k\) with weights
+\(|V(H)|\) on these generators.
+\end{lemma}
+\begin{proof}
+Multiply the counts for the components of a graph. The
+contribution from vertex-disjoint choices is \(s_H\) times
+the product of factorials of multiplicities of equal
+components. Every other term is a subgraph count on fewer
+vertices, obtained by grouping the unions of the selected
+vertices and edges. This gives a triangular basis change from
+monomials indexed by component multisets. It proves the
+statement, including algebraic independence.
+\end{proof}
+
+For connected \(H\), \(s_H\) is additive under disjoint
+union. Such counts give independent coordinates. In
+particular the count of the one-vertex graph is \(n\).
+
+\subsection{Shuffle series and a binomial change of variables}
+
+The shuffle product \(u\sh v\) of words sums all interleavings
+preserving each internal order, with multiplicity.
+Use formal series graded by length. We use only finite
+truncations at any specified length. The elementary identity
+\(E_{G\sqcup H}=E_G\sh E_H\) follows by interleaving orders,
+as in~\cite{wang}. Here ordinary juxtaposition of letters
+denotes concatenation.
+
+Let \(G[J]\) for an edge subset \(J\) mean the graph on the
+endpoints of \(J\) with exactly those edges. It is empty for
+\(J=\varnothing\). Define
+\begin{align}
+  \Phi_G&=\sum_{J\subseteq E(G)} E_{G[J]},&
+  \cL_G&=\log_{\sh}\Phi_G
+       =\sum_{t\ge1}\frac{(-1)^{t-1}}t
+                              (\Phi_G-1)^{\sh t} .       \label{log}
+\end{align}
+Word length counts the endpoints, and letter sum counts the
+edges. The constant term of \(\Phi_G\) is 1. The series
+\(\Phi\) is multiplicative under disjoint union, whence
+\(\cL\) is additive.
+
+\begin{lemma}\label{change}
+For \(d\ge1\) the data \((P_w)_{|w|\le d}\) are polynomially
+interconvertible with \(n\) and the coefficients of \(\cL_G\)
+through length \(d\). Each conversion respects cost, giving
+\(n\) cost one and a coefficient at length \(j\) cost \(j\).
+\end{lemma}
+\begin{proof}
+At length \(j\) perform the invertible binomial transform
+\[
+        B_t=\sum_{|w|=j}P_w\prod_{i=1}^j\binom{w_i}{t_i},
+                         \qquad 0\le t_i<i.
+\]
+It chooses which edges from the \(i\)-th vertex to its
+predecessors to retain. With \((\Phi_G)_r\) denoting the
+part of length \(r\), this yields
+\begin{equation}\label{binom}
+ \sum_{|t|=j} B_t t
+  =\sum_{r=0}^j\binom{n-r}{j-r}
+       \big((\Phi_G)_r\sh E_{\overline K_{j-r}}\big).
+\end{equation}
+Indeed, after choosing an edge set with \(r\) endpoints one
+adds \(j-r\) further vertices carrying no chosen edge.
+The edgeless enumerator includes the factorial of their
+number. The identity also holds for \(j>n\), since terms
+with \(r>n\) already vanish and the other binomials are zero.
+The \(r=j\) term gives triangular inversion. Each binomial
+has degree \(j-r\) in \(n\). The logarithm and its inverse
+exponential preserve the cost bound by length addition.
+\end{proof}
+
+\section{Matrices indexed by connected graphs}
+
+For \(H\) with at least one edge and no isolates put
+\begin{equation}\label{theta}
+ \Theta_H=\sum_{I\subseteq E(H)}(-1)^{|E(H)|-|I|}\cL_{H[I]} .
+\end{equation}
+Adding isolates leaves \(\Phi\) and \(\cL\) unchanged. We could
+equivalently retain the whole vertex set on the right.
+
+\begin{proposition}\label{connected}
+We have
+\[
+           \cL_G=\sum_{H\ \mathrm{connected},\ |E(H)|>0}
+                                    s_H(G)\Theta_H .
+\]
+The terms of \(\Theta_H\) have length at least \(|V(H)|\)
+and letter sum at least \(m=|E(H)|\). At letter sum \(m\)
+its part of length \(d\) is
+\begin{equation}\label{leading}
+  T_{d,H}=\sum_{\substack{\pi\ \mathrm{partition\ of}\ E(H)\\
+                   \sum_{B\in\pi}|V(H[B])|=d}}
+       (-1)^{|\pi|-1}(|\pi|-1)!\;
+                         E_{\bigsqcup_{B\in\pi}H[B]}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand the logarithm in~\eqref{theta}. Only tuples of
+nonempty edge sets \(J_1,\ldots,J_t\) whose union is all
+of \(E(H)\) survive the alternating sum. Each gives
+\[
+            \frac{(-1)^{t-1}}t\; E_{\bigsqcup_i H[J_i]} .
+\]
+Order matters and sets can repeat. The union condition gives
+both bounds. At minimum letter sum each edge is used exactly
+once, giving~\eqref{leading} by ordering the blocks.
+For disconnected \(H\), split the edges between two nonempty
+parts on disjoint vertex sets. Additivity separates the two
+contributions to the logarithm, and the alternating sum in
+the other part gives zero for each. Invert~\eqref{theta}
+over all subsets of \(E(G)\) to obtain the formula.
+\end{proof}
+
+For connected \(H\), the only contribution at length \(|V(H)|\)
+is \(E_H\), since two or more blocks must share a vertex.
+More generally at length \(d\) at most \(d-|V(H)|+1\) blocks
+occur, even for repeated edges. The intersection graph of
+their endpoint sets is connected. Adding these sets in
+connected order repeats at least one vertex at each step
+after the first.
+
+\begin{example}
+For a triangle the terms at letter sum three are
+\(E_{K_3}-3E_{P_3\sqcup K_2}+2E_{3K_2}\).
+The second and third terms are at lengths five and six.
+Thus the counts of a three-vertex pattern also enter
+equations from longer lists.
+\end{example}
+
+Make one column for each connected \(H\) with \(m\) edges.
+Stack the vectors \(T_{d,H}\) by length through \(D\) to form
+a matrix \(A(m,D)\). The inputs to this matrix are the counts
+\(s_H(G)\). Write \([m,D]\) for retaining just the words of
+letter sum \(m\) and length at most \(D\). By
+Proposition~\ref{connected},
+\begin{equation}\label{system}
+ A(m,D)\,(s_H(G))_{H}
+   =[m,D]\cL_G-
+     \sum_{\substack{J\ \mathrm{connected}\\0<|E(J)|<m}}
+                           s_J(G)[m,D]\Theta_J .
+\end{equation}
+The sum on the right accounts for repeated edges in the
+logarithm. It uses smaller edge counts and only linear
+operations on their previously recovered values.
+
+\begin{lemma}[Certified ranks]\label{ranks}
+The ranks in the table are over \(\Q\). The last column bounds
+the orders on which kernel vectors can have nonzero entries.
+\[
+\begin{array}{r|r|r|r|l}
+ m&D&\text{columns}&\rank A(m,D)&\text{kernel support}\\\hline
+ 1&2&1&1&\\
+ 2&3&1&1&\\
+ 3&4&3&3&\\
+ 4&5&5&5&\\
+ 5&6&12&12&\\
+ 6&7&30&30&\\
+ 7&8&79&79&\\
+ 8&9&227&226&9\\
+ 8&10&227&227&\\
+ 9&11&710&701&7,8,9,10
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Generate connected graphs of order \(a\) starting with
+the trees, adding one missing edge at a time and discarding
+isomorphic duplicates. Completeness follows by retaining a
+spanning tree and adding back the remaining edges.
+Enumerate partitions in~\eqref{leading} by starting a new
+block or inserting the next edge into any existing block.
+The bound on the number of blocks above allows pruning.
+For a final letter \(b\) use
+\begin{equation}\label{last}
+      [wb]E_H=\sum_{v:\ \deg_H v=b}[w]E_{H-v},
+                                  \qquad [1]E_{\varnothing}=1.
+\end{equation}
+Degrees are in the current graph, including zero.
+
+The following elimination over the prime field of order
+\(10007\) gives the rank lower bounds. The graph columns are
+sorted by order. At each stage the columns of \(W\) form a
+basis for the current right kernel.
+\begin{quote}\small
+Start with the empty matrix \(W\). For each length \(d\)
+through \(D\), append an identity block to \(W\) by direct
+sum, with one new coordinate for each graph of order \(d\).
+Form \(R\) with columns \(T_{d,H}\) for all graphs introduced
+so far. Replace \(W\) by \(WZ\) where the columns of \(Z\)
+form a basis for the right kernel of \(RW\).
+\end{quote}
+Unintroduced columns are zero at all inspected lengths.
+For \(m=7,8,9\) the successive nullities starting at length
+five are
+\[
+ (0,1,2,0),\quad (0,1,13,19,1,0),\quad
+                          (0,1,29,104,125,48,9).
+\]
+Modular rank bounds rational rank from below. Inspecting
+the support of the modular kernel alone would not suffice.
+
+At \(m=8,D=9\) a signed sum of twelve nine-vertex trees
+has zero enumerator. Its coefficients are in \texttt{tree.csv}.
+At \(m=9,D=11\) nine integer vectors in \texttt{nine.csv}
+are independent modulo \(10007\) and vanish on the 21 graphs
+of orders five and six. Their numbers of nonzero entries are
+\[
+                400,296,203,212,257,257,140,61,60.
+\]
+Multiplication by~\eqref{leading} gives exactly zero over
+the integers at every length, as checked in \texttt{upper.py}.
+These vectors span the rational kernels by the lower bounds.
+This proves the support assertions. The graph counts also
+agree with the tables of McKay and Royle~\cite{mckay}.
+\end{proof}
+
+\section{From the ranks to uniform formulas}\label{sec:form}
+
+Here are details of the low-order rank calculations used below.
+For each \(a\) place the vectors \(E_H\) in columns over the
+graphs of order \(a\). The ranks for \(a=1,\ldots,5\) are
+\(1,2,4,11,34\), the full column counts. For connected
+six-vertex graphs the column counts and rank lower bounds
+by number of edges are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ \text{edges}&5&6&7&8&9&10&11&12&13&14&15\\\hline
+ \text{columns}&6&13&19&22&20&14&9&5&2&1&1\\
+ \text{lower bound}&6&13&18&21&19&14&9&5&2&1&1
+\end{array}
+\]
+These small calculations use~\eqref{last} and elimination
+modulo \(10007\) in \texttt{upper.py}, with graphs from the
+NetworkX atlas. As an additional check, on all six-vertex
+graphs with at most five edges the ranks give the full 33
+columns. Complementation takes letter \(w_i\) to \(i-1-w_i\),
+giving the same bounds at ten or more edges.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At each order \(a\le5\), the vector of \(P_w\) of length
+\(a\) is \(\sum_{|V(H)|=a}N_H E_H\). Thus all these induced
+counts, and by~\eqref{tri} all subgraph counts at these orders,
+are available linearly at cost \(a\).
+For a disconnected six-vertex graph, multiply its component
+counts and subtract the terms using fewer than six vertices
+as in Lemma~\ref{poly}. This gives \(s_H\) at cost six,
+including graphs with isolates.
+
+At length six, the binomial transform of the observations is
+\[
+              \sum_{|V(H)|=6}s_H(G) E_H.
+\]
+This follows by retaining arbitrary edges on the six selected
+positions. Subtract all disconnected terms. The small ranks
+now give the connected counts except possibly one direction
+at each of seven, eight and nine edges. For example all
+ordinary, possibly chorded, six-cycle copies are already
+counted at this stage.
+
+For the three remaining blocks apply~\eqref{system} in
+increasing order of \(m\), including its smaller edge counts
+on all orders. By Lemma~\ref{ranks} the counts for all connected
+graphs with at most seven edges are available at cost eight,
+and those with at most eight edges at cost ten. At \(m=9\)
+solve through length eleven. Every solution gives the same
+values on six vertices by the last line of the table. This
+uses no products of previously recovered counts in the
+subtractions in~\eqref{system}.
+
+Explicitly, to extract a determined coordinate take its
+standard unit vector in the column index space, solve
+\(A(m,D)^{\mathsf T}z=e_H\) by rational elimination and dot
+\(z\) with the right hand side of~\eqref{system}.
+Solvability is precisely the kernel assertion. These linear
+combinations preserve the cost bound. Invert~\eqref{tri}
+on six vertices to finish. For the particular question about
+induced six-cycles, the last step is simply
+\begin{equation}\label{mob}
+ N_{C_6}(G)=\sum_{|V(H)|=6}(-1)^{|E(H)|-6}
+                                  s_{C_6}(H)s_H(G).
+\end{equation}
+Indeed, fix a spanning cycle on a six-set and sum over the
+choices of additional edges.
+\end{proof}
+
+The same proof yields at least 206 independent members of
+\(L_{6,6}\), since \(\dim V_6=1+1+2+4+11+34+156=209\)
+and at most three coordinates are missing. Length eight
+brings the lower bound to 207. At length nine the single
+kernel vector for \(m=8\) vanishes on order six, and all
+lower edge counts are available. This brings the lower bound
+to 208 already at cost nine.
+
+\section{Graph pairs from signed coefficients}
+
+The logarithm also converts a finite linear relation into
+actual graph pairs. This is important here, since simply
+adding a list of exposure vectors has no such interpretation.
+
+\begin{lemma}\label{pair}
+Assign integers \(a_H\) to finitely many connected graphs
+\(H\) with at least one edge. Suppose
+\begin{equation}\label{ann}
+                \sum_H a_H\Theta_H=0
+                      \quad\text{through length }D.
+\end{equation}
+There exist two graphs \(G_+,G_-\) with equal prefix counts
+through \(D\) and
+\[
+       s_J(G_+)-s_J(G_-)=a_J
+       \quad (J\text{ connected with an edge}),
+\]
+using zero coefficients outside the given list.
+\end{lemma}
+\begin{proof}
+For every \(H\) and \(I\subseteq E(H)\), put the spanning
+graph \((V(H),I)\) with signed multiplicity
+\(a_H(-1)^{|E(H)|-|I|}\) on the list. Use disjoint unions of
+positive copies on one side and negative copies, with sign
+changed, on the other. The vertex totals are equal by the
+binomial theorem. The difference of the logarithms is exactly
+the left side of~\eqref{ann}. Apply Lemma~\ref{change}.
+In the alternating sum of any connected subgraph count, a copy
+using a proper subset of \(E(H)\) cancels by toggling an unused
+edge. Using all edges forces \(J=H\), since neither graph has
+isolates. This proves the last assertion. Equal components
+on opposite sides may be cancelled throughout.
+\end{proof}
+
+\subsection{Three certificates}
+
+The accompanying files specify \(a_H\). Each graph on
+\(n\) vertices is encoded by a decimal mask. The bit for
+\(0\le i<j<n\) has index \(\binom j2+i\) starting at zero.
+The following table gives the length, the number of nonzero
+coefficients, the edge count of every six-vertex term and
+the difference in~\eqref{mob}.
+\[
+\begin{array}{l|r|r|r|r}
+  \text{file}&D&\#H&\text{edges at order six}& \Delta N_{C_6}\\\hline
+  \texttt{through7.csv}&7&30&7&1\\
+  \texttt{through8.csv}&8&217&8&1\\
+  \texttt{witness.csv}&10&6114&9&4
+\end{array}
+\]
+There are no terms of order below six. In the last file
+the five terms of order six are
+\[
+\begin{array}{c|rrrrr}
+ \text{mask}&7672&7916&15856&24432&28528\\\hline
+ a_H&-4&-4&24&-24&8 .
+\end{array}
+\]
+The other orders have \(65,518,5526\) nonzero terms on
+seven, eight and nine vertices respectively. The construction
+was found by solving linear equations for the coefficients
+in~\eqref{ann}, then reducing integer coefficients and
+cancelling common components. Only the displayed file checks
+are needed to verify existence.
+
+\subsection{Verifying a relation}
+
+Here are precise instructions for recomputing~\eqref{ann}
+without expanding either large graph. For each desired length
+\(d\le D\) and each \(H\) with \(n\le d\) vertices, enumerate
+unordered lists \(S_1,\ldots,S_t\) of subsets of its vertices,
+allowing repetition, with
+\[
+ |S_i|\ge2,\quad \sum |S_i|=d,\quad \bigcup S_i=V(H),
+                   \qquad t\le d-n+1 .
+\]
+For each edge \(e\) choose a nonempty subset of the slots
+\(i\) for which \(e\subseteq S_i\). Place a copy in every
+chosen slot. Discard choices leaving any isolated vertex in
+any slot. Write \(Q\) for the disjoint union of the slot
+graphs. If the multiplicities of equal vertex sets in the
+list are \(\nu_1,\ldots,\nu_b\), add
+\begin{equation}\label{slots}
+      120\,a_H\,\frac{(-1)^{t-1}(t-1)!}
+                         {\nu_1!\cdots\nu_b!}\ E_Q .
+\end{equation}
+Slots with equal vertex set are still distinguished when
+placing edges. There are \(t!/\prod\nu_i!\) distinct orders
+of the vertex sets. Thus~\eqref{slots} accounts for the
+ordered logarithm terms exactly, by the proof of
+Proposition~\ref{connected}. The factor 120 clears all
+denominators since \(t\le5\). This construction allows
+repeated edges across slots, including identical edge sets.
+
+The file \texttt{lower.py} accumulates by graph and then
+uses~\eqref{last} to compare every word with integer arithmetic.
+For the longest certificate the check gives
+\[
+\begin{array}{c|r|r|r|r}
+ d&\text{terms}&\text{graphs after grouping}&
+             \text{words inspected}&\text{nonzero totals}\\\hline
+ 6&5&5&45&0\\
+ 7&65&65&312&0\\
+ 8&685&541&4516&0\\
+ 9&9033&5788&28037&0\\
+ 10&47784&1737&68596&0
+\end{array}
+\]
+All uninspected words have zero coefficients by construction.
+The shorter files pass the same check through their respective
+lengths. Their full logs are included.
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Apply Lemma~\ref{pair} to \texttt{witness.csv}. The difference
+of four follows from~\eqref{mob}. The file
+\texttt{components.csv} lists the actual connected components
+after cancellation, positive on the first side and negative
+on the second. Every component has order at most nine and
+maximum degree at most four. Direct counting on the component
+lists gives
+\[
+\begin{array}{l|rr}
+ &G_+&G_-\\ \hline
+ \text{types of components}&4056&4019\\
+ \text{components}&1\,564\,905&1\,564\,689\\
+ \text{vertices}&13\,515\,090&13\,515\,090\\
+ \text{edges}&16\,186\,062&16\,186\,062\\
+ N_{C_6}&319\,052&319\,048
+\end{array}
+\]
+For a check of the conversion between files, start with the
+signed sum of the \(H\)'s. At deletion level \(i\), remove
+each possible single edge from every summand at level \(i-1\)
+and multiply by \(-1/i\). This counts each deletion set once
+with alternating sign. Accumulate components over all levels.
+The file \texttt{components.py} verifies the resulting list
+and counts the cycles directly by inspecting six-sets within
+each component.
+
+For connected examples add one universal vertex on each side.
+A list containing it is obtained by inserting it in a shorter
+list. Its letter is the number of preceding vertices, and one
+is added to each later letter. Thus equality through ten is
+preserved. No induced six-cycle can contain the added vertex.
+\end{proof}
+
+\begin{remark}[An explicit eleventh-step reading]
+There is a short test on the original pair. Put
+\[
+    R(G)=\sum_{|w|=11} P_w(G)\prod_{i=3}^{11} w_i .
+\]
+Then
+\[
+                   R(G_+)-R(G_-)=-141\,592\,320.
+\]
+Indeed this is the binomial transform at the word consisting
+of two zeros and nine ones. At length eleven the equal lower
+lengths cancel in~\eqref{binom} and in exponentiation
+of the logarithm. The difference is thus the indicated
+coefficient of \(\sum a_H\Theta_H\). All terms in the file
+have at least nine edges, so only~\eqref{leading} with
+\(m=9\) is required. This is checked in \texttt{upper.py}.
+This reading separates this pair. The general extraction
+formula uses the systems of Section 4.
+\end{remark}
+
+\section{The first failures for complete words}\label{sec:seven}
+
+We keep the notation \(N_H\) for induced copies and \(s_H\)
+for ordinary copies, so that \(s_H\) also counts choices
+of edges on a given vertex set. The first loss for each
+notion requires a separate minimization.
+
+\begin{theorem}[First losses]\label{first}
+Seven is the smallest order of a graph \(H\) for which
+\(N_H\) can fail to be determined by \(E_G\).
+Among connected seven-vertex targets, seven edges suffice for
+failure and fewer edges never suffice.
+For ordinary subgraph counts \(s_H\), the smallest possible
+number of edges for failure, over targets of arbitrary order,
+is nine.
+\end{theorem}
+
+Here are the three examples used below. All three targets have
+vertex set \(\{0,\ldots,6\}\). We write \(ij\) for the edge
+\(\{i,j\}\).
+\begin{center}
+\begin{tikzpicture}[x=.81cm,y=.81cm,
+   pt/.style={circle,draw=black!80,fill=white,inner sep=1.4pt,
+              minimum size=4.5mm,font=\small},line width=.6pt]
+ \foreach \i/\x/\y in {0/0/0,6/1/0,2/1.55/1.1,5/2.1/0,
+   3/3/0,4/3.9/0,1/4.8/0}
+     \node[pt] (a\i) at (\x,\y) {\i};
+ \draw (a0)--(a6)--(a2)--(a5)--(a6) (a5)--(a3)--(a4)--(a1);
+ \node at (2.4,-.82) {\(H_7\)};
+ \begin{scope}[xshift=4.6cm]
+ \foreach \i/\x/\y in {1/0/.45,5/.95/1.1,6/.95/-.2,4/1.9/.45,
+    2/2.85/.45,3/3.8/.45,0/4.75/.45}
+     \node[pt] (b\i) at (\x,\y) {\i};
+ \draw (b1)--(b5)--(b4)--(b6)--(b1) (b5)--(b6) (b4)--(b2)--(b3)--(b0);
+ \node at (2.4,-.82) {\(H_8\)};
+ \end{scope}
+ \begin{scope}[xshift=9.3cm]
+ \foreach \i/\x/\y in {1/0/.45,5/1/1.1,6/1/-.2,2/1.77/.45,
+     4/2.75/1.1,3/2.75/-.2,0/3.8/1.1}
+    \node[pt] (c\i) at (\x,\y) {\i};
+ \draw (c1)--(c5)--(c2)--(c6)--(c1) (c5)--(c6)--(c3)--(c4)--(c5)
+       (c4)--(c0);
+ \node at (1.9,-.82) {\(H_9\)};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+In particular \(H_7\) is a triangle with two pendant paths
+of lengths one and three at different vertices. In every row the
+two hosts \(G,G'\) have equal full records. The connectivity
+column gives vertex connectivity on both sides.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Order&Edges&Connectivity&Target&\((N_H(G),N_H(G'))\)&
+\((s_H(G),s_H(G'))\)\\
+\midrule
+16&51&6&\(H_9\)&\(4,6\)&\(2788,2796\)\\
+18&72&8&\(H_8\)&\(44,46\)&\(90036,90036\)\\
+20&55&4&\(H_7\)&\(718,720\)&\(32442,32442\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[A regular pair]\label{regular}
+There are two nonisomorphic \(8\)-regular, \(8\)-connected
+graphs on 18 vertices with equal \(E_G\). Their vertex decks
+have no card in common, and their edge decks have no card in
+common. The two graphs differ in 213 induced seven-vertex counts.
+\end{theorem}
+
+For comparison, the construction in~\cite{collision} gives
+a 16-vertex pair with 33 edges, a regular example on 26 vertices
+and planar examples of treewidth three. The 16-vertex hosts here
+have 51 edges and the regular construction uses a six-cycle on four
+moving and two fixed vertices. We make no assertion of minimal
+host order.
+
+For a graph \(K\) of order seven let \(\vct{K}\) denote the
+coordinate vector indexed by its unlabelled type. Write
+\(N(G)=\sum_{|U|=7}\vct{G[U]}\). Section~\ref{switches} defines
+a family of pairs from four terminals and a set of fixed
+vertices, called marks. The following result concerns the span
+over \(\Q\) of \(N(G)-N(G')\) within this specified family.
+
+\begin{theorem}[Alternating switches]\label{dim}
+With no marks the dimension is 38. With one mark it is 41.
+Allowing any number of marks still gives exactly 41. A basis
+is provided by 41 explicit pairs of order at most 40.
+\end{theorem}
+
+\begin{theorem}[How many individual counts?]\label{list}
+For the \(1\,044\) unlabelled simple graphs on seven vertices
+the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+\item Exactly 388 of the \(N_H\) admit a rational linear
+formula in the seven-letter \(P_w\) alone.
+\item Exactly 456 of the \(N_H\) change in at least one
+of the switches of Theorem~\ref{dim}. In particular they
+cannot be recovered even by an arbitrary function of \(E_G\).
+\item If \(L_{7,d}\) denotes the part of \(V_7\) given by
+polynomials of cost at most \(d\), and \(U_7\) the part
+determined by the complete record, then
+\[
+             1124\le\dim L_{7,12}\le\dim U_7\le1212,\qquad
+             1123\le\dim L_{7,11}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The two lists of individual counts are disjoint. Both lists
+have certificates, described in Section~\ref{checks}.
+We leave 200 individual counts open. In particular the
+classification in Theorem~\ref{dim} is for the stated family.
+There could be other ways to make equal-record pairs. The
+polynomial closure question at order seven remains open here.
+The lower bounds on the first order, the first ordinary edge
+count and the formula dimensions use the computer-assisted
+results of Theorems~\ref{main} and~\ref{fil} and
+Lemma~\ref{ranks}. The explicit negative examples and
+the counts 388 and 456 are independent of that input.
+
+\section{Four moving terminals}\label{switches}
+
+Take three disjoint sets \(T=\{0,1,2,3\}\), \(R\) and \(X\).
+The marks \(R\) are construction labels. The final graphs
+are uncoloured. Seed edges \(F\) lie within \(T\cup R\),
+and every base edge of \(B\) meets \(X\). Assume every
+even permutation of \(T\) extends to an automorphism of \(B\)
+fixing \(R\) pointwise. For \(p\in\sym_4\), \(pF\) means
+relabelling just \(T\). For an order \(\lambda\) of \(T\cup R\)
+let \(w_\lambda(F)\) be its exposure word there. The seed test is
+\begin{equation}\label{test}
+       \sum_{p\in\sym_4}\sgn(p)\,[w_\lambda(pF)]=0
+                    \qquad\text{for every }\lambda .
+\end{equation}
+Brackets here denote a basis indexed by words. The pair
+associated with the data is
+\[
+                G=B+F,\qquad G'=B+(0\,1)F.
+\]
+These are the switches in Theorem~\ref{dim}. The definition
+includes degenerate pairs where the two graphs are isomorphic.
+
+\begin{lemma}\label{lem:switch}
+The graphs of every such pair have \(E_G=E_{G'}\). Furthermore,
+for any relabelling-invariant statistic \(f\) in a rational
+vector space,
+\begin{equation}\label{diff}
+        f(G)-f(G')=\frac1{12}\sum_{p\in\sym_4}
+                              \sgn(p) f(B+pF).
+\end{equation}
+If \eqref{test} holds on \(T\cup R\), the signed restriction to
+any selected vertices has zero word sum at every order of those
+vertices. In particular one may forget any set of marks before
+testing.
+\end{lemma}
+\begin{proof}
+The two cosets give isomorphic graphs within each coset, by
+the assumed extensions. This gives~\eqref{diff}. At any fixed
+order of all vertices the word is the sum of the base word
+and the word on \(T\cup R\) inserted at the corresponding
+positions with zeros elsewhere. Thus~\eqref{test} gives
+cancellation before summing over orders. Finally put the selected
+vertices first in the given order and truncate the word.
+\end{proof}
+
+The unmarked path \(01,12,23\) passes the test. Interchange
+the first two terminals in the given order. The first
+letter is unchanged, and every longer prefix contains both
+vertices. This reverses the sign and preserves all induced edge
+counts along the prefixes. Taking successive differences gives
+the words. This is the switch from~\cite{collision}.
+
+Here is another seed used in the regular example. The two marks
+are \(4,5\), and the seed is the cycle
+\begin{equation}\label{cycle}
+                  0,\ 1,\ 4,\ 3,\ 5,\ 2,\ 0 .
+\end{equation}
+
+\begin{lemma}\label{cyclelem}
+The seed in \eqref{cycle} satisfies \eqref{test}.
+\end{lemma}
+\begin{proof}
+If the first two positions are terminals, use the same
+interchange. If the last two are terminals, interchange them.
+Only the five-vertex prefix needs attention and it always has
+four edges. In the remaining case each of the first and last
+pairs contains one mark and one terminal. The middle pair
+consists of terminals. We may take mark 4 first among the
+marks. Reflecting the cycle interchanges \(4,5\) and
+\(1,2\), changing all signs together.
+
+Write \(\alpha,\beta,\gamma,\delta\) for the four original
+terminal names in their order. The prefix edge counts at
+lengths two, three and four are \(i,k,2+j\), where
+\[
+\begin{split}
+ i&={\bf1}_{\alpha\in\{1,3\}},\qquad
+ j={\bf1}_{\delta\in\{2,3\}},\\
+ k&=i+{\bf1}_{\beta\in\{1,3\}}
+           +{\bf1}_{\{\alpha,\beta\}\in\{01,02\}} .
+\end{split}
+\]
+The formula at length four follows by deleting the last
+two vertices of the cycle. At the other lengths the counts
+are fixed. Listing the \(24\) orders with these tests gives
+the following numbers \emph{for each sign separately}.
+\[
+\begin{array}{c|rrrr}
+  (i,j)&(0,0)&(0,1)&(1,0)&(1,1)\\\hline
+  k=1&3&2&2&1\\
+  k=2&0&1&1&2
+\end{array}
+\]
+This proves the required cancellation.
+\end{proof}
+
+\section{Three pairs}
+
+In the two unmarked constructions put a vertex \(x_p\) for
+each \(p\in\alt_4\) and join it to \(p(0),p(1)\).
+Use the path seed of Section~\ref{switches}. The additional
+edges are as follows.
+
+\paragraph{Sixteen vertices.}
+Join \(x_p\) to \(x_{pu}\) for both
+\(u=(1\,2\,3)\) and \(u=(0\,1\,2)\), with composition from
+right to left. These are undirected edges. The two elements
+and their inverses are distinct, giving degree four on the
+twelve exterior vertices before adding terminal edges.
+
+\paragraph{Twenty vertices.}
+There are no edges between the \(x_p\). Introduce four
+vertices \(y_i\), for \(i\in T\). Join \(y_i\) to \(i\),
+and each \(x_p\) to \(y_{p(0)},y_{p(2)}\).
+In both constructions an even permutation \(t\) lifts by
+\(x_p\mapsto x_{tp}\) and, when present, \(y_i\mapsto y_{t(i)}\).
+Thus Lemma~\ref{lem:switch} applies.
+
+\paragraph{Eighteen vertices.}
+Use the cycle~\eqref{cycle}. For every two-set \(I\) of \(T\)
+take vertices \(x_I,y_I\). Connect both to the two terminals
+in \(I\), and connect \(x_I\) to 4 and \(y_I\) to 5.
+Join complementary pairs within each of the two layers.
+Join \(x_I\) to both \(y_I\) and \(y_{T\setminus I}\).
+When \(I,J\) meet in one element write \(I=\{c,a\}\),
+\(J=\{c,b\}\) and \(T=\{c,a,b,d\}\). Join \(x_I\) to \(y_J\)
+precisely when \((c,a,b,d)\) is even relative to
+\((0,1,2,3)\).
+
+This parity rule is invariant under \(\alt_4\), which lifts
+by permuting both layers of two-sets. There are two neighbours
+given by the parity rule at each exterior vertex. Indeed for
+each choice of the common element exactly one order of the
+two remaining elements has the required sign. Thus the degree
+is \(2+1+1+2+2=8\) in each layer. On the seed vertices it
+is \(2+6=8\). Lemmas~\ref{lem:switch} and~\ref{cyclelem}
+prove equality of the records.
+
+\begin{proof}[Counts in the table and proof of Theorem~\ref{regular}]
+For each host, list its seven-subsets, keep the induced
+adjacency masks and combine those of the same type. This gives
+the displayed \(N_H\)'s. For the other column replace each
+selected graph by the list of its spanning edge subsets. One
+efficient implementation deletes one edge at a time, dividing
+the multiplicities obtained at deletion step \(j\) by \(j\).
+Every final deleted \(j\)-set has exactly \(j\) immediate
+predecessors. This gives all the \(s_H\)'s, including counts
+of patterns with isolates. For the 16-vertex example a separate
+injection count gives \(5576,5592\) embeddings of \(H_9\),
+with two automorphisms.
+
+The numbers of differing induced counts are respectively
+\(64,213,46\) in order of increasing host size. The computation
+also checks that after removal of every set of fewer than
+the stated number of vertices a search from one remaining
+vertex reaches all the others. In each case the minimum degree
+equals that number, giving the reverse bound. Section~\ref{checks}
+gives the file names and an independent verification of the
+induced counts.
+
+Finally, a vertex-deleted card of an 8-regular graph determines
+the graph by adjoining a vertex adjacent to the degree-seven
+vertices. In an edge-deleted card the two vertices of reduced
+degree must be joined back. Since the induced counts differ,
+the graphs are nonisomorphic and neither kind of card can be
+shared.
+\end{proof}
+
+\section{Reducing arbitrary bases to small calculations}
+\label{reduce}
+
+We give the proof of Theorem~\ref{dim}. The host orders and the
+number of marks have no a priori bound. It is important to
+reduce these to finite calculations before using the ranks.
+
+\subsection{How many vertices of each kind can contribute?}
+
+Apply \eqref{diff} to \(N\) and group the seven-subsets
+according to the counts \(t,r,x\) selected from \(T,R,X\).
+We may also fix the selected marks. At \(t\le2\) transpose
+two unselected terminals in the signed sum. At \(x\le1\)
+the induced base configurations, summed over exterior choices,
+are invariant under all terminal permutations. In fact at
+\(x=1\) and fixed neighbours in the selected marks the
+terminal neighbourhood occurs with multiplicity depending
+only on its size. This follows from transitivity of
+\(\alt_4\) on subsets of each size. Relabelling the selected
+terminals and summing over their choices then cancels the
+two signs. At \(t=3,r=0\) a graph on the three terminals
+has a transposition automorphism. Its signed mass vanishes
+by pairing placements related by that transposition on the
+selected terminals. This also works when \(x=4\).
+The remaining cases are exactly
+\begin{equation}\label{cases}
+     (4,0,3),\quad (3,1,3),\quad (4,1,2),\quad (3,2,2).
+\end{equation}
+The restriction principle of Lemma~\ref{lem:switch} means
+that only seeds with at most two marks have to be tested.
+For each choice of selected marks, its contribution uses the
+same base with all unselected marks discarded.
+
+We will need the following elementary computation on
+\emph{labelled} graphs on four vertices. Take any signed
+mass on these graphs whose word distribution vanishes at
+every order separately. The space of such masses is spanned by
+\begin{equation}\label{pathmass}
+          \sum_{p\in\sym_4}\sgn(p)\,[pP_4],
+          \qquad P_4=\{01,12,23\}.
+\end{equation}
+Indeed one may group by edge count \(j=0,\ldots,6\).
+Make one column per \(j\)-edge subset of the six possible
+edges. For each of the 24 orders put one row for each
+attained word with a one on precisely the columns giving
+that word. Elimination gives nullities \(0,0,0,1,0,0,0\).
+The mass in \eqref{pathmass} is nonzero since path reversal
+is even. Thus in either case with \(x=3\) the signed
+restriction on the other four vertices is a scalar multiple
+of \eqref{pathmass}. This last assertion uses the restriction
+of the \emph{signed mass}, even if a terminal is missing.
+
+\subsection{Differences on the exterior edges}
+
+For ordered exterior vertices call the set of neighbours
+in \(T\) together with the set of neighbours among the
+selected marks its colour. The complete four-terminal part of
+the colour is used even when there is an unselected terminal.
+Fix the colours and a placement of the seed vertices. View
+the vector counting the resulting unlabelled seven-vertex
+graph as a function \(f(I)\) of the graph \(I\) on the
+selected exterior vertices. Use
+\begin{equation}\label{mobseven}
+        f(I)=\sum_{J\subseteq I}\partial_J f,\qquad
+        \partial_J f=\sum_{K\subseteq J}
+                            (-1)^{|J|-|K|} f(K).
+\end{equation}
+Thus a term for \(J\) requires just the edges of \(J\) to
+be present. No absence constraint is needed. In using ordered
+exterior vertices divide by \(x!\), or equivalently sum with
+the required roles specified on each unordered vertex set.
+
+For \(J=\varnothing\) the result vanishes in the signed sum.
+Indeed the numbers of vertices of each colour are invariant
+under \(\sym_4\) on the terminal part. Selecting distinct
+vertices without testing exterior edges preserves this
+invariance, including when colours coincide.
+
+For a single edge in \(J\) the required data are the numbers
+of unordered exterior edges by their two colours, and, when
+\(x=3\), the total numbers of vertices of each colour. For
+an edge with colours \(u,v\) the number of choices of an
+additional vertex of colour \(w\) is
+\begin{equation}\label{distinct}
+                 c_w-{\bf1}_{u=w}-{\bf1}_{v=w}.
+\end{equation}
+This accounts for the distinctness constraint even if \(u=v\).
+A part of the edge table invariant under \(\sym_4\) contributes
+nothing, by the same relabelling argument.
+
+\begin{lemma}\label{colours}
+Modulo \(\sym_4\)-invariant tables, the \(\alt_4\)-invariant
+edge tables are spanned by one orbit for each unordered pair
+of distinct mark-neighbourhoods \(A,D\). It is enough to use
+a single edge with terminal colours \(\{0,1\}\) and
+\(\{0,2\}\), respectively, and mark parts \(A,D\), repeated
+over the twelve even permutations.
+\end{lemma}
+\begin{proof}
+Under the two terminal neighbourhoods every terminal carries
+a column of two bits. If two columns coincide, a transposition
+fixes the ordered pair of colours. Its even orbit is then the
+full orbit. Otherwise all four possible columns occur. If
+the mark parts agree, the transposition interchanging columns
+\(10,01\) interchanges the endpoints, fixing the unordered
+pair of colours. If the mark parts differ, the stabilizer
+is trivial. The full orbit splits into two even orbits,
+whose sum is invariant under \(\sym_4\). Retaining one
+suffices. The displayed neighbourhoods realize the four
+different columns.
+\end{proof}
+
+\subsection{No marks}
+
+Here the edge term vanishes by Lemma~\ref{colours}.
+Only \(x=3\) and \(J\) connected remain in \eqref{mobseven}.
+For a graph \(J\) on the three exterior vertices let
+\(b=(b_0,b_1,b_2,b_3)\) encode the four neighbourhoods of
+the terminals in these three vertices by three-bit integers,
+with the first exterior vertex using the low bit.
+Denote by \(f_{p,b}(K)\) the vector \(\vct{H}\) for the graph
+formed by \(pP_4\), the incidences \(b\) and exterior edges \(K\).
+Put
+\[
+        D(J,b)=\sum_{p\in\sym_4}\sgn(p)\,
+                                         \partial_J f_{p,b}.
+\]
+The span of these vectors is exactly the unmarked space.
+For one inclusion use \eqref{pathmass} and \eqref{mobseven}.
+For the other, take \(12\) disjoint exterior triples, each
+with exterior graph \(L\), using all even permutations of
+the incidences \(b\). The lifts permute these triples. Use
+the path seed. A connected required graph \(J\) can contribute
+only within a single triple. Its twelve contributions cancel
+the denominator in \eqref{diff}. Thus this actual pair has
+difference
+\begin{equation}\label{barecol}
+                 \sum_{J\subseteq L,\ J\ \mathrm{connected}}
+                                                 D(J,b).
+\end{equation}
+With \(L\) a path this is the single desired vector.
+With \(L\) a triangle subtract the three path terms to isolate
+the triangle. Repeated columns \(b_i\) give zero by swapping
+equal terminals. For the spanning list we may sort the four
+distinct entries, changing at most an overall sign. Relabel
+the exterior vertices to use a single path order before
+sorting the entries.
+
+There are \(2\binom84=140\) columns in \eqref{barecol},
+using \(L=\{01,12\}\) and the triangle on local exterior
+labels \(0,1,2\). Their rational rank is 38.
+In ordinary subgraph coordinates the projection ranks at
+edge counts \(9,10,11,12,13,14\) are \(4,7,11,10,5,1\).
+These already sum to 38. Each selected basis pair here has
+\(4+12\cdot 3=40\) vertices.
+
+\subsection{One and two marks}
+
+When \(x=3\) and \(J\) is connected the argument using
+\eqref{pathmass} still applies. In the case \((3,1,3)\)
+the fourth selected seed vertex is the mark, and we simply
+use its three incidences as the fourth entry of \(b\).
+Hence these terms lie in the preceding space.
+
+For one selected mark the single-edge terms of
+\((3,1,3),(4,1,2)\) are to be taken \emph{together}. For a
+fixed seed the sum is linear in the edge table and affine
+linear in the colour totals, by \eqref{distinct}. By
+Lemma~\ref{colours} we can take the following base. Use twelve
+disjoint edges, one for each even permutation, starting from
+colours \(\{0,1,4\},\{0,2\}\), where 4 is the mark.
+The colour totals are invariant and have ten coordinates,
+the five sizes with and without the mark. For each of the
+ten types in turn add one orbit of exterior vertices, with
+no further exterior edges, one vertex for each neighbourhood
+of that type. These ten changes span the possible changes of
+the invariant totals. The eleven bases including the initial
+one therefore suffice, since the edge term is affine linear
+in those totals after the edge table has been fixed.
+All are actual bases. The extra contribution in case
+\((4,0,3)\) belongs to the unmarked space.
+
+For two selected marks only \((3,2,2)\) remains.
+The contribution is linear in the exterior edge table.
+Lemma~\ref{colours} leaves \(\binom42=6\) choices of the two
+mark parts. For each use the orbit of the specified edge,
+taking the difference of the present and absent edge
+vectors in \eqref{mobseven}. One must sum over the four choices
+of omitted terminal. No third exterior vertex occurs.
+
+For clarity here is the complete small elimination for
+the extra cases, with the enumeration specified by isomorphism
+classes. Take the graphs on \(4+r\) vertices for \(r=0,1,2\).
+Try each choice of four terminals. Up to relabelling the
+terminals among themselves and the marks among themselves,
+the numbers passing \eqref{test} with nonzero signed graph
+mass are \(1,5,22\). To test a placement enumerate the orders
+with the terminals relatively increasing. In each order add
+the 24 signed word indicators. Other orders permute these
+terms with a common sign change at most.
+
+Append to the unmarked matrix the differences for the
+\(5\cdot11=55\) one-mark choices above. Its rank becomes 41.
+In fact the seed \(01,12,24,34\) alone suffices, with the
+initial base and the two bases adding respectively all
+singleton and all two-element terminal neighbourhoods without
+the mark. These three pairs have orders \(29,33,35\).
+Appending all \(22\cdot6=132\) two-mark contributions leaves
+the rank 41. Zero signed graph mass would give zero on every
+restriction and need not be tried. This handles all cases
+of~\eqref{cases}, independently of the number of marks.
+It proves Theorem~\ref{dim}. An unmarked switch can always be
+regarded as a one-mark switch with an isolated mark. This
+does not change its seven-vertex difference since its
+six-vertex differences vanish, also directly by the
+four-terminal argument with at most two exterior vertices.
+
+The ranks of the cumulative projections of the 41-dimensional
+space in ordinary subgraph coordinates through \(m\) edges
+are included to make the distinction between a difference in
+one count and an independent direction explicit.
+\[
+\begin{array}{c|rrrrrr}
+ m&9&10&11&12&13&14\\ \hline
+ \rank&4&12&24&35&40&41 .
+\end{array}
+\]
+
+\section{Positive tests and the dimension bounds}
+
+\begin{proof}[Proof of Theorem~\ref{list}(i) and (ii)]
+Let \(A_m\) have columns \(E_H\) on the seven-vertex graphs
+with \(m\) edges, one row for each attained word.
+The identity
+\[
+          \sum_{|w|=7}P_w(G)\,w=\sum_{|V(H)|=7}N_H(G)E_H
+\]
+holds by grouping the lists on each selected vertex set.
+An individual \(N_H\) has the asserted linear formula exactly
+when its coordinate row belongs to the row space of \(A_m\).
+Necessity follows by taking hosts of order seven, and the
+letter sum separates the blocks. In a reduced row basis, a
+single-coordinate row is available precisely for a pivot whose
+row has no other nonzero entries.
+
+The second list is the union of supports of the 41 independent
+differences. Every coordinate in that union has a specific
+pair of hosts on which its values differ. No coordinate
+outside that union can differ in this family by
+Theorem~\ref{dim}. Here are the counts for \emph{one} edge
+number in each indicated pair, with the nullity of \(A_m\)
+included. Both edge numbers were checked separately.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+\(m\)&Types&Nullity&Linear at 7&Lost&Open\\
+\midrule
+\(0,21\)&1&0&1&0&0\\
+\(1,20\)&1&0&1&0&0\\
+\(2,19\)&2&0&2&0&0\\
+\(3,18\)&5&0&5&0&0\\
+\(4,17\)&10&0&10&0&0\\
+\(5,16\)&21&0&21&0&0\\
+\(6,15\)&41&1&36&0&5\\
+\(7,14\)&65&4&32&12&21\\
+\(8,13\)&97&14&29&39&29\\
+\(9,12\)&131&30&28&80&23\\
+\(10,11\)&148&37&29&97&22\\
+\midrule
+Both halves&1044&172&388&456&200\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus a count omitted by the direct linear test need not
+have a witness in the present family.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+By~Theorem~\ref{main}, all induced counts of order at
+most six are recoverable. The seven-vertex example \(H_7\)
+fails by the table in Section~\ref{sec:seven}. For the six-edge block on
+seven vertices all five coordinates outside the linear
+list have an isolated vertex, as verified in
+the classification routine of \texttt{seven/check.py}. Hence all seven-vertex trees pass,
+proving the connected assertion.
+
+For ordinary counts, the connected matrices in
+Lemma~\ref{ranks} and Section~\ref{sec:form} recover the counts of
+all connected graphs with at most eight edges. The one-vertex count is also known.
+For a disconnected pattern multiply the subgraph counts
+of its components. The disjoint choices give the desired
+count times the product of factorials of multiplicities of
+equal components. Every other choice uses fewer vertices
+and at most the same total number of edges. Group these
+choices by the union of their selected vertices and edges
+and induct on the order. This includes any number of isolates.
+The first row of the table in Section~\ref{sec:seven} supplies failure
+with nine edges.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{list}(iii)]
+There are \(1+1+2+4+11+34+156+1044=1253\) induced count
+coordinates through order seven. They are independent by
+evaluation on graphs in increasing order. Changing to ordinary
+subgraph counts gives another basis, triangular by edge count
+within each order. In the induced coordinates through order
+six the 41 differences all vanish. Thus any determined
+parameter must satisfy 41 independent linear conditions,
+giving the upper bound \(1253-41=1212\).
+
+Here are details of the lower bound, including the cost control.
+By Lemma~\ref{change} and~\eqref{system}, the connected
+edge-count systems are available to polynomial cost equal
+to the maximum word length used. The leading term for a
+connected graph \(H\) at its own order is \(E_H\). Any split
+of its edges into two or more nonempty blocks repeats an endpoint
+and hence contributes only at greater length.
+The ranks in Lemma~\ref{ranks} are full for \(1\le m\le8\)
+at lengths through ten. For \(m=9\), through length eleven,
+the kernel has dimension nine with a supplied integer basis
+of its rational span. Its restriction to order seven has
+rank six by the 61 nonzero rows in \texttt{nine7.csv}.
+Hence there are at most six missing dimensions at nine
+edges on order seven. The linear forms on these coordinates
+annihilating this projected kernel are obtained by row
+operations on the system, at cost at most eleven.
+
+For the higher edge counts on order seven use just the
+length-seven part of \(\mathcal L_G\). Subtract contributions
+from orders at most six, known with cost at most eleven
+by Theorem~\ref{main}. At order seven the remaining columns are
+exactly \(E_H\) for connected \(H\). In the blocks \(m=10\)
+through 15 their nullities are \(37,37,30,14,4,1\) and
+from 16 up they are zero. This loses at most 123 further
+dimensions. The subtraction here is linear. In particular
+it does not multiply a cost-eleven formula by \(n\).
+
+Finally consider the disconnected seven-vertex ordinary
+counts. If all components have
+order at most five, the corresponding counts can be obtained
+linearly at their own order by Section~\ref{sec:form}. Their
+product has cost at most seven and the overlaps at lower
+orders cost at most eleven. When the component orders are
+six and one, say \(H=J\sqcup K_1\), the count is
+\((n-6)s_J\). This has cost at most twelve. By
+Theorem~\ref{fil} a subspace of codimension one in
+\(V_6\) already has cost at most ten. Restriction to the
+connected six-vertex counts loses at most one dimension,
+so all but at most one dimension of the products with
+\(n-6\) have cost at most eleven.
+
+All the linear forms used here lie in separate blocks in the
+ordinary count basis. The resulting lower bounds are therefore
+\(1253-6-123=1124\) at cost twelve and at least 1123 at cost
+eleven. In fact all 1124 dimensions use only prefix lengths
+at most eleven. The extra cost comes from a multiplication.
+\end{proof}
+
+\section{Files and independent checks}\label{checks}
+
+For the arguments through order six the files are in
+\texttt{checks/six} and the computation uses NumPy and NetworkX.
+The seven-vertex calculation in \texttt{checks/seven} uses the
+Python standard library.
+The finite ranks and counts are parts of the proofs.
+Here are details for repeating or replacing the calculations.
+\begin{enumerate}
+\item Generate representatives from the empty graph by adding
+one vertex with each possible neighbourhood. On canonicalizing,
+split classes by numbers of neighbours in each current class,
+in sorted order. For an unresolved class try each next
+individualization and take the minimum resulting adjacency
+tuple. Vertices interchangeable by a single transposition
+need one branch only. All operations respect isomorphisms
+and the output is a relabelling of the input.
+
+\item Make the columns of the word matrices by deletion of the
+last vertex. With \(b\) a letter and \(w\) a word the recursion is
+\[
+        [wb]E_H=\sum_{\deg_H v=b}[w]E_{H-v},\qquad
+        [1]E_\varnothing=1 .
+\]
+For each block use rational elimination, clearing denominators
+and common factors at each step. \texttt{check.py} uses this
+same fraction-free elimination for the dimensions in
+Section~\ref{reduce}. For the one-mark columns one may fix
+the three chosen terminals to be \(0,1,2\) and multiply by
+four since \(\alt_4\) is transitive on the omitted terminal.
+The two-mark code explicitly sums over the omitted terminal.
+
+\item Codes for graphs on seven vertices are sums of
+\(2^{\binom j2+i}\) over edges \(ij\) with \(0\le i<j\le6\).
+The file \texttt{induced7.csv} assigns each graph a status.
+For \texttt{READ7}, \texttt{read7.csv} gives the rational
+coefficients against the seven-letter prefix counts. Keep
+leading zeros in the words. The generator \texttt{formulas.py}
+carries out row operations on the identity block alongside
+the exposure matrix. There are 2122 nonzero coefficients in
+the 388 formulas. For \texttt{LOST}, \texttt{pairs.csv}
+contains an actual pair, and \texttt{differences.csv}
+gives the signed gaps. All gaps use the first host minus
+the second. \texttt{OPEN} records the cases unresolved here.
+
+\item The file \texttt{examples.csv} gives the three small pairs.
+The file \texttt{example-counts.csv} lists all rows with a
+change in at least one kind of count. The check includes all twelve lifts of the
+even permutations in each construction and the seed tests.
+It requires no expansion into all full orders of the hosts.
+
+\item A separate program \texttt{audit.py} reads only the data
+files. By all \(7!\) relabellings of each representative it
+covers all \(2^{21}\) labelled graphs and checks every formula
+by direct evaluation on all representatives. It enumerates
+all seven-subsets of each small example. For the 41 basis
+pairs it directly compares counts on subsets containing all
+terminals, and for the one-mark pairs also on subsets with
+the mark and three terminals. The remaining selections cancel
+as in Section~\ref{reduce}. This verifies the 2058 nonzero
+entries and all the zeros of the difference table.
+\end{enumerate}
+
+The main verification script first checks that the 61
+seven-vertex rows of \texttt{six/nine.csv} are exactly
+\texttt{seven/nine7.csv}, including all nine signed coordinates.
+The six-vertex computation checks the full matrix and its
+kernel. The seven-vertex computation checks the projected rank.
+The distinction matters because the projection by itself
+would not certify that the rows came from a spanning kernel
+basis. A second implementation verifies the example counts
+and the seven-vertex linear tests.
+
+\section{When determination already gives a polynomial}\label{sec:closure}
+
+We give a general reduction of the closure question.
+Let \(X\) be the vector space over \(\Q\) of finitely
+supported vectors indexed by the nonempty connected graphs,
+and put \(x(G)=(s_H(G))_H\). We use \(X^\circ\) for the
+linear forms depending on just finitely many coordinates.
+
+\begin{lemma}\label{dense}
+The vectors \(x(G)\) span \(X\). Each \(y\in X\), multiplied
+by a suitable positive integer, is a difference
+\(x(G)-x(G')\). A polynomial on finitely many coordinates
+vanishing on all \(x(G)\) vanishes identically.
+\end{lemma}
+\begin{proof}
+Through any fixed order, evaluating the connected-subgraph
+coordinates on connected graphs through that order gives
+a square unit triangular matrix by order and edge count.
+Higher coordinates on those graphs vanish. This proves the
+spanning claim. Clear denominators and realize the two signs
+by disjoint unions. The last claim follows from
+Lemma~\ref{poly}, or by varying the nonnegative multiplicities
+of a spanning set of graphs.
+\end{proof}
+
+For \(d\ge1\) let \(W_d\subset X^\circ\) be the span of
+\(n\) and of the word coefficients of \(\cL\) through length
+\(d\), regarded as linear forms via Proposition~\ref{connected}.
+Put \(W_0=0\) and \(W_\infty=\bigcup_{d<\infty}W_d\).
+Let \(K_d\subset X\) be the joint kernel of \(W_d\),
+allowing \(d=\infty\). Write
+\[
+        K_d^\circ=\{f\in X^\circ:f(y)=0\text{ for all }y\in K_d\}.
+\]
+These spaces concern the actual graph coordinates and finite
+linear combinations of them.
+
+\begin{theorem}[Additive reduction]\label{reduction}
+For finite \(d\) a motif parameter is determined by all
+prefixes of length at most \(d\) if and only if it belongs to
+the polynomial algebra \(\Q[W_d]\). In particular, for a
+member of \(V_k\) a polynomial of cost at most \(kd\)
+suffices when \(d\ge1\).
+The algebra of motif parameters determined by the entire
+record is \(\Q[K_\infty^\circ]\). Consequently polynomial closure is
+equivalent to
+\begin{equation}\label{closure}
+                  W_\infty=K_\infty^\circ .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(F=f(x(G))\) be a polynomial as in Lemma~\ref{poly}.
+Agreement of the observations means that the coordinate
+difference lies in \(K_d\), by Lemma~\ref{change}, also for
+\(d=\infty\). For the infinite case use that \(n\) and all
+prefixes give the whole record and conversely.
+
+Suppose \(F\) is determined. For \(y\in K_d\), choose
+\(a=x(A), b=x(B)\) with \(a-b\) a positive integer multiple
+of \(y\), by Lemma~\ref{dense}. The two inputs agree in the
+specified data. The same holds after taking the disjoint
+union of each with any common \(G\). Hence
+\[
+                 f(x(G)+a)=f(x(G)+b).
+\]
+By Lemma~\ref{dense} this is a polynomial identity in the
+input coordinates. Translation by \(a-b\) preserves \(f\),
+as does translation by any rational multiple of \(y\), since
+a polynomial constant on an infinite arithmetic progression
+is constant.
+
+Now project onto the finite set of coordinates used by \(f\).
+It is invariant along the projected subspace of \(K_d\).
+By choosing a basis adapted to that subspace, \(f\) is a
+polynomial in linear forms vanishing there, of degree no
+larger than its original degree. These are precisely the
+forms in \(K_d^\circ\) on the selected coordinates. The
+converse follows from the definition of the kernel.
+
+For finite \(d\), elementary linear algebra gives
+\(K_d^\circ=W_d\), since there are finitely many forms with
+a common finite coordinate support. A member of \(V_k\)
+has ordinary degree at most \(k\) by Lemma~\ref{poly}. Use
+Lemma~\ref{change} to obtain the cost bound.
+Finally, the linear forms in an algebra generated by linear
+forms are exactly their span, by taking the homogeneous part
+of degree one. Lemma~\ref{change} identifies the algebra of
+all fixed prefix formulas with \(\Q[W_\infty]\), proving
+the equivalence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fil}]
+For \(6\le d\le7\), the three graph pairs of Section 5
+give three independent restrictions on \(B_{6,d}\). On the
+connected six-vertex counts their differences have disjoint
+nonempty supports in the blocks with seven, eight and nine
+edges, by Lemma~\ref{pair}. At \(d=8\) the last two pairs
+remain, and at \(d=9,10\) the last one remains. These upper
+bounds agree with the lower bounds on \(L_{6,d}\) from
+Section 4, proving equality.
+
+Through order five all the induced counts are recovered
+linearly. For \(d\le5\), \(B_{6,d}\) therefore consists of
+polynomials in connected counts of orders at most \(d\) of
+weighted degree at most six. To see necessity, apply the
+translation argument of Theorem~\ref{reduction} to the
+projection onto those connected coordinates, which is
+equivalent to the given data. The weighted basis of
+Lemma~\ref{poly} then bounds the degree. With
+\((c_1,\ldots,c_5)=(1,1,2,6,21)\) connected types, the
+dimension is the sum of the coefficients through \(z^6\) of
+\(\prod_{j=1}^d(1-z^j)^{-c_j}\). This gives the remaining
+entries including \(d=0\).
+\end{proof}
+
+\begin{corollary}\label{bounded}
+For arbitrary \(d,k<\infty\), if a parameter in \(V_k\)
+is not determined through length \(d\), there is a witnessing
+pair with every component of order at most \(\max(k,d)\).
+For an additive parameter in \(V_k\), determination through
+\(d\) always implies a formula of cost at most \(d\).
+\end{corollary}
+\begin{proof}
+Put \(a=\max(k,d)\). All concerned forms live on coordinates
+through order \(a\). If the polynomial is not invariant
+along their kernel, choose a rational direction witnessing
+this, supported there. Realize an integer multiple of the
+direction by two unions of graphs of order at most \(a\).
+The translated difference of the two polynomials is not
+identically zero, since invariance by this multiple would
+imply invariance by the direction. Add a common union of
+graphs of order at most \(a\) to realize a nonzero evaluation,
+using the same triangular matrix as in Lemma~\ref{dense}.
+An additive parameter is a linear form in connected counts:
+additivity on the spanning grid gives the polynomial identity
+\(f(x+y)=f(x)+f(y)\). Theorem~\ref{reduction} and the
+degree-one argument now give the last assertion.
+\end{proof}
+
+\section{What remains for the full record}
+
+For a fixed finite \(d\) there is thus a single linear
+calculation for the additive part. If \(d\) is unbounded,
+one must justify a further step. For example on the space
+of finitely supported rational sequences the forms
+\(x_i-x_{i+1}\), \(i\ge1\), have zero joint kernel, yet no
+finite linear combination of them equals \(x_1\).
+This example is only about the logic of~\eqref{closure}.
+
+More explicitly, let \(\widehat X\) be the space of
+\emph{all} connected-coordinate vectors. Let \(\widehat K\)
+be the common kernel in this larger space of the same
+finite-coordinate forms in \(W_\infty\). Then~\eqref{closure}
+is equivalent to the following extension statement.
+For every finite coordinate set \(I\), each restriction
+to \(I\) of an element of \(\widehat K\) is the restriction
+of some element of \(K_\infty\).
+Indeed the annihilator of \(\widehat K\) in \(X^\circ\)
+equals \(W_\infty\): a linear functional outside this
+subspace can be separated from it by extending a basis of
+the subspace, since the full algebraic dual of \(X^\circ\)
+is \(\widehat X\). Equality of the annihilators is
+equivalent to equality of all finite projections by
+finite-dimensional separation. We have proved the desired
+equality on targets through order six. We do not prove the
+extension statement in general.
+
+The setting differs from a prescribed class of individual
+homomorphism counts, studied for instance in~\cite{neuen}.
+Here the linear forms mix many connected patterns and even
+different orders. The proof does not use a closure theorem
+for an individual class of patterns.
+
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{wang}
+Y.~Wang. \href{https://zenodo.org/records/23002990}{Vertex-exposure
+words distinguish all trees}. Zenodo, 2026.
+\bibitem{collision}
+Y.~Wang. \emph{Counterexamples to anonymous vertex-exposure
+reconstruction}. Selected Papers, no.~02, 2026.
+\bibitem{blaser}
+M.~Bl\"aser, R.~Curticapean, J.~D\"orfler and C.~Ikenmeyer.
+\href{https://arxiv.org/abs/2507.12244}{Which graph motif
+parameters count?} arXiv:2507.12244 (2025).
+\bibitem{mckay}
+B.~D.~McKay, with G.~Royle.
+\href{https://users.cecs.anu.edu.au/~bdm/data/graphcounts.txt}{Counts
+of unlabelled simple graphs}. Combinatorial Data.
+\bibitem{neuen}
+D.~Neuen and T.~Seppelt.
+\href{https://arxiv.org/abs/2601.18602}{Distinguishing graphs
+by counting homomorphisms from sparse graphs}.
+arXiv:2601.18602 (2026).
+\end{thebibliography}
+\end{document}

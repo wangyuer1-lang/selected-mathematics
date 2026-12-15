@@ -1,0 +1,698 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C31, 05C38, 05C22}
+% End of shared layout definitions.
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\iv}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{What two cuts of a vertex-exposure word can distinguish}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={What two cuts of a vertex-exposure word can distinguish},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A cut of a random vertex ordering reports the number of edges
+induced by its initial segment. How much is gained by recording two
+cuts in the same ordering? For each $t\ge1$ we construct $2^t$
+unicyclic graphs of order $21\cdot 3^t$ that agree even in
+the full two-state homomorphism polynomial. One positive integer
+evaluation of their two-cut counts separates them. The exact
+power of seven dividing each difference recovers the length of a
+common suffix in the construction. The proof combines a trace
+identity with a calculation on three marked cycle sites.
+We also give the first collisions for the one-cut and two-state
+records on unicyclic graphs, at orders nine and twelve. An exact
+enumeration verifies separation by the same positive evaluation
+within each order through eighteen.
+\end{abstract}
+
+\section{One ordering, two cuts}
+Let $G$ be a finite simple graph with $n$ vertices and $m$ edges.
+When a vertex appears in an ordering, write down its number of
+earlier neighbors. The resulting word has partial sum $e(S)$ at
+the cut after the set $S$, where $e(S)$ counts the edges with
+both ends in $S$. Write $E_G$ for the multiset of these words
+over all $n!$ orderings.
+
+If the cut position can be chosen arbitrarily but only one
+partial sum is retained in each trial, the information available
+in the exact distributions is
+\[
+ Z_G(s,x)=\sum_{S\subseteq V(G)}s^{|S|}x^{e(S)}.
+\]
+Indeed, every set $S$ occurs $|S|!(n-|S|)!$ times. For two
+cuts in the same ordering we obtain the multiplicity table
+\[
+   (|S|,|T|,e(S),e(T)),\qquad S\subseteq T\subseteq V(G),
+\]
+by dividing the ordering counts by
+$|S|!(|T|-|S|)!(n-|T|)!$. Independent orders for the two
+positions would give only a product of marginals.
+We allow equal cuts and the two endpoints.
+
+For a symmetric matrix $K$ and a column $h$, put
+\begin{equation}\label{model}
+  P_q(G;h,K)=\sum_{\phi:V(G)\to\{1,\ldots,q\}}\prod_v h_{\phi(v)}
+                        \prod_{uv\in E(G)}K_{\phi(u)\phi(v)},
+\end{equation}
+
+Here $q$ is the number of states. For a general account see
+Markstr\"om~\cite{MGraph}. The full polynomial $P_2$ is equivalent,
+for given $n,m$, to the table of $(|S|,e(S),|\partial S|)$,
+where $\partial S$ consists of edges leaving $S$. The remaining
+edge exponent is $m-e(S)-|\partial S|$. Consequently $P_2$
+determines $Z_G$. In three states, by assigning states $1,2,3$
+to $S,T\setminus S,V\setminus T$, the two-cut table gives
+every evaluation of the ordered form
+\[
+ K_{ij}=x_{\max(i,j)}.
+\]
+The exponents of $x_1,x_2,x_3$ are
+$e(S),e(T)-e(S),m-e(T)$. We will use the two choices
+\begin{equation}\label{choices}
+ \begin{array}{c|cc}
+        & h & x\\\hline
+ J & (1,1,1)& (1,0,1)\\
+ L & (7,7,1)& (3,2,1)
+ \end{array}
+\end{equation}
+For $J$ the middle interval $I$ must be independent and have
+no edge to the first interval. Vertices outside its closed
+neighborhood can choose either remaining interval freely, giving
+\begin{equation}\label{middle}
+ J_G=\sum_{I\ \mathrm{independent}}2^{n-|N[I]|}.
+\end{equation}
+For $L$ we have a positive integer
+\begin{equation}\label{integer}
+     L(G)=\sum_{S\subseteq T\subseteq V(G)}
+                      7^{|T|}\,3^{e(S)}\,2^{e(T)-e(S)},
+\end{equation}
+with edge matrix
+\begin{equation}\label{K}
+  K=\begin{pmatrix}3&2&1\\2&2&1\\1&1&1\end{pmatrix}.
+\end{equation}
+
+Our main result concerns a class for which the one-cut and even
+all two-state statistics agree. The entire two-cut table can
+be compressed to $L$ on that class.
+
+\subsection{The family and the result}
+For a circular word $w$ on $\{a,b\}$, let $G(w)$ be a cycle with a single new leaf at each $b$ and none at $a$. With $C$ interchanging the two letters, define substitutions by
+\[
+ \begin{array}{c|cc}
+     & a & b\\\hline
+     F & aab & aba\\
+     H & aabab & baaba
+ \end{array}
+\]
+Start with $u_0=aab$. A choice string $\alpha=(\alpha_1,\ldots,\alpha_t)\in\{0,1\}^t$ gives
+\[
+     u_i=F(C^{\alpha_i}u_{i-1}),\qquad
+     w_\alpha=H(u_t),\qquad G_\alpha=G(w_\alpha).
+\]
+The cycle length is $15\cdot3^t$ and the leaf count is $6\cdot3^t$.
+
+\begin{theorem}\label{main}
+All $2^t$ graphs $G_\alpha$ have the same $P_2$ as a polynomial in the two vertex and three edge weights. They have pairwise distinct values of $L$ and hence are pairwise nonisomorphic with distinct exposure records. More precisely, for distinct $\alpha,\beta$ let $j$ be the length of their common suffix. Then
+\begin{equation}\label{valuation}
+ v_7(L(G_\alpha)-L(G_\beta))=d_j,\qquad
+ d_0=25,\qquad d_{j+1}=3d_j-5 .
+\end{equation}
+Here $v_7$ is the exponent of seven in a nonzero integer.
+\end{theorem}
+
+For example, at the third round eight graphs on $567$ vertices agree for every two-state model. Their $28$ unordered pairs give exponents $25,70,205$ with multiplicities $16,8,4$. The theorem concerns this explicit family. Completeness of the two-cut table for arbitrary connected unicyclic graphs would be a further assertion.
+
+
+The first step is to see how a collision occurs on only eighteen
+vertices. After that example, the proof of Theorem~\ref{main}
+has two parts. A trace identity conceals each binary choice in
+two states. In three states a coefficient supported on a path with
+three leaves detects the last unequal choice. The final sections
+determine the first possible collisions and test the range of the
+integer $L$ beyond the construction.
+\section{An eighteen-vertex pair}
+
+Use the cycle with leaves defined in Section~1. Put
+\[
+       p=abba,\qquad q=baab,\qquad
+       w_1=ppq=abbaabbabaab,\quad w_2=pqq=abbabaabbaab .
+\]
+Each graph has a cycle of length twelve and six leaves.
+
+\begin{theorem}\label{short}
+The graphs $G(w_1)$ and $G(w_2)$ have identical $P_2$ as polynomials. The numbers of nested pairs satisfying
+\begin{equation}\label{event}
+             |A|=6,\quad e(A)=5,\qquad |B|=14,\quad e(B)=6
+\end{equation}
+are respectively one and zero. In particular the graphs are nonisomorphic and have different $E_G$.
+\end{theorem}
+
+\begin{proof}[Proof of the two-state equality]
+Put $A=\diag(h)K$ and $B=\diag(Kh)A$ with $h$ a column. Summing over a pendant vertex gives the extra factor $Kh$ at its neighbour. The trace of the word in $A,B$ is exactly~\eqref{model}, since the cyclic indices are the colours of the cycle vertices. Write $P=ABBA$ and $Q=BAAB$. These are respectively $(AB)(BA)$ and $(BA)(AB)$, so they have the same trace $t_0$ and determinant $d_0$. At dimension two the Cayley--Hamilton identity gives
+\[
+      \operatorname{tr}(P^2Q)=t_0\operatorname{tr}(PQ)-d_0\operatorname{tr}(Q)
+               =t_0\operatorname{tr}(PQ)-d_0\operatorname{tr}(P)=\operatorname{tr}(PQ^2).
+\]
+This proves the identity for arbitrary two-state weights.
+\end{proof}
+
+\begin{proof}[Proof of the two-cut discrepancy]
+Label the cycle positions $1$ to $12$ in the displayed order. The vertices outside $B$ must remove twelve edges. As the maximum degree is three, the four removed vertices have degree three and no two are adjacent. For the first graph the available positions are $2,3,6,7,9,12$. For the second they are $2,3,5,8,9,12$. Thus there are just four choices in each. Each deletion leaves four isolated leaf vertices and four path portions with their retained leaves. The orders of those portions, sorted and excluding the four detached leaves, are as follows.
+\[
+ \begin{array}{cc|cc}
+       \multicolumn{2}{c|}{G(w_1)}&\multicolumn{2}{c}{G(w_2)}\\
+       V\setminus B &\text{orders}& V\setminus B &\text{orders}\\\hline
+       2,6,9,12&4,3,2,1&2,5,8,12&4,3,2,1\\
+       2,7,9,12&6,2,1,1&2,5,9,12&4,3,2,1\\
+       3,6,9,12&3,3,2,2&3,5,8,12&4,3,2,1\\
+       3,7,9,12&4,3,2,1&3,5,9,12&4,3,2,1
+ \end{array}
+\]
+The graph on $B$ is a forest. Six vertices in it span five edges exactly when connected. Thus the sole possibility is the whole six-vertex component in row two. It consists of positions $3,4,5,6$ with the two leaves at $3,6$. In the word records the numbers of orders with the prescribed prefix sums are $6!8!4!$ and zero, respectively.
+\end{proof}
+
+For each cut position separately the complete distribution of the partial sum agrees. In the joint test the two sizes use the same vertex order. This nesting is precisely the information used by the table.
+
+\section{Repeating the patterns}
+
+\begin{theorem}\label{repeat}
+For every $m\ge1$, the pair $G(w_1^m),G(w_2^m)$ on $18m$ vertices has equal $P_2$ and satisfies $J_{G(w_1^m)}<J_{G(w_2^m)}$.
+\end{theorem}
+\begin{proof}
+Write $W_1=P^2Q$, $W_2=PQ^2$. The repeated records use $\operatorname{tr}(W_i^m)$. In dimension two the matrices $W_1,W_2$ have the same trace and determinant, so all power traces agree by the same recurrence.
+
+For $J$ the matrices at $a,b$ are
+\[
+ A=\begin{pmatrix}1&0&1\\0&0&1\\1&1&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}2&0&2\\0&0&1\\3&3&3\end{pmatrix}.
+\]
+Multiplication gives
+\[
+ P=\begin{pmatrix}53&28&68\\33&18&42\\59&31&77\end{pmatrix},
+ \qquad
+ Q=\begin{pmatrix}46&30&50\\13&9&14\\84&54&93\end{pmatrix}.
+\]
+For $D_i(z)=\det(I-zW_i)$ one obtains
+\[
+ \begin{array}{c|rrr}
+    &-[z]D_i &[z^2]D_i &-[z^3]D_i\\\hline
+    1&3299685&3527820&46656\\
+    2&3299715&3526740&46656
+ \end{array}
+\]
+Thus $D_1-D_2=30z+1080z^2$. The formal power series identity
+\[
+  \sum_{m\ge1}\frac{\operatorname{tr}(W_2^m)-\operatorname{tr}(W_1^m)}m z^m
+      =\log(D_1/D_2)
+      =-\log\left(1-\frac{30z+1080z^2}{D_1}\right)
+\]
+follows by expanding the logarithm over eigenvalues, or differentiating formally. The series $1/D_1=\exp(\sum_{m\ge1}\operatorname{tr}(W_1^m)z^m/m)$ has nonnegative coefficients, since $W_1$ is nonnegative. The last logarithm with the minus sign therefore has strictly positive coefficients at every positive degree, already from powers of the linear term.
+\end{proof}
+
+
+The nested sets and characteristic polynomials in this example
+are independently evaluated by \texttt{checks/two\_cuts.py}.
+
+\section{The common two-state polynomial}
+The pair above suggests looking for two short blocks with
+equal trace and determinant. A repeated choice among such blocks
+will give families of unbounded size.
+For a word $u$ let $u(A,B)$ be its matrix product. If two $2$ by $2$ matrices $P,Q$ have the same trace and determinant, then
+\begin{equation}\label{swap}
+                  \operatorname{tr}u(P,Q)=\operatorname{tr}u(Q,P)
+\end{equation}
+for every $u$. Indeed, a repeated adjacent letter can be eliminated by Cayley--Hamilton with the same two coefficients on each side. The trace permits a cyclic rotation before elimination. The empty and one-letter words give equality. Every remaining cyclically alternating word is a power of $PQ$ up to rotation.
+
+The two products $F(a)(A,B),F(b)(A,B)$ are rotations of each other, hence have equal trace and determinant. Induct on the number of choices. If all earlier words agree in trace for arbitrary $A,B$, evaluating them on this pair of products preserves the equality. Interchanging the pair by~\eqref{swap} permits the next choice independently. Applying the fixed $H$ at the end preserves the trace identity by substitution. Finally, take
+\[
+                   A=\diag(h)K_2,\qquad B=\diag(K_2 h) A
+\]
+for a symmetric two-state edge matrix $K_2$ and vertex column $h$. Summing over each leaf gives precisely the extra diagonal factor, and summing cyclic indices gives the trace. This proves the first assertion. For other trace identities and the history of large trace-equivalence classes in free groups, see Greene~\cite{Greene} and Lawton, Louder and McReynolds~\cite[Section~4]{LLM}. We will need a separation argument specific to the positive words and the ordered model~\eqref{K}.
+
+\section{A coefficient for three marked sites}
+
+Write $x_i(w)=1$ at a $b$ and $0$ at an $a$, with indices modulo the cycle length $N$. Use $\Delta$ for the value on one word minus that on another. Suppose the words have equal length, equal leaf count and equal pair counts $\sum_i x_i x_{i+s}$ for every $s$. Suppose also that their counts of every \emph{oriented} consecutive word of length less than $k$ agree, where $3\le k<N$. Define
+\begin{equation}\label{D}
+   D(X)=\sum_{j=1}^{k-2} b_j X^j,\qquad
+   b_j=\Delta\sum_i x_i x_{i+j}x_{i+k-1}.
+\end{equation}
+No reversal is identified in this definition.
+
+Consider the polynomial
+\[
+        Z_w(z)=P_3(G(w);(z,z,1-2z),K),\qquad
+        L(G(w))=15^{n}Z_w(7/15)
+\]
+where $n$ includes the leaves. Write
+\[
+        R=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+        r=R\mathbf 1=\begin{pmatrix}3\\2\end{pmatrix},\qquad B_0=\diag(r).
+\]
+
+\begin{lemma}\label{leading}
+Under the stated hypotheses, $\Delta Z_w$ has zero coefficients below degree $k+3$ and
+\begin{equation}\label{kernel}
+   [z^{k+3}]\Delta Z_w=\sum_{j=1}^{k-2} b_j\, r^{\mathsf T} R^j B_0 R^{k-1-j}r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $K$ as the all-ones matrix plus the upper-left block $R$, padded by zeros. Introduce a variable $y_e$ on the latter summand for each edge. Expansion over edge subsets gives
+\[
+   Z_w(z,\mathbf y)=
+       \sum_{A\subseteq E(G(w))} z^{|V(A)|}\,c(A)\prod_{e\in A}y_e ,
+\]
+where $V(A)$ consists of incident vertices, and $c(A)$ is the sum of products of the $R$ weights over two-colourings of $V(A)$. Unused vertices have total weight one. In particular $Z_w(z)$ has integer coefficients and constant term one.
+
+Take the formal logarithm. A nonconstant monomial in the edge variables can contribute only if its supporting edges form a connected subgraph. To see this, set all other edge variables to zero. The restricted polynomial factors over the components, so its logarithm is a sum of separate series. Also the $z$-degree is at least the number of incident vertices of the support. Equality for connected support requires a single subset in the logarithmic expansion, since splitting the edges among two or more nonempty factors repeats at least one vertex. Thus at equality every edge occurs once and its coefficient is the single-subset weight $c(A)$.
+
+Set all $y_e=1$ after this argument. Supports using at most two distinct pendant edges contribute equally in aggregate. For each choice of cycle edges and multiplicities up to translation, the required leaf positions test only the length, the number of leaves or a pair count. In summing over translations one can divide by the stabilizer of the specified support with its multiplicities. Additional unused leaves do not affect a coefficient.
+
+Through degree $k+3$, a connected support using at least three pendant edges must use a path of at most $k$ consecutive cycle sites, since $k<N$. On fewer than $k$ sites the oriented word counts give equality. With $k$ sites it uses exactly three leaves and has degree $k+3$. The preceding equality case applies. If the three sites miss either end, their count is already given by shorter consecutive words. The remaining triples have positions $0,j,k-1$. Summing first over the three leaf colours gives $r$ at both ends and the factor $B_0$ at the middle. The path transfer gives~\eqref{kernel}. A proper cycle path is counted once using the fixed positive cyclic direction.
+
+These conclusions hold for the difference of the logarithms. Exponentiation preserves the first potentially different coefficient because the constant terms of the original polynomials are one.
+\end{proof}
+
+\begin{lemma}\label{test}
+Suppose $D(1)=0$. Work in the field $\mathbb F_7[\iota]$ with $\iota^2=-1$. If
+\begin{equation}\label{sym}
+                D(\iota)+\iota^{k-1}D(1/\iota)\ne0 ,
+\end{equation}
+then $v_7(\Delta L)=k+3$.
+\end{lemma}
+\begin{proof}
+The eigenvalues $\lambda,\mu$ of $R$ solve $X^2-3X+1=0$. They are distinct in this field. The relation $\lambda/\mu+\mu/\lambda=(\lambda+\mu)^2/(\lambda\mu)-2=7$ holds before reduction. Thus we may order the two roots in the field so that $\lambda/\mu=\iota$. With $P=(R-\mu I)/(\lambda-\mu)$ and $Q=I-P$ the complementary spectral projectors, direct multiplication using $\lambda+\mu=3$ and $\lambda\mu=1$ gives
+\[
+             r^{\mathsf T} P B_0 Q r
+           = r^{\mathsf T} Q B_0 P r=-1/5 .
+\]
+In~\eqref{kernel} the two terms with equal projectors vanish after summation because $D(1)=0$. The two mixed terms give $-\mu^{k-1}/5$ times~\eqref{sym}. This is nonzero in the field. The integer coefficient in~\eqref{kernel} is therefore indivisible by seven. Substituting $z=7/15$ and multiplying by $15^n$ gives valuation exactly $k+3$, since all higher terms have at least one more factor of seven.
+\end{proof}
+
+\section{Propagation through the substitutions}
+
+First, all words at a given level before $H$ have identical pair counts. For a quick proof, use the universal two-dimensional trace equality already established. Take $A=\diag(y,1)$ and $B=(I+sM)A$, where $M$ interchanges the two coordinates. The coefficient of $s^2$ in the trace sums $y^j+y^{N-j}$ over unordered pairs of $b$ sites at directed separations $j,N-j$. These coefficients are the ordered pair counts, including both directions for an antipodal pair. The same argument works after $H$.
+
+Now fix distinct choice strings with a common suffix of length $j$. Just after the last differing choice, the two words, in a suitable order, are $F(u)$ and $F(Cv)$ where $u,v$ came from the same earlier level, possibly level zero. They have equal pair counts by the preceding argument. Each of $u,v$ has a third of its sites marked $b$, with no adjacent $b$ sites. If $x_i$ is the input digit, the unique $b$ in block $i$ of $F$ is at $3i+2-x_i$, with positions starting at zero.
+
+\begin{lemma}\label{start}
+At this comparison the hypotheses of Lemma~\ref{leading} hold with $k=6$ and
+\[
+                   D(X)=m_0(X^3-X^2),
+\]
+where $m_0=1$ at level zero and $m_0=2\cdot3^{s-1}$ if $u,v$ are at level $s\ge1$.
+\end{lemma}
+\begin{proof}
+Three consecutive marks span at least six sites, including the ends. Hence counts of words of length at most five are given by the one- and two-site counts, using inclusion and exclusion of unwanted marks. For three marks in six sites, the first and last input digits must be $0,1$ two blocks apart. The offset of the middle mark is $3-x_{i+1}$. In $u$ only $001$ is possible, and in $Cv$ only $011$ is possible. The counts are the numbers of $001$ in $u$ and $100$ in $v$, respectively. In either case this is the number of marks minus the number of occurrences of $101$. The latter is the distance-two pair count because adjacent marks are absent. At level zero it is zero. For $s\ge1$, occurrences of $101$ are gaps of length two in the output of $F$, one per transition $0$ to $1$ in its input. Complementation preserves the number of such transitions on a circle. The preceding word has $3^{s-1}$ isolated marks and hence that many transitions. Subtract from $3^s$ to obtain the formula.
+\end{proof}
+
+For a common substitution $U$ of block length $p$, write
+\[
+ \delta(X)=\sum_{i=0}^{p-1}
+   \big(x_i(U(b))-x_i(U(a))\big)X^i
+\]
+and denote the first and last nonzero positions by $l,r_0$. A digit in position $i$ of the output block is an affine function of the input digit with slope $\delta_i=[X^i]\delta$.
+
+\begin{lemma}\label{lift}
+Apply the same substitution $U$ to two words satisfying the hypotheses of Lemma~\ref{leading}, using $U=F,FC$ or $H$. Here $FC$ means $F$ after complementation. The new hypotheses hold with
+\begin{equation}\label{liftformula}
+ k'=p(k-1)+l-r_0+1,\qquad
+ D'(X)=\delta_{r_0}\delta_l X^{-r_0}\delta(X)D(X^p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the starting position modulo $p$. A consecutive output word can depend on input sites spanning $k$ positions only if it contains varying digits from blocks at least $k-1$ apart. The minimum length for this is $k'$, realized from position $r_0$ to position $l$ in the two extreme blocks. Thus all shorter words agree in count. The pair counts also agree, by expanding the affine digit functions for each residue class.
+
+At length $k'$ only the extreme alignment can contribute to the triple difference. A middle digit from the first or last block uses at most two input sites, so gives zero difference. A middle digit in block $j$, $1\le j\le k-2$, at position $i$ contributes the old difference times $\delta_{r_0}\delta_i\delta_l$ at offset $pj+i-r_0$. All lower-degree terms cancel by the pair counts. This is~\eqref{liftformula}. The new length is smaller than the new cycle length since $k<N$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Write $D^*(X)=X^{k-1}D(1/X)$. Initially $D(1)=0$, $D(\iota)\ne0$ and $D^*=-D$ by Lemma~\ref{start}. Each of the $j$ common steps uses $\delta=\pm(X-X^2)$ and changes $k$ to $3k-3$. In~\eqref{liftformula} the new polynomial still vanishes at one and remains nonzero at $\iota$, since $\iota^3=1/\iota$ and the reciprocal is equal up to sign. More explicitly, if $D^*=\eta D$ with $\eta\in\{1,-1\}$, then $(D')^*=-\eta D'$ by substitution in~\eqref{liftformula}.
+
+At the final step $H$ we have
+\[
+   p=5,\quad l=0,\quad r_0=4,\quad
+   \delta(X)=1-X^2+X^3-X^4,\qquad k'=5k-8 .
+\]
+The reciprocal sum for this last step is a nonzero monomial factor times
+\[
+            \big(\delta(X)+\eta X^4\delta(1/X)\big) D(X^5).
+\]
+At $X=\iota$ the parenthesis is $2$ or $-2\iota$, and $\iota^5=\iota$. Thus~\eqref{sym} holds for the final polynomial. The valuation in Lemma~\ref{test} is $k'+3=5(k-1)$. Starting at $k=6$ and updating $k$ by $3k-3$ gives exactly~\eqref{valuation}.
+\end{proof}
+
+\section{Decoding and checks}
+
+Given the promise that $G=G_\alpha$, its order fixes $t$. Suppose the last $j$ choices have already been decoded. Form a test string $\beta$ with that suffix, the preceding bit zero and arbitrary earlier bits. Then
+\[
+      L(G)\equiv L(G_\beta)\pmod {7^{d_j+1}}
+           \quad\Longleftrightarrow\quad \alpha_{t-j}=0 .
+\]
+Indeed the next agreement strictly increases the valuation, and identical strings have difference zero. This recovers the bits from right to left with one test per bit. To evaluate a test string one can substitute into the matrices starting with $H$ and then reading the bits backwards, using a constant number of three by three products per level.
+
+The script \texttt{checks/many.py} independently multiplies polynomial transfers for $t=1,2,3$. For every pair it compares the first coefficient difference with~\eqref{kernel}. For $t=1$ the first difference is $-2145$ at degree $25$ in the order zero minus one. A second calculation uses exact integer matrices through $t=6$, checking all pairwise valuations. For $t=6$ the $64$ graphs have $15{,}309$ vertices each. The observed exponents and numbers of pairs are
+\[
+ \begin{array}{c|rrrrrr}
+  d_j&25&70&205&610&1825&5470\\\hline
+  \text{pairs}&1024&512&256&128&64&32
+ \end{array}
+\]
+The proof for all $t$ uses the coefficient calculation and the two substitution lemmas, independently of these checks.
+
+
+
+
+\section{When do collisions first occur?}\label{firsts}
+We return to small graphs to determine how early the loss of
+information can be observed. Here and below a unicyclic graph is
+simple and connected. Throughout the enumeration, $Z$ denotes
+the one-cut polynomial $Z_G(s,x)$ from Section~1.
+\begin{theorem}\label{small}
+For connected simple unicyclic graphs, the first nonisomorphic pair with equal $Z$ occurs on nine vertices and is unique there. For $P_2$ the first order is twelve and there are exactly three pairs at that order. If the only attachments to the cycle are single leaves with at most one at each vertex, both minima become eighteen and the same unique pair attains them.
+\end{theorem}
+
+In the following table a column headed by a record counts its unordered pairs of distinct isomorphism classes with the same record. No record class of size three or more occurs in the table.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ n&3&4&5&6&7&8&9&10&11&12\\\hline
+ \text{classes}&1&2&5&13&33&89&240&657&1806&5026\\
+ Z&0&0&0&0&0&0&1&1&4&17\\
+ P_2&0&0&0&0&0&0&0&0&0&3
+\end{array}
+\]
+
+For explicit representatives use a circular list of expressions. In the representative table only, we reuse $F$ as a tree symbol. The symbol $0$ denotes a bare cycle site. The expression $[t_1,\ldots,t_s]$ at a site adds one child with expression $t_i$ for each $i$. The same rule continues away from the cycle. Set
+\[
+  1=[0],\quad 2=[1],\quad 3=[2],\quad
+  D=[0,0],\qquad F=[0,1].
+\]
+Thus $2$ means a path of two new vertices and $D$ means two new leaves. The first row is the order-nine collision for $Z$. The next three are the order-twelve collisions for $P_2$.
+\[
+\begin{array}{c|l|l|rr}
+ n&\text{first cycle list}&\text{second cycle list}&J_1&J_2\\\hline
+ 9 &([D],D,0,0)&([0,D],0,1,0)&2114&2112\\
+ 12&([F],F,1,0)&([0,F],1,2,0)&22967&22951\\
+ 12&(D,1,0,1,D,0)&(D,1,0,D,0,1)&29209&29222\\
+ 12&(3,0,2,1,0,0)&(3,1,0,2,0,0)&19869&19868
+\end{array}
+\]
+The binary pair at order eighteen has cycle words $abbaabbabaab$ and $abbabaabbaab$, where $a$ is bare and $b$ carries a leaf. Its equality for $P_2$ and an explicit two-cut distinction are proved in Theorem~\ref{short}.
+
+\begin{proof}[Finite verification of Theorem~\ref{small}]
+Deleting the cycle edges leaves a rooted tree at each cycle site. An isomorphism must act on the cycle by a rotation or a reflection and preserve the corresponding rooted types. Conversely such a correspondence gives an isomorphism. A rooted type is given recursively by the sorted multiset of its child types.
+
+The file \texttt{checks/thresholds.py} lists circular words of rooted types of total size $n$ and length at least three. Up to order twelve the list is checked by two additional methods. One forms all ordered lists of these sizes and takes a canonical representative under the dihedral group. The other adds each possible missing edge to each unlabelled tree and canonicalizes the resulting unique cycle. The latter covers every graph because deleting any one cycle edge leaves a tree. The three sets agree, with no repeated representative in the first list.
+
+On all $7{,}872$ representatives up to order twelve the program iterates over every subset. When adding a vertex of degree $d$ having $j$ neighbours in the current subset, it increments the internal edge count by $j$ and the crossing count by $d-2j$. Removal reverses the changes. Identical sorted coefficient tables give the pair counts above. Direct evaluations of the state sums give the displayed $J$ values.
+
+For the restricted binary case the program runs through all choices of occupied sites on cycles of length $k$, with $3\le k\le n$ and exactly $n-k$ leaves. It keeps the least word under rotations and reflections. The class counts in order from three through eighteen are
+\[
+1,2,3,5,5,8,9,14,16,26,31,49,64,99,133,209 .
+\]
+Equal $Z$ implies equal cycle length. Indeed, the least positive $s$ with a subset of size $s$ spanning $s$ edges is the cycle length. The evaluation $Z_G(17,11)$ within each length gives no repeated value except the stated pair. An unequal evaluation proves unequal polynomials. The surviving pair is handled by the polynomial identity of Theorem~\ref{short}. Since $P_2$ determines $Z$, this proves both restricted minima.
+\end{proof}
+
+\section{A six-site identity}
+
+The third data row in Section~\ref{firsts} extends beyond the small enumeration. Write $K=\left(\begin{smallmatrix}x&y\\y&z\end{smallmatrix}\right)$ and
+\[
+       A=\diag(a,b)K,\qquad B=\diag(c,d)K,\qquad C=\diag(e,f)K .
+\]
+\begin{lemma}\label{hex}
+The difference $\operatorname{tr}(ABCBAC)-\operatorname{tr}(ABCACB)$ equals
+\begin{equation}\label{fact}
+                y^2(af-be)(xz-y^2)^2(ad^2e-bc^2f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a letter $X$ let $v_X(i)$ be its $i$th diagonal weight, $i=0,1$. Given a binary assignment $s$ to the six sites let $2j$ count unequal adjacent pairs cyclically and let $m$ count zeros. Its edge factor is $x^{m-j}y^{2j}z^{6-m-j}$. Summing the difference of the two products of diagonal weights for each $m,j$ gives zero outside $m=3$, with the following entries at $m=3$:
+\[
+ \begin{array}{c|ccc}
+ j&1&2&3\\\hline
+ \text{difference}&H&-2H&H
+ \end{array}
+ \qquad H=(af-be)(ad^2e-bc^2f).
+\]
+For clarity, the finite expansion uses the following loop, also implemented with integer monomial counts in \texttt{checks/thresholds.py}.
+\begin{quote}\small
+For $I\subseteq\{1,\ldots,6\}$, set $s_i=0$ on $I$ and $s_i=1$ elsewhere. Set $j=\#\{i\in I:i+1\notin I\}$ cyclically. Add $\prod_i v_{X_i}(s_i)-\prod_i v_{Y_i}(s_i)$ to cell $(|I|,j)$, with $X=ABCBAC$ and $Y=ABCACB$.
+\end{quote}
+Multiplying the three entries by their edge factors gives~\eqref{fact}.
+\end{proof}
+
+Take $A,B,C$ to have $d_0+m,d_0,d_0-m$ pendant leaves, where $d_0\ge m>0$. At a site with $k$ leaves its diagonal weights are $h_i(Kh)_i^k$. The exponent identity $(d_0+m)+(d_0-m)=2d_0$ gives $ad^2e=bc^2f$. The two graphs therefore agree for $P_2$. They are nonisomorphic because the two $A$ sites are at cycle distance two in the first and three in the second. Repeating each word the same positive number of times preserves the polynomial equality by the two-dimensional trace and determinant recurrence. The lists remain distinct, since a dihedral match of the repetitions would induce one modulo six. The same polynomial argument works with identical rooted branches in place of the leaves, using the conditional contribution of one branch in place of $Kh$.
+
+\section{A finite test with one positive evaluation}
+
+\begin{theorem}\label{positive}
+Among connected simple unicyclic graphs of a given order $n\le18$, the integer $L$ in~\eqref{choices} determines the graph up to isomorphism.
+\end{theorem}
+
+\begin{proof}[Computer-assisted proof]
+The program \texttt{checks/positive.py} generates lists of rooted trees with the same size convention as above. For each tree $T$ form the three-vector
+\[
+        v_i(T)=h_i\prod_{U\text{ child of }T}\sum_j K_{ij}v_j(U).
+\]
+A list $T_1,\ldots,T_k$ gives the integer $\operatorname{tr}\prod_i(\diag(v(T_i))K)$. This follows by first summing over the off-cycle vertices. The program compares these arbitrary-precision integers within each order across \emph{all} cycle lengths.
+
+For an independent coverage check let $T(z)=\sum_{j\ge1} t_j z^j$ count rooted trees. Multisets of children give
+\[
+                      T(z)=z\prod_{j\ge1}(1-z^j)^{-t_j}.
+\]
+For length $k$ apply the orbit-counting formula to the dihedral group $D_k$ of order $2k$. A fixed list has one rooted tree per orbit $O$ of the given permutation on the sites, used $|O|$ times. Thus the number of graphs of order $n$ is
+\[
+     [z^n]\sum_{k=3}^n\frac1{2k}\sum_{\pi\in D_k}
+                         \prod_{O\text{ orbit of }\pi}T(z^{|O|}).
+\]
+At every order through twelve the number of distinct integers equals the first row of class counts in Section~\ref{firsts}. At the remaining orders both counts are as follows:
+\[
+\begin{array}{c|rrr}
+  n&13&14&15\\\hline
+  \text{graphs and distinct values}&13{,}999&39{,}260&110{,}381\\[2pt]
+  n&16&17&18\\\hline
+  \text{graphs and distinct values}&311{,}465&880{,}840&2{,}497{,}405
+\end{array}
+\]
+Every recorded integer comes from a valid connected unicyclic graph. Distinct integers require distinct graphs, so attaining the independent class count proves both coverage and injectivity. The verification uses exact integer sets and does not infer equality from a reduced hash.
+\end{proof}
+
+
+\section{What remains open}
+
+Does the two-cut table determine every connected unicyclic graph?
+Theorem~\ref{main} proves separation for one family at every
+depth and Theorem~\ref{positive} gives a test for every graph in
+a bounded range. Neither establishes the general implication.
+The construction also gives no pair with equal full exposure
+records, since every difference in the two-cut table is visible in
+the full record.
+
+\appendix
+\section{Reversals of decorated paths}
+The trace mechanism extends to decorations beyond the class
+used for the two minima. We include this example to show how
+directions of paths can affect $J$ even when the junctions
+and all two-state counts are fixed.
+More generally suppose that two path segments $U,M$ can be used in either orientation. Represent a segment by the product of the vertex matrices along it. Every vertex matrix has the form $DK$ with $D$ diagonal, including contributions from arbitrary rooted decorations summed with the root state fixed. Write a star for reading a segment backwards. Put
+\[
+                         P=U M^*,\qquad Q=U^*M.
+\]
+Reversal of $P$ gives a rotation of $Q$. Therefore $\operatorname{tr} P=\operatorname{tr} Q$ by the symmetric edge weights in~\eqref{model}, and the identical multiset of factors gives equal determinants. The two-state identity and its extension to powers in the previous proof hold unchanged. This is a direct argument for these reversal pairs. For more general two-matrix trace identities see Greene~\cite{Greene}.
+
+Use a principal cycle with nine junctions in the cyclic order $abaabaaba$, now with $a$ denoting a vertex carrying a triangle and $b$ one carrying a square. Denote these vertex matrices by $A,B$. Use a two-vertex segment $U$ carrying a leaf on the first vertex only, and $U^*$ with the leaf on the second. Write $+$ for $U$ and $-$ for $U^*$ in the list of paths after their respective junctions. Compare
+\[
+ \begin{array}{c|ccccccccc}
+         &a&b&a&a&b&a&a&b&a\\\hline
+       G&-&-&-&+&+&+&-&-&+\\
+       H&-&-&-&+&+&-&+&+&+
+ \end{array}
+\]
+Both graphs have $57$ vertices and $66$ edges. Take $M=AUBUA$. The first product is $M^*U^*MU M^*U$ and the second $M^*U^*MU^*MU$. Rotating the last segment to the front and cyclically combining factors gives $\operatorname{tr}(P^2Q)$ and $\operatorname{tr}(PQ^2)$, respectively. Thus even arbitrary two-state weights give equality. In contrast~\eqref{middle} gives
+\[
+              J_G=119093269625666497393,\qquad
+              J_H=119093270006649831505 .
+\]
+To reproduce these integers take $K$ equal to the three-state matrix $A$ in the proof of Theorem~\ref{repeat}, with unit vertex weights. A bare vertex then gives $K$, a vertex carrying a leaf gives $\diag(K\iv)K$, and one carrying a cycle of length $j$ gives $\diag((K^j)_{11},(K^j)_{22},(K^j)_{33})K$. These follow by fixing the state of the shared vertex. The example uses no reconstruction theorem to distinguish the graphs.
+
+
+The last two integers are checked by \texttt{checks/two\_cuts.py}.
+The command \texttt{python -B verify.py} in the directory
+\texttt{checks/} runs all four programs. Only the enumeration in
+\texttt{thresholds.py} requires NetworkX.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[MG]{MGraph} K.~Markstr\"om. \href{https://arxiv.org/abs/1401.6335}{\emph{From the Ising and Potts models to the general graph homomorphism polynomial}}. arXiv:1401.6335.
+\bibitem[Gr]{Greene} J.~Greene. \href{https://www.d.umn.edu/~jgreene/papers/Traces_Products_EJLA.pdf}{\emph{Traces of matrix products}}. Electronic Journal of Linear Algebra 27 (2014), 716--734.
+\bibitem[LLM]{LLM} S.~Lawton, L.~Louder, D.~B.~McReynolds. \href{https://arxiv.org/abs/1312.1261}{\emph{Decision problems, complexity, traces, and representations}}. Groups Geom. Dyn. 11 (2017), 165--188.
+\end{thebibliography}
+\end{document}

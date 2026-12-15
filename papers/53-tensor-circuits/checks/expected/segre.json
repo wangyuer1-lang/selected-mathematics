@@ -1,0 +1,204 @@
+{
+  "affine": [
+    {
+      "equality": 45,
+      "examined": 820,
+      "hidden": {
+        "0": 15,
+        "1": 30
+      },
+      "m": 2,
+      "n": 5,
+      "p": 3
+    },
+    {
+      "equality": 15,
+      "examined": 11480,
+      "hidden": {
+        "0": 15
+      },
+      "m": 3,
+      "n": 5,
+      "p": 3
+    },
+    {
+      "equality": 681,
+      "examined": 12246,
+      "hidden": {
+        "0": 321,
+        "1": 360
+      },
+      "m": 2,
+      "n": 5,
+      "p": 5
+    },
+    {
+      "equality": 125,
+      "examined": 1653,
+      "hidden": {
+        "0": 125
+      },
+      "m": 2,
+      "n": 4,
+      "p": 7
+    },
+    {
+      "equality": 0,
+      "examined": 5456,
+      "hidden": {},
+      "m": 3,
+      "n": 4,
+      "p": 5
+    }
+  ],
+  "projective": [
+    {
+      "byVertices": [
+        1
+      ],
+      "circuits": 1,
+      "examined": 1,
+      "m": 1,
+      "q": 2
+    },
+    {
+      "byVertices": [
+        0,
+        9
+      ],
+      "circuits": 9,
+      "examined": 126,
+      "m": 2,
+      "q": 2
+    },
+    {
+      "byVertices": [
+        0,
+        0,
+        162
+      ],
+      "circuits": 162,
+      "examined": 80730,
+      "m": 3,
+      "q": 2
+    },
+    {
+      "byVertices": [
+        24,
+        144
+      ],
+      "circuits": 168,
+      "examined": 1820,
+      "m": 2,
+      "q": 3
+    },
+    {
+      "byVertices": [
+        1800,
+        3600
+      ],
+      "circuits": 5400,
+      "examined": 58905,
+      "m": 2,
+      "q": 5
+    }
+  ],
+  "sharp": [
+    {
+      "badPairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "deletions": 2,
+      "h": 1,
+      "rank": 5,
+      "records": 6
+    },
+    {
+      "badPairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "deletions": 4,
+      "h": 2,
+      "rank": 9,
+      "records": 10
+    },
+    {
+      "badPairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "deletions": 6,
+      "h": 3,
+      "rank": 13,
+      "records": 14
+    }
+  ]
+}

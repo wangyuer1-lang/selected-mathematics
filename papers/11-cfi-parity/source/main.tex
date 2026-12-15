@@ -1,0 +1,1967 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Contr}{\operatorname{Contr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\calC}{\mathcal C}
+\DeclareMathOperator{\diag}{diag}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C31, 05C60, 05C21}
+% End of shared layout definitions.
+
+\title{Exact CFI Parity Formulas for Spin Models}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Exact CFI Parity Formulas for Spin Models},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine how spin partition functions detect the global parity bit
+of the original uncolored Cai--F\"urer--Immerman graphs. For every
+connected loopless cubic base, the homogeneous two-spin parity difference
+has an exact product formula depending on the base only through its
+order. Its factors classify all positive parameter choices that detect
+parity, including on pairs indistinguishable by any prescribed dimension
+of Weisfeiler--Leman refinement. An induced-edge product also gives a
+single-coefficient difference of independence polynomials. A Fourier
+transform over edge twists expresses the general spin-model difference
+as a tensor contraction with edge matrix $\bigwedge^2A$. For Potts
+models on arbitrary bases of minimum degree two, the response vanishes
+below degree $3|E(B)|$; its coefficient there is a cumulant-weighted
+sum of flow polynomials over vertex splittings. On cubic bases this
+reduces to the ordinary flow polynomial, and the entire response has
+an exact expansion over disjoint cycles. We prove that the base Tutte
+polynomial determines this response exactly for the positive integer
+state counts $q\leq4$. A single pair of Tutte-equivalent simple
+$3$-connected cubic bases gives different responses for every $q\geq5$.
+\end{abstract}
+\noindent\textbf{Keywords:} CFI graphs; spin partition functions; exterior square;
+Tutte polynomial; nowhere-zero flows.
+
+\section{Introduction}
+
+The Cai--F\"urer--Immerman (CFI) construction encodes a global parity bit
+that Weisfeiler--Leman refinement cannot detect at bounded dimension
+\cite{CFI}. This obstruction persists for the original uncolored CFI
+graphs when the base has sufficiently large treewidth \cite{ChenFlumLiu}.
+Spin partition functions measure the same parity bit by summing weighted
+configurations over the whole graph. We calculate their parity difference
+and determine how it depends on the interaction matrix and the base graph.
+
+Write $Y^+(B)$ and $Y^-(B)$ for the uncolored original CFI graphs over a
+connected loopless base $B$, with even and odd twist parity, respectively.
+The construction and conventions are fixed in \cref{sec:cfi}. The
+two-state case admits a product formula throughout the homogeneous
+parameter space. For a graph
+$X$, put
+\begin{equation}\label{eq:spin-definition}
+ Z_X(\beta,\gamma,\lambda)
+ =\sum_{S\subseteq V(X)}
+ \beta^{e(X[V(X)\setminus S])}\gamma^{e(X[S])}\lambda^{|S|}.
+\end{equation}
+The two equal-spin edge weights are $\beta,\gamma$, the unlike-spin
+weight is $1$, and $\lambda$ is the activity of state $1$.
+
+\begin{theorem}[Two-spin parity product]\label{thm:two-spin}
+Let $B$ be a connected loopless cubic graph on $n$ vertices. Then
+\begin{equation}\label{eq:two-spin}
+\begin{split}
+ &Z_{Y^+(B)}(\beta,\gamma,\lambda)-Z_{Y^-(B)}(\beta,\gamma,\lambda)\\
+ &\qquad=2^{1+n/2}\lambda^{4n}(\beta\gamma-1)^{9n/2}
+                      (\beta^3-\lambda^2\gamma^3)^n.
+\end{split}
+\end{equation}
+For positive $\beta,\gamma,\lambda$, the difference vanishes exactly when
+$\beta\gamma=1$ or $\beta^3=\lambda^2\gamma^3$.
+\end{theorem}
+
+The factorization has two consequences. First, all connected cubic bases
+of the same order have the same parity response: their connectivity
+cancels from the difference. Second, the formula classifies parity
+detection for positive parameters. Its two vanishing loci correspond to
+a rank-one interaction and to spin-flip symmetry after distributing the
+activity over the three incident edges. Every fixed model outside these
+loci detects parity on every connected cubic base, including bases of
+arbitrarily large treewidth. Thus a fixed two-state weighted target
+separates CFI pairs that remain equivalent under any prescribed dimension
+of Weisfeiler--Leman refinement.
+
+The product follows from a more general identity for the lattice-gas
+partition polynomial \cite{Markstrom}, written here as the induced-edge
+enumerator
+\[
+ Q_X(s,t)=\sum_{S\subseteq V(X)}s^{|S|}t^{e(X[S])}.
+\]
+For arbitrary degrees, \cref{thm:Q} expresses its CFI parity difference as
+an edge factor times explicit local vertex factors. At $t=0$ the formula
+becomes
+\begin{equation}\label{eq:ind-intro}
+ I_{Y^+(B)}(s)-I_{Y^-(B)}(s)
+       =(-1)^m2^{m-n+1}s^{n+2m},
+\end{equation}
+where $n=|V(B)|$, $m=|E(B)|$, and $I_X$ is the independence polynomial.
+Only one coefficient differs. The magnitude $2^{m-n+1}$ is explained by
+an affine cycle-space action on saturated independent sets.
+
+An exterior-square transform explains the factorization and extends the
+calculation to arbitrary finite-state spin models. For a symmetric
+interaction matrix $A$ and vertex activities $h$, Fourier summation over
+the twist bits gives a tensor contraction on the base graph. Its edge
+kernel is
+\[
+ K_A((a,b),(c,d))=A_{ac}A_{bd}-A_{ad}A_{bc},
+\]
+the matrix of $\bigwedge^2A$; the vertex tensors are given in
+\cref{thm:transform}. The two-state exterior space has dimension one,
+so the contraction is a product of scalars. For larger spin spaces,
+the surviving tensor indices carry information between vertices of $B$.
+
+The zero-field Potts model makes this dependence on the base explicit.
+On cubic bases its two-state specialization
+$\beta=\gamma=1+v$, $\lambda=1$ has zero parity response. For general
+degrees, the transform identifies the first possible nonzero
+coefficient through vertex splittings. Write
+\begin{equation}\label{eq:potts-definition}
+ Z_X(q,v)=\sum_{A\subseteq E(X)}q^{k_X(A)}v^{|A|},\qquad
+ \Delta_B(q,v)=Z_{Y^+(B)}(q,v)-Z_{Y^-(B)}(q,v),
+\end{equation}
+where $k_X(A)$ is the number of components of the spanning subgraph with
+edge set $A$. Write $J$ for the all-ones matrix and $I$ for the identity.
+For a positive integer $q$, the Fortuin--Kasteleyn representation
+\cite[Theorem~2.3]{Sokal} identifies $Z_X(q,v)$ with the spin partition
+function having interaction $J+vI$ and all vertex activities equal to $1$.
+For every connected base of minimum degree at least two,
+\cref{thm:general-flow} gives
+\begin{equation}\label{eq:general-intro}
+ v^{3m}\mid\Delta_B(q,v),\qquad
+ [v^{3m}]\Delta_B(q,v)
+ =2^{1+m-n}q^{\,m+\sum_x2^{d(x)-1}}\mathfrak F_B(q).
+\end{equation}
+Here $F_H$ denotes the ordinary nowhere-zero flow polynomial, whereas
+$\mathfrak F_B$ is the cumulant flow polynomial of
+\cref{def:cumulant-flow}. It sums the flow polynomials of graphs obtained by
+splitting each vertex into blocks of size at least two; a partition
+into $k$ blocks has weight $(-1)^{k-1}(k-1)!$. These cumulant weights
+come from the alternating local CFI gadget. Degrees two and three
+admit only the one-block partition, so $\mathfrak F_B=F_B$ in that
+case. At higher degrees, the coefficient retains information about
+vertex attachment beyond the ordinary flow polynomial.
+
+On cubic bases, for integer $q\geq3$, we obtain
+\begin{equation}\label{eq:cycle-intro}
+\begin{split}
+ \Delta_B(q,v)={}&2^{1+n/2}v^{3m}a_q(v)^nb_q(v)^n(q+v)^m\\
+ &\qquad\cdot\Psi_B\!\left(q,\frac{v^3}{b_q(v)(q+v)}\right),
+\end{split}
+\end{equation}
+where $a_q=q^2+3qv-v^3$, $b_q=q^2+3qv+3v^2$, and $\Psi_B$ is a
+weighted cycle polynomial. Its constant term is the nowhere-zero flow
+polynomial $F_B(q)$. At three and four states,
+\[
+ \Psi_B(3,z)=F_B(3),\qquad
+ \Psi_B(4,z)=F_B(4)\sum_{C\in\calC(B)}(-z)^{|C|},
+\]
+with $\calC(B)$ the even edge subsets. The flow polynomial and the
+even-subgraph enumerator are Tutte specializations, so the base Tutte
+polynomial determines the entire response in these cases. For larger
+state counts, an induced-square coefficient involves flow polynomials
+after contraction and boundary reconnection. The same sixteen-vertex
+pair separates the responses at every integer $q\geq5$.
+
+\begin{theorem}[State threshold for Tutte determination]\label{thm:tutte-classification}
+Fix a positive integer $q$. On the class of connected loopless cubic
+bases, $\Delta_B(q,v)$ is determined by $T_B(x,y)$ if and only if
+$q\leq4$. For every $q\geq5$, failure is witnessed by the same pair
+of simple $3$-connected cubic graphs on sixteen vertices.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+The spin polynomials used here have established combinatorial meanings.
+Andr\'en and Markstr\"om \cite[Sections~2 and~6]{AndrenMarkstrom}
+relate the Ising polynomial with external field to cuts and $T$-joins,
+and construct families of nonisomorphic graphs with the same polynomial.
+Markstr\"om \cite[Sections~1--2]{Markstrom} places these and other
+finite-state partition functions in the general weighted homomorphism
+polynomial. We evaluate the difference on the original uncolored CFI
+pair for every base and every choice of two-spin parameters.
+\Cref{thm:two-spin} determines its magnitude and its complete positive
+vanishing locus. The resulting independence-polynomial difference is
+supported at one degree, as \eqref{eq:ind-intro} shows.
+
+The CFI indistinguishability theorems \cite{CFI,ChenFlumLiu} concern
+bounded-variable counting logic. Dvo\v{r}\'ak \cite{Dvorak} and Dell,
+Grohe, and Rattan \cite{DellGroheRattan} describe the corresponding
+WL equivalences using homomorphism counts from graphs of bounded
+treewidth. Atserias, Kolaitis, and Wu \cite{AtseriasKolaitisWu}
+compare restricted left and right homomorphism profiles of unweighted
+graphs. Our counts run from the CFI graph to a weighted target with
+fixed state space. The nonzero factors in \cref{thm:two-spin} give
+explicit targets that detect parity on every cubic base, including
+bases of arbitrarily large treewidth. Curticapean
+\cite[Section~1.2]{Curticapean} uses products with CFI graphs to
+extract terms from linear combinations of left-homomorphism counts
+in complexity reductions. Here summation over the edge twists
+computes a single parity difference. \Cref{thm:transform} identifies
+its full local tensors, the edge operator $\bigwedge^2A$, and the
+normalization $2^{1+m-n}$.
+
+For Potts models, the standard spin--flow and Potts--Tutte identities
+\cite[Theorems~2.3--2.4 and Section~2.5]{Sokal} evaluate partition
+functions on a given graph. The formulas here relate the response of
+the two larger CFI graphs to flow data on their base. In
+\cref{thm:general-flow}, the first possible coefficient is selected
+by local parity cancellation; its splitting weights are the classical
+partition-lattice M\"obius coefficients \cite{Speed}. At degrees two
+and three only the unsplit term survives. At higher degrees the same
+argument determines every splitting weight and the exact power of $q$.
+
+Jaeger \cite{JaegerFlow} expands the flow polynomial of a cubic plane
+map over even subgraphs, and Deng, Jin, Dong, and Tay
+\cite{DengEtAl} extend this approach to plane graphs of maximum
+degree four using splitting systems. Our cubic expansion evaluates
+the entire CFI parity response on any loopless cubic base. Its empty
+cycle term is $F_B(q)$, while nonempty cycles carry the transfer
+weights in \cref{thm:cycles}. The generalized transition polynomial
+of Ellis-Monaghan and Sarmiento \cite{EllisSarmiento} also sums local
+splittings on Eulerian graphs: its states pair incidences and leave
+disjoint circuits. In \eqref{eq:cumulant-flow}, blocks may have any
+size at least two, and each split graph is evaluated by its flow
+polynomial. These comparisons locate the established state-sum
+methods used in the proofs and the additional identities supplied
+by the CFI parity calculation.
+
+In \cref{thm:tutte-classification}, determination refers to the
+Tutte polynomial of the \emph{base} $B$. Each individual
+$Z_{Y^\pm(B)}(q,v)$ is, as usual, a Tutte specialization of the
+corresponding CFI graph. The theorem asks whether their difference
+can be recovered from $T_B$. The low-state channel identities prove
+that it can for $q\leq4$; the square reconnection formula and the
+same sixteen-vertex witness pair prove failure for every $q\geq5$.
+
+\Cref{sec:cfi,sec:two-spin} prove the induced-edge product and its
+two-spin and hard-core consequences. \Cref{sec:transform} gives the
+exterior-square transform, and \cref{sec:general} derives the cumulant
+flow coefficient for arbitrary base degrees. \Cref{sec:cycles}
+develops the complete cubic cycle expansion. The low-state formulas
+in \cref{sec:low} and the uniform separation in \cref{sec:five}
+prove \cref{thm:tutte-classification}. The appendices contain the
+algebraic and finite counting certificates.
+
+\section{CFI parity and the induced-edge product}\label{sec:cfi}
+
+All base graphs are finite, undirected and loopless, with parallel edges
+allowed as distinct incidences. Connected bases have at least one edge.
+Graphs produced by contractions and reconnections may also have loops;
+their flow polynomial uses the same spanning-subgraph convention below.
+The witness graphs and the bases used for the WL application are simple.
+
+\subsection{The construction and twist parity}
+We recall the original CFI gadgets \cite{CFI}, using the uncolored
+presentation in \cite[Sections~3 and~6]{ChenFlumLiu}.
+Let $B=(V,E)$, with $n=|V|$ and $m=|E|\geq1$. For each incidence
+$(v,e)$ create two outer vertices $a_{v,e},b_{v,e}$. For each even
+subset $S\subseteq E(v)$ create a middle vertex $m_{v,S}$, adjacent to
+$a_{v,e}$ when $e\in S$ and to $b_{v,e}$ otherwise. For a twist vector
+$c\in\F_2^E$, connect the outer pairs over $e=uv$ by
+\[
+ \begin{cases}
+ a_{u,e}a_{v,e},\ b_{u,e}b_{v,e},&c_e=0,\\
+ a_{u,e}b_{v,e},\ b_{u,e}a_{v,e},&c_e=1.
+ \end{cases}
+\]
+Denote the resulting uncolored graph by $Y_c(B)$.
+
+The usual twist-parity invariance \cite[Lemma~6.5]{ChenFlumLiu} takes
+the following form.
+\begin{lemma}\label{lem:parity}
+If $|c|\equiv|c'|\pmod2$, then $Y_c(B)\cong Y_{c'}(B)$.
+\end{lemma}
+\begin{proof}
+For an even set $R\subseteq E(v)$, swap $a_{v,e}$ and $b_{v,e}$ for
+$e\in R$, and send $m_{v,S}$ to $m_{v,S\triangle R}$. Internal edges
+are preserved and the twists in $R$ are toggled. When $m\geq2$, the
+line graph of $B$ is connected, so the vectors $\mathbf e_e+\mathbf e_f$
+for incident edges $e,f$ generate the entire even-weight subspace of
+$\F_2^E$. The assertion for $m=1$ is immediate.
+\end{proof}
+
+We may therefore write $Y^+$ and $Y^-$ for even and odd twists. For any
+isomorphism-invariant quantity $P$ on these graphs,
+\begin{equation}\label{eq:fourier}
+ P(Y^+)-P(Y^-)=2^{1-m}\sum_{c\in\F_2^E}(-1)^{|c|}P(Y_c).
+\end{equation}
+This is the parity Fourier coefficient, with the displayed normalization.
+
+\subsection{A complete product for arbitrary degrees}
+For $d\geq1$ put
+\begin{equation}\label{eq:Dd}
+ D_d(s,t)=
+ \prod_{\substack{0\leq j\leq d\\j\ \mathrm{even}}}
+       (1+st^{d-j})^{\binom dj}
+ -\prod_{\substack{0\leq j\leq d\\j\ \mathrm{odd}}}
+       (1+st^{d-j})^{\binom dj}.
+\end{equation}
+\begin{theorem}\label{thm:Q}
+For every connected loopless base graph with $m\geq1$,
+\begin{equation}\label{eq:Qproduct}
+ Q_{Y^+}(s,t)-Q_{Y^-}(s,t)
+ =2^{m-n+1}s^{2m}(t-1)^m\prod_{v\in V}D_{d(v)}(s,t).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:fourier} and interchange the sums over twists and vertex
+subsets. For one base edge, let $p,q$ indicate the selections at its first
+outer pair, and $r,z$ those at its second. Summing the twist gives
+$t^{pr+qz}-t^{pz+qr}$. It is zero if either endpoint pair has both or
+neither vertex selected. Hence a surviving subset selects exactly one
+outer vertex at every incidence.
+
+Write $\alpha_{v,e}=1$ when the selected vertex is $a_{v,e}$ and $0$
+when it is $b_{v,e}$. The edge factor becomes
+$(t-1)(-1)^{\alpha_{u,e}+\alpha_{v,e}}$. The selected outer vertices
+contribute $s^{2m}$. At a vertex of degree $d$, put
+$A_\alpha=\{e:\alpha_{v,e}=1\}$. Summing over the middle vertices gives
+\[
+ \prod_{\substack{S\subseteq E(v)\\|S|\ \mathrm{even}}}
+       (1+st^{d-|S\triangle A_\alpha|}).
+\]
+The change $T=S\triangle A_\alpha$ makes this the even product in
+\eqref{eq:Dd} when $|\alpha|$ is even and the odd product otherwise.
+Including the sign $(-1)^{|\alpha|}$ and summing the $2^d$ incidence
+choices therefore gives $2^{d-1}D_d$. The vertices separate, so the
+unnormalized Fourier sum is
+\[
+ s^{2m}(t-1)^m\prod_v2^{d(v)-1}D_{d(v)}
+ =2^{2m-n}s^{2m}(t-1)^m\prod_vD_{d(v)}.
+\]
+Multiplication by $2^{1-m}$ proves the theorem.
+\end{proof}
+
+\section{The two-spin formula and its consequences}\label{sec:two-spin}
+
+For degree three the local factor simplifies completely:
+\begin{equation}\label{eq:D3}
+ D_3=(1+st^3)(1+st)^3-(1+st^2)^3(1+s)
+       =s(t-1)^3(1-s^2t^3).
+\end{equation}
+Substitution in \cref{thm:Q} gives, for a cubic base,
+\begin{equation}\label{eq:cubicQ}
+ Q_{Y^+}-Q_{Y^-}
+       =2^{1+n/2}s^{4n}(t-1)^{9n/2}(1-s^2t^3)^n.
+\end{equation}
+
+\begin{proof}[Proof of \Cref{thm:two-spin}]
+If $X$ is $d$-regular with $M$ edges, then
+$e(X[V\setminus S])=M-d|S|+e(X[S])$. Thus, initially for $\beta\ne0$,
+\[
+ Z_X(\beta,\gamma,\lambda)
+       =\beta^M Q_X(\lambda\beta^{-d},\beta\gamma).
+\]
+Each cubic CFI gadget has six outer and four middle vertices. The CFI
+graphs are cubic on $10n$ vertices, with $15n$ edges. Applying the last
+identity to \eqref{eq:cubicQ} yields
+\begin{align*}
+ Z_{Y^+}-Z_{Y^-}
+ &=2^{1+n/2}\beta^{15n}(\lambda\beta^{-3})^{4n}
+       (\beta\gamma-1)^{9n/2}
+       (1-\lambda^2\beta^{-3}\gamma^3)^n\\
+ &=2^{1+n/2}\lambda^{4n}(\beta\gamma-1)^{9n/2}
+       (\beta^3-\lambda^2\gamma^3)^n.
+\end{align*}
+Both sides are polynomials, so the identity extends to $\beta=0$.
+For positive parameters all factors except the two displayed interaction
+factors are nonzero, proving the vanishing classification.
+\end{proof}
+
+The first exceptional locus is the rank-one condition for
+$\left(\begin{smallmatrix}\beta&1\\1&\gamma\end{smallmatrix}\right)$.
+For the second, distribute the activity among the three incident edges,
+obtaining
+\[
+ \widehat A=\begin{pmatrix}
+ \beta&\lambda^{1/3}\\
+ \lambda^{1/3}&\gamma\lambda^{2/3}
+ \end{pmatrix}.
+\]
+For positive parameters $\beta^3=\lambda^2\gamma^3$ is exactly equality
+of the diagonal entries, hence spin-flip symmetry of $\widehat A$.
+
+\subsection{A single independent-set coefficient and the cycle space}
+
+Since $I_X(s)=Q_X(s,0)$ and $D_d(s,0)=(-1)^ds$, \cref{thm:Q} proves
+\eqref{eq:ind-intro}. A saturated independent set selects one outer
+vertex at each incidence and one middle vertex at each base vertex.
+
+\begin{proposition}\label{prop:torsor}
+Saturated independent sets in $Y_c(B)$ exist exactly when
+$|c|\equiv m\pmod2$. When they exist, they form an affine torsor over
+the binary cycle space of $B$ and number $2^{m-n+1}$.
+\end{proposition}
+\begin{proof}
+Use the incidence indicators $\alpha_{v,e}$ from the preceding proof.
+The unique middle vertex avoiding all selected outer neighbors is indexed
+by $\{e:\alpha_{v,e}=0\}$. It exists precisely when
+\[
+ \sum_{e\in E(v)}\alpha_{v,e}=d(v)\pmod2.
+\]
+Independence across $e=uv$ requires
+$\alpha_{u,e}+\alpha_{v,e}=1-c_e$ in $\F_2$. Summing these equations
+gives the necessary compatibility condition $m-|c|=0$ in $\F_2$.
+In the homogeneous system the two incidence variables on each edge
+agree, and their edge values have even sum at each vertex. Its kernel
+is therefore the cycle space, of dimension $m-n+1$. The $m+n$
+equations in $2m$ variables have rank $m+n-1$, so their only linear
+dependency is their total sum. The compatibility condition is sufficient,
+and every nonempty solution set is an affine translate of this kernel.
+\end{proof}
+
+For $B=K_4$, the two $40$-vertex CFI graphs satisfy
+$I_{Y^+}(s)-I_{Y^-}(s)=8s^{16}$. More generally, combining
+\eqref{eq:ind-intro} with the uncolored CFI indistinguishability theorem
+\cite{ChenFlumLiu} gives the following consequence.
+
+\begin{corollary}
+For every fixed dimension $k$, there are simple cubic graphs $G,H$
+indistinguishable by $k$-dimensional Weisfeiler--Leman refinement with
+$I_G\ne I_H$.
+\end{corollary}
+\begin{proof}
+Choose a connected simple cubic base of treewidth at least $k+1$,
+for example from a family of cubic expanders; see \cite[Section~2]{GroheMarx}
+for the relation between expansion and treewidth.
+Its uncolored CFI pair is $k$-WL equivalent by
+\cite[(12.1)]{ChenFlumLiu} and the correspondence between $k$-WL and
+counting logic with $k+1$ variables.
+The independent-set difference \eqref{eq:ind-intro} is nonzero.
+\end{proof}
+
+\section{The exterior-square parity transform}\label{sec:transform}
+
+Let $A$ be a symmetric $q\times q$ real matrix and $h\in\R^q$. The
+weighted homomorphism partition function \cite{Markstrom} is
+\[
+ Z_X(A,h)=\sum_{\sigma:V(X)\to[q]}
+       \prod_{x\in V(X)}h_{\sigma(x)}
+       \prod_{xy\in E(X)}A_{\sigma(x),\sigma(y)}.
+\]
+For each local incidence choose an ordered pair of spins $(a_i,b_i)$.
+For $S\subseteq[d]$ let $z_i^S=a_i$ if $i\in S$ and $b_i$ otherwise.
+For $\epsilon\in\{0,1\}$, set
+\begin{align}
+ f_d(z_1,\ldots,z_d)&=\sum_{x=1}^q h_x\prod_{i=1}^d A_{x,z_i},\label{eq:f}\\
+ L_\epsilon&=\prod_{\substack{S\subseteq[d]\\|S|\equiv\epsilon\ (2)}}
+                   f_d(z_1^S,\ldots,z_d^S),\nonumber\\
+ H_d((a_i,b_i)_{i=1}^d)&=
+       \left(\prod_{i=1}^d h_{a_i}h_{b_i}\right)(L_0-L_1).\label{eq:H}
+\end{align}
+In \eqref{eq:H}, restrict to $a_i<b_i$ to obtain a tensor on
+$\mathcal V=\bigwedge^2\R^q$, whose standard basis $e_a\wedge e_b$
+is orthonormal. For local tensors and an edge matrix, $\Contr_B$ means
+the sum over one basis label at every incidence of the product of all
+vertex entries and all edge matrix entries.
+
+\begin{theorem}[Exterior-square transform]\label{thm:transform}
+For a connected loopless base with $m\geq1$,
+\begin{equation}\label{eq:transform}
+ Z_{Y^+}(A,h)-Z_{Y^-}(A,h)
+       =2^{1+m-n}\Contr_B\bigl((H_{d(v)})_{v\in V},\bigwedge^2A\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix all outer spins and sum the middle spins. At a vertex this gives
+$L_0$ and the outer activities $\prod_i h_{a_i}h_{b_i}$. Fourier
+summation over the twist of $e=uv$ gives
+\[
+ A_{a_ua_v}A_{b_ub_v}-A_{a_ub_v}A_{b_ua_v}.
+\]
+This is alternating in either endpoint pair and equals the corresponding
+entry of $\bigwedge^2A$. To track the local normalization, write
+$F_v=(\prod_i h_{a_i}h_{b_i})L_0$, and let $s_R$ swap precisely the
+pairs indexed by $R\subseteq[d]$. Reindexing a middle label by
+$S\mapsto S\triangle R$ gives
+\[
+ s_RF_v=\left(\prod_i h_{a_i}h_{b_i}\right)L_{|R|\bmod2}.
+\]
+The normalized alternating projection is therefore
+\begin{equation}\label{eq:local-projection}
+ \operatorname{Alt}_v F_v
+ =2^{-d}\sum_{R\subseteq[d]}(-1)^{|R|}s_RF_v
+ =\tfrac12 H_d.
+\end{equation}
+Indeed, there are $2^{d-1}$ subsets of each parity. Replacing $F_v$
+by this projection leaves the ordered-pair contraction unchanged:
+in the term indexed by $R$, change the corresponding summation
+variables by $s_R$; the incident edge kernels contribute the same
+sign $(-1)^{|R|}$. This argument applies independently at every vertex.
+
+Terms with equal spins in a pair vanish. Restricting every ordered pair
+to $a<b$ contributes a factor $2$ per incidence: the sign change in its
+vertex tensor cancels that in its edge kernel. There are $2m$
+incidences. Combining the factor $2^{1-m}$ in \eqref{eq:fourier},
+$2^{2m}$ from restricting the pairs, and $2^{-n}$ from the projections
+gives $2^{1+m-n}$, as required.
+\end{proof}
+
+The identity is polynomial in the entries of $A,h$, so it also holds
+over any characteristic-zero field. If $q=2$, there is one pair state:
+the edge factor is $\det A$ and every local tensor is a scalar.
+For $A=\left(\begin{smallmatrix}1&1\\1&t\end{smallmatrix}\right)$,
+$h=(1,s)$, one has $H_d=s^dD_d(s,t)$, recovering \cref{thm:Q}.
+Thus the direct two-state proof is the one-dimensional case of the
+general transform, with the same normalization.
+
+\begin{corollary}\label{cor:rankone}
+If $\rank A\leq1$, then $Z_{Y^+}(A,h)=Z_{Y^-}(A,h)$ for every
+connected base with at least one edge and every $h$.
+\end{corollary}
+\begin{proof}
+All $2\times2$ minors vanish, so $\bigwedge^2A=0$.
+\end{proof}
+
+
+\begin{corollary}[Rank-two factorization]\label{cor:ranktwo}
+Let $A$ be real symmetric of rank two, let $h\in\R^q$, and write
+$\bigwedge^2A=\rho ww^{\mathsf T}$ with $\|w\|=1$.
+Put $\eta_d=H_d(w,\ldots,w)$. For every connected loopless base,
+\[
+ Z_{Y^+}(A,h)-Z_{Y^-}(A,h)
+       =2^{1+m-n}\rho^m\prod_{x\in V(B)}\eta_{d(x)}.
+\]
+Thus the response depends on the base only through its degree multiset.
+\end{corollary}
+\begin{proof}
+The exterior square of a rank-two matrix has rank one. Substituting
+its rank-one factorization in \cref{thm:transform} separates the
+contraction into one scalar for each vertex and edge.
+\end{proof}
+
+\section{Potts responses on arbitrary bases}\label{sec:general}
+
+Let $B$ be a connected loopless base with $n$ vertices, $m$ edges,
+and minimum degree at least two. We first determine the coefficient
+at the first possible degree of $\Delta_B(q,v)$. At a vertex of
+degree at least four, the answer involves splitting its incidences
+into several blocks. The coefficients of these splittings are the
+M\"obius coefficients in the classical moment--cumulant formula.
+
+We use the classical edge-subset expansion of the flow polynomial
+\cite[Section~2.4]{Sokal}:
+\begin{equation}\label{eq:flow-subsets}
+ F_H(q)=\sum_{A\subseteq E(H)}(-1)^{|E(H)|-|A|}
+                q^{|A|-|V(H)|+k_H(A)}.
+\end{equation}
+This is valid also for multigraphs, loops and disconnected graphs. For
+positive integer $q$ it counts nowhere-zero flows over any abelian group
+of order $q$. Inclusion-exclusion over zero edges proves the formula:
+flows supported in $A$ number $q^{|A|-|V(H)|+k_H(A)}$.
+
+Initially $q\geq2$ is an integer. Set $\mathcal V=\bigwedge^2\R^q$
+and let $C$ be the $\binom q2\times q$ matrix
+\[
+ C_{(a,b),x}=\delta_{a,x}-\delta_{b,x}\quad(a<b).
+\]
+Write $u_x=C_{\cdot,x}$. The flow polynomial has the following tensor
+representation \cite[Theorem~2.4]{Sokal}. For any graph $H$, place the degree-$d$ tensor
+$\sum_xu_x^{\otimes d}$ at a vertex of degree $d$ and contract along
+each edge using the standard inner product. Then
+\begin{equation}\label{eq:flow-network}
+ \Contr_H=\sum_{x:V(H)\to[q]}\prod_{uv\in E(H)}(q\delta_{x_u,x_v}-1)
+             =q^{|V(H)|}F_H(q).
+\end{equation}
+Indeed $\langle u_x,u_y\rangle=q\delta_{xy}-1$, and expanding the
+edge product gives \eqref{eq:flow-subsets}. Loops satisfy the same
+identity, with factor $q-1$.
+
+
+
+\subsection{Vertex splittings and the coefficient at degree \texorpdfstring{$3m$}{3m}}
+
+A \emph{splitting} of $B$ is a family $\pi=(\pi_x)_{x\in V(B)}$,
+where $\pi_x$ partitions the incidences at $x$ into blocks of size
+at least two. The graph $B^\pi$ has one vertex for each block and
+the same edges as $B$: an edge joins the two blocks containing its
+endpoint incidences. Parallel edges remain distinct, and $B^\pi$
+may be disconnected. Put
+\[
+ \mu(\pi_x)=(-1)^{|\pi_x|-1}(|\pi_x|-1)!.
+\]
+This is the M\"obius value from $\pi_x$ to the one-block partition
+in the partition lattice \cite{Speed}.
+
+\begin{definition}\label{def:cumulant-flow}
+The \emph{cumulant flow polynomial} of $B$ is
+\begin{equation}\label{eq:cumulant-flow}
+ \mathfrak F_B(q)=\sum_\pi
+       \left(\prod_{x\in V(B)}\mu(\pi_x)\right)F_{B^\pi}(q).
+\end{equation}
+Thus $F_{B^\pi}$ is the ordinary flow polynomial of a split graph,
+while $\mathfrak F_B$ is their cumulant-weighted sum.
+\end{definition}
+
+\begin{theorem}[General Potts coefficient]\label{thm:general-flow}
+In $\mathbb Z[q,v]$, one has $v^{3m}\mid\Delta_B(q,v)$ and
+\begin{equation}\label{eq:general-leading}
+ [v^{3m}]\Delta_B(q,v)
+ =2^{1+m-n}q^{\,m+\sum_{x\in V(B)}2^{d(x)-1}}\mathfrak F_B(q).
+\end{equation}
+If all degrees are two or three, then $\mathfrak F_B=F_B$. In
+particular, for a cubic base,
+\[
+ [v^{3m}]\Delta_B(q,v)=2^{1+n/2}q^{11n/2}F_B(q).
+\]
+\end{theorem}
+
+Thus the ordinary flow polynomial occurs precisely because vertices
+of degree two or three have no nontrivial allowed splitting. For
+higher degrees, the cumulant terms record how the incidences can
+satisfy flow conservation in separate blocks.
+
+\subsection{The local cumulant}
+
+Initially let $q\geq2$ be an integer. For random variables
+$Y_1,\ldots,Y_d$, write their joint cumulant as
+\begin{equation}\label{eq:cumulant}
+ \kappa(Y_1,\ldots,Y_d)
+ =\sum_{\sigma\in\Pi_d}(-1)^{|\sigma|-1}(|\sigma|-1)!
+       \prod_{P\in\sigma}\mathbb E\!\left[\prod_{i\in P}Y_i\right],
+\end{equation}
+where $\Pi_d$ is the set of partitions of $[d]$ \cite{Speed}.
+
+\begin{lemma}[Full local leading tensor]\label{lem:general-local}
+Fix pairs $p_i=(a_i,b_i)$ with $a_i<b_i$, and let $X$ be uniform
+on $[q]$. Put $Y_i=\delta_{X,a_i}-\delta_{X,b_i}$. For $d\geq2$,
+the complete alternating tensor in \eqref{eq:H}, at $A=J+vI$ and
+$h=\mathbf1$, satisfies
+\begin{equation}\label{eq:local-cumulant}
+ H_d(p_1,\ldots,p_d)
+ =(-1)^dq^{2^{d-1}}\kappa(Y_1,\ldots,Y_d)v^d+O(v^{d+1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a middle label $S\subseteq[d]$, expand
+\[
+ f_S=\sum_{R\subseteq[d]}v^{|R|}g_R(z^S),\qquad
+ g_R(z)=\sum_{x=1}^q\prod_{i\in R}\delta_{x,z_i}.
+\]
+Here $g_\varnothing=q$, and $g_{\{i\}}=1$. A term of total degree
+$j<d$ in $L_0$ leaves some position $i$ unused by all selected sets
+$R$. Sending each even label $S$ to the odd label $S\mathbin\triangle\{i\}$
+preserves every selected factor. Choose, for example, the least unused
+position; the inverse uses the same position. This pairs the terms of
+$L_0$ and $L_1$ in every degree below $d$, proving $H_d=O(v^d)$.
+
+To calculate degree $d$, let $\operatorname{Alt}$ be the normalized
+antisymmetrization in all $d$ pairs. Swapping one pair exchanges
+$L_0$ and $L_1$, so $H_d=2\operatorname{Alt}L_0$. A term surviving
+antisymmetrization must depend on every pair. Singleton choices of
+$R$ are constant and supply no such dependence. At degree $d$, the
+nonempty selected sets therefore form a partition $\sigma$ of $[d]$
+into $k$ blocks of size at least two, assigned injectively to even
+middle labels $S_P$.
+
+For a block $P$, antisymmetrizing its factors replaces their product by
+\[
+ 2^{-|P|}(-1)^{|P\setminus S_P|}
+       \sum_{x=1}^q\prod_{i\in P}
+                      (\delta_{x,a_i}-\delta_{x,b_i}).
+\]
+The unused middle factors contribute $q^{2^{d-1}-k}$. Thus the
+coefficient under consideration is
+\[
+ 2^{1-d}q^{2^{d-1}}\sum_\sigma
+   \left(\prod_{P\in\sigma}\mathbb E\prod_{i\in P}Y_i\right)
+   \sum_{(S_P)\text{ injective, even}}
+                   \prod_{P\in\sigma}(-1)^{|P\setminus S_P|}.
+\]
+For completeness, the injective sum can be evaluated before any
+graph contraction. Put $\chi_P(S)=(-1)^{|P\setminus S|}$. The
+inclusion--exclusion formula for distinct labels, indexed by partitions
+$\rho$ of the block set $\sigma$, is
+\begin{equation}\label{eq:injective-labels}
+ \sum_{(S_P)\text{ injective, even}}\prod_{P\in\sigma}\chi_P(S_P)
+ =\sum_{\rho\in\Pi(\sigma)}
+   \prod_{Q\in\rho}\left[
+      (-1)^{|Q|-1}(|Q|-1)!
+      \sum_{S\text{ even}}\prod_{P\in Q}\chi_P(S)\right].
+\end{equation}
+Here a class $Q$ forces its blocks to receive one common label.
+For its union $U=\bigcup_{P\in Q}P$, the inner character sum is
+\[
+ \sum_{S\text{ even}}(-1)^{|U\setminus S|}
+ =\begin{cases}(-1)^d2^{d-1},&U=[d],\\
+                 0,&\varnothing\ne U\subsetneq[d].\end{cases}
+\]
+For a proper nonempty $U$, toggling one position in $U$ and one
+outside $U$ preserves the parity of $S$ and reverses the summand,
+which proves the zero in this display. For $U=[d]$ the sign is
+constantly $(-1)^d$. Thus only the partition $\rho$ with one class
+survives in \eqref{eq:injective-labels}. Its coefficient is
+$(-1)^{k-1}(k-1)!$, so the injective sum equals
+$(-1)^d2^{d-1}\mu(\sigma)$. Substitution gives
+\eqref{eq:local-cumulant}; partitions with a singleton contribute
+zero to \eqref{eq:cumulant} because $\mathbb EY_i=0$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:general-flow}]
+Expanding the minors gives
+\[
+ \bigwedge^2(J+vI)=vK_1+v^2I_{\mathcal V},\qquad
+ K_1=CC^{\mathsf T}.
+\]
+The full local vanishing in \cref{lem:general-local}, together with
+\cref{thm:transform}, bounds the total degree below by
+$m+\sum_xd(x)=3m$. The local signs multiply to $(-1)^{2m}=1$.
+At degree $3m$, expand each local cumulant over its partitions.
+For a fixed splitting $\pi$, introduce a color $x_P$ at each of its
+$N_\pi$ blocks. Each block moment contributes a factor $q^{-1}$.
+At an edge joining blocks $P,P'$, the pair-index contraction is
+\[
+ (C^{\mathsf T}K_1C)_{x_Px_{P'}}
+ =((qI-J)^2)_{x_Px_{P'}}=q(q\delta_{x_P,x_{P'}}-1).
+\]
+Consequently the contraction for this splitting, without its M\"obius
+weight and the local powers of $q$, is
+\[
+ q^{m-N_\pi}\sum_{x:V(B^\pi)\to[q]}
+       \prod_{PP'\in E(B^\pi)}(q\delta_{x_P,x_{P'}}-1)
+       =q^mF_{B^\pi}(q),
+\]
+by \eqref{eq:flow-network}. The transform normalization and the
+local factors $q^{2^{d(x)-1}}$ now give \eqref{eq:general-leading}.
+All coefficient identities are polynomial in $q$ and hold at every
+integer $q\geq2$, hence hold in $\mathbb Z[q,v]$. Finally, degree
+two and degree three permit only the one-block partition.
+\end{proof}
+
+\subsection{Weighted flows and small state counts}
+
+\begin{proposition}[Flow interpretation]\label{prop:weighted-flow}
+Let $G$ be an abelian group of order $q$, and orient $B$ arbitrarily.
+For a nowhere-zero $G$-flow $\varphi$, count its incidence values as
+leaving each vertex. Call a block \emph{balanced} if these values
+sum to zero. Then
+\begin{equation}\label{eq:weighted-flow}
+ \mathfrak F_B(q)=\sum_{\varphi}\prod_{x\in V(B)}w_x(\varphi),
+ \qquad w_x(\varphi)=\sum_{\pi_x\text{ balanced}}\mu(\pi_x).
+\end{equation}
+In particular this weighted sum depends only on $|G|$.
+\end{proposition}
+\begin{proof}
+A nowhere-zero flow on $B^\pi$ is a nowhere-zero flow on $B$ whose
+blocks are all balanced. Interchange the sums in
+\eqref{eq:cumulant-flow}. Singleton blocks cannot be balanced.
+\end{proof}
+
+At degree four, $w_x=1-p_x$, where $p_x$ is the number of balanced
+pairings of the four incidences. Thus the weights can be negative.
+These pairings are the local transitions used in transition
+polynomials \cite{EllisSarmiento}. In \eqref{eq:cumulant-flow} the
+unsplit vertex also contributes, and each resulting graph is
+evaluated by its flow polynomial. At higher degrees, all block
+sizes at least two occur with their cumulant weights.
+
+\begin{corollary}[Two and three states]\label{cor:general-small}
+Let $\kappa_d^{\pm}$ be the $d$th cumulant of a uniform sign, so
+that $\log\cosh t=\sum_{d\geq1}\kappa_d^{\pm}t^d/d!$. Then
+\begin{equation}\label{eq:general-two}
+ \mathfrak F_B(2)=\prod_x\kappa_{d(x)}^{\pm},\qquad
+ \Delta_B(2,v)\not\equiv0\ \Longleftrightarrow\ B\text{ is Eulerian}.
+\end{equation}
+If the maximum degree is at most five, and $n_j$ counts vertices
+of degree $j$, then
+\begin{equation}\label{eq:general-three}
+ \mathfrak F_B(3)=(-1)^{n_4}(-3)^{n_5}F_B(3).
+\end{equation}
+Hence $[v^{3m}]\Delta_B(3,v)\ne0$ exactly when such a base admits
+a nowhere-zero $3$-flow.
+\end{corollary}
+\begin{proof}
+Over $\mathbb Z_2$, the only possible nowhere-zero flow assigns $1$
+to every edge; it exists precisely when all degrees are even.
+A block is balanced precisely when its size is even. Formula
+\eqref{eq:cumulant} gives the first identity in
+\eqref{eq:general-two}. Odd cumulants vanish, while
+\[
+ \kappa_{2j}^{\pm}
+ =\frac{2^{2j}(2^{2j}-1)}{2j}B_{2j}\ne0
+ \quad(j\geq1),
+\]
+where $B_{2j}$ is a Bernoulli number; the initial cumulants are
+$1,-2,16,-272$. Thus an Eulerian base has a
+nonzero coefficient at degree $3m$. If a vertex has odd degree,
+spin complementation exchanges its even and odd middle labels
+and preserves every zero-field two-spin weight. Its entire tensor
+$H_d$ is zero, giving the converse for the whole polynomial.
+
+Over $\mathbb Z_3$, incidence values are $\pm1$. At degrees two
+and three, a conserved nonzero assignment has local weight $1$.
+At degree four, conservation requires two signs of each kind;
+there are two balanced pairings, giving weight $-1$. At degree
+five, four signs agree and one is opposite. The four balanced
+splittings of type $2+3$ give weight $1-4=-3$. These weights
+factor out of \eqref{eq:weighted-flow}.
+\end{proof}
+
+For example, Tutte's $3$-flow conjecture in its equivalent form on
+$4$-edge-connected $5$-regular graphs
+\cite[Conjecture~1.1]{PralatWormald} becomes the assertion that
+$[v^{3m}]\Delta_B(3,v)\ne0$ for every base in that class.
+
+The cumulant polynomial already distinguishes some ways of joining
+cycles that the Tutte polynomial identifies. Let $S$ consist of three
+triangles with one common vertex, and let $D$ consist of a chain of
+three triangles, with distinct articulation vertices. Both have
+Tutte polynomial $(x^2+x+y)^3$. Their degree multisets are
+$(6,2,2,2,2,2,2)$ and $(4,4,2,2,2,2,2)$, respectively, so
+\eqref{eq:general-two} gives
+\[
+ \mathfrak F_S(2)=16,\qquad \mathfrak F_D(2)=4.
+\]
+Thus even the normalized coefficient in \eqref{eq:general-leading}
+can retain vertex attachment information beyond the Tutte polynomial.
+
+The coefficient at degree $3m$ may vanish despite the existence of
+nowhere-zero flows. For $B$ obtained by doubling one edge of $K_4$,
+the sixteen allowed splittings give
+\[
+ \mathfrak F_B(q)=(q-1)(q-2)(q-4)(q-5).
+\]
+In particular $\mathfrak F_B(4)=0$, although $F_B(4)=30$.
+The finite evaluation is included in the computational material
+described in Appendix~\ref{app:certificate}.
+
+\section{The complete response on cubic bases}\label{sec:cycles}
+
+In this section and the next two, $B$ is cubic, $m=3n/2$, and
+\[
+ c_n=2^{1+n/2},\qquad a_q(v)=q^2+3qv-v^3,\qquad
+ b_q(v)=q^2+3qv+3v^2.
+\]
+Use the pair-color matrix $C$ and vectors $u_x$ from
+\cref{sec:general}. For a vector $X\in\mathcal V$, also write
+$X$ for its skew matrix, with $X_{ab}$ its pair coordinate for $a<b$,
+and put $d_a(X)=\sum_bX_{ab}=\langle u_a,X\rangle$.
+
+\subsection{An exact local factorization}
+Define symmetric trilinear tensors by their entries
+\begin{align}
+ (T_0)_{p_1p_2p_3}&=\sum_x C_{p_1,x}C_{p_2,x}C_{p_3,x},\label{eq:T0}\\
+ (T_1)_{p_1p_2p_3}&=
+ \delta_{p_1p_2}\sum_x C_{p_1,x}^2C_{p_3,x}
+ +\delta_{p_1p_3}\sum_x C_{p_1,x}^2C_{p_2,x}
+ +\delta_{p_2p_3}\sum_x C_{p_2,x}^2C_{p_1,x}.\label{eq:T1}
+\end{align}
+For $A=J+vI$, $h=\mathbf1$, the middle-spin sum in \eqref{eq:f} is
+\begin{equation}\label{eq:middle-potts}
+ f(z_1,z_2,z_3)=q+3v+v^2(\delta_{z_1z_2}+\delta_{z_1z_3}
+                  +\delta_{z_2z_3})+v^3\mathbf1_{z_1=z_2=z_3}.
+\end{equation}
+
+\begin{lemma}[Alternating cubic gadget]\label{lem:local}
+With the convention \eqref{eq:H},
+\begin{equation}\label{eq:local}
+ H_3=L_0-L_1=-v^3a_q(v)\bigl((q+3v)T_0+v^2T_1\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Regard three oriented pair states as three edges of a loopless
+multigraph on the color labels. Both sides are alternating in each
+pair, symmetric in the three positions, and invariant under color
+permutations. A component consisting of a single edge forces zero
+by swapping its two colors. Every disconnected three-edge type has
+such a component. The connected types are a star, a path of length
+three, a triangle, a doubled edge with a pendant edge, and three
+parallel edges. Reflecting the path reverses all three edges;
+interchanging two colors in a triangle or the endpoints of three
+parallel edges likewise reverses an odd number of orientations,
+after reordering the pair positions. These three types therefore
+give zero on both sides.
+
+For the two remaining types put $b=q+3v$. The values of the four
+middle factors in each parity class give
+\begin{align*}
+ L_0((1,2),(1,3),(1,4))&=b(b+v^2)^3,\\
+ L_1((1,2),(1,3),(1,4))&=b^3(b+3v^2+v^3),\\
+ L_0((1,2),(1,2),(1,3))&=(b+v^2)^4,\\
+ L_1((1,2),(1,2),(1,3))&=b^2(b+v^2)(b+3v^2+v^3).
+\end{align*}
+The common subtraction uses
+\[
+ b^2(b+3v^2+v^3)-(b+v^2)^3
+ =v^3(b^2-3bv-v^3)=v^3a_q(v).
+\]
+Hence $L_1-L_0$ is $v^3a_q(v)b$ for the star and
+$v^3a_q(v)(b+v^2)$ for the doubled edge with a pendant edge.
+The corresponding values of $(T_0,T_1)$ are $(1,0)$ and $(1,1)$.
+This proves \eqref{eq:local}, including its sign. For $q<4$ only
+the types realizable with $q$ colors are required.
+\end{proof}
+
+The edge operator is
+\begin{equation}\label{eq:edge-potts}
+ \bigwedge^2(J+vI)=v(CC^{\mathsf T}+vI_{\mathcal V}).
+\end{equation}
+This follows either by expanding the minors or by diagonalizing $J+vI$.
+Since $n$ is even, the signs in \eqref{eq:local} cancel globally.
+Combining \cref{thm:transform,lem:local} gives the exact reduced network
+\begin{equation}\label{eq:reduced}
+ \Delta_B(q,v)=c_nv^{3m}a_q(v)^n
+ \Contr_B\bigl((q+3v)T_0+v^2T_1,\ CC^{\mathsf T}+vI\bigr).
+\end{equation}
+Indeed the vertex and edge powers of $v$ total $3n+m=3m$.
+In particular $v^{3m}a_q(v)^n$ divides $\Delta_B(q,v)$ in $\mathbb Z[q,v]$:
+division in $v$ has integral polynomial remainder since this divisor is
+monic (as $n$ is even), and that remainder vanishes at every integer
+$q\geq2$.
+
+\subsection{Two channels and a normalized cycle polynomial}
+Because $C^{\mathsf T}C=qI-J$, there is an orthogonal decomposition
+\[
+ \mathcal V=U\oplus W,\qquad U=\operatorname{im}C,
+ \quad W=\ker C^{\mathsf T},\qquad P_U=q^{-1}CC^{\mathsf T}.
+\]
+Equivalently $U=\mathbf1\wedge\mathbf1^\perp$ and
+$W=\bigwedge^2\mathbf1^\perp$. Hence
+\begin{equation}\label{eq:edge-channels}
+ CC^{\mathsf T}+vI=(q+v)P_U+vP_W.
+\end{equation}
+Define $\mathcal M=T_1-3T_0/q$.
+
+\begin{lemma}[Allowed channel types]\label{lem:channels}
+$T_0$ is supported on $UUU$, and $\mathcal M$ only on $UWW$ and
+its permutations. Moreover $T_1|_{UUU}=3T_0/q$.
+\end{lemma}
+\begin{proof}
+The diagonal polynomials of the tensors are
+\[
+ T_0(X,X,X)=\sum_a d_a(X)^3,\qquad
+ T_1(X,X,X)=3\sum_a d_a(X)\sum_bX_{ab}^2.
+\]
+Write $X=Ct+Y$, with $\sum_at_a=0$ and $Y\in W$. In skew coordinates
+$X_{ab}=t_a-t_b+Y_{ab}$ and $d_a(X)=qt_a$. Expansion gives
+\begin{align*}
+ T_0(X,X,X)&=q^3\sum_at_a^3,\\
+ T_1(X,X,X)&=3q^2\sum_at_a^3
+                    +3q\sum_at_a\sum_bY_{ab}^2.
+\end{align*}
+To see the cancellation explicitly, the term linear in $Y$ is
+proportional to
+\[
+ \sum_{a,b}t_a(t_a-t_b)Y_{ab}
+ =\sum_at_a^2\sum_bY_{ab}-\sum_{a,b}t_at_bY_{ab}=0.
+\]
+The first sum is zero by the row sums, and the second by
+skew-symmetry. The pure $Ct$ contribution uses
+$\sum_b(t_a-t_b)^2=qt_a^2+\sum_bt_b^2$ and $\sum_at_a=0$.
+Thus the diagonal polynomial of $\mathcal M$ contains exactly one
+$U$ variable and two $W$ variables. Polarization proves all of the
+stated support restrictions.
+\end{proof}
+
+For integer $q\geq3$ define
+\begin{equation}\label{eq:Psi}
+ \Psi_B(q,z)=q^{-n}\Contr_B(T_0+qz\mathcal M,I_{\mathcal V}).
+\end{equation}
+Expanding $I=P_U+P_W$, a nonzero term has $W$-degree zero or two
+at each vertex. Thus its $W$ edges form an even edge subset, which in
+a cubic loopless graph is a vertex-disjoint union of cycles. Write
+\begin{equation}\label{eq:omega}
+ \Psi_B(q,z)=\sum_{C\in\calC(B)}\omega_B(C;q)z^{|C|}.
+\end{equation}
+The weight is $q^{|C|-n}$ times the contraction with $\mathcal M$ at
+vertices of $C$, $T_0$ elsewhere, and the prescribed channel on each
+edge. Here $|C|$ is both the number of selected edges and of selected
+vertices. For each fixed integer $q$, this is a polynomial over
+$\mathbb Q$ of degree at most $n$.
+
+\begin{theorem}[Exact cycle expansion]\label{thm:cycles}
+For integer $q\geq3$, the identity \eqref{eq:cycle-intro} holds with
+$\Psi_B$ defined in \eqref{eq:Psi}, and
+\begin{equation}\label{eq:flow-leading}
+ \Psi_B(q,0)=F_B(q),\qquad
+ [v^{3m}]\Delta_B(q,v)=c_nq^{11n/2}F_B(q).
+\end{equation}
+The rational expression in \eqref{eq:cycle-intro} has termwise cancelling
+denominators. If $g$ is the girth of $B$, then
+\begin{equation}\label{eq:girth}
+ \Delta_B(q,v)-c_nv^{3m}a_q(v)^nb_q(v)^n(q+v)^mF_B(q)
+                       \in v^{3m+3g}\mathbb Z[q,v].
+\end{equation}
+\end{theorem}
+\begin{proof}
+In \eqref{eq:reduced}, the vertex tensor is
+$(b_q/q)T_0+v^2\mathcal M$. For a selected cycle set of size $\ell$,
+its scalar factor is
+\[
+ (b_q/q)^{n-\ell}v^{2\ell}(q+v)^{m-\ell}v^\ell.
+\]
+The remaining contraction is $q^{n-\ell}\omega_B(C;q)$. Summing these
+terms proves \eqref{eq:cycle-intro}. Since $\ell\leq n\leq m$, no
+negative powers of $b_q$ or $q+v$ remain after substitution.
+
+The empty-cycle tensor is $T_0=\sum_xu_x^{\otimes3}$, so
+\eqref{eq:flow-network} proves $\Psi_B(q,0)=F_B(q)$. Evaluating the
+remaining scalar factors at $v=0$ gives $q^{4n+m}=q^{11n/2}$,
+recovering the cubic case of \cref{thm:general-flow}.
+Every nonempty cycle set has at least $g$ edges and contributes at least
+$3g$ extra powers of $v$. This proves \eqref{eq:girth} for every integer
+$q\geq3$. Coefficientwise polynomial identity in $q$ proves the displayed
+formal divisibility. A parallel pair is a cycle of length two.
+\end{proof}
+
+When $F_B(q)\ne0$, the lowest nonzero degree of $\Delta_B(q,v)$ in $v$
+is $3m$. When $F_B(q)=0$, all terms through degree $3m$ vanish.
+
+\section{Complete formulas at three and four states}\label{sec:low}
+
+At $q=1$, the partition function depends only on the number of edges,
+so $\Delta_B(1,v)=0$. At $q=2$, \cref{thm:two-spin} gives
+$\Delta_B(2,v)=0$. The next two cases follow from the channel tensors.
+
+\begin{theorem}[Three states]\label{thm:three}
+For every connected loopless cubic base,
+\[
+ \Psi_B(3,z)=F_B(3),\qquad
+ \Delta_B(3,v)=c_nv^{3m}(9+9v-v^3)^n(9+9v+3v^2)^n(3+v)^mF_B(3).
+\]
+The entire polynomial $\Delta_B(3,v)$ vanishes exactly when $B$ is not
+bipartite.
+\end{theorem}
+\begin{proof}
+At $q=3$, a skew matrix with zero row sums is a multiple of
+\[
+ \begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\]
+Its three row squared norms are equal. The mixed term in the proof of
+\cref{lem:channels} is therefore zero, since $\sum_at_a=0$.
+Thus $\mathcal M=0$ and only the empty cycle set survives.
+A nowhere-zero $\mathbb Z_3$ flow on a cubic graph may be represented
+by an orientation in which every vertex is a source or a sink: three
+values in $\{1,-1\}$ sum to zero modulo $3$ only when they agree.
+Such orientations exist exactly for bipartite $B$, and a connected
+bipartite cubic graph has precisely two. Therefore $F_B(3)$ is $2$
+or $0$, respectively.
+\end{proof}
+
+At four states, the Hodge star on $\bigwedge^2\R^4$ exchanges $U$ and
+$W$ isometrically: with $e_0=\mathbf1/2$ one has
+$U=e_0\wedge e_0^\perp$ and $W=\bigwedge^2e_0^\perp$, and the
+star sends each orthonormal pair containing $e_0$ to its complementary
+pair in $e_0^\perp$.
+\begin{lemma}\label{lem:hodge4}
+For $u,s,t\in U$ at $q=4$,
+\[
+ \mathcal M(u,*s,*t)=T_1(u,*s,*t)=-\tfrac14 T_0(u,s,t).
+\]
+\end{lemma}
+\begin{proof}
+Write $u=C\alpha$, $s=C\beta$, $t=C\gamma$, with centered color
+vectors. For row $a=1$, the three coordinates of $*C\beta$ are
+$\beta_3-\beta_4$, $\beta_4-\beta_2$, and $\beta_2-\beta_3$.
+Their products with the corresponding coordinates of $*C\gamma$
+sum to
+$3\sum_{b\ne1}\beta_b\gamma_b-
+(\sum_{b\ne1}\beta_b)(\sum_{b\ne1}\gamma_b)$.
+Centering makes this $3\langle\beta,\gamma\rangle-4\beta_1\gamma_1$.
+The same calculation in every row gives
+\[
+ \sum_b(*C\beta)_{ab}(*C\gamma)_{ab}
+                 =3\langle\beta,\gamma\rangle-4\beta_a\gamma_a.
+\]
+Polarizing the diagonal expression for $T_1$ in \cref{lem:channels}
+therefore yields
+\[
+ T_1(C\alpha,*C\beta,*C\gamma)
+       =4\sum_a\alpha_a(3\langle\beta,\gamma\rangle-4\beta_a\gamma_a)
+       =-16\sum_a\alpha_a\beta_a\gamma_a.
+\]
+Meanwhile $T_0(C\alpha,C\beta,C\gamma)=64\sum_a\alpha_a\beta_a\gamma_a$.
+The $T_0$ part of $\mathcal M$ is zero on $UWW$.
+\end{proof}
+
+\begin{theorem}[Four states]\label{thm:four}
+Let $\mathcal E_B(z)=\sum_{C\in\calC(B)}z^{|C|}$. Then
+\begin{equation}\label{eq:four}
+ \Psi_B(4,z)=F_B(4)\mathcal E_B(-z)
+\end{equation}
+and, with $a_4=16+12v-v^3$, $b_4=16+12v+3v^2$,
+\[
+ \Delta_B(4,v)=c_nv^{3m}a_4^nF_B(4)
+          \sum_{C\in\calC(B)}(-v^3)^{|C|}b_4^{n-|C|}(4+v)^{m-|C|}.
+\]
+The entire polynomial vanishes exactly when $B$ has no proper
+three-edge-coloring.
+\end{theorem}
+\begin{proof}
+For a selected cycle set $C$, replace the two $W$ legs at each selected
+vertex by their Hodge preimages in $U$. The isometry preserves edge
+contractions. In \eqref{eq:Psi}, the selected tensor $4z\mathcal M$
+becomes $-zT_0$ by \cref{lem:hodge4}. The remaining all-$T_0$
+network is $4^nF_B(4)$, giving weight $(-1)^{|C|}F_B(4)$.
+Substitute in \cref{thm:cycles}. Finally a nowhere-zero flow over
+$\mathbb Z_2^2$ assigns the three distinct nonzero group elements to
+the edges at each cubic vertex, exactly a proper three-edge-coloring.
+The constant term of $\Psi_B(4,z)$ is $F_B(4)$, proving the last claim.
+\end{proof}
+
+The even-subgraph expansion of the Ising model
+\cite[Section~2]{AndrenMarkstrom} gives
+\begin{equation}\label{eq:ising}
+ \mathcal E_B(z)=2^{-n}\sum_{\sigma\in\{\pm1\}^{V(B)}}
+       \prod_{uv\in E(B)}(1+z\sigma_u\sigma_v)
+       =2^{-n}(1-z)^m Z_B\!\left(2,\frac{2z}{1-z}\right).
+\end{equation}
+The first equality follows by expanding and summing the signs; exactly
+the even edge subsets survive. The second follows by comparing weights
+for equal and unequal signs. The Potts--Tutte identity, for connected $B$,
+is $Z_B(q,v)=qv^{n-1}T_B(1+q/v,1+v)$ \cite[Section~2.5]{Sokal}.
+The degree of $T_B$ in $x$ determines $n-1$, hence $n$ and $m=3n/2$
+on our graph class. Consequently all prefactors, the flow values, and
+\eqref{eq:ising} are base-Tutte determined. This proves determination
+of $\Delta_B(q,v)$ for every integer $1\leq q\leq4$.
+
+
+\section{Beyond the base Tutte polynomial at every \texorpdfstring{$q\geq5$}{q >= 5}}\label{sec:five}
+
+\subsection{Cycle transfer and odd-cycle cancellation}
+Let $H=\mathbf1^\perp\subset\R^q$ and let $P$ be its orthogonal
+projector. Thus $W=\bigwedge^2H$. For $X\in U$ define
+\[
+ M_X=P\diag(d_1(X),\ldots,d_q(X))P\big|_H,
+ \qquad \mathcal T_X=M_X^{[2]},
+\]
+where $M^{[2]}(a\wedge b)=Ma\wedge b+a\wedge Mb$ is the additive
+exterior lift. It differs from the multiplicative operator
+$\bigwedge^2M$ used for edge interactions.
+
+\begin{lemma}\label{lem:transfer}
+For $X\in U$ and $Y,Z\in W$,
+\[
+ \mathcal M(X,Y,Z)=\langle Y,\mathcal T_XZ\rangle.
+\]
+For $p_x=Pe_x$ one has $M_{u_x}=qp_xp_x^{\mathsf T}-I_H$.
+\end{lemma}
+\begin{proof}
+The mixed term in \cref{lem:channels}, polarized in the two $W$
+variables, is
+\[
+ \sum_{a<b}Y_{ab}Z_{ab}(d_a(X)+d_b(X)).
+\]
+This is the additive exterior lift of $\diag(d(X))$, restricted to
+$\bigwedge^2H$, which proves the first identity. The second follows
+from $d_a(u_x)=q\delta_{ax}-1$.
+\end{proof}
+
+After fixing the $U$ inputs $X_1,\ldots,X_\ell$ on a selected cycle,
+contracting its $W$ edges gives
+\begin{equation}\label{eq:cycle-trace}
+ \tr_W(\mathcal T_{X_1}\cdots\mathcal T_{X_\ell}).
+\end{equation}
+Every $M_X$ is symmetric and trace-free: $\sum_ad_a(X)=0$ and
+$P_{aa}=1-1/q$.
+
+\begin{proposition}[Five-state odd-cycle cancellation]\label{prop:odd}
+At $q=5$, $\omega_B(C;5)=0$ whenever $C$ contains an odd cycle
+component, including when the total size $|C|$ is even.
+\end{proposition}
+\begin{proof}
+Here $\dim H=4$. Choose an orientation and let $*$ be the Hodge star
+on $\bigwedge^2H$. For a symmetric trace-free operator $M$ on $H$,
+\[
+ *M^{[2]}*=-M^{[2]},\qquad *^2=I.
+\]
+Indeed, in an oriented orthonormal eigenbasis the eigenvalue on
+$e_i\wedge e_j$ is $\lambda_i+\lambda_j$, while the complementary
+pair has its negative since $\sum_i\lambda_i=0$. Conjugating
+\eqref{eq:cycle-trace} by $*$ multiplies it by $(-1)^\ell$.
+For odd $\ell$ the trace is zero for all boundary inputs. Contracting
+with the rest of the graph preserves this zero, separately for each
+odd cycle component.
+\end{proof}
+
+\subsection{A four-cycle reconnection formula}
+For $X_1,\ldots,X_4\in U$ put
+\[
+ D_4(X_1,X_2,X_3,X_4)=\sum_a\prod_{i=1}^4d_a(X_i),
+ \qquad g_{ij}=\langle X_i,X_j\rangle.
+\]
+The following two local identities make the square contribution explicit.
+
+\begin{lemma}\label{lem:trace-four}
+For integer $q\geq4$,
+\begin{align}
+ \tr_H(M_{X_1}M_{X_2}M_{X_3}M_{X_4})
+    &=\frac{q-4}{q}D_4+g_{12}g_{34}+g_{14}g_{23},\label{eq:ordinary-four}\\
+ \tr_W(\mathcal T_{X_1}\mathcal T_{X_2}\mathcal T_{X_3}\mathcal T_{X_4})
+    &=\frac{(q-9)(q-4)}qD_4\nonumber\\
+    &\quad +(q^2-3q-3)(g_{12}g_{34}+g_{14}g_{23})
+            +q(q-4)g_{13}g_{24}.\label{eq:exterior-four}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:ordinary-four}, expand the four projectors
+$P=I-J/q$ between the diagonal matrices. The terms with no $J$ or
+one $J$ give $(1-4/q)D_4$. A term with at least three $J$ factors,
+or with two adjacent ones, contains a factor $\sum_ad_a(X_i)=0$.
+The two remaining terms are
+$q^{-2}(d(X_1)\cdot d(X_2))(d(X_3)\cdot d(X_4))$ and the other
+adjacent pairing. Since $d(X_i)\cdot d(X_j)=qg_{ij}$, this proves
+\eqref{eq:ordinary-four}.
+
+For the exterior trace, abbreviate $M_i=M_{X_i}$ and let
+$\tau_{i_1\cdots i_s}=\tr_H(M_{i_1}\cdots M_{i_s})$, with
+$\tau_\varnothing=q-1$. The additive lift on $H\otimes H$ is
+$M_i\otimes I+I\otimes M_i$. If $S$ is a subset of $[4]$, let
+$S,S^c$ in a subscript denote the corresponding increasing words,
+and let juxtaposition denote concatenation. The antisymmetric
+projector gives
+\begin{equation}\label{eq:antisym-trace}
+ \tr_W(\mathcal T_{X_1}\mathcal T_{X_2}\mathcal T_{X_3}\mathcal T_{X_4})
+ =\tfrac12\sum_{S\subseteq[4]}
+       (\tau_S\tau_{S^c}-\tau_{SS^c}).
+\end{equation}
+This follows from $\tr(A\otimes B)=\tr(A)\tr(B)$ and
+$\tr(\mathrm{swap}(A\otimes B))=\tr(AB)$. Since each $M_i$ is
+trace-free, the terms with $|S|=1$ or $3$ have zero first product.
+Cyclicity and reversal of the trace then give
+\begin{align}
+ \tr_W(\mathcal T_{X_1}\cdots\mathcal T_{X_4})
+ ={}&(q-5)\tau_{1234}-2\tau_{1243}-2\tau_{1324}\nonumber\\
+    &+\tau_{12}\tau_{34}+\tau_{13}\tau_{24}
+       +\tau_{14}\tau_{23}.\label{eq:trace-reduction}
+\end{align}
+In detail, the negative sum in \eqref{eq:antisym-trace} is
+$8\tau_{1234}+4\tau_{1243}+4\tau_{1324}$ before multiplication by
+$-1/2$; the empty and full subsets contribute
+$(q-1)\tau_{1234}$ to the positive part.
+
+Expanding two projectors also gives
+\[
+ \tau_{ij}=(1-2/q)\,d(X_i)\cdot d(X_j)=(q-2)g_{ij}.
+\]
+Apply \eqref{eq:ordinary-four} in the three orders appearing in
+\eqref{eq:trace-reduction}. The coefficient of $D_4$ is
+$(q-9)(q-4)/q$. The coefficients of $g_{12}g_{34}$ and
+$g_{14}g_{23}$ are $(q-2)^2+q-7=q^2-3q-3$, and that of
+$g_{13}g_{24}$ is $(q-2)^2-4=q(q-4)$. This proves
+\eqref{eq:exterior-four} for arbitrary boundary inputs. An
+independent evaluation on all color-equality patterns appears in
+Appendix~\ref{app:trace}.
+\end{proof}
+
+Let $C=(v_1,v_2,v_3,v_4)$ be an induced square in a simple cubic
+base. Delete its four cycle edges and identify its four vertices to
+obtain $B/C$. Alternatively delete its four vertices and pair the
+remaining external half-edges in one of the ways $12|34$, $14|23$,
+or $13|24$, obtaining $B_{12|34},B_{14|23},B_{13|24}$.
+The subscripts refer to the cyclic positions on $C$. Keep any loops
+and parallel edges created by these operations.
+
+\begin{proposition}[Square weight]\label{prop:square}
+For integer $q\geq4$,
+\begin{align}
+ \omega_B(C;q)={}&(q-9)(q-4)F_{B/C}(q)\nonumber\\
+ &+(q^2-3q-3)\bigl(F_{B_{12|34}}(q)+F_{B_{14|23}}(q)\bigr)
+       +q(q-4)F_{B_{13|24}}(q),\label{eq:square-general}\\
+ F_B(q)={}&(q-4)F_{B/C}(q)
+                    +F_{B_{12|34}}(q)+F_{B_{14|23}}(q).\label{eq:square-pure}
+\end{align}
+Writing $B_\times(C)=B_{13|24}$ and eliminating the adjacent pairings gives
+\begin{equation}\label{eq:square-eliminated}
+\begin{split}
+ \omega_B(C;q)={}&(q^2-3q-3)F_B(q)\\
+ &-(q-4)(q^2-4q+6)F_{B/C}(q)+q(q-4)F_{B_\times(C)}(q).
+\end{split}
+\end{equation}
+In particular,
+\begin{equation}\label{eq:square-five}
+ \omega_B(C;5)=7F_B(5)-11F_{B/C}(5)+5F_{B_\times(C)}(5).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix the four external $U$ inputs. For the selected square, its boundary
+tensor in \eqref{eq:Psi} is $q^4$ times the trace in
+\eqref{eq:exterior-four}, with global normalization $q^{-n}$.
+The boundary tensor $D_4=\sum_a u_a^{\otimes4}$ replaces the four
+square vertices by one vertex of degree four. Its contraction with
+the exterior network is therefore $q^{n-3}F_{B/C}(q)$ by
+\eqref{eq:flow-network}. Each $g_{ij}$ is the identity pairing on
+$U$, so $g_{ij}g_{kl}$ joins the indicated external half-edges. Its
+contraction is $q^{n-4}F_{B_{ij|kl}}(q)$. These statements remain
+valid if the reconnection produces a loop or parallel edges.
+The total scalar factors are, respectively,
+\[
+ q^{-n}q^4q^{-1}q^{n-3}=1,\qquad
+ q^{-n}q^4q^{n-4}=1.
+\]
+Multiplying by the coefficients in \eqref{eq:exterior-four} proves
+\eqref{eq:square-general}.
+
+For the unselected square, the local operator $T_0(X,-,-)$ on $U$
+is isometric to $qM_X$ on $H$: use the isometry $t\mapsto Ct/\sqrt q$.
+Thus its boundary tensor is $q^4$ times \eqref{eq:ordinary-four}.
+The same normalization gives \eqref{eq:square-pure}.
+Eliminating the adjacent-pair sum gives \eqref{eq:square-eliminated};
+its specialization at $q=5$ is \eqref{eq:square-five}.
+\end{proof}
+
+\subsection{An explicit pair with the same Tutte polynomial}
+Let $B_0$ have vertex set $\{0,\ldots,15\}$ and adjacency list
+\cref{tab:adjacency}. Obtain $B_1$ by deleting $\{4,11\},\{10,15\}$
+and adding $\{4,10\},\{11,15\}$.
+\begin{table}[htbp]
+\centering
+\caption{Adjacency list of $B_0$. Each edge is listed at both endpoints.}
+\label{tab:adjacency}
+\begin{tabular}{r l@{\hspace{12mm}}r l}
+\toprule
+Vertex&Neighbors&Vertex&Neighbors\\\midrule
+0&6,10,12&8&1,9,13\\
+1&7,8,11&9&2,3,8\\
+2&5,7,9&10&0,11,15\\
+3&9,13,14&11&1,4,10\\
+4&5,11,15&12&0,5,13\\
+5&2,4,12&13&3,8,12\\
+6&0,7,14&14&3,6,15\\
+7&1,2,6&15&4,10,14\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Uniform separation above four states]\label{thm:threshold}
+The graphs $B_0,B_1$ are simple $3$-connected cubic graphs with
+$T_{B_0}=T_{B_1}$. For every integer $q\geq5$,
+\begin{equation}\label{eq:uniform-square}
+ [z^4]\bigl(\Psi_{B_0}(q,z)-\Psi_{B_1}(q,z)\bigr)
+       =-(q-1)(q-2)(q-3)^2(q-4)(q+2),
+\end{equation}
+and
+\begin{equation}\label{eq:separation}
+\begin{split}
+ &\Delta_{B_0}(q,v)-\Delta_{B_1}(q,v)\\
+ &\quad=-512q^{76}(q-1)(q-2)(q-3)^2(q-4)(q+2)v^{84}
+          +O(v^{85}).
+\end{split}
+\end{equation}
+In particular, their parity responses differ for every integer $q\geq5$.
+\end{theorem}
+\begin{proof}
+Simplicity and cubicity follow from the adjacency list and the switch.
+Checking connectivity after deletion of each set of at most two
+vertices proves $3$-connectivity; Appendix~\ref{app:certificate} gives a
+reproducible exact certificate for this and the following counts.
+
+For a graph with $16$ vertices and $24$ edges define
+\[
+ N_{k,s}=\#\{A\subseteq E(B):k_B(A)=k,\ |A|=s\}.
+\]
+The two graphs have identical arrays $N_{k,s}$, displayed in
+\cref{tab:rank}. Each array counts all $2^{24}$ edge subsets.
+The spanning-subgraph expansion of the Tutte polynomial
+\cite[Section~2.5]{Sokal} gives
+\begin{equation}\label{eq:Tutte-certificate}
+ T_B(x,y)=\sum_{k,s}N_{k,s}(x-1)^{k-1}(y-1)^{s-16+k},
+\end{equation}
+so their complete Tutte polynomials agree. In particular
+$F_{B_0}(5)=F_{B_1}(5)=3336$.
+
+Each graph has precisely the two induced squares in \cref{tab:squares}.
+Set
+\begin{align*}
+ A(q)&=(q-1)(q-2)(q-3),\\
+ P(q)&=q^5-14q^4+83q^3-264q^2+458q-352,\\
+ R(q)&=(q-3)(q^3-9q^2+30q-37).
+\end{align*}
+Exact edge-subset enumeration of the modified graphs gives the flow
+polynomials in the table. The calculation retains the variable $q$
+in \eqref{eq:flow-subsets}; it does not interpolate from numerical
+flow counts. Independent deletion--contraction gives the same polynomials.
+
+\begin{table}[htbp]
+\centering
+\caption{Square modifications. The flow columns are divided by $A(q)$;
+the last column gives the weight at $q=5$.}
+\label{tab:squares}
+\begin{tabular}{c l c c r}
+\toprule
+Base&Square $C$&$F_{B/C}/A$&$F_{B_\times(C)}/A$&$\omega_B(C;5)$\\\midrule
+$B_0$&$(3,9,8,13)$&$P$&$R$&3240\\
+$B_0$&$(4,11,10,15)$&$P$&$R$&3240\\
+$B_1$&$(3,9,8,13)$&$P+1$&$R+2q-5$&3576\\
+$B_1$&$(4,10,11,15)$&$P$&$R$&3240\\\bottomrule
+\end{tabular}
+\end{table}
+
+Hence the differences, between the two bases, of the summed
+contracted and crossed flow polynomials are $-A(q)$ and
+$-(2q-5)A(q)$, respectively. Since each base has two squares and
+the same flow polynomial, \eqref{eq:square-eliminated} yields
+\begin{align*}
+ [z^4](\Psi_{B_0}-\Psi_{B_1})
+ &=(q-4)A(q)\bigl(q^2-4q+6-q(2q-5)\bigr)\\
+ &=-(q-4)A(q)(q-3)(q+2).
+\end{align*}
+This proves \eqref{eq:uniform-square}. At $q=5$ the square-weight
+sums are $6480$ and $6816$.
+
+The constant terms of $\Psi_{B_0}$ and $\Psi_{B_1}$ agree. Neither
+base has a triangle: the endpoints of every listed edge have no
+common neighbor. Since the graphs are simple and contain the
+displayed squares, their girth is four. Consequently the
+coefficients of $z$, $z^2$, and $z^3$ vanish, and every term of
+degree four comes from a single square. Thus
+\[
+ \Psi_{B_0}(q,z)-\Psi_{B_1}(q,z)=d(q)z^4+O(z^5),
+ \quad d(q)=-(q-1)(q-2)(q-3)^2(q-4)(q+2).
+\]
+For each fixed $q\geq5$, the substitution in \eqref{eq:cycle-intro}
+has the formal expansion $z=q^{-3}v^3+O(v^4)$. Since $n=16$ and
+$m=24$, its common prefactor is
+\[
+ 2^9v^{72}a_q(v)^{16}b_q(v)^{16}(q+v)^{24}
+ =2^9q^{88}v^{72}+O(v^{73}).
+\]
+The $d(q)z^4$ term contributes $2^9q^{76}d(q)v^{84}$;
+all terms of $z$-degree at least five begin at $v^{87}$.
+This proves \eqref{eq:separation}, with no possible cancellation
+from a lower cycle degree.
+It is nonzero for every integer $q\geq5$. Together with
+\cref{sec:low}, this proves \cref{thm:tutte-classification}.
+\end{proof}
+
+The fixed square $(3,9,8,13)$ and its four outside neighbors
+$(14,2,1,12)$ are unchanged between $B_0$ and $B_1$, yet its weight
+changes from $3240$ to $3576$. This localizes the additional information
+in the square's interaction with the rest of the graph. The graphs
+have the same unweighted even-subgraph enumerator by
+\eqref{eq:ising}; counting squares or even subgraphs alone cannot
+explain the difference.
+
+\section{Discussion}
+
+The two-spin product and the cumulant flow coefficient describe two
+ways in which the CFI parity difference simplifies. In the first,
+the exterior edge interaction has rank one and the contraction
+separates over vertices. In the second, alternation removes all
+local terms below the degree of the base vertex, and the surviving
+term is a cumulant. These mechanisms account for the loss of base
+connectivity in the two-spin formula and for its reappearance
+through vertex splittings in the Potts model.
+
+For cubic bases, the entire Potts response organizes into disjoint
+cycle corrections to the flow polynomial. At three and four states
+the corrections reduce to Tutte data. The square reconnection
+formula shows how information about the rest of the base enters
+at every higher integer state count. The same sixteen-vertex pair
+detects this information uniformly for all $q\geq5$.
+
+The general-degree coefficient suggests further questions about
+the full response. Higher-degree local tensors allow channel
+configurations that branch, so their contributions extend beyond
+disjoint cycles. Determining these configurations would connect
+the cumulant coefficient to an exact expansion in arbitrary degree.
+The zeros and sign cancellations of $\mathfrak F_B(q)$ also merit
+study: they determine when the parity response starts later than
+degree $3m$. For general spin matrices, one can ask which targets
+of rank at least three have zero response on every cubic base.
+
+\appendix
+\section{Four-step trace verification}\label{app:trace}
+
+The trace identities in \cref{lem:trace-four} also admit the following
+finite symbolic check. For a word $w=(x_1,\ldots,x_r)$ put
+$\phi(w)=\tr_H(M_{u_{x_1}}\cdots M_{u_{x_r}})$ and
+$\phi(\varnothing)=q-1$. Expanding
+$M_{u_x}=qp_xp_x^{\mathsf T}-I$ and using
+$q\langle p_x,p_y\rangle=q\delta_{xy}-1$ gives
+\begin{equation}\label{eq:phi}
+ \phi(w)=(-1)^r(q-1)+
+ \sum_{\varnothing\ne S\subseteq[r]}(-1)^{r-|S|}
+       \prod_{i,j\ \text{cyclically consecutive in }S}
+                    (q\delta_{x_ix_j}-1).
+\end{equation}
+For a singleton $S$ the product is $q-1$. Substitution into
+\eqref{eq:antisym-trace} evaluates the exterior trace directly.
+
+The fifteen partitions of four positions specify all equality patterns
+of $x_1,x_2,x_3,x_4$. Relabeling colors and using cyclic rotation and
+reversal of the trace reduces them to the seven representatives in
+\cref{tab:trace}. Reversal is allowed because the matrices are symmetric.
+For $X_i=u_{x_i}$, all quantities in \cref{lem:trace-four} can be
+evaluated as polynomials in $q$ using
+\[
+ g_{ij}=q\delta_{x_i,x_j}-1,\qquad
+ D_4=(q-r)+\sum_{a\in\{x_1,x_2,x_3,x_4\}}
+                 \prod_{i=1}^4(q\delta_{a,x_i}-1),
+\]
+where $r$ is the number of distinct labels. The table gives the common
+value of \eqref{eq:antisym-trace} and the right side of
+\eqref{eq:exterior-four}. Substitution of \eqref{eq:phi} is a finite
+symbolic calculation, requiring no interpolation in $q$.
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\makeatletter\def\@captype{table}\makeatother
+\centering
+\caption{All four-position equality patterns, up to dihedral symmetry.}
+\label{tab:trace}
+\begin{tabular}{c l}
+\toprule
+Pattern&$\tr_W(\mathcal T_{u_{x_1}}\mathcal T_{u_{x_2}}\mathcal T_{u_{x_3}}\mathcal T_{u_{x_4}})$\\\midrule
+$1111$ & $\left(q - 3\right) \left(q - 2\right) \left(q - 1\right) \left(q^{2} - 8 q + 19\right)$ \\
+$1112$ & $\left(3 - q\right) \left(q - 2\right) \left(q^{2} - 8 q + 19\right)$ \\
+$1122$ & $\left(q - 3\right) \left(q - 2\right) \left(q^{2} + 2 q - 19\right)$ \\
+$1123$ & $\left(6 - 2 q\right) \left(5 q - 19\right)$ \\
+$1212$ & $\left(q - 3\right) \left(q - 2\right) \left(q^{2} + q - 19\right)$ \\
+$1213$ & $\left(3 - q\right) \left(9 q - 38\right)$ \\
+$1234$ & $29 q - 114$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\medskip
+
+\section{Exact finite certificates}\label{app:certificate}
+
+\subsection{The full edge-subset count array}
+\Cref{tab:rank} specifies the common array $N_{k,s}$ without omitted
+nonzero entries. In row $k$, the list gives consecutive values beginning
+at the displayed $s_0$; all other entries are zero. Besides equality of
+the arrays, checks are
+\[
+\sum_kN_{k,s}=\binom{24}{s},\qquad N_{1,15}=223080,
+\]
+\[
+ (F_B(3),F_B(4),F_B(5),F_B(6))=(0,30,3336,66900).
+\]
+The first condition counts all edge subsets, and $N_{1,15}$ counts
+spanning trees. The common array determines the Tutte polynomial by
+\eqref{eq:Tutte-certificate}.
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The common $N_{k,s}$ array for $B_0,B_1$. Lists start at $s=s_0$.}
+\label{tab:rank}
+\begin{tabular}{r r l}
+\toprule
+$k$&$s_0$&Consecutive nonzero-range entries\\\midrule
+1 & 15 & 223080, 307068, 221818, 108271, 38610, 10264, 2008, 276, 24, 1 \\
+2 & 14 & 801497, 751108, 363577, 115839, 25657, 3870, 362, 16 \\
+3 & 13 & 1544584, 975865, 310936, 63187, 8391, 668, 24 \\
+4 & 12 & 2083922, 876015, 178576, 22190, 1637, 56 \\
+5 & 11 & 2169304, 596854, 74699, 5308, 190, 2 \\
+6 & 10 & 1821324, 321460, 23297, 846, 10 \\
+7 & 9 & 1259112, 139049, 5376, 83 \\
+8 & 8 & 722187, 48298, 883, 4 \\
+9 & 7 & 343304, 13279, 94 \\
+10 & 6 & 134169, 2800, 5 \\
+11 & 5 & 42462, 427 \\
+12 & 4 & 10624, 42 \\
+13 & 3 & 2024, 2 \\
+14 & 2 & 276 \\
+15 & 1 & 24 \\
+16 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\begin{minipage}{\linewidth}
+\subsection{Enumeration algorithm}\label{app:enumeration}
+The following Python function returns the complete array. Edge lists
+retain multiplicities and loops, so the same code applies to all
+contracted and reconnected graphs. The disjoint-set structure uses
+union by size without path compression, allowing exact rollback.
+\begin{lstlisting}[language=Python]
+def rank_counts(n, edges):
+    m = len(edges)
+    parent, size = list(range(n)), [1]*n
+    counts = [[0]*(m+1) for _ in range(n+1)]
+    def visit(i, k, s):
+        if i == m:
+            counts[k][s] += 1
+            return
+        visit(i+1, k, s)             # edge absent
+        a, b = edges[i]
+        while parent[a] != a: a = parent[a]
+        while parent[b] != b: b = parent[b]
+        if a == b:
+            visit(i+1, k, s+1)       # loop within a component
+        else:
+            if size[a] < size[b]: a, b = b, a
+            parent[b] = a
+            size[a] += size[b]
+            visit(i+1, k-1, s+1)     # merge two components
+            size[a] -= size[b]
+            parent[b] = b
+    visit(0, n, 0)
+    return counts
+\end{lstlisting}
+\end{minipage}
+
+Every recursive branch fixes absence or presence of the next edge.
+At a leaf, $s$ is its subset size and $k$ its component count. Thus
+the function enumerates every edge subset exactly once and proves the
+interpretation of its output. Flow counts are obtained by
+\eqref{eq:flow-subsets}. The square modifications are defined before
+\cref{prop:square}, so the adjacency list and this function suffice to
+reproduce both numerical tables.
+
+\subsection{Independent reconstruction of the finite certificate}\label{app:independent}
+
+The computational material supplies explicit edge lists for both bases
+in \path{inputs/witness_graphs.json}. The first verifier,
+\texttt{verify\_certificates.py}, implements the rollback enumeration
+above. A second standard-library verifier,
+\texttt{verify\_frontier.py}, reads the edge lists and imports no
+code from the first verifier. It computes the same complete arrays
+by dynamic programming over connectivity partitions.
+
+Here is its state invariant. Process the edges in a fixed order.
+The active vertices are those already encountered that occur again
+in an unprocessed edge. A state $(\pi,k,s)$ records the connectivity
+partition $\pi$ of the active vertices in the selected processed
+edges, the number $k$ of components with no active vertex, and the
+number $s$ of selected edges. Its integer weight counts the partial
+edge subsets with these data. Introduce unseen endpoints as
+singleton blocks. For an absent edge leave the blocks unchanged;
+for a present edge merge its endpoint blocks and increase $s$.
+After processing the edge, forget vertices with no future incidence
+and increase $k$ by the number of blocks that have disappeared.
+Canonical relabeling of the remaining blocks combines equal states.
+Initially isolated vertices contribute to $k$. At the end the
+boundary is empty, so the accumulated weights are exactly $N_{k,s}$.
+This invariant proves the recurrence and handles loops and parallel
+edges without changing the rule.
+
+Both verifiers compute the complete arrays of the two bases and
+check them for equality. The frontier verifier separately constructs
+the contracted and crossed graphs for every square and obtains
+their full flow polynomials from \eqref{eq:flow-subsets}. The
+deletion--contraction implementation in
+\texttt{verify\_extensions.py} provides a third computation of those
+flow polynomials. All three use exact integers or symbolic
+polynomials. For graph properties, the first two verifiers each
+check simplicity, cubicity, and connectivity after deleting each
+of the $1+16+\binom{16}{2}=137$ sets of at most two vertices.
+The second also checks the absence of triangles. Both independently
+enumerate the squares in \cref{tab:squares}.
+
+\subsection{Reproduction protocol and algebraic checks}\label{app:reproduce}
+
+The complete computational supplement is publicly available from
+\url{https://github.com/wangyuer1-lang/cfi-parity-certificates},
+\href{https://github.com/wangyuer1-lang/cfi-parity-certificates/releases/tag/v1.0.0}{release~1.0.0}.
+Download the release asset \path{CFI_Parity_Spin_Models_checks.zip}.
+The archive includes all input data, expected result files, dependency
+versions, a SHA-256 manifest, and a single entry point. In a fresh
+directory, install the pinned dependencies and run
+\begin{lstlisting}
+python -m pip install -r requirements.txt
+python run_all.py
+\end{lstlisting}
+Only the optional two-spin check requires NetworkX; the symbolic
+checks use SymPy \cite{SymPy}. The two complete rank-array
+computations themselves require only Python's standard library and
+can be selected by \texttt{python run\_all.py --core}. The runner
+verifies the manifest, executes scripts in a new temporary directory,
+checks their exit codes, compares independently generated arrays
+and flow coefficients, and compares results with the supplied
+expected files. It writes a machine-readable summary and separate
+logs. A failed assertion or comparison produces a nonzero exit
+status. Expected files are comparison targets, not inputs to the
+computations. The archive also includes the environment and logs
+of a complete run from a fresh extraction.
+
+The remaining scripts serve distinct checks.
+\texttt{check\_trace.py} verifies all fifteen four-position equality
+patterns as identities in the formal variable $q$.
+\texttt{verify\_cubic\_local.py} expands the full degree-three
+gadget products in $q,v$ over all color-equality patterns and
+checks \eqref{eq:local}; it also tests the general trace reduction
+\eqref{eq:trace-reduction} on exact symmetric trace-free matrices.
+\texttt{verify\_extensions.py} verifies the uniform square
+difference and compares vertex-splitting evaluations of
+\eqref{eq:cumulant-flow} with direct flow enumeration over
+$\mathbb Z_2$, $\mathbb Z_3$, $\mathbb Z_4$, and $\mathbb Z_2^2$
+on nine small bases. \texttt{verify\_general\_degree\_local.py}
+expands the unprojected products $L_0-L_1$ and checks
+\eqref{eq:local-cumulant} in $2644$ pair-index cases: degrees two
+through eight at $q=2$, two through six at $q=3$, and two through
+four at $q=4$. Finally, \texttt{verify\_two\_spin.py} computes
+partition functions on actual CFI graphs by variable elimination
+and, for a smaller base, by direct subset enumeration. These local
+and small-graph checks accompany the general proofs; the exhaustive
+base-graph certificate establishes the finite data used in
+\cref{thm:threshold}.
+
+\section*{Acknowledgements}
+The author acknowledges OpenAI's GPT-6-astra for assistance with the proofs
+and Codex for manuscript preparation. The author takes full responsibility
+for the content.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AndrenMarkstrom}
+D. Andr\'en and K. Markstr\"om,
+The bivariate Ising polynomial of a graph,
+\emph{Discrete Applied Mathematics} \textbf{157} (2009), 2515--2524.
+\href{https://doi.org/10.1016/j.dam.2009.02.021}{doi:10.1016/j.dam.2009.02.021}.
+
+\bibitem{AtseriasKolaitisWu}
+A. Atserias, P. G. Kolaitis, and W.-L. Wu,
+On the expressive power of homomorphism counts,
+in \emph{Proceedings of the 36th Annual ACM/IEEE Symposium on
+Logic in Computer Science}, 2021, pp.~1--13.
+\href{https://doi.org/10.1109/LICS52264.2021.9470543}{doi:10.1109/LICS52264.2021.9470543}.
+Preprint: \url{https://arxiv.org/abs/2101.12733}.
+
+\bibitem{CFI}
+J.-Y. Cai, M. F\"urer, and N. Immerman,
+An optimal lower bound on the number of variables for graph identification,
+\emph{Combinatorica} \textbf{12} (1992), 389--410.
+\href{https://doi.org/10.1007/BF01305232}{doi:10.1007/BF01305232}.
+
+\bibitem{ChenFlumLiu}
+Y. Chen, J. Flum, and M. Liu,
+Some remarks on the uncolored versions of the original CFI-graphs,
+arXiv:2507.01459 (2025).
+\url{https://arxiv.org/abs/2507.01459}.
+
+\bibitem{Curticapean}
+R. Curticapean,
+Count on CFI graphs for \#P-hardness,
+in \emph{Proceedings of the 2024 Annual ACM--SIAM Symposium on
+Discrete Algorithms}, SIAM, 2024, pp.~1854--1871.
+\href{https://doi.org/10.1137/1.9781611977912.74}{doi:10.1137/1.9781611977912.74}.
+Preprint: \url{https://arxiv.org/abs/2305.04767}.
+
+\bibitem{DellGroheRattan}
+H. Dell, M. Grohe, and G. Rattan,
+Lov\'asz meets Weisfeiler and Leman,
+in \emph{45th International Colloquium on Automata, Languages,
+and Programming}, LIPIcs \textbf{107},
+Schloss Dagstuhl--Leibniz-Zentrum f\"ur Informatik, 2018, pp.~40:1--40:14.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2018.40}{doi:10.4230/LIPIcs.ICALP.2018.40}.
+
+\bibitem{DengEtAl}
+Q. Deng, X. Jin, F. Dong, and E. G. Tay,
+Even subgraph expansions for the flow polynomial of planar graphs
+with maximum degree at most $4$,
+\emph{The Electronic Journal of Combinatorics} \textbf{25}(2) (2018), P2.7.
+\href{https://doi.org/10.37236/7411}{doi:10.37236/7411}.
+
+\bibitem{Dvorak}
+Z. Dvo\v{r}\'ak,
+On recognizing graphs by numbers of homomorphisms,
+\emph{Journal of Graph Theory} \textbf{64} (2010), 330--342.
+\href{https://doi.org/10.1002/jgt.20461}{doi:10.1002/jgt.20461}.
+
+\bibitem{EllisSarmiento}
+J. A. Ellis-Monaghan and I. Sarmiento,
+Generalized transition polynomials,
+\emph{Congressus Numerantium} \textbf{155} (2002), 57--69.
+
+\bibitem{GroheMarx}
+M. Grohe and D. Marx,
+On tree width, bramble size, and expansion,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{99} (2009),
+218--228.
+\href{https://doi.org/10.1016/j.jctb.2008.06.004}{doi:10.1016/j.jctb.2008.06.004}.
+
+\bibitem{JaegerFlow}
+F. Jaeger,
+Even subgraph expansions for the flow polynomial of cubic plane maps,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{52} (1991), 259--273.
+\href{https://doi.org/10.1016/0095-8956(91)90067-T}{doi:10.1016/0095-8956(91)90067-T}.
+
+\bibitem{Markstrom}
+K. Markstr\"om,
+From the Ising and Potts models to the general graph homomorphism polynomial,
+in \emph{Graph Polynomials}, CRC Press, 2017, pp.~123--138.
+Preprint: \url{https://arxiv.org/abs/1401.6335}.
+
+\bibitem{SymPy}
+A. Meurer et al.,
+SymPy: symbolic computing in Python,
+\emph{PeerJ Computer Science} \textbf{3} (2017), e103.
+\href{https://doi.org/10.7717/peerj-cs.103}{doi:10.7717/peerj-cs.103}.
+
+\bibitem{PralatWormald}
+P. Pra\l{}at and N. Wormald,
+Almost all $5$-regular graphs have a $3$-flow,
+\emph{Journal of Graph Theory} \textbf{93} (2020), 147--156.
+\href{https://doi.org/10.1002/jgt.22478}{doi:10.1002/jgt.22478}.
+Preprint: \url{https://arxiv.org/abs/1503.03572}.
+
+\bibitem{Sokal}
+A. D. Sokal,
+The multivariate Tutte polynomial (alias Potts model) for graphs and matroids,
+in \emph{Surveys in Combinatorics 2005}, Cambridge University Press,
+2005, pp.~173--226.
+\href{https://doi.org/10.1017/CBO9780511734885.009}{doi:10.1017/CBO9780511734885.009}.
+Preprint: \url{https://arxiv.org/abs/math/0503607}.
+
+\bibitem{Speed}
+T. P. Speed,
+Cumulants and partition lattices,
+\emph{Australian Journal of Statistics} \textbf{25} (1983), 378--388.
+\href{https://doi.org/10.1111/j.1467-842X.1983.tb00391.x}{doi:10.1111/j.1467-842X.1983.tb00391.x}.
+
+\end{thebibliography}
+\end{document}

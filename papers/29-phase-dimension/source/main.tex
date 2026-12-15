@@ -1,0 +1,1853 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{43A75, 11B13, 11H31, 94A12}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\GG}{\Gamma}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vv}[1]{\overline{#1}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\norm}[1]{\lVert#1\rVert_1}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\title{Continuous phase ambiguity in higher correlations and short relations in integer lattices}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Continuous phase ambiguity in higher correlations and short relations in integer lattices},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How large can the Fourier support of a real signal be if its correlations
+through order \(k\) leave \(d\) independent continuous phases free?
+For \(k\ge4\) and \(1\le d\le3\) we obtain the exact maximum
+\((2d+1)/L_d(k+1)\), counting the mean. Here \(L_d(q)\) is the
+least index of a sublattice of \(\ZZ^d\) with nonzero vectors of
+\(\ell^1\)-length at least \(q\). The same formula holds after
+averaging the two orientations. At equality the support is the full
+inverse image of the origin and the signed coordinate vectors in
+a minimizing quotient. The proof counts repeated phase labels and
+controls their multiplicities by sumset estimates. In every fixed
+dimension the maximum has order \(k^{-d}\). For a short
+lattice basis satisfying a pair condition we count the residual
+orbits at order \(k+1\) and prove recovery at order \(k+2\).
+For rational inputs the real-support maximum is attainable
+in these dimensions only at order five, with one or two
+continuous phases. In dimension three we also give an eventual formula for the unrestricted lattice minimum
+using compactness and the classical uniqueness of the critical
+octahedral lattice.
+\end{abstract}
+\section{The extremal problem}\label{sec:main}
+Let \(G\) be a finite abelian group, \(\GG=\widehat G\) its additively
+written dual and \(N=|G|\). Write
+\[
+ f(x)=\sum_{s\in\GG} z_s\,s(x),\qquad
+ z_s=N^{-1}\sum_{x\in G} f(x)\overline{s(x)}
+\]
+for a real signal. The data consist of the arrays
+\begin{align*}
+ A_j(f;t)&=N^{-1}\sum_{x\in G}\prod_{i=1}^j f(x+t_i),\\
+ C_j(f;t)&=\tfrac12\big(A_j(f;t)+A_j(f;-t)\big),
+ \qquad t\in G^j,\quad 1\le j\le k.
+\end{align*}
+We consider either all \(C_j\), or all \(A_j\). Offsets may repeat.
+For the first model we identify translation and inversion of the
+signal. For the second we identify translations. These finite
+identifications preserve dimension. We count
+\[
+ S=\{0\}\cup\{s:z_s\ne0\},\qquad s_0=|S|,\qquad \rho(f)=s_0/N.
+\]
+Including the origin amounts to adding a known constant to the
+signal. Expanding the products shows that this operation preserves
+data equivalence through any fixed order. We may take \(z_0>0\).
+
+Let \(F(k,d)\) be the supremum of \(\rho(f)\) over all such groups
+and signals for which the fibre of \(C_1,\ldots,C_k\) has real
+dimension at least \(d\). A fibre is the collection of signals giving
+the same data as \(f\). The dimension measures the number of independent
+continuous parameters. There may also be isolated choices, which make
+no contribution to dimension.
+
+For \(q\ge1\) define
+\begin{equation}\label{eq:L}
+ L_d(q)=\min_{\Lambda\le\ZZ^d}
+ \big\{[\ZZ^d:\Lambda]:\ [\ZZ^d:\Lambda]<\infty,\quad
+ 0\ne m\in\Lambda\ \Longrightarrow\ \norm{m}\ge q\big\}.
+\end{equation}
+Here \(\norm{m}=\sum_i|m_i|\). The choice \(q\ZZ^d\) gives a
+finite bound. Write \(E_d=\{0,\pm e_1,\ldots,\pm e_d\}\).
+
+\begin{theorem}[Support density and equality]\label{thm:main}
+For \(k\ge4\), \(q=k+1\), and \(1\le d\le3\),
+\begin{equation}\label{eq:main}
+ F(k,d)=\frac{2d+1}{L_d(q)},\qquad
+ L_1(q)=q,\qquad L_2(q)=\left\lceil q^2/2\right\rceil .
+\end{equation}
+The maximum is attained. Equality for a signal with at least \(d\)
+free phases holds exactly when there is a surjection
+\(\pi:\GG\to\ZZ^d/\Lambda\), with \(\Lambda\) minimizing
+\eqref{eq:L}, such that
+\[
+ S=\pi^{-1}\big((E_d+\Lambda)/\Lambda\big).
+\]
+Then there are exactly \(d\) free phases. After the allowed
+symmetries, every signal in the fibre is obtained by rotating the
+coefficients over \(e_i\) by an arbitrary phase and those over
+\(-e_i\) by its inverse, for \(1\le i\le d\).
+The conclusions also hold for the oriented arrays \(A_j\).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+\(k\)&\(q\)&\(L_1(q)\)&\(L_2(q)\)&\(L_3(q)\)&
+\(\#\) minimizers in \(\ZZ^3\)& cyclic\\
+\midrule
+4&5&5&13&27&28&24\\
+5&6&6&18&38&8&8\\
+6&7&7&25&70&24&24\\
+7&8&8&32&92&24&24\\
+8&9&9&41&144&8&0\\
+9&10&10&50&178&24&24\\
+10&11&11&61&260&48&24\\
+11&12&12&72&304&8&0\\
+12&13&13&85&421&24&24\\
+13&14&14&98&486&24&24\\
+14&15&15&113&635&8&8\\
+\bottomrule
+\end{tabular}
+\caption{Denominators in the density formula. The numerators are
+\(3,5,7\), respectively. The last columns count distinct minimizing
+sublattices before symmetry and those with cyclic quotient.
+Section~\ref{sec:finite} describes the integer enumeration.}
+\label{tab:values}
+\end{table}
+
+\begin{example}\label{ex:27}
+Take \(\GG=\ZZ/27\ZZ\) and \(S=\{0,\pm1,\pm4,\pm10\}\).
+On the dual group the signals
+\[
+ f_{\theta}(x)=7+2\sum_{j=1}^3
+ \cos(2\pi a_jx/27+\theta_j),\qquad (a_1,a_2,a_3)=(1,4,10)
+\]
+are positive. All three phases vary freely through order four.
+Indeed the \(25\) vectors of length at most two have distinct
+images under \(m\mapsto m\cdot a\bmod 27\), missing just
+\(12\) and \(15\). At order five the relation \(4a_1-a_2=0\)
+already constrains \(4\theta_1-\theta_2\). At order four the
+largest density for three free phases is \(7/27\). The analogous
+order-five example takes modulus \(38\) and steps \(1,7,11\).
+\end{example}
+
+\paragraph{Relation to earlier work.}
+Higher autocorrelations and recovery from spectral support are studied
+in \cite{AB,CO}. The real parts of invariant products arise also in
+the reflection-invariant bispectrum \cite{EK}. Here the extremal
+quantity is the dimension of the fibre, which can be zero even when
+several orbits survive. The companion article \cite{W} considers a
+uniqueness threshold. No result from that article is required here.
+
+In cubature, \eqref{eq:L} is the minimum node count for a lattice
+rule of enhanced trigonometric degree at least \(q\).
+The dual-lattice formulation, low-dimensional constructions and
+tables precede this work \cite{CL,Ly,Os,OCN}. The three-dimensional
+indices in Table~\ref{tab:values} also occur in \cite{Zo}.
+The issue for correlations is why arbitrary weighted sets of phase
+labels reduce to these lattice minima. In particular, assuming one
+frequency for each label at the outset would omit the principal
+upper-bound problem.
+
+Section~\ref{sec:labels} gives the reduction to weighted sums.
+Section~\ref{sec:plane} settles dimensions one and two.
+Sections~\ref{sec:benchmark}--\ref{sec:cross} treat dimension three.
+Section~\ref{sec:fibre} completes the equality statement.
+Section~\ref{sec:eventual} proves an eventual formula for \(L_3\)
+without assuming that the minimizing bases lie in a prescribed
+affine family. We do not give an effective starting index for that
+formula.
+
+
+\section{From phase parameters to weighted sums}\label{sec:labels}
+
+\subsection{An exact dimension formula}
+For a symmetric \(S\subseteq\GG\) containing \(0\), let \(\cV_k(S)\)
+be the real vector space of maps \(v:S\to\RR\) satisfying
+\begin{equation}\label{eq:gain}
+ v(0)=0,\quad v(-a)=-v(a),\quad
+ \sum_{i=1}^j v(a_i)=0
+ \quad\text{if }\ \sum_{i=1}^j a_i=0,\quad
+ a_i\in S,\quad j\le k .
+\end{equation}
+
+\begin{proposition}\label{prop:dimension}
+For \(k\ge2\) both data models have fibre dimension
+\(\dim_{\RR}\cV_k(S)\), independently of the nonzero coefficients.
+\end{proposition}
+\begin{proof}
+Fourier transformation in the \(j\) offsets gives the coefficient
+\(\one_{\sum a_i=0}\prod z_{a_i}\) for \(A_j\). For \(C_j\) the
+product is replaced by its real part. The first two orders fix
+the mean and all moduli. For each zero-sum tuple the complex
+product therefore has at most two possible values. Once one is
+chosen for every tuple, all solutions, if present, differ by
+multipliers \(u_a\in\TT=\{z\in\CC:|z|=1\}\) with \(u_0=1\),
+\(u_{-a}=u_a^{-1}\) and \(\prod_i u_{a_i}=1\) on every such
+tuple. This closed subgroup of a finite torus has Lie algebra
+\eqref{eq:gain}, as is seen by differentiating or exponentiating
+the equations. The data fibre is a nonempty finite union of
+translates of that subgroup. This proves the claim in both models.
+\end{proof}
+
+If \(\dim\cV_k(S)\ge d\), choose \(d\) independent maps and combine
+them into \(v:S\to\RR^d\). The image \(X=v(S)\) spans \(\RR^d\),
+contains zero and is centrally symmetric. Set
+\[
+ S_x=v^{-1}(x),\qquad w_x=|S_x|=w_{-x},\qquad
+ Y_t=\{x\in X:w_x\ge t\}\quad(1\le t\le W=\max_x w_x).
+\]
+We call \(x\) the label of its frequencies. A layer \(Y_t\) is
+symmetric but need not contain the origin. We have
+\(\sum_{t=1}^W |Y_t|=s_0\).
+
+\subsection{A counting device for odd and even orders}
+For a finite set \(A\), use \(rA\) for the sums of exactly \(r\)
+elements, with repetitions and \(0A=\{0\}\). Throughout write
+\[
+ k=2r+\varepsilon,\quad \varepsilon\in\{0,1\},\quad r\ge2.
+\]
+If \(\varepsilon=0\) take \(P=\{0\}\). If \(\varepsilon=1\)
+we may take any \(P\subseteq S\) containing zero with \(P-P\subseteq S\).
+Usually \(P=\{0,a\}\). Put \(Q=v(P)\).
+
+\begin{lemma}[Layer count]\label{lem:layer}
+Every element of \(rS+P\) has a well-defined label, obtained by
+adding labels in a representation. In particular
+\begin{equation}\label{eq:layer}
+ N\ \ge\ |rS+P|\ \ge\ \sum_{t=1}^W |D(Y_t)|,\qquad
+ D(Y)=Y+(r-1)X+Q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In two representations with the same final summand cancel it.
+For different final summands \(p,p'\) use \(p-p'\in S\) and
+\(v(p-p')=v(p)-v(p')\) by \eqref{eq:gain}. The comparison now uses
+at most \(k\) terms. Every label in \(D(Y_t)\) has at least \(t\)
+distinct representatives in the group, by varying one frequency
+from a fibre of size at least \(t\). Summing these lower bounds
+by layers proves \eqref{eq:layer}.
+\end{proof}
+
+For a nonempty symmetric \(Y\subseteq X\) let \(Z=Y\cup\{0\}\),
+\(m=|Y|\) and \(n=|Z|\). We will use
+\begin{equation}\label{eq:rZ}
+ rZ\subseteq Y+(r-1)X .
+\end{equation}
+Only the all-zero representation requires comment. It can use
+a pair \(y,-y\) and zeros. If \(x\in X\setminus Z\), the same
+right side contains all of \(r(Z\cup\{\pm x\})\) with at most
+four exceptions, \(\pm rx,\pm(r-1)x\). In fact a sum with no term
+in \(Y\) reduces to a multiple \(jx\), and for \(|j|\le r-2\)
+there is room for a cancelling pair.
+
+For \(\alpha\ne0\) use bars for the quotient by \(\ZZ\alpha\)
+and use \(p\) for the linear projection modulo \(\RR\alpha\).
+For a finite \(U\subset\RR^d\),
+\begin{equation}\label{eq:gainshift}
+ |U+\{0,\alpha\}|\ge |U|+|\bar U|\ge |U|+|pU|.
+\end{equation}
+In each occupied class modulo \(\ZZ\alpha\) the last point in
+the \(\alpha\) direction contributes a new point. If \(\alpha\)
+is a vertex of \(\operatorname{conv} X\), choose a linear functional
+with unique maximum \(1\) there and minimum \(-1\) at \(-\alpha\).
+Every class in \(X\) has at most two points, except possibly
+\(\{0,\alpha,-\alpha\}\). Thus
+\begin{equation}\label{eq:bars}
+ |\bar Z|\ge(n-1)/2 .
+\end{equation}
+
+\subsection{Elementary mesh estimates}
+Put
+\[
+ T_r=\frac{r(r+1)}2,\qquad
+ g_r=\frac{r(r+1)(2r+1)}6,\qquad
+ P_r=1+4T_r,\qquad B_r=4g_r+2r+1.
+\]
+The last two expressions count the integer points of
+\(\ell^1\)-balls of radius \(r\) in dimensions two and three.
+
+\begin{lemma}[Mesh estimates]\label{lem:mesh}
+Suppose \(Z\) is symmetric about zero, contains zero and spans its
+ambient space. In dimension two, with \(b\) points on the boundary
+of its convex hull,
+\[
+ |rZ|\ge 1+(n-1)T_r+(n-1-b)\binom r2 .
+\]
+In dimension three,
+\[
+ |rZ|\ge (n-3)g_r+2r+1 .
+\]
+Both estimates hold for \(r\ge1\).
+\end{lemma}
+\begin{proof}
+Triangulate the hull using the points of \(Z\). Each \(j\)-simplex
+contributes \(\binom{r-1}{j}\) distinct sums in the relative
+interior of its dilate by \(r\). These are the positive integral
+barycentric coefficients summing to \(r\). Distinct relative
+interiors do not overlap. In the plane the counts of edges and
+triangles are \(3n-3-b\) and \(2n-2-b\), giving the first formula.
+
+In dimension three triangulate the boundary with all \(b\) boundary
+points, and cone to zero. The resulting counts of edges, triangles
+and tetrahedra are \(4b-6,5b-10,2b-4\). Inserting any further
+interior point by subdividing the simplices containing it adds
+at least four edges and at least three tetrahedra. In a tetrahedron
+the increments are \(4,3\). On an interior face they are \(5,4\).
+On an interior edge with a link cycle of length \(l\ge3\) they are
+\(l+1,l\). The boundary stays fixed, so the triangle count increases
+by twice the tetrahedron increment. Hence the final counts are at
+least \(4n-10,5n-15,2n-6\). Summing the mesh contributions gives
+the second bound.
+\end{proof}
+
+\subsection{The lattice construction and a rigidity observation}
+In \(\ZZ^d/\Lambda\) with \(\Lambda\) as in \eqref{eq:L} and
+\(q=k+1\), every word of at most \(k\) signed coordinate vectors with
+sum zero modulo \(\Lambda\) has integer sum zero. The image of \(E_d\)
+therefore has \(d\) free coordinate phases. The same holds for its
+full preimage under a surjection. On the kernel, \eqref{eq:gain}
+forces any real gain to be additive and hence zero by finiteness.
+It is constant on each coset by the three-term relations. Thus the
+dimension is exactly \(d\). Taking a minimizing lattice gives the
+lower bound in \eqref{eq:main}.
+
+Conversely, suppose \(X=E_d\) after a linear change of coordinates
+and all \(S_x\) are full cosets of a common subgroup \(H\).
+Then \(S_0=H\). Sending \(e_i\) to the coset over \(e_i\) gives a
+map from \(\ZZ^d\) into \(\GG/H\). A relation of length at most
+\(k\) in this quotient lifts to a zero sum in \(\GG\), since an
+entry can be adjusted by any element of \(H\). By \eqref{eq:gain}
+the integer sum is zero. The image thus has order at least \(L_d(q)\).
+
+We will often reach this situation through equality in
+\eqref{eq:layer}. If \(X=E_d\), all weights equal \(w\) and
+\(N=w|rX+Q|\), each label has exactly \(w\) representatives.
+In particular \(S_x+S_0\subseteq rS\) has size at most \(w\)
+for each \(x\). Taking \(x=0\) proves that \(S_0\) is a subgroup.
+Then every \(S_x\) is a coset. If also \(|rX+Q|=L_d(q)\),
+the map onto \(\GG/H\) is surjective and its kernel minimizes
+\eqref{eq:L}.
+
+
+\subsection{A uniform order of decay in every dimension}\label{sec:alld}
+Even without the sharp constant, adding an independent phase
+changes the exponent of the density.
+
+\begin{proposition}\label{prop:all}
+For every \(d\ge1,\ k\ge4\), with \(r=\lfloor k/2\rfloor\),
+\[
+ \frac{2d+1}{(k+1)^d}\ \le\
+ \frac{2d+1}{L_d(k+1)}\ \le\ F(k,d)\
+ \le\frac{d+1}{\binom{r+d-1}{d}} .
+\]
+In particular \(F(k,d)=\Theta_d(k^{-d})\) for fixed \(d\).
+This also holds for the oriented model.
+\end{proposition}
+\begin{proof}
+The first inequalities follow from the lattice construction and
+the admissible lattice \((k+1)\ZZ^d\). For the upper bound, fix
+a triangulation of the convex hull of \(X\) using all points of
+\(X\) as vertices. Such a triangulation is obtained by first
+triangulating the polytope and then inserting the remaining
+points by subdivision of their containing faces and incident
+simplices.
+
+For each \(y\in Y\), fix one incident \(d\)-simplex and form
+all sums of \(y\) and \(r-1\) vertices of this simplex with
+repetition. Affine independence gives \(\binom{r+d-1}{d}\)
+distinct sums for this \(y\). If a sum \(z\) is produced more
+than once, each participating \(y\) has positive barycentric
+coordinate at \(z/r\) in its chosen simplex. Each such \(y\)
+is therefore a vertex of the unique face of the triangulation
+whose relative interior contains \(z/r\). This bounds the
+multiplicity by \(d+1\). Apply \eqref{eq:layer} with \(P=\{0\}\)
+and sum over the layers.
+\end{proof}
+
+\section{One and two independent phases}\label{sec:plane}
+
+\subsection{The line and the two lattice indices}
+The one-dimensional index is \(q\). In dimension two a quotient
+with minimum length \(q\) is injective on the integer ball of
+radius \(r\) if \(k=2r\), or on the union of this ball and its
+translate by \(e_1\) if \(k=2r+1\). In either case differences
+have length at most \(k\). The two counts are \(P_r\) and
+\(P_r+2r+1=2(r+1)^2\), respectively. For \(q=2r+1\) the rows
+\((r+1,r),(-r,r+1)\) give determinant \(P_r\). Each row has
+length \(q\), and every other nonzero combination apart from
+their negatives has Euclidean norm at least \(\sqrt{2P_r}>q\).
+For \(q=2r+2\) take \((r+1)(1,1),(r+1)(1,-1)\) and use
+\(|i+j|+|i-j|=2\max(|i|,|j|)\). This proves the index formulas.
+
+In one dimension let \(Q=\{0\}\) or \(\{0,\alpha\}\) for a
+nonzero \(\alpha\in X\), as dictated by parity. For any layer,
+the elementary inequality \(|A+B|\ge |A|+|B|-1\) on the line
+gives
+\[
+ |D(Y)|\ge m+(r-1)(|X|-1)+\varepsilon
+ \ \ge\ (2r+1+\varepsilon)m/3 .
+\]
+For the second inequality use \(|X|\ge\max(3,m)\).
+Equality requires \(Y=X\) and \(|X|=3\).
+Summation and the rigidity observation in Section~\ref{sec:labels}
+prove the assertion for \(d=1\), up to the fibre description.
+
+\subsection{Even orders in the plane}
+We prove for every symmetric nonempty \(Y\subseteq X\subset\RR^2\)
+with \(0\in X\) and \(\Span X=\RR^2\) that
+\begin{equation}\label{eq:evenplane}
+ |Y+(r-1)X|\ge (P_r/5)m .
+\end{equation}
+If \(Y=\{0\}\), the left side is at least \(P_{r-1}\) by
+Lemma~\ref{lem:mesh}. If \(Y\) spans a line, take
+\(\beta\in X\) outside it. On the parallel lines with offsets
+\(j\beta\), \(|j|\le r-1\), there are at least
+\(m+(r-1-|j|)(m-1)\) points each. The sum is
+\(r^2m-(r-1)^2\). Both estimates are strict in \eqref{eq:evenplane}.
+In the full-dimensional case, \eqref{eq:rZ} and the mesh estimate
+give \(1+(n-1)T_r\), at least \(P_r n/5\) since \(n\ge5\).
+Equality requires \(m=n=5\). Applying this to \(Y_1=X\) and all
+subsequent layers proves the upper bound and forces constant weights
+on a linear copy of \(E_2\) at equality.
+
+We record a useful consequence. Suppose a finite symmetric set
+\(U\) containing zero in an abelian group maps by a homomorphism
+to a spanning subset of \(\RR^j\), \(j=1,2\). Then
+\begin{equation}\label{eq:projection}
+ |rU|\ge
+ \begin{cases}
+ (2r+1)|U|/3 & j=1,\\
+ P_r|U|/5 & j=2 .
+ \end{cases}
+\end{equation}
+Indeed the same layer count, now with the homomorphism as label,
+uses the even-order estimates just proved. No assumption on the
+kernel is needed.
+
+\subsection{Odd orders in the plane}
+Choose a vertex \(\alpha\) of \(\operatorname{conv} X\) and use
+\(Q=\{0,\alpha\}\). Put \(C=2(r+1)^2/5\).
+The line and singleton estimates above exceed \(Cm\) except
+possibly for a line with \(r=m=2\). There the shift adds at least
+one point and the bound becomes \(8>2C\).
+
+In the planar case set \(\ell=|\bar Z|\), with the bar from
+\eqref{eq:bars}. Equations \eqref{eq:rZ}, \eqref{eq:gainshift}
+and \eqref{eq:projection} imply
+\begin{equation}\label{eq:planarodd}
+ |D(Y)|\ge 1+(n-1)T_r+
+ \left\lceil(2r+1)\ell/3\right\rceil,\qquad
+ \ell\ge\max\big(3,(n-1)/2\big).
+\end{equation}
+For \(n=5\) this gives \(5C\). For \(r\ge5\), using
+\(\ell\ge3\) suffices and gives strict inequality when \(n>5\),
+since \(T_r-C=(r+1)(r-4)/10\). For \(r=3,4\) and \(n\ge9\),
+substitute \((n-1)/2\) to obtain a strict bound. For \(r=2\)
+the same substitution works for \(n\ge13\), and \(n=11\) gives
+\(40>11C\) by rounding.
+
+If \(r=2,n=9\), only \(\ell=4\) needs attention. The four classes
+then have sizes \(3,2,2,2\), including \(\{0,\pm\alpha\}\).
+By symmetry a second class is its own negative. It consists of
+\(\pm\alpha/2\), since twice a representative belongs to
+\(\ZZ\alpha\) and the exposing functional takes values in
+\([-1,1]\). These are interior points. The extra term in
+Lemma~\ref{lem:mesh} adds at least two to \eqref{eq:planarodd}.
+
+It remains to consider \(n=7,\ r=2,3,4\). A strict bound follows
+from \eqref{eq:planarodd} when \(\ell\ge4\) or \(m=6\).
+If \(m=7\) and \(X\ne Z\), adjoining one further opposite pair
+as in Section~\ref{sec:labels} gives at least
+\(1+8T_r-4+2r+1>7C\). Otherwise \(\ell=3\), the classes have
+sizes \(3,2,2\), and the two off-axis pairs are consecutive
+along \(\alpha\). Thus
+\[
+ X=Y=L=\{0,\pm\alpha,\pm\beta,\pm(\beta-\alpha)\}
+\]
+for linearly independent \(\alpha,\beta\).
+
+\begin{lemma}[The hexagon]\label{lem:hex}
+For \(X=L\) and \(r=2,3,4\), one has \(N>Cs_0\).
+\end{lemma}
+\begin{proof}
+Write \(t_0=\min_x w_x\). With \(Q=\{0,\alpha\}\), the minima
+of \(|Y+(r-1)L+Q|\) over symmetric subsets of each size are
+\[
+\begin{array}{c|rrrrrrr}
+ &1&2&3&4&5&6&7\\ \hline
+ r=2&10&16&16&22&22&24&24\\
+ r=3&24&34&34&42&42&44&44\\
+ r=4&44&58&58&68&68&70&70
+\end{array}
+\]
+For a direct count write \(\alpha=(1,0),\beta=(0,1)\).
+At height \(j\), \(|j|\le r-1\), the first coordinates of
+\((r-1)L+Q\) run from
+\(\max(1-r,1-r-j)\) to \(\min(r,r-j)\), inclusive.
+Translate these intervals by each of the chosen elements of \(Y\)
+and take row unions. There are just the nonempty selections of
+the singleton and three opposite pairs. Thus each proper layer
+has surplus at least \(12/5\) over \(C|Y|\), and a full layer
+has deficit at most \(6/5\).
+
+If \(a\in S_\alpha,b\in S_\beta\) satisfy \(b-a\in S\), take
+\(P=\{0,a,b\}\). Each full layer then gains at least \(r+1\) new
+points by moving the top row of \(rL\) up one step. The proper
+layers retain their bounds.
+
+Otherwise, for each nonzero \(x\in L\), choose \(y,z\) from
+the other two opposite pairs with \(y+z=x\).
+Now \(S_x\) and \(S_y+S_z\) are disjoint. An intersection would
+give the excluded triangle after changing signs and rearranging.
+Both sets contribute to the label \(x\) in \(rS\), so at least
+\(2t_0\) group elements have that label. The layer count credits
+at most \(W\) to any one label. The six improvements together give
+\[
+ N-Cs_0\ge-\tfrac65t_0+\tfrac{12}5(W-t_0)+6(2t_0-W)_+>0,
+\]
+where \(z_+=\max(0,z)\). The minimum over \(W\ge t_0\) is
+attained at \(2t_0\).
+\end{proof}
+
+The only remaining equality layers in the plane have \(m=n=5\).
+Since \(Y_1=X\), equality forces \(X\) to be a linear copy of \(E_2\)
+and all weights to be equal. The rigidity observation completes
+the support classification for \(d=2\).
+
+
+\section{An explicit comparison index in dimension three}\label{sec:benchmark}
+In the remainder \(d=3\). To separate the shape of the support
+from the arithmetic of minimizing lattices, we first construct
+an upper bound \(D\) for \(L_3(q)\). The proof of the reduction
+will use only this bound. Define
+\[
+ B=B_r,\quad P_r=2r^2+2r+1,\quad I=B_{r-1},\quad
+ V=B+\varepsilon P_r,\qquad q=2r+1+\varepsilon .
+\]
+The integer ball of radius \(r\), augmented at odd orders by a
+translate one unit along a coordinate axis, has size \(V\).
+The translate adds the points above the last point of each
+occupied coordinate line. Differences have length at most \(k\),
+giving \(L_3(q)\ge V\). This is the lattice version of
+\eqref{eq:gainshift}.
+
+\subsection{A balanced basis}
+For \(q\ge6\) put \(a=\lceil q/2\rceil\),
+\(c_i=\lfloor(q+i-1)/3\rfloor\), \(b_i=\lfloor q/2\rfloor-c_i\)
+for \(i=1,2,3\), and define the row basis
+\begin{equation}\label{eq:balanced}
+ M(q)=\begin{pmatrix}
+ a&b_1&-c_1\\-c_2&a&b_2\\ b_3&-c_3&a
+ \end{pmatrix},\qquad D_*(q)=\det M(q).
+\end{equation}
+With \(q=6u+j,\ 0\le j<6\), expansion gives
+\begin{equation}\label{eq:poly}
+\begin{array}{c|l}
+ j&D_*(6u+j)\\ \hline
+ 0&38u^3\\
+ 1&38u^3+25u^2+8u+1\\
+ 2&38u^3+38u^2+14u+2\\
+ 3&38u^3+63u^2+36u+7\\
+ 4&38u^3+76u^2+52u+12\\
+ 5&38u^3+101u^2+92u+29
+\end{array}
+\end{equation}
+These are the polynomials of Osipov \cite[Table~3]{Os} with
+the parameter shifted to the enhanced degree. See also the
+even-\(q\) construction in \cite[Section~3.1]{OCN}.
+
+\begin{lemma}\label{lem:balanced}
+The lattice generated by the rows of \(M(q)\) has minimum
+\(\ell^1\)-length \(q\). Consequently \(V\le L_3(q)\le D\), where
+\[
+ D=D(q)=
+ \begin{cases}
+ 27 & q=5,\\
+ 70 & q=7,\\
+ D_*(q)&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+All entries of \(q\adj(M(q))\) have absolute value at most
+\(2D_*(q)\). For completeness, the first half of
+Table~\ref{tab:cert} verifies this polynomial inequality.
+A lattice vector of length less than \(q\) therefore has row
+coefficients of absolute value strictly less than two, by
+multiplication by \(M(q)^{-1}\).
+
+Let \(u_i\) be the rows in cyclic order. Each has length \(q\).
+The sum of two consecutive rows has length \(2a\) and their
+difference has length \(2a+2c_i\) for \(u_i-u_{i+1}\), with
+indices modulo three. Indeed \(b_{i+1}\le c_i\le a\).
+The sum of the three rows has nonnegative entries and length
+\(3q-2\sum c_i=q\). In \(u_i+u_{i+1}-u_{i+2}\) the coordinate
+\(i+1\) is \(b_i+a+c_{i+2}\ge q-1\) and coordinate \(i+2\)
+is at most \(-1\). This exhausts all coefficients in
+\(\{0,\pm1\}\) up to overall sign. The two exceptional bounds
+use the kernels of the maps with steps \(1,4,10\) modulo \(27\)
+and \(1,16,25\) modulo \(70\), respectively. For the second,
+one may check
+\(\min_{m\in\ZZ}|16y+25z-70m|>6-|y|-|z|\) for
+\(1\le |y|+|z|\le6\). The full short-word checks are supplied.
+\end{proof}
+
+\subsection{Why the first denominator is 27}\label{sec:27}
+Here is a short independent check that the 25 points of the
+radius-two ball cannot stay distinct in a quotient of order 25
+or 26. The general language for this obstruction is a packing
+in the Lee metric. We give the arithmetic for this case.
+
+\begin{proposition}\label{prop:27}
+One has \(L_3(5)=27\).
+\end{proposition}
+\begin{proof}
+Let the three steps be \(a,b,c\). If the quotient is
+\((\ZZ/5\ZZ)^2\), take two of the steps as a basis. Neither
+coordinate of the third step can be \(0\) or \(\pm1\), since
+the other coordinate is represented by an integer of absolute
+value at most two. That would give a relation of length at most
+four. Thus both coordinates are \(\pm2\). Doubling this step
+gives two coordinates \(\pm1\), again a relation of length four.
+
+The remaining groups are cyclic. For cyclic steps the sum of the
+squares of the 25 images is
+\(18(a^2+b^2+c^2)\) in the residue ring. Cross terms cancel by
+symmetry. For each axis the coefficient is \(2+8+8=18\),
+from unit steps, doubles and mixed steps.
+
+Modulo 25 all residues must occur. Their squares sum to zero
+modulo 25, so \(a^2+b^2+c^2=0\bmod 25\).
+Modulo five the squares are \(0,1,-1\). Since the steps generate,
+exactly one step is divisible by five. Scale the other two to
+\(a=1,b=7\) up to signs, since the roots of \(-1\) modulo 25
+are \(\pm7\). Thus \(c\) may be taken as 5 or 10. The relations
+\(7-2=5\) and \(2\cdot7+1=-10\bmod25\) rule out both.
+
+Modulo 26 the only missing element must be 13 by symmetry.
+Reducing modulo 13, each nonzero residue occurs twice and zero
+occurs once. The same sum of squares gives
+\(a^2+b^2+c^2=0\bmod13\). No step is zero modulo 13.
+Normalize the first to 1 modulo 13. The nonzero squares are
+\(1,3,4,9,10,12\), and only \(3+9\) gives \(-1\bmod13\).
+Thus, up to signs, the steps reduce to \(1,4,3\). If \(t\) steps
+are odd, the image contains \(2t+4t(3-t)\) odd residues. This
+must be twelve, forcing \(t=2\). Consequently the signed relation
+\(1-4+3=0\bmod13\) is also even, hence zero modulo 26.
+This contradicts injectivity on the ball. Example~\ref{ex:27}
+gives the upper bound.
+\end{proof}
+
+\subsection{A list of scalar inequalities}\label{sec:scalar}
+We collect the arithmetic here so that the later geometric arguments
+can be checked without approximating any asymptotic expression.
+For \(r\ge3\) abbreviate
+\[
+ \begin{gathered}
+ g=g_r,\quad R_r=(2r^3+r)/3,\quad
+ J=4+\varepsilon,\quad L=8r-4+\varepsilon(2r+1),\\
+ G_0=D-V,\qquad M_0=B-24r+28.
+ \end{gathered}
+\]
+The symbol \(M_0\) in this subsection is a count, distinct from
+the matrix \(M(q)\).
+
+\begin{lemma}\label{lem:scalars}
+For \(r\ge3\) all of the following quantities are strictly positive,
+with the sole exception that the last entry of \eqref{eq:sa}
+is \(-16\) for \(q=8\):
+\begin{align}
+ &7I-D,\quad 7(B-8r+4)-2D,\quad 7(B-4r)-3D,\quad 7R_r-D,
+ \notag\\[-1pt]
+ &7(B-2+\varepsilon P_{r-1})-5D,\quad
+ 7g-D,\quad 7(V+2g)-9D,\label{eq:sa}\\
+ &2D-7(L-J),\qquad 2D-7J-14G_0,\notag\\
+ &M_0-2G_0,\qquad 7(M_0+12r-20-2G_0)-D,\notag\\
+ &I-8r+12-G_0,\qquad 7(I-G_0)-D.\label{eq:sb}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \(q=7,8\), direct substitution gives the two rows
+\[
+\begin{array}{c|rrrrrrr|rrrrrr}
+7&105&161&147&63&77&28&7&28&14&5&77&6&56\\
+8&83&117&81&41&58&6&-16&30&93&11&97&9&55 .
+\end{array}
+\]
+For larger \(q\), each expression is a polynomial of degree at
+most three on each residue class modulo six. For a polynomial
+\(f\) starting at \(s\), write \(\Delta f(s)=f(s+6)-f(s)\).
+The identity
+\[
+ f(s+6j)=\sum_{i=0}^3\binom ji\Delta^i f(s)\qquad(j\ge0)
+\]
+reduces positivity to the entries in the right half of
+Table~\ref{tab:cert}. Each column is the minimum of the
+corresponding forward differences over the thirteen expressions.
+For example, the third differences use the coefficients
+\((-1,3,-3,1)\) on the four consecutive values of each polynomial.
+The left half applies the identical calculation to the eighteen
+expressions \(2D_*(q)\pm q\,\adj(M(q))_{ij}\).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crrrr@{\hspace{2em}}crrrr@{}}
+\toprule
+\multicolumn{5}{c}{Cofactor inequalities}&
+\multicolumn{5}{c}{Size inequalities}\\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+\(s\)&0&1&2&3&\(s\)&0&1&2&3\\
+\midrule
+6&10&70&120&60&9&27&243&363&150\\
+7&11&64&114&60&10&8&224&337&150\\
+8&8&68&120&60&11&47&351&413&150\\
+9&36&124&150&60&12&78&321&387&150\\
+10&26&110&144&60&13&124&495&463&150\\
+11&36&123&150&60&14&134&432&437&150\\
+\bottomrule
+\end{tabular}
+\caption{Minimum forward differences of orders zero through three,
+with step six. The two halves start at different values of \(q\).
+Every entry uses four evaluations at most.}
+\label{tab:cert}
+\end{table}
+
+
+\section{Eliminating other three-dimensional label sets}\label{sec:shapes}
+
+Call \(X\) a cross if it is a linear image of \(E_3\) under an
+invertible map. We retain the notation of Section~\ref{sec:benchmark}.
+
+\begin{proposition}\label{prop:shapes}
+If \(X\) is not a cross, then \(N>Ds_0/7\). If \(X\) is a cross
+and \(k=5\), then \(N\ge38s_0/7\), with equality only for
+constant weights on full cosets of a common subgroup.
+\end{proposition}
+
+\begin{proof}
+At odd orders choose a vertex \(\alpha\) of \(\operatorname{conv} X\)
+and \(Q=\{0,\alpha\}\). For a noncross we may arrange that
+\(|pX|\ge7\). Indeed take three linearly independent vertices
+as a basis. If projection along each gave only the origin and
+the other two signed basis vectors, every coordinate pair of
+every \(x\in X\) would belong to \(E_2\). This would give
+\(X=E_3\) in that basis. The choice is made once for all layers.
+
+We show that \(|D(Y)|>Dm/7\) for every layer, with a specified
+exception for the cross. Take \(g=g_r\).
+
+\paragraph{A singleton or a line.}
+A singleton gives at least \(I\) points, by taking the integer
+ball generated by any three independent labels. On a line choose
+\(\beta,\gamma\in X\) independent modulo that line. Use slices
+\(j\beta+l\gamma\) with \(|j|+|l|\le r-1\) and put
+\(h=r-|j|-|l|\). Each slice contains a translate of
+\(Y+(h-1)Z\). When \(m=2\) it has at least \(2h+1\) points
+for \(h\ge2\), and two points for \(h=1\). When \(m\ge3\)
+it has at least \(1+h(m-1)\) points. Summing gives
+\[
+ \begin{cases}
+ B-8r+4 & m=2,\\
+ B-4r+(m-3)R_r & m\ge3,
+ \end{cases}
+ \qquad R_r=\sum_{i=0}^{r-1}P_i .
+\]
+To see the count, the slices of a ball would have sizes \(2h+1\)
+and an additional \(4r\) endpoints with \(h=0\). There are
+\(4(r-1)\) slices with \(h=1\).
+For \(r\ge3\) use \eqref{eq:sa}. For \(r=2\) the three initial
+counts \(I,B-8r+4,B-4r\) are \(7,13,17\) and the slope is \(6\),
+sufficient even for \(D=38\).
+
+\paragraph{A plane.}
+Choose one label outside the plane. In the slices of offsets
+\(j\) times this label, \(|j|\le r-1\), put \(h=r-|j|\).
+The mesh estimate gives \(1+(n-1)T_h\), except that the two
+slices with \(h=1\) each lose one if \(0\notin Y\).
+Since \(T_r+2\sum_{i=1}^{r-1}T_i=g\), we get at least
+\[
+ (n-1)g+2r-1-2(n-m)\ \ge\ (m-1)g+2r-1 .
+\]
+The odd shift adds at least \(P_{r-1}\) by
+\eqref{eq:gainshift}, projecting a translate of \((r-1)X\).
+For \(m=5\) the resulting lower bound is
+\(B-2+\varepsilon P_{r-1}\), and the same lower bound less two
+holds for \(m=4\) since \(n=5\). Thus \eqref{eq:sa} and the slope
+\(g\) suffice for \(r\ge3\).
+
+For \(r=2,\varepsilon=0\), the estimate \(5m-2\) is enough.
+For \(r=2,\varepsilon=1\) the shift adds at least
+\(|\bar Y+\bar X|\ge(m-1)/2+4\). Indeed \(\bar Y\) has size
+at least \((m-1)/2\) by the exposed-vertex argument. There is
+a linear functional on the projected plane with five distinct
+values on \(pX\). Adding the corresponding five elements of
+\(\bar X\) to \(\bar Y\) gives at least four extra sums by
+ordering those values and following a point of maximum value
+in \(\bar Y\). This gives a strict bound also in this case.
+
+\paragraph{A spanning layer.}
+Now \(n\ge7\). By the mesh estimate the count before shifting is
+at least \(B+(n-7)g\). The odd shift adds at least \(P_r\)
+by projection of \(rZ\), and in fact at least
+\(P_r(n-1)/10\) by \eqref{eq:projection} and \eqref{eq:bars}.
+If \(Z\subsetneq X\), adjoining an opposite pair improves the
+unshifted bound by at least \(2g-4\) as in \eqref{eq:rZ}
+and the discussion after it.
+
+For a noncross with \(n=7\) this gives \(V+2g-4>D\).
+For \(n\ge9\) and \(r\ge3,\ q\ne8\), the bound
+\(V+(n-7)g\) suffices by the last two inequalities in
+\eqref{eq:sa}. For \(q=5\) use
+\(25+5(n-7)>27n/7\) for \(n\ge9\).
+
+For \(q=6,8\) and \(n\ge13\), use
+\[
+ B+(n-7)g+P_r(n-1)/10>Dn/7 .
+\]
+At \(n=13\) the two lower bounds are \(353/5\) and \(177\),
+and both slopes exceed \(D/7\). For \(n=9,11\) use the extra
+\(2g-4\) if \(Z\subsetneq X\). If \(Z=X\), our choice of
+\(\alpha\) gives \(|pX|\ge7\), so the shift adds at least
+\(1+6T_r\) by the planar mesh estimate. These bounds are strict.
+
+Finally for a cross at \(k=5\), the only spanning layer with
+possible equality has \(m=n=7\), giving exactly \(V=38\)
+labels for \(X+\!X+\{0,\alpha\}\). A strict inequality holds
+at \(m=6\). Thus equality forces every layer to be the full
+cross. Apply the rigidity observation and
+Lemma~\ref{lem:balanced}. Summing \eqref{eq:layer} proves the
+proposition.
+\end{proof}
+
+
+\section{Multiplicity on a three-dimensional cross}\label{sec:cross}
+
+It remains to handle \(X=E_3\) when \(k=4\) or \(k\ge6\).
+Write \(A_0=S_0,\ A_i=S_{e_i}\), so \(S_{-e_i}=-A_i\).
+Reorder the axes and measure all set sizes in units of
+\(w=|A_3|=\max_{1\le i\le3}|A_i|\). Use
+\[
+ (a,b,c,1)=w^{-1}(|A_0|,|A_1|,|A_2|,|A_3|),\qquad
+ 0<b\le c\le1,\qquad \sigma=s_0/w=a+2(b+c+1).
+\]
+For a set \(T\subseteq\GG\) write \(\mu(T)=|T|/w\).
+
+We use Kneser's addition theorem \cite{DV} in the form
+\begin{equation}\label{eq:kneser}
+ |A+B|\ge |A+H|+|B+H|-|H|,\qquad H=\stab(A+B),
+\end{equation}
+where \(\stab(T)=\{h:T+h=T\}\). In particular if
+\(\mu(A)=1,\ \mu(B)=c>1/2\) and \(\mu(A+B)<c+1/2\),
+then both \(A,B\) lie in single cosets of \(H\) and the sum is
+a full coset. Indeed \(h=\mu(H)>1/2\) by \eqref{eq:kneser}.
+If both sets meet two or more cosets the sum has size at least
+\(3h>3/2\) in our units. If just one does, then \(h\ge c\)
+and the sum has size at least \(2h\ge2c>c+1/2\).
+This also applies with any sign change of either summand.
+
+\begin{lemma}[Passing to a quotient]\label{lem:dense}
+Suppose for a common subgroup \(H\) each \(A_i\), \(0\le i\le3\),
+lies in one coset and each \(A_i,\ i>0\), has size greater than
+\(|H|/2\). Then \(N\ge L_3(q)s_0/7\). At equality all seven
+fibres are full cosets and the quotient is minimizing.
+\end{lemma}
+\begin{proof}
+Any two signed nonzero fibres add to a whole coset by the
+pigeonhole principle. Therefore a relation of length from two
+through \(k\) among the three cosets lifts to a zero-sum word
+in \(S\). Its integer sum must vanish by \eqref{eq:gain}.
+A relation of length one could be doubled, which is impossible.
+Thus the subgroup generated in \(\GG/H\) has at least \(L_3(q)\)
+elements. Since \(s_0\le7|H|\), the result and equality conditions
+follow. Also \(A_0\subseteq H\) since it contains zero.
+\end{proof}
+
+\subsection{Order four}
+Suppose \(N/w\le27\sigma/7\). In \(2S\) the 25 distinct labels
+give a first lower bound
+\begin{align*}
+ N/w\ \ge\ B_*={}&\max(a,1)
+ +2\big(\max(a,b)+\max(a,c)+\max(a,1)\big)\\
+ &+2(b+c+1)+4(c+2).
+\end{align*}
+The terms count the zero label, the six unit labels, the six
+doubles, and the twelve mixed labels. Each sumset has size at
+least the larger summand size. The available excess is bounded by
+\begin{equation}\label{eq:budget}
+ 0\le E=27\sigma/7-B_*\le (40b+11c-37)/7\le2.
+\end{equation}
+For fixed \(b,c\), the piecewise linear expression is maximized
+at \(a=c\). Thus \(b\ge13/20\) and \(c\ge37/51\).
+
+The smaller normalized size \(u\) of \(A_3+A_2,A_3-A_2\)
+satisfies
+\[
+ u\le1+E/4\le c+1/2 .
+\]
+The second inequality follows from \(b\le c\le1\).
+It is strict unless \(a=b=c=1\). If \(u=3/2\) in that case,
+all four corresponding labels use the whole excess two.
+Consequently \(A_3+A_3,A_3+A_1,A_2+A_1\) all have normalized
+size one. The first gives \(A_3\) a full coset structure by
+\eqref{eq:kneser}. The next two force \(A_1,A_2\) to be full
+cosets of the same subgroup, contradicting \(u=3/2\).
+
+Apply \eqref{eq:kneser} to the smaller sum. We obtain a subgroup
+\(H\) of normalized size \(h=u\) with \(A_2,A_3\) in single
+cosets and of size greater than \(h/2\). Also
+\[
+ h\le(40b+11c-9)/28<2b
+\]
+by \eqref{eq:budget}. If \(A_1\) meets two cosets, each of the
+four labels \(\pm e_1\pm e_3\) costs at least two instead of one,
+contradicting \(E\le2\). This puts all three nonzero fibres in
+single cosets with the required densities.
+
+If \(A_0\) meets two cosets and \(a\le1\), the two labels
+\(\pm e_3\) alone require an excess of at least two. Equality
+in \eqref{eq:budget} then forces \(a=b=c=1\), in which case
+the labels \(\pm e_2\) require additional excess. If \(a>1\),
+the eighteen doubles and mixed labels are full cosets and
+\(h\ge1\). Counting the remaining labels gives
+\[
+ N/w\ge18+7a+2(2-a)_+>27(a+6)/7\ge27\sigma/7 .
+\]
+This is again impossible. Lemma~\ref{lem:dense} proves the result
+at order four. In particular, this argument did not infer the
+existence of a quotient merely from the 25 distinct labels.
+
+\subsection{Orders at least six}
+Assume \(N/w\le D\sigma/7\). For \(z\) in the integer ball of
+radius \(r\), let \(T_z\) be the set of elements of \(rS\)
+labelled by \(z\). Take \(Q=\{0\}\) at even orders. At odd orders
+take \(Q=\{0,e_1\}\) using a fixed shift in \(A_1\).
+Count once each \(z\) of length at most \(r\), and at odd orders
+once more each \(z\) of length \(r\) with \(z_1\ge0\).
+Call this multiset \(\Omega\). Each extra occurrence contributes
+a translate of \(T_z\) with label \(z+e_1\) outside the ball.
+The contributions are disjoint, so
+\begin{equation}\label{eq:omega}
+ |\Omega|=V,\qquad N/w\ge\sum_{z\in\Omega}\mu(T_z).
+\end{equation}
+
+A word of \(r\) labels giving \(z\) can use a signed \(e_3\)
+except when \(z_3=0\) and \(\norm{z}=r\) or \(r-1\).
+Indeed in the interior one may insert a cancelling pair.
+There are \(L=8r-4+\varepsilon(2r+1)\) exceptions, including
+the extra occurrences in \(\Omega\). Of these, just
+\(J=4+\varepsilon\) cannot use \(e_2\) with either sign either.
+Assign the baseline counts \(1,c,b\) according as the third,
+second or only first axis is available. This gives
+\begin{equation}\label{eq:baseline}
+ V-J(1-b)-(L-J)(1-c).
+\end{equation}
+In addition \(\mu(T_z)\ge a\) on all \(I\) points of the
+inner ball of radius \(r-1\), using a zero label.
+
+\begin{lemma}[Extra multiplicity]\label{lem:extra}
+Suppose \(m\) occurrences in \(\Omega\) each have
+\(\mu(T_z)\ge1+x\) for \(x\ge0\), and \(m_0\) of them are in the
+inner ball. Then
+\begin{align}
+ G_0\ \ge\ &
+ (2D/7-J)(1-b)+(2D/7-L+J)(1-c)\notag\\
+ &+x\big[m-(m_0-I+D/7)_+\big].\label{eq:extra}
+\end{align}
+\end{lemma}
+\begin{proof}
+With \(y=(a-1)_+\), add \(Iy+mx-m_0\min(x,y)\) to
+\eqref{eq:baseline}. This is valid even where the baseline is
+smaller than one. Use \(N/w\le D\sigma/7\) and \(a-1\le y\).
+The remaining expression
+\((I-D/7)y-m_0\min(x,y)\) has minimum
+\(-x(m_0-I+D/7)_+\) over \(y\ge0\), since \(I>D/7\).
+\end{proof}
+
+Set \(A=2D/7-J\) and \(A'=2D/7-L+J\).
+By Lemma~\ref{lem:scalars}, \(A/2>G_0\) and \(A'>0\).
+We now use the lemma three times.
+
+\paragraph{Two occurrences of the largest axis.}
+In the unshifted ball the number of labels with an \(r\)-term
+representation using two signed copies of \(e_3\) is
+\(M_0=B-24r+28\). The failures occur on the two outer shells
+at \(z_3=0,\pm1\). Their counts are \(8r-4\) at zero and
+\(2(8r-12)\) at \(\pm1\). In the inner ball exactly \(12r-20\)
+labels fail, all on its boundary. Thus the multiplier of \(x\)
+in \eqref{eq:extra} for these \(M_0\) labels is
+\[
+ M'=M_0-(D/7-12r+20)_+>2G_0
+\]
+by \eqref{eq:sb}. If both \(A_3+A_3\) and \(A_3-A_3\) have
+normalized size at least \(3/2\), take \(x=1/2\) to obtain a
+contradiction. The smaller sum yields, by \eqref{eq:kneser},
+a subgroup \(H\) with \(1\le h=\mu(H)<3/2\) and \(A_3\)
+contained in one coset. Each of the two sums is now a full
+coset because \(1>h/2\).
+
+\paragraph{No fibre splits.}
+If any of \(A_0,A_1,A_2\) meets two cosets of \(H\), adding
+it to \(A_3\) or \(-A_3\) gives normalized size at least two.
+There are \(K=I-8r+12\) labels in the ball of radius \(r-1\)
+with an \((r-1)\)-term representation using the third axis.
+Translate them by the label of the split fibre. This gives
+\(K\) distinct labels in the unshifted ball to which we can
+apply \eqref{eq:extra} with \(x=1\). Since \(m_0\le K\),
+the multiplier is at least \(\min(K,I-D/7)>G_0\), a contradiction.
+
+\paragraph{Every nonzero fibre is large enough.}
+The two full sums from the first step allow \(x=h-1\) for the
+same \(M_0\) labels. If \(b\le h/2\), then
+\[
+ G_0\ge A(1-b)+M'(h-1)
+ \ge (2-h)A/2+(h-1)M'>G_0 .
+\]
+Hence \(b>h/2\), as required in Lemma~\ref{lem:dense}.
+This completes the support bound and its equality classification.
+
+
+
+\subsection{A quantitative consequence near the maximum}\label{sec:stable}
+\begin{corollary}\label{cor:stable}
+Let \(q=k+1\ge7\) and \(\dim\cV_k(S)\ge3\).
+If \(s_0/N\ge7/(D+1/2)\), then \(S\) is contained in the full
+preimage \(S^*\) of seven signed-axis labels including zero in
+a quotient of order between \(L_3(q)\) and \(D\).
+In particular, whenever \(D=L_3(q)\), this completion is a
+maximizing support and
+\[
+ \frac{|S^*\setminus S|}{|S^*|}\le\frac{1}{2D+1}.
+\]
+\end{corollary}
+\begin{proof}
+Repeat the estimates of Sections~\ref{sec:shapes} and
+\ref{sec:cross} replacing \(D\) by \(D+1/2\), including in
+\(G_0\). For \(q\ge9\) each scalar inequality changes by at
+most \(15/2\) while Table~\ref{tab:cert} gives a lower bound
+of eight. The two direct rows for \(q=7,8\) retain all the
+required signs. For \(q=8\), the separate spanning-layer bounds
+are at least \(14(n-3)+7+25(n-1)/10\) when \(n\ge13\) and
+at least \(14(n-3)+7+37\) when \(n=9,11\). Both exceed
+\(92.5n/7\). Thus we obtain the subgroup of
+Lemma~\ref{lem:dense}. Its index is at most \(D+1/2\) since
+\(s_0\le7|H|\), and hence at most \(D\) by integrality.
+The subgroup generated by the three axes has order at least
+\(L_3(q)\). In fact it is the full quotient since
+\(D<2V\), by \(2D-7J-14G_0>0\). The density comparison for the
+full preimage now gives the last assertion.
+\end{proof}
+
+\section{The full fibre at equality}\label{sec:fibre}
+
+We finish the proof of Theorem~\ref{thm:main}.
+On a full preimage of the signed axes write \(H=\ker\pi\) and let
+\(z,w\) be two systems of Fourier coefficients with the same data.
+On \(S\) define the ratios \(u_s=w_s/z_s\) and
+\(v_s=w_s/\overline{z_s}\). Both have unit modulus. Fix \(h\in H\).
+For any \(s,t\in S\) the fourth-order product
+\[
+ z_{s+h}\overline{z_s}\,\overline{z_{t+h}}z_t
+\]
+has the same real part and modulus for \(w\). The two products
+therefore agree or are complex conjugates. Equivalently,
+\[
+ u_{s+h}/u_s=u_{t+h}/u_t
+ \quad\text{or}\quad
+ v_{s+h}/v_s=v_{t+h}/v_t .
+\]
+One of the two functions of \(s\) must be constant. Indeed, if
+the first takes two different values, the corresponding second
+values agree. Comparing any third point with those two shows that
+its second value is the same.
+
+The \(h\)'s giving a constant first ratio form a subgroup of \(H\),
+as do the \(h\)'s giving a constant second ratio. A group is never
+the union of two proper subgroups, since adding elements from the
+two respective differences would give a point in neither. Replacing
+\(w\) by its conjugate if necessary, we thus have
+\(u_{s+h}/u_s=\chi(h)\) for all \(s,h\), where \(\chi\) is a
+character of \(H\). For the oriented model the first alternative
+already holds throughout. Extend \(\chi\) to \(\GG\) and translate
+the second signal to remove it. Such an extension can be made one
+generator at a time by taking a root of the prescribed value at
+its first multiple in the current subgroup.
+
+Now \(u\) is constant on each coset, with value one on \(H\).
+Reality pairs the remaining constants by inversion. Every choice
+of the \(d\) phases preserves each zero-sum product through order
+\(k\), since all short relations lift to integer sum zero.
+This proves the full fibre description. Finite symmetries may
+identify some phase choices.
+
+\subsection{Which equality cases have rational data?}\label{sec:rational}
+
+A signal with rational values can sit in a positive-dimensional
+real fibre. The following question concerns the signal at which
+the observations are taken. Its competitors are still allowed
+to be real.
+
+\begin{corollary}\label{cor:rational}
+For \(k\ge4\) and \(1\le d\le3\), there is a rational-valued
+signal attaining the support density \(F(k,d)\) with at least
+\(d\) free phases if and only if
+\[
+                         (k,d)=(5,1)\quad\text{or}\quad(5,2).
+\]
+In both cases one may use positive integer values. This applies
+to both observation models.
+\end{corollary}
+\begin{proof}
+Set \(q=k+1\) and apply Theorem~\ref{thm:main}.
+Write \(g_i=e_i+\Lambda\) in the minimizing quotient and let
+\(m_i\) be its order. The shortest-vector condition gives
+\(m_i\ge q\). A rational signal has Fourier support invariant
+under multiplication by every unit modulo the exponent of
+\(\GG\), since such multiplication acts on its Fourier
+coefficients by a cyclotomic field automorphism. These units
+map onto all units modulo \(m_i\), by the Chinese remainder
+theorem. In particular every generator of \(\langle g_i\rangle\)
+is among the \(2d\) nonzero signed axes. Thus
+\(\varphi(m_i)\le 2d\le6\).
+
+If \(q\ge7\), the only possibilities for \(m_i\) are
+\(7,8,9,10,12,14,18\). Indeed each prime divisor \(p\)
+must satisfy \(p-1\le6\), and the prime-power formula for
+\(\varphi\) gives this list. Take a unit \(u\) equal to
+\(2\) for odd \(m_i\), to \(3\) for \(8,10,14\), and to
+\(5\) for \(12,18\). Then \(ug_i=\pm g_j\) for some \(j\).
+This gives a nonzero relation of length at most \(u+1\le6\),
+impossible.
+
+At \(q=5\) the three possible quotient orders are \(5,13,27\),
+all odd. The unit \(2\) again gives a forbidden short relation.
+At \(q=6,d=3\) the order is \(38\). Some generator has order
+divisible by \(19\), since the \(g_i\)'s generate the quotient.
+This contradicts \(\varphi(m_i)\le6\).
+
+For \(q=6,d=1\) take \(\Lambda=6\ZZ\). For \(d=2\) use the
+lattice with rows \((3,3),(3,-3)\). Its determinant has absolute
+value \(18\), and a vector with row coefficients \(a,b\) has
+length \(6\max(|a|,|b|)\). Both choices minimize the index and
+every axis has order six. Take the frequency group to be this
+quotient. On its dual use the signal
+\[
+             f(x)=2d+1+\sum_{i=1}^d
+                   \big(g_i(x)+\overline{g_i(x)}\big).
+\]
+Each summand is an integer in \([-2,2]\) since the values
+are sixth roots of unity. Its support in frequency consists of
+exactly the prescribed signed axes and zero. Theorem~\ref{thm:main}
+gives equality and exactly \(d\) free phases.
+\end{proof}
+
+\section{The eventual three-dimensional index}\label{sec:eventual}
+
+The next result concerns the lattice term of the formula itself.
+For the correlation theorem the unconditional reduction in
+Sections~\ref{sec:benchmark}--\ref{sec:cross} is enough.
+Osipov \cite[Sections~2 and~4]{Os} compares fixed series of
+bases of the form \(uB+C\) at trigonometric degree \(6u+j-1\),
+with a reindexing of the residues. We allow the minimizing
+lattice to be chosen afresh for every \(q\).
+
+\begin{theorem}[With the critical-lattice uniqueness input below]\label{thm:eventual}
+For every sufficiently large integer \(q\),
+\[
+ L_3(q)=D_*(q).
+\]
+Every minimizing sublattice then agrees with the row lattice of
+\eqref{eq:balanced} up to a signed coordinate permutation.
+For every positive integer \(m\), one has \(L_3(6m)=38m^3\).
+Consequently
+\[
+ F(6m-1,3)=\frac7{38m^3},\qquad
+ F(k,3)\sim\frac{756}{19(k+1)^3}.
+\]
+\end{theorem}
+
+\paragraph{Classical input.}
+The critical determinant of the open unit \(\ell^1\)-ball in
+\(\RR^3\) is \(19/108\), equivalently the optimal lattice packing
+density of the regular octahedron is \(18/19\)
+\cite[Section~5]{BH}. We use also the uniqueness of the critical
+lattice up to the symmetries of the octahedron, as recorded by
+Whitworth \cite[Section~4.2, p.~36]{Wh} for the parameter \(1\).
+Whitworth's article is a summary of a thesis and omits the detailed
+case analyses. This uniqueness input is needed here to control
+arbitrary sequences of minimizers. The values at multiples of six and the asymptotic
+equivalent use only the determinant bound and the explicit
+comparison basis. The exact density reduction in
+Theorem~\ref{thm:main} does not use it. For the version of Mahler
+compactness used below see \cite{Ev}.
+
+\begin{proof}
+Put \(t=q/6\) and
+\[
+ M=\begin{pmatrix}3&1&-2\\-2&3&1\\1&-2&3\end{pmatrix}.
+\]
+The determinant bound gives \(L_3(q)\ge 38t^3\).
+For integer \(t\) the matrix \(tM\) attains it by
+Lemma~\ref{lem:balanced}, proving the claim at multiples of six.
+By \eqref{eq:poly}, \(L_3(q)/t^3\to38\).
+
+\paragraph{Compactness.}
+Suppose an unbounded sequence of integers admits minimizers
+outside the asserted class. Scale the lattices by \(1/t\).
+Their minimum lengths are at least six and their covolumes
+tend to \(38\). By Mahler compactness there is a subsequence
+with bases converging to a basis of a critical lattice.
+The uniqueness statement and a fixed change of lattice basis
+allow us to take the limit to be \(M\), up to signed coordinate
+permutations. Thus before scaling we have integer rows
+\[
+ u_1=(a_1,b_1,-c_1),\quad u_2=(-c_2,a_2,b_2),\quad
+ u_3=(b_3,-c_3,a_3)
+\]
+with \(a_i=3t+o(t),\ b_i=t+o(t),\ c_i=2t+o(t)\).
+Write \(U\) for the matrix of these rows.
+
+\paragraph{The seven length constraints.}
+With cyclic indices put
+\[
+ \begin{gathered}
+ x_i=\norm{u_i}-q,\quad y_i=\norm{u_{i-1}+u_i}-q,\quad
+ z=\norm{u_1+u_2+u_3}-q,\\
+ X_0=\sum_i x_i,\qquad Y_0=\sum_i y_i .
+ \end{gathered}
+\]
+These seven quantities \(x_i,y_i,z\) are nonnegative integers.
+The single rows, pair sums and triple sum at \(M\) have no zero
+coordinates, so the signs in the norms are fixed for large \(q\).
+Pairwise cancellation gives
+\(y_i=q+x_{i-1}+x_i-2(b_i+c_i)\).
+Using the single rows and the triple sum yields
+\begin{align}
+ a_i&=(q+x_i-x_{i-1}+y_i)/2,\notag\\
+ b_i&=(q+x_i+x_{i-1}-y_i)/2-c_i,\qquad
+ \sum_i c_i=q+(X_0-z)/2.\label{eq:slacks}
+\end{align}
+
+\paragraph{Controlling displacements tangent to the constraints.}
+Set \(H_0=X_0+Y_0+z=o(t)\) and
+\(p_i=c_i-2t-(X_0-z)/6\). Then \(\sum_i p_i=0\) and
+\(\max|p_i|=o(t)\). Denote by \(U(p,e)\) the same cyclic row
+pattern with \(a_i=3t+e,\ b_i=t-e-p_i,\ c_i=2t+p_i\).
+Direct expansion gives
+\begin{align}
+ \det U(p,e)={}&38t^3+12et^2+6e^2t
+ +(2t+e)\sum_i p_i^2-2p_1p_2p_3 .\label{eq:tangent}
+\end{align}
+In particular \(\det U(p,0)\ge38t^3\) for large \(t\).
+By \eqref{eq:slacks}, \(R=U-U(p,0)\) has entries \(O(H_0)\).
+The first cofactor row of \(M\) is \((11,7,1)\) and the next
+rows are cyclic shifts. Hence the linear determinant increment
+at \(tM\) in the direction \(R\) equals
+\[
+ t^2\left(11Y_0/2+7(X_0-Y_0+z)/2-(X_0-z)/2\right)
+ =t^2(3X_0+2Y_0+4z).
+\]
+All further terms in \(\det U-\det U(p,0)\) contain at least one
+entry of \(R\) and at least one additional perturbation from \(tM\).
+They are bounded in absolute value by
+\(O(t H_0(\max|p_i|+H_0))=o(t^2)H_0\). Therefore
+\begin{equation}\label{eq:firstorder}
+ \det U\ge38t^3+t^2\big(3X_0+2Y_0+4z-o(1)H_0\big).
+\end{equation}
+This estimate is uniform along the chosen subsequence, including
+the possibility \(H_0=0\).
+
+\paragraph{Parity and integer balancing.}
+The comparison matrix in \eqref{eq:balanced} has \(e=0\) for
+even \(q\), \(e=1/2\) for odd \(q\), and bounded \(p_i\).
+Thus its determinant is \(38t^3+12et^2+O(t)\).
+Since \(3X_0+2Y_0+4z\ge2H_0\), \eqref{eq:firstorder} first
+bounds \(H_0\) and then, by integrality, gives
+\(3X_0+2Y_0+4z\le12e\) for large \(q\).
+For even \(q\) all slacks vanish.
+For odd \(q\), \(z\equiv X_0\pmod2\) and
+\(y_i\equiv1+x_i+x_{i-1}\pmod2\).
+If \(X_0=1\), the \(z\) and \(X_0\) terms already cost at least
+seven. If \(X_0=2\), the sum \(Y_0\) is odd and costs at least
+two more. Larger \(X_0\) is impossible. Hence each \(x_i=0\),
+each \(y_i=1\), and \(z=0\).
+
+Now \eqref{eq:slacks} gives \(U=U(p,e)\) with
+\(p_i=c_i-2t\), \(\sum c_i=q\) and the same \(e\) as in the
+comparison matrix. If \(c_i\ge c_j+2\), transfer one unit from
+\(c_i\) to \(c_j\). By \eqref{eq:tangent} the determinant changes
+by
+\[
+ -2(c_l+e)(c_i-c_j-1)<0,\qquad \{i,j,l\}=\{1,2,3\}.
+\]
+Repeated transfers keep all \(c_i\) positive and end at a balanced
+triple. Only the final balanced triple needs to be admissible,
+which follows from Lemma~\ref{lem:balanced}. Therefore minimality
+forces the initial triple to be balanced. Every such triple is a
+cyclic shift of the one in \eqref{eq:balanced}. This contradicts
+the choice of sequence and proves the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:gap}
+The argument gives no numerical upper bound for the last possible
+exception. Equality with \(D_*\) is verified below for \(8\le q\le15\)
+and holds for \(6\mid q\). At \(q=7\) the balanced determinant is
+\(72\), whereas the minimum is \(70\). An effective proof for all
+\(q\ge8\), or a counterexample in the remaining range, is a
+separate problem.
+\end{remark}
+
+
+\section{How many more orders recover the signal?}\label{sec:next}
+
+A density extremizer has a torus of choices through order \(k\).
+The next order can leave finitely many choices. We now give sharp
+counts for a class of quotient lattices containing all the minimizers
+in Table~\ref{tab:values}.
+
+Let \(q=k+1\) and take a full preimage of \(E_d\) in a quotient
+\(\pi:\GG\to\ZZ^d/\Lambda\) with minimum length at least \(q\).
+Call the kernel \(H\). Suppose that \(\Lambda\) has a basis
+\(u_1,\ldots,u_d\) satisfying
+\begin{equation}\label{eq:pairbasis}
+ \norm{u_j}=q,\qquad
+ \min\big(\norm{u_j+u_l},\norm{u_j-u_l}\big)
+ \le q+(q\bmod2)\qquad (j\ne l).
+\end{equation}
+
+\begin{theorem}[The next two orders]\label{thm:next}
+Under \eqref{eq:pairbasis}, the oriented data determine the signal
+up to translation at order \(q\). Reflection-averaged data determine
+it up to translation and inversion at order \(q+1\). At order \(q\)
+the following bounds on the number of orbits for the averaged data
+are sharp:
+\[
+\begin{array}{c|cc}
+ &q\text{ even}&q\text{ odd}\\ \hline
+ H=\{0\}&1&2^{d-1}\\
+ \text{arbitrary }H&2&2^d
+\end{array}
+\]
+In the second row the maximum over kernels is attainable with
+\(H=\ZZ/3\ZZ\). The condition holds for all minimizing lattices
+in dimensions one and two, for the bases \eqref{eq:balanced},
+for every minimizing lattice in Table~\ref{tab:values}, and in
+dimension three for every sufficiently large \(q\).
+\end{theorem}
+
+\begin{proof}
+The argument in Section~\ref{sec:fibre} works for any such
+preimage, since it uses only the absence of short relations.
+After the allowed symmetries any second signal has coefficients
+\(w_s=\lambda_i z_s\) over \(e_i\), with reciprocal multipliers
+over \(-e_i\) and unchanged coefficients on \(H\). For
+\(m\in\ZZ^d\) write \(\lambda^m=\prod_i\lambda_i^{m_i}\).
+The values \(\lambda^{u_j}\) determine these multipliers modulo
+translations trivial on \(H\), since their common kernel consists
+of the characters of \(\ZZ^d/\Lambda\).
+
+Every \(m\in\Lambda\) of length \(l>0\) gives a word of \(l\)
+signed axes, and its lifts can be chosen to sum to zero. On such
+a lift the product changes by \(\lambda^m\). Thus the oriented
+data at order \(q\) give \(\lambda^{u_j}=1\) for all \(j\).
+For the averaged data, fix one lift for each \(u_j\). Equality
+of real parts gives at most two choices for each
+\(\lambda^{u_j}\), hence at most \(2^d\) orbits.
+
+\paragraph{When the kernel is trivial.}
+Write \(\zeta_i\) for the phase of \(z_{e_i}\).
+Translation orbits are parametrized by
+\(\tau_j=\zeta^{u_j}\) and all choices of \(\tau_j\in\TT\)
+are possible, since the basis matrix is invertible over \(\RR\)
+on angles. The real parts \(\re\tau_j\) are fixed. Inversion
+conjugates every entry. If there are any nonreal entries this
+involution pairs the possible lists, giving at most \(2^{d-1}\)
+orbits. Otherwise there is only one list. At even \(q\) the pair
+part of \eqref{eq:pairbasis} fixes one of
+\(\re(\tau_j\tau_l)\), \(\re(\tau_j\overline{\tau_l})\)
+for each pair. It therefore fixes the relative signs of all
+nonzero imaginary parts. This gives a single orbit.
+
+\paragraph{The effect of a nontrivial kernel.}
+Put \(\xi_s=z_s/\overline{z_s}\). If the data include a lifted
+word of integer sum \(m\) and \(\lambda^m\ne1\), then for every
+zero-sum lift of that word
+\begin{equation}\label{eq:lifts}
+ \prod_s \xi_s=\lambda^{-m},
+\end{equation}
+with factors indexed by the slots of the word. This follows by
+taking the conjugate alternative for its product.
+For a word with at least three slots, constancy in
+\eqref{eq:lifts} forces a common character \(\chi\) of \(H\)
+on all cosets used in the word, in the sense that
+\(\xi_{s+h}/\xi_s=\chi(h)\). Indeed, prescribe two slots
+arbitrarily and use a third to absorb the remaining sum.
+Replacing the prescribed entries \(s,t\) by \(s+h,t-h\)
+equates \(\xi_{s+h}/\xi_s\) to \(\xi_t/\xi_{t-h}\) for all
+\(s,t\). The resulting common value is multiplicative in \(h\).
+The same character works on the opposite cosets by reality.
+
+Suppose that the measured order is \(q\) for even \(q\), or
+\(q+1\) for either parity. If all \(\lambda^{u_j}=1\), we are
+done. Otherwise fix \(u_j\) with \(\lambda^{u_j}\ne1\).
+Every other active row \(u_l\), meaning \(\lambda^{u_l}\ne1\),
+has support meeting that of \(u_j\), by \eqref{eq:pairbasis}
+and \(2q>q+1\). Thus its character is the same.
+For an inactive row \(u_l\), choose the short \(u_j\pm u_l\).
+Its multiplier is nontrivial. Its support contains the coordinates
+of \(u_l\) outside the support of \(u_j\) and meets the support
+of \(u_j\), since cancelling all of \(u_j\) would exhaust the
+length of \(u_l\) and force dependence. Hence a single \(\chi\)
+works on all outer cosets.
+
+Extend \(\chi\) to a character \(\psi\) of \(\GG\). On the coset
+over \(e_i\) write \(\xi_s=\psi(s)\eta_i\), with reciprocal
+constants on the negatives. By \eqref{eq:lifts}, for every active
+row \(\lambda^{u_l}=\eta^{-u_l}\). For an inactive row applying
+the same identity to \(u_j\pm u_l\) shows \(\eta^{u_l}=1\).
+It follows that \(\lambda\eta\) induces a quotient character.
+Consequently \(w\) agrees with a translate of \(\overline z\)
+on the outer cosets. The character \(\chi\) is fixed by \(z\)
+there, so there is at most one such additional translation class
+with unchanged coefficients on \(H\). This gives the bound two
+at even \(q\).
+
+At order \(q+1\) append a slot in \(H\) to the active word
+\(u_j\). The same argument forces \(\xi_h=\chi(h)\) on \(H\)
+because \(\xi_0=1\). The translation relating \(w\) to
+\(\overline z\) on the outer cosets now works on \(H\) as well.
+This proves uniqueness up to the allowed symmetries.
+
+\paragraph{Sharpness.}
+For odd \(q\) take all independent choices
+\(\tau_j=\pm\mathrm{i}\). For a relation \(m=\sum_j n_j u_j\)
+of length \(q\), \(\sum_j n_j\) is odd, by reducing coordinate
+sums modulo two. Its phase \(\prod_j\tau_j^{n_j}\) is purely
+imaginary. All real parts therefore agree. This gives \(2^{d-1}\)
+orbits for trivial \(H\). For even \(q\) use any list with a
+nonreal entry and its simultaneous conjugate.
+
+To realize the second row, take the direct product of the
+quotient with \(H=\ZZ/3\ZZ\). On outer cosets take constant
+unit coefficients with the chosen phases. On \(H\) take a
+positive mean and conjugate unit coefficients of phases
+\(\pi/6,-\pi/6\) on the other two elements. No character of
+\(H\) takes the conjugate list to this list, since
+\(\exp(\mathrm{i}\pi/3)\) is not a cube root of unity.
+Words of length at most \(q\) with nonzero integer sum must use
+exactly \(q\) outer slots. All other words have identical products
+for the chosen signals. Consequently the conjugate lists on the
+outer cosets now give distinct orbits, as claimed.
+
+\paragraph{Verification of the basis condition.}
+Dimension one is immediate. For a minimizing planar lattice
+apply \((x,y)\mapsto(x+y,x-y)\). The new norm is \(\ell^\infty\)
+and the determinant is \(q^2+\delta\), with \(\delta=q\bmod2\).
+The \((q+1)^2\) integer points of \([0,q]^2\) give by pigeonhole
+a lattice vector of norm \(q\). After signed permutations take it
+as \((q,h)\), \(0\le h\le q\). It is primitive in the lattice
+by minimal length. Complete it to a positive basis with second
+row \((x,y)\), \(0\le x<q\). Then
+\[
+ y=q+(\delta+hx)/q .
+\]
+If \(x=0\), then \(\delta=0\) and the difference of the two
+basis vectors has norm \(q\). If \(x>0\), the second row minus
+the first has first coordinate of absolute value less than \(q\)
+and second coordinate \(q+(\delta-h(q-x))/q>0\).
+It follows that \(h(q-x)\le\delta\). For \(\delta=0\) we have
+\(h=0\) and can use the original basis. For \(\delta=1\), the
+coordinates in the transformed lattice have equal parity, so
+\(h\ge1\), \(h=1,\ x=q-1\). The basis \((q,1),(-1,q)\)
+satisfies the required bounds. Transforming back proves the claim.
+
+For \eqref{eq:balanced} the single and pair sums were computed
+in Lemma~\ref{lem:balanced}. The eventual assertion follows from
+Theorem~\ref{thm:eventual}. For each minimizing form in the table
+the finite test of Section~\ref{sec:finite} finds three vectors
+of length \(q\) of absolute determinant \(L_3(q)\) satisfying
+\eqref{eq:pairbasis}.
+\end{proof}
+
+\begin{example}
+For the modulus \(27\) in Example~\ref{ex:27}, a suitable basis is
+\[
+ (1,-2,-2),\quad (1,-1,3),\quad (2,2,-1).
+\]
+Its absolute determinant is \(27\). Through order four three
+phases are free. Order five leaves at most four orbits, a bound
+attained by taking the following four phase triples in units of
+\(\pi/54\):
+\[
+ (19,-5,1),\quad (3,-15,3),\quad (7,1,-11),\quad (-9,-9,-9).
+\]
+Multiplication by the displayed basis matrix gives
+\(27(1,\pm1,\pm1)\). Order six gives a single orbit in the
+fibre of each signal. The jump to eight orbits at order five
+occurs after taking the product with a three-element kernel
+and adjoining the four negative triples as in the proof.
+\end{example}
+
+\section{Finite checks and open questions}\label{sec:finite}
+
+\subsection{A reproducible calculation of the indices}
+For clarity, Table~\ref{tab:values} uses all row Hermite normal forms
+\[
+ \begin{pmatrix} a&u&v\\0&b&w\\0&0&c\end{pmatrix},\qquad
+ abc=n,\quad a,b,c>0,\quad 0\le u<b,\quad 0\le v,w<c .
+\]
+The search starts at \(V\), uses \(c\ge q\), and stops at the
+first admissible index, counting all minimizers at that index.
+Set \(K=q-1\). For the row coefficients \(x,y,z\), minimize
+over \(z\) by taking the distance of \(xv+yw\) to \(c\ZZ\).
+One must reject a form if and only if
+\begin{equation}\label{eq:hnf}
+ |ax|+|xu+by|+\operatorname{dist}(xv+yw,c\ZZ)\le K
+\end{equation}
+for some \((x,y)\ne(0,0)\). By an overall sign it suffices to
+try \(0\le x\le\lfloor K/a\rfloor\), then those \(y\) with
+\(|xu+by|\le K-ax\). For \(x=0\) only positive \(y\) are needed.
+The program groups the possible \(v\)'s into a bit set, removing
+precisely the values satisfying \eqref{eq:hnf}. It checks each
+surviving basis again by direct membership of short vectors.
+For each survivor it extracts the vectors of length \(q\) up to
+sign and tests triples against \eqref{eq:pairbasis} and the
+determinant. The quotient is cyclic exactly when the gcd of the
+minors of order two is one, by Smith normal form. At \(q=9\) all eight
+minimizers have noncyclic quotient. Restricting to cyclic groups
+would already change this example. A cyclic example of index
+\(145\) has steps \(1,9,61\).
+
+\subsection{Checking the dimension independently}
+For a support choose shortest words from zero to each element of
+the generated subgroup. Use one signed gain variable per opposite
+pair, setting gains of involutions to zero. For each edge
+\(x\longrightarrow y=x+a\) close the two shortest words by this
+edge, recording its gain equation at length
+\(\operatorname{dist}(0,x)+1+\operatorname{dist}(0,y)\).
+These equations through length \(k\) span all of \eqref{eq:gain}.
+Indeed on a closed word of length at most \(k\) every edge has
+such a length at most \(k\), by the prefix and suffix of that word.
+Adding its edge equations cancels the chosen paths.
+
+The supplementary program uses integer elimination. On 25 finite
+abelian group types of orders two through seventeen it enumerates
+\(37\,172\) symmetric supports containing zero, including those
+that do not generate. For \(4\le k\le14\) this gives \(408\,892\)
+support and order pairs. It checks the density bound, the dimension
+at equality and the number of cosets of the stabilizer. There are
+50 equalities for \(d=1\) and three for \(d=2\). The smallest
+three-dimensional equality quotient has order 27, so 15 targeted
+examples with kernels of orders one, two and three supplement
+this search. These finite checks do not justify extrapolation.
+
+\subsection{Exact orbit check}
+For the last example of Section~\ref{sec:next} the accompanying
+program uses phases modulo \(108\), in units of \(\pi/54\).
+It compares coefficients for every zero-sum multiset of one
+through six frequencies. There are \(75\) such multisets on
+the seven-point support and \(3\,883\) on its threefold preimage.
+Among the eight signed phase lists the averaged arrays give
+one class through order five in each experiment. Order six
+separates the four or eight actual orbits. The oriented arrays
+already distinguish all eight lists at order five.
+
+\subsection{Scope}
+The argument concerns exact correlations on real signals, allowing
+repeated offsets. It does not supply a noise bound, a reconstruction
+algorithm for arbitrary data, or a continuous family inside a finite
+alphabet of signals. The result for \(d=3\) leaves the possible
+finite gap in Remark~\ref{rem:gap}. There is also a natural
+higher-dimensional question.
+
+\begin{question}
+For \(d\ge4,\ k\ge4\), when does
+\(F(k,d)=(2d+1)/L_d(k+1)\) hold? When equality holds, are all
+maximizing supports full preimages of signed coordinate vectors
+and the origin?
+\end{question}
+
+The lattice construction gives the lower bound in every dimension.
+For an upper bound the comparison is with an actual lattice index.
+The cardinality of the integer ball alone already fails to give the
+correct denominator at \(d=3,\ k=4\).
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB}
+A.~Agulnick and T.~Busick-Warner.
+\emph{Higher-order autocorrelations on finite abelian groups}.
+\href{https://arxiv.org/abs/2604.13310}{arXiv:2604.13310}, 2026.
+
+\bibitem{BH}
+U.~Betke and M.~Henk.
+\emph{Densest lattice packings of 3-polytopes}.
+Computational Geometry \textbf{16} (2000), 157--186.
+\href{https://arxiv.org/abs/math/9909172}{arXiv:math/9909172}.
+
+\bibitem{CO}
+W.~R.~Casper and B.~Orozco.
+\emph{Reconstructing rational functions on finite abelian groups with
+higher autocorrelations}.
+\href{https://arxiv.org/abs/2503.21022}{arXiv:2503.21022}, 2025.
+
+\bibitem{CL}
+R.~Cools and J.~N.~Lyness.
+\emph{Three- and four-dimensional \(K\)-optimal lattice rules of
+moderate trigonometric degree}.
+\href{https://doi.org/10.1090/S0025-5718-01-01326-6}{Mathematics
+of Computation \textbf{70} (2001), 1549--1567}.
+
+\bibitem{DV}
+M.~DeVos.
+\emph{A short proof of Kneser's addition theorem for abelian groups}.
+\href{https://arxiv.org/abs/1303.3539}{arXiv:1303.3539}, 2013.
+
+\bibitem{EK}
+D.~Edidin and J.~Katz.
+\emph{The reflection invariant bispectrum: signal recovery in the
+dihedral model}.
+\href{https://arxiv.org/abs/2408.09599}{arXiv:2408.09599}, 2024.
+
+\bibitem{Ev}
+J.-H.~Evertse.
+\emph{Mahler's work on the geometry of numbers}.
+\href{https://www.math.leidenuniv.nl/~evertsejh/19-mahlerselecta-gn.pdf}{Documenta
+Mathematica, Extra Volume Mahler Selecta (2019), 29--43}.
+
+\bibitem{Ly}
+J.~N.~Lyness.
+\emph{Notes on lattice rules}.
+\href{https://www.sciencedirect.com/science/article/pii/S0885064X03000050}{Journal of Complexity \textbf{19} (2003), 321--331}.
+
+\bibitem{Os}
+N.~N.~Osipov.
+\emph{Sets of lattice cubature rules that are optimal in terms of the
+number of nodes and exact on trigonometric polynomials in three
+variables}.
+\href{https://www.mathnet.ru/eng/zvmmf698}{Computational Mathematics
+and Mathematical Physics \textbf{45} (2005), 202--212}.
+
+\bibitem{OCN}
+N.~N.~Osipov, R.~Cools and M.~V.~Noskov.
+\emph{Extremal lattices and the construction of lattice rules}.
+\href{https://doi.org/10.1016/j.amc.2010.09.065}{Applied Mathematics
+and Computation \textbf{217} (2011), 4397--4407}.
+
+\bibitem{W}
+Y.~Wang.
+\emph{Sharp Fourier density bounds and stability for reflection-averaged correlations}. Selected Papers,
+no.~28, 2026.
+
+\bibitem{Wh}
+J.~V.~Whitworth.
+\emph{On the densest packing of sections of a cube}.
+\href{https://doi.org/10.1007/BF02415557}{Annali di Matematica Pura
+ed Applicata \textbf{27} (1948), 29--37}.
+
+\bibitem{Zo}
+X.~Zou.
+\emph{Tilting the three-dimensional toric code for distance-optimal
+lattices and their memory costs}.
+\href{https://arxiv.org/abs/2611.37781}{arXiv:2611.37781}, 2026.
+\end{thebibliography}
+\end{document}

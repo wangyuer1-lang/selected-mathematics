@@ -1,0 +1,1034 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{62H17, 15A69, 14N07}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\title{Local and global identification of separated product mixtures}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Local and global identification of separated product mixtures},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider $r$ positive components of a product mixture on $m$ finite alphabets. In each variable assume only that the $r$ probability vectors are pairwise distinct and strictly positive. For $m\ge r+1$ we prove equivalence of local uniqueness, full column rank of the parameter differential and uniqueness even against complex decompositions of length at most $r$. Every infinitesimal ambiguity integrates to an analytic family and the local fiber is smooth. A second criterion uses vector polynomials on a line, with a degree allowance for exceptional labels. The rank test uses a Gram matrix of polynomial size without expanding the joint law. For $m=r\ge5$ we construct a rational binary law with exactly
+two minimal complex decompositions. Both are positive and
+locally isolated. Interpolation on a rational curve with one
+node gives the two decompositions and excludes further ones. The proof treats repetitions in competing decompositions and first derivatives in the same interpolation argument.
+\end{abstract}
+\section{Identification by rank and by polynomial certificates}
+
+\label{sec:mxmain}
+Let $E_j=\RR^{n_j}$ have mass functional $\sigma_j$ summing the entries. A product component has normalized factors $p_{ij}\in E_j$ with $\sigma_j(p_{ij})=1$. Write
+\[
+   P_i=\bigotimes_{j=1}^m p_{ij},\qquad
+   \Phi(\lambda,p)=\sum_{i=1}^r\lambda_iP_i,\qquad
+   b=r\left(1+\sum_{j=1}^m(n_j-1)\right).
+\]
+We consider $r\ge2$. The original $\lambda_i$ and entries of $p_{ij}$ are strictly positive and $\sum_i\lambda_i=1$. Call this mixture \emph{separated} if for each $j$ the $r$ vectors $p_{1j},\ldots,p_{rj}$ are pairwise distinct. A particular state need not distinguish them all. The observations are the entries of the exact joint law. No individual component labels are observed.
+
+Use all $r$ weight variables in the Jacobian $J$, and affine coordinates of dimension $n_j-1$ on each factor. Summing all entries of $\Phi$ gives the total weight. Consequently every vector in the kernel already preserves total mass. Local questions concern the given labelled parameter point. The finite action of permutations is free there and does not affect local uniqueness.
+
+\begin{theorem}\label{thm:mxmain}
+For a separated mixture with $m\ge r+1$ the following are equivalent.
+\begin{enumerate}
+\item $J$ has rank $b$.
+\item The given labelled mixture is isolated in its positive real fiber.
+\item Its expression as a probability mixture of at most $r$ product distributions is unique up to permutation. Competing factors may have zeros or coincidences.
+\item Every expression as a sum of at most $r$ nonzero complex product tensors consists of the same weighted tensors, up to order. Factor scalings inside each tensor are immaterial.
+\end{enumerate}
+The local positive fiber is real analytic and smooth of dimension $b-\rank J$. Every kernel vector is the velocity of a real analytic arc in this fiber.
+\end{theorem}
+
+\subsection{A certificate written only in the original parameters}
+
+\label{sec:mxcert}
+Choose once for each $j$ a real linear form $\ell_j$ taking pairwise distinct values on the $r$ vectors of that variable. This requires avoiding finitely many proper hyperplanes.
+
+\begin{definition}\label{def:mxcert}
+A polynomial certificate consists of a reference variable $j_0$, the real numbers $t_i=\ell_{j_0}(p_{ij_0})$, a partition of the original labels into $G,B,O$ with $G$ nonempty, and real vector polynomials $V_j(t)\in E_j[t]$ of degrees $d_j\ge1$ with no common factor among the entries of each individual vector. Require the following.
+\begin{enumerate}
+\item The reference has degree one and satisfies $\sigma_{j_0}(V_{j_0}(t))=1$ and $\ell_{j_0}(V_{j_0}(t))=t$ identically.
+\item For $i\in G$, all $V_j(t_i)$ are proportional to $p_{ij}$. For $i\in B$ all but one are proportional. The exceptional coordinate can depend on $i$ and cannot be $j_0$. One may allow agreement there as well. For $i\in O$ no condition is imposed.
+\item The degree and exception counts obey
+\begin{equation}\label{eq:mxdegree}
+                         \sum_j d_j+|B|+2|O|\le 2r-2 .
+\end{equation}
+\end{enumerate}
+The exceptional vector need not be a probability vector. Only projective agreement at the specified points matters.
+\end{definition}
+
+\begin{theorem}\label{thm:mxcert}
+In the range of Theorem~\ref{thm:mxmain}, the equivalent uniqueness conditions fail precisely when a polynomial certificate exists. Existence implies a nonconstant positive analytic family even without the restriction $m\ge r+1$.
+\end{theorem}
+In particular the weight values do not enter the test as long as they are positive. Degrees and exceptional assignments can be enumerated finitely. With these choices fixed, proportionality is a linear condition on the polynomial coefficients. Avoid zero evaluations by avoiding finitely many proper subspaces of the solution space and remove common factors. On $G\cup B$ at least two labels are required by the budget and $m\ge3$. In our construction every factor has at least two prescribed distinct values. More generally, a search can demand nonconstant projective vectors by checking that some pair of coefficient vectors is independent, an open condition tested by polynomial identities. The Jacobian test below avoids this enumeration.
+
+\subsection{A rank calculation without the joint table}
+
+\label{sec:mxgram}
+The columns of $J$ are $P_i$ and tensors obtained by replacing one $p_{ij}$ by $e_s-e_{n_j}$, $1\le s<n_j$, and multiplying by $\lambda_i$. Remove the nonzero scalars. Compute the Gram matrix of the resulting $b$ columns by the rule
+\[
+    \left\langle\bigotimes_j u_j,\bigotimes_j v_j\right\rangle
+             =\prod_j\langle u_j,v_j\rangle.
+\]
+Its rank over $\RR$ is $\rank J$. Thus $O(b^2\sum_j n_j+b^3)$ arithmetic operations and $O(b^2)$ auxiliary storage suffice, apart from the input. For rational parameters, clearing denominators and using exact elimination gives a polynomial bit algorithm. Indeed entry lengths before elimination are polynomial in the input size, and every minor has polynomial bit length by the determinant bound. For $r=10$ and eleven binary variables this is a $120$ by $120$ matrix. The full law has $2048$ entries.
+
+\paragraph{Literature and scope.}
+Universal separation thresholds and their sharp examples are studied by Tahmasebi, Motahari and Maddah-Ali \cite{MXTa}. With $2r-1$ separated factors the standard tensor uniqueness argument already applies, as does the splitting method of Lovitz and Petrov \cite{CRLP}. The question here is pointwise uniqueness \emph{below} a universal guarantee. We test specified parameters. We do not give a general inversion algorithm from arbitrary observed tables or sampling bounds. For statistical learning under quantitative assumptions see Gordon et al.~\cite{MXG}.
+
+The proof uses spaces of coordinatewise products. Related invariant-subspace arguments occur in Gordon and Schulman \cite{CRGS} and the squarefree-moment bound in \cite{CRCS}. In the distinct-point case with no invariant summand, the one-step interpolation argument is closely related to the product-code result of Mirandola and Z\'emor \cite[Lemma 4.4]{MXMZ}. We give the needed argument with both repeated values and derivatives.
+
+\paragraph{Plan.}
+The proof has two parts. We first show why local information controls the full fibre for $m\ge r+1$. Section~\ref{sec:ndbegin} then constructs examples at $m=r$ and determines their entire fibres. This second task requires ruling out a third decomposition as well as exhibiting two.
+
+A competing decomposition gives a weighted relation. A singular differential gives a relation with first derivatives. In both cases we find two factors linked by one projectivity, then grow a polynomial curve one factor at a time. In the first case this produces a certificate, in the second an integration of the specified velocity. The quantitative distinction between these two tasks matters because isolated competing decompositions do occur outside our range.
+
+\subsection{Why a polynomial certificate produces other mixtures}
+
+\label{sec:mxmove}
+Let $C(t)=\bigotimes_j V_j(t)$ have degree $D=\sum_j d_j$. Put $g=|G|$, $l=|B|$. Inequality~\eqref{eq:mxdegree} is $D\le 2g+l-2$. Write $\lambda_iP_i=c_i C(t_i)$ for $i\in G$, with $c_i\ne0$. Consider the polynomial map
+\[
+      (z_i,u_i,v_h)\ \longmapsto\
+      \sum_{i\in G}u_i C(z_i)+\sum_{h\in B}v_h C(t_h)
+\]
+at $z_i=t_i$, $u_i=c_i$, $v_h=0$. Its target is the linear span of the coefficient vectors of $C$. The differential spans this target. In fact any linear form vanishing on its image gives a scalar polynomial of degree at most $D$ vanishing doubly at every good label and singly at the $l$ other nodes. This polynomial is identically zero, by the degree bound.
+
+The analytic implicit function theorem gives a level manifold of dimension at least $2g+l-(D+1)\ge1$. Some velocity moves a good node. To see this without an assumption on the coefficient rank, use the same map with $C(t)$ replaced by $(1,t,\ldots,t^D)$. Its differential has full row rank by the same argument. Deleting one chosen derivative column still leaves full row rank, since $2g+l-1>D$. Hence its kernel, contained in that of the original differential, allows that node to move.
+
+For $h\in B$, absorb $v_h C(t_h)$ into $\lambda_hP_h$. This sum stays simple because the two tensors have all but at most one factor in common projectively. The omitted labels stay fixed. Each tensor being varied is close to a strictly positive nonzero tensor. It can be normalized analytically by taking its mass as weight and its one-factor marginals divided by mass as its factors. Total mass stays one, and the reference contrast at the moving node changes. This proves the sufficient direction of Theorem~\ref{thm:mxcert}, with a nonzero parameter velocity.
+
+\begin{example}
+If all factors are projectively linked along one line, take every label good and every degree one. For $m=2r-2$ the displayed map gives at least a one-dimensional level manifold. One more separated observation rules out every certificate since $D\ge m$.
+\end{example}
+
+\section{Relations between components and their first derivatives}
+
+\label{sec:mxrels}
+We describe two sources of relations. The ordinary case uses $K=\CC$ and the derivative case uses $K=\RR$. For the ordinary case choose real normalizing linear forms on all factors nonzero on every vector under consideration, including those of a proposed complex expression. Normalize by these forms, absorbing all scalars in the weights. The original projective values stay real. For the derivative case keep the original mass forms.
+
+\paragraph{Ordinary relation.}
+Subtract the proposed expression from the original one. Partition the summands into minimal nonempty zero subsums of these \emph{given} signed weights. No linear independence assertion about proper sublists is needed. In a nontrivial competitor some subsum involves at least two original labels. Otherwise the $r$ originals would each use at least one competitor, forcing one-to-one equality. We will see that there is at most one subsum with two or more originals. Use $a$ for its number of originals and $N$ for its total length. Its records have normalized factors indexed by $i$. The functional on $K^N$ is $L(f)=\sum_i c_i f_i$ with all $c_i\ne0$.
+
+\paragraph{Derivative relation.}
+Absorb the positive weight of each label into its factor velocities $q_{ij}$, which have mass zero. A kernel vector says
+\begin{equation}\label{eq:mxtangent}
+        \sum_i (c_i P_i+\dot P_i)=0,\qquad
+        \dot P_i=\sum_j p_{i1}\otimes\cdots\otimes q_{ij}
+                         \otimes\cdots\otimes p_{im}.
+\end{equation}
+Here $c_i$ is the weight velocity. Remove inactive labels, then take a minimal zero subsum of the remaining label contributions. Use a local algebra $A_i=K[\epsilon_i]/(\epsilon_i^2)$ if some $q_{ij}\ne0$ and $A_i=K$ otherwise. In the first case the normalized array uses factor $p_{ij}+\epsilon_i q_{ij}$, and $L_i(u+v\epsilon_i)=c_i u+v$. In the second $L_i(u)=c_i u$ with $c_i\ne0$. Let $a$ be the number of labels and $N=\sum_i\dim A_i\le2a$. A single active contribution cannot vanish, by taking total mass and one-factor marginals.
+
+In both cases work in $A=\prod_i A_i$ with $L=\sum_iL_i$, taking every $A_i=K$ in the ordinary case. The pairing $L(fg)$ is nondegenerate. On a double label its matrix is $\left(\begin{smallmatrix}c_i&1\\1&0\end{smallmatrix}\right)$.
+
+\subsection{Finding a block with one-dimensional increments}
+
+\label{sec:mxchain}
+For a set $S$ of factors write $V_S\subset A$ for the space of evaluations of linear forms on the projected products. It contains $1$ by normalization, and $V_S V_T$ spans $V_{S\cup T}$ for disjoint $S,T$. Let $R_S=\dim V_S$ and let $T$ denote the complementary set when clear. Nondegeneracy and $L(V_{[m]})=0$ imply
+\begin{equation}\label{eq:mxdual}
+                         R_S+R_T\le N .
+\end{equation}
+No $V_S$ is stable under the indicator of a proper nonempty set of labels. Such stability would also hold after multiplying by the complementary variables, giving a proper zero subsum. Call this property connectedness. In the ordinary case it is exactly the absence of a direct-sum partition of the product columns.
+
+Whenever the relation contains at least two originals, adding any unused variable to $S$ increases $R_S$ by at least one. Otherwise $V_S$ is stable under a contrast taking distinct values on those originals, hence under a nontrivial indicator by univariate interpolation. For double labels interpolate with zero first derivative at every distinct value. Thus every such relation has $N\ge m+2$. In the ordinary case $2(m+2)>2r$ proves uniqueness of the large subsum. Each unused original consumes at least one competitor, so $N\le2a$. In the derivative case the same bound on two subsums shows that all active labels form one minimal subsum. In either case
+\begin{equation}\label{eq:mxbudget}
+             a\ge3,\qquad m\ge a+1,\qquad m+2\le N\le2a .
+\end{equation}
+
+Put $h(S)=2|S|+1-R_S$. The full set has $h([m])\ge4$. Remove variables as long as a single removal leaves $h\ge2$. At the stopping set $S$ of size $s$, adding a variable increases $h$ by at most one. Consequently
+\[
+    s\ge2,\quad h(S)=2,\quad R_S=2s-1,\quad
+    R_{S\setminus\{j\}}=2s-2\quad(j\in S).
+\]
+For its complement,~\eqref{eq:mxdual} gives $2s-1+(m-s)+1\le2m-2$, so $|T|\ge2$. Reversing the removals gives an order from this block to all variables with $h\ge2$ throughout. The next steps show that $s=2$ and the two variables are linked by a projectivity.
+
+\subsection{One new dimension and a univariate space}
+
+\label{sec:mxpower}
+In the stopping block set $V=V_S$. Pick $j\in S$ and a generic scalar contrast $x$ of its normalized factor, separating all different ordinary values. In the derivative case choose it also with nonzero derivative whenever this factor varies to first order. Write $U=V_{S\setminus\{j\}}$. Then $V=U+xU$ and $\dim V=\dim U+1$, since $x$ cannot stabilize $U$. Every scalar contrast $y$ of \emph{any} one factor of $S$ satisfies
+\begin{equation}\label{eq:mxone}
+                          \dim(V+yV)\le\dim V+1 .
+\end{equation}
+Indeed multiplication by $y$ takes the corresponding deletion hyperplane into $V$.
+
+Let $M$ be the largest $x$-invariant subspace of $U$. Split into fibers indexed by the distinct scalar residues $z$ of $x$. In the derivative case each fiber consists of one label. Polynomial indicators give $M=\bigoplus_z M_z$ with $M_z$ supported on that fiber. In the quotient by $M$, let $\bar U$ denote the image. It has no nonzero $x$-invariant subspace. The spaces
+\[
+    U_l=\{u\in\bar U:x^i u\in\bar U\text{ for }0\le i\le l\}
+\]
+drop by at most one dimension at each step. The next condition asks that $x^l u$ lie in the hyperplane $U_1$. Equality at a nonzero step would give an invariant space since $xU_l\subset U_{l-1}$. Thus for $d=\dim\bar U+1\ge2$ a nonzero $w\in U_{d-2}$ generates
+\begin{equation}\label{eq:mxrs}
+                 V/M=w\,K[x]_{<d},\qquad \bar U=w\,K[x]_{<d-1}.
+\end{equation}
+Here the subscript denotes a degree bound before evaluation. The first $d-1$ powers acting on $w$ are independent, since a first dependence would give an invariant span inside $\bar U$. The next adds one dimension by construction.
+
+On every fiber the local restriction of $V/M$ is nonzero. Otherwise the whole local restriction of $V$ lies in its supported subspace $M_z$ and the fiber indicator stabilizes $V$. In the ordinary case this local quotient has dimension one. At a double label where $x$ has nonzero derivative, $M_z=0$, since every nonzero invariant subspace there contains $\epsilon_i$ supported at $i$, contradicting $L(V)=0$. The local quotient there is two-dimensional and $w$ is a unit, since $V$ contains $1$ and $x$.
+
+\subsection{Removing internal fiber directions}
+
+\label{sec:mxlocal}
+Let $k$ be the sum of the local quotient lengths in~\eqref{eq:mxrs}, one at each ordinary residue and two precisely at the labels with nonzero derivative of $x$. The evaluation ring is
+\[
+                    K[t]/F,\qquad F=\prod_z(t-z)^{l_z},
+                    \quad l_z\in\{1,2\},\quad \deg F=k.
+\]
+Here at a double point one evaluates at $x=z+x'_i\epsilon_i$. By interpolation $d<k$, since otherwise the quotient is the full direct sum and every fiber indicator stabilizes $V$. A space $K[t]_{<d}$ on local lengths of total $k>d$ cannot split by a partition of the residues. A part of length $c$ has restriction rank $\min(c,d)$, and the two ranks sum to more than $d$.
+
+We record a consequence for ordinary fibers. Delete one ordinary residue $z$ by restricting $V$ to its complement. If $k-d\ge2$, the restriction is connected. The same is true if one first requires zero restriction on $z$ and then deletes it, even when $k-d=1$. In the second case the polynomial factor $(t-z)$ lowers both $k$ and $d$ by one. To justify the assertion for the entire space, in either case the vectors supported on a single remaining fiber are exactly $M_u$ there, since after the operation the polynomial dimension is positive and smaller than the number of remaining residues. An indicator preserving the space must preserve every $M_u$. It acts by an idempotent scalar on every local quotient line. All these scalars agree by the preceding rank argument. Extending the indicator by this common value on the deleted fiber preserves $V$ in~\eqref{eq:mxrs}, proving the assertion.
+
+\begin{lemma}\label{lem:mxlocals}
+In the ordinary case the local restriction of $V$ at each fiber is stable under every scalar contrast $y$ from $S$. If $k-d\ge2$, in either case $M=0$.
+\end{lemma}
+\begin{proof}[Proof of the local assertion]
+If multiplication by $y$ fails to preserve an ordinary local restriction, the map $V\to A/V$ induced by $y$ has rank one by~\eqref{eq:mxone}, detected on that fiber. It therefore takes each vector zero there to zero in $A/V$. The space with zero restriction and the fiber removed would be stable under $y$. This contradicts connectedness, since outside a fiber at least two of the original labels remain and a generic $y$ separates them. The argument is for generic contrasts and hence extends to all by linearity.
+\end{proof}
+
+\subsection{Why the stopping block consists of two linked variables}
+
+\label{sec:mxlink}
+\begin{proof}[Completion of Lemma~\ref{lem:mxlocals}]
+Suppose $k-d\ge2$. If $yM_z$ is not in $M_z$ at an ordinary fiber, its image modulo $V$ is nonzero, since the supported part of $V$ is exactly $M_z$. By~\eqref{eq:mxone} this image generates the obstruction to stability under $y$ and is supported at $z$. Consequently deleting $z$ makes the restriction stable under $y$, impossible as above. Thus all $y$ preserve both the local space and $M_z$. On their quotient line each acts by a scalar. If $y$ has any different value on this fiber, projection onto that other value maps the local space into $M_z$ by interpolation in $y$. Applying it just on this fiber would preserve $V$, a forbidden splitting. Every factor in $S$ is therefore constant on each $x$-fiber, so $M=0$.
+
+For derivatives a possible $M_z\ne0$ occurs only at a label with zero $x$ derivative. It would have to be a line in a double label, contained in $\ker L_i$ and containing a vector with nonzero constant term. The local restriction then has dimension two, so some factor of $S$ has nonzero derivative there. Choose its contrast $y$ with that property and separating the originals. It takes $M_z$ outside itself. The same rank-one argument gives stability under $y$ after deletion. Here the deleted label has quotient length one. An indicator of any set of remaining labels automatically preserves the local $M_u$, and would split the polynomial quotient of length $k-1>d$. This contradiction proves $M=0$.
+\end{proof}
+
+Assume still that $k-d\ge2$. By~\eqref{eq:mxrs} $V$ is a weighted space of polynomials of degree less than $d$. For ordinary data one now works on the distinct $x$-values, and for derivatives all first-order changes in $S$ occur at the doubled residues of $x$. The multiplier $w$ is invertible in this evaluation ring since $1\in V$.
+
+Take any $d+2$ units of local length including three fixed distinct original residues, retaining the value whenever a derivative is included. By~\eqref{eq:mxone}, after removing the common weight, the spaces $K[t]_{<d}$ and $yK[t]_{<d}$ on this restriction have a common nonzero annihilating functional. We next identify this functional. Here $d=2s-1\ge3$, so we can include the three fixed residues and any one additional local factor of length at most two.
+
+\section{Interpolation at simple and double nodes}
+
+\label{sec:mxpolydual}
+For a monic polynomial $F$ of degree $k$, let $\Lambda_F$ pick out the coefficient of $t^{k-1}$ in the remainder modulo $F$. The pairing $\Lambda_F(fg)$ is perfect, by multiplying a nonzero representative by the power bringing its leading term to degree $k-1$. Thus in $K[t]/F$
+\begin{equation}\label{eq:mxann}
+       (K[t]_{<d})^\perp=K[t]_{<k-d}
+\end{equation}
+under this pairing, by degree and dimension. The restriction of the pairing to each local factor is perfect as well, since distinct local ideals in the product ring have zero product.
+
+Apply~\eqref{eq:mxann} on the restriction of length $d+2$ just chosen. The common annihilator has the form $\Lambda_F(b\,\cdot)$ with $\deg b\le1$, $b\ne0$, and $by=a$ on the restriction with $\deg a\le1$. For a generic contrast $y$ of any factor in $S$, its three fixed original values are distinct. Hence $a,b$ are independent. Otherwise $y$ could differ from a constant on at most one of those residues. The denominator $b$ cannot vanish at an observed value, and the same projectivity $a/b$ is determined by the three originals on each restriction. It holds on all evaluated lengths, including first derivatives.
+
+For a factor of any alphabet size take such a generic $y$. Replacing the parameter $x$ by $y$ changes the weighted polynomial representation only by an invertible multiplier, by homogenization to degree $d-1$. Write the new weight as $w'$. The deletion hyperplane for this factor lies in $\{v\in V:yv\in V\}=w'K[y]_{<d-1}$ and hence equals it. For every other scalar contrast $z$ of that same factor,
+\[
+                         z K[y]_{<d-1}\subset K[y]_{<d}.
+\]
+Taking the constant first shows that $z$ is represented by a polynomial of degree $c<d$. If $c\ge2$, multiplication by $y^{d-c}$ gives degree exactly $d<k$, a contradiction. Thus all contrasts are affine in $y$. Each factor is a projective line parametrized in degree one.
+
+The tensor obtained from these $s$ factors is represented up to an invertible scalar by products of linear polynomials, so $R_S=2s-1\le s+1$. Hence $s=2$. It remains to exclude $k-d=1$.
+
+\subsection{Ruling out a single relation after grouping}
+
+\label{sec:mxlast}
+Suppose $k-d=1$. In the ordinary case the first assertion of Lemma~\ref{lem:mxlocals} implies that each local restriction contains every function of the distinct $S$-records on that fiber. It contains $1$ and is stable under their separating coordinate functions. In the derivative case the local restriction is one-dimensional at unchanged $S$-records and two-dimensional whenever some derivative in $S$ is nonzero. In both cases
+\[
+             \sum_z\dim(V|_z)=\dim M+k=R_S+1=2s.
+\]
+Consequently the distinct ordinary $S$-columns, or the $S$-columns and their nonzero derivative columns, have exactly one relation up to scalar. Recall $u=|T|\ge2$.
+
+\paragraph{Ordinary records.}
+Group by the distinct $S$-records. The corresponding sums of weighted $T$-products are nonzero by minimality. They are all proportional to a common tensor $Q$, because contracting by every functional of $T$ gives the single relation on $S$. No two originals are grouped together.
+
+If one original forms a singleton group, $Q$ is its complementary product. Each other original differs from it in every complementary coordinate, so needs at least two additional records in its group. Indeed a nonzero combination with both coefficients nonzero of two simple tensors differing in at least two factors has matrix rank two in a suitable flattening. This would require at least $1+3(a-1)>2a$ records. Otherwise every original is paired with exactly one competitor and there are no further groups. Then $a=2s$ and $u\ge s+1\ge3$.
+
+If $Q$ is simple, every original must agree with it in at least $u-1$ complementary factors. At most one original can agree in each factor, impossible. If $Q$ is not simple, it has rank two. A mode of matrix rank one in $Q$ would force that same factor in all originals, because the two complementary products after deleting that mode must be independent. Thus in every representation the two summands differ in all factors. Such a two-term decomposition for $u\ge3$ is unique as a pair of projective products. Flatten off one factor. The span of the two remaining products contains only their two projective simple points, by the same matrix rank observation. The first factors follow by expansion in that basis. This cannot account for $a\ge4$ distinct originals.
+
+\subsection{The derivative case of a single relation}
+
+\label{sec:mxdlast}
+Write $P_{i,S},P_{i,T}$ for the projected products and $\dot P_{i,S},\dot P_{i,T}$ for their derivatives. Relation~\eqref{eq:mxtangent} becomes
+\[
+ \sum_i P_{i,S}\otimes(c_iP_{i,T}+\dot P_{i,T})
+          +\sum_{i:\dot P_{i,S}\ne0}\dot P_{i,S}\otimes P_{i,T}=0.
+\]
+The complementary coefficients must again lie on one common line, allowing zero coefficients. Since $P_{i,T}$ are pairwise distinct projectively, at most one label can have $\dot P_{i,S}\ne0$. If one does, its $P_{i,T}$ spans that line. At every other label $c_iP_{i,T}+\dot P_{i,T}$ is nonzero and is a linear combination of tensors with at most one factor changed from $P_{i,T}$. The common product differs from $P_{i,T}$ in every factor. Contracting two factors by forms killing the corresponding entries of $P_{i,T}$ and nonzero on the common product shows impossibility.
+
+If none does, $a=2s$ and $u\ge3$. The two spaces of products with at most one change, taken in linear span at two distinct originals, have zero intersection. Use bases starting with the two independent original vectors in each factor. A basis word cannot have at least $u-1$ copies of the first symbol and at least $u-1$ of the second. Yet both spaces contain the same nonzero line. This excludes $k-d=1$ in both settings.
+
+\begin{proposition}\label{prop:mxstart}
+In the order from Section~\ref{sec:mxchain} the stopping block has size two. Its factors lie on projective lines linked by one projectivity, including first derivatives when present. The later blocks satisfy $R_S\le2|S|-1$.
+\end{proposition}
+
+We now keep the first of these variables as reference. Its generic contrast gives the parameter $x$. For a label where this contrast has nonzero derivative we use length two. Otherwise we use length one. Thus in ordinary data $k$ is the number of distinct reference values, including those of competitors. For derivatives $k=a+$ the number of nonzero reference derivatives. These local lengths stay fixed for all remaining steps.
+
+\section{Extending the curve one factor at a time}
+
+\label{sec:mxcurve}
+For a block $S$ in this order let $H_z$ be the local span of its product columns at reference value $z$. In ordinary data these are all the records with that value. For derivatives take the product and its derivative at that label. Write $\rho_z=\dim H_z$ and $D_z=K[t]/(t-z)^{l_z}$ for the fixed local algebras, with $F$ as before. Denote the tuple of all $D_z$ by $D_*=K[t]/F$. We use $D_z^*$ for the linear dual. We establish the following properties by induction on $s=|S|$.
+\begin{enumerate}
+\item There is a tensor polynomial $C(t)=\bigotimes_{j\in S}V_j(t)$ of degree $d-1$ with primitive vector factors of positive degree. Primitive means their entries have no nonconstant common divisor. The coordinate polynomials of $C$ span $K[t]_{<d}$, with $s+1\le d<k$.
+\item For every $z$ the image of
+\[
+      X_z:D_z^*\longrightarrow\bigotimes_{j\in S} K^{n_j},\qquad
+      \eta\longmapsto\eta(C\bmod (t-z)^{l_z})
+\]
+lies in $H_z$. At a double node the original product and derivative agree with the value and derivative of the curve up to an invertible local scalar and the parameter change $t=z+x'_i\epsilon_i$. Thus $H_z=\im X_z$ there. All $X_z$ are injective.
+\item Every relation $\sum_z h_z=0$ with $h_z\in H_z$ has each $h_z\in\im X_z$, and
+\begin{equation}\label{eq:mxcount}
+                 R_S=d+\sum_z(\rho_z-l_z).
+\end{equation}
+\end{enumerate}
+For the initial block choose degree-one line representatives of the two linked factors, with reference parameter as given. Their products span degrees at most two. Here $d=3$, $H_z=\im X_z$ even for ordinary repeated records and $k\ge d+2$ by the stopping-block proof. The properties follow. The notation $d$ now varies with the block.
+
+For all blocks along the path, the global relation and the remaining growth imply
+\begin{equation}\label{eq:mxsave}
+                   R_S\le 2a-1-(m-s)\le a+s-2 .
+\end{equation}
+This inequality will keep individual factors nonconstant as we extend the curve.
+
+\subsection{The small rank available to a new factor}
+
+\label{sec:mxstep}
+Append a variable with vector space $E$. Write $H'_z,\rho'_z,R'$ for the extended local spans, dimensions and total rank. We have $H'_z\subset H_z\otimes E$ and contraction by the normalizing form maps $H'_z$ onto $H_z$. Put
+\[
+   B_z=(X_z\otimes{\rm id}_E)^{-1}(H'_z)\ \subseteq\ D_z^*\otimes E.
+\]
+The latter is a module over $D_z$ by multiplication on the argument of each functional. Each $B_z$ is a submodule. At a simple node this is automatic. At a double node $H'_z$ is the span of the value and derivative of the enlarged product. By the inductive hypothesis it is the image of applying all local functionals to $C(t)\otimes y_z(t)$, with $y_z(t)$ the given new factor jet in parameter $t$. Thus $B_z$ consists of these functionals multiplied by the jet $y_z$. This description is unchanged by an invertible local scalar.
+
+A relation among the $H'_z$, contracted by any form on $E$, gives a relation among the $H_z$. Therefore every local contribution to a relation lies in $(X_z\otimes{\rm id}_E)B_z$. Conversely these images are inside $H'_z$. The dimension of their sum is
+\begin{equation}\label{eq:mxsmall}
+   R_0=R'-\sum_z(\rho'_z-\dim B_z)
+     \le R'-\sum_z(\rho_z-l_z)\le R'\le 2s+1<2d .
+\end{equation}
+The first equality counts the common kernel of the two summation maps. The first inequality follows from contraction onto $H_z$ followed by quotient by $\im X_z$. The last two bounds use Proposition~\ref{prop:mxstart} and $d\ge s+1$.
+
+There is a relation with a nonzero local contribution at each specified simple node. In ordinary data this follows from connectedness, since the local span has nonzero intersection with the sum of the others. In derivative data, take the full relation and contract the still unused factors. At a chosen label its total contribution before contraction is nonzero, so some contraction retains it. At a doubled node contraction by the normalizing forms retains a nonzero coefficient of the derivative, since the reference derivative is nonzero. These assertions need not use the same relation at every node.
+
+\subsection{All relations use the same vector polynomial}
+
+\label{sec:mxfactor}
+Use $\Lambda_F$ of Section~\ref{sec:mxpolydual} to identify $D_*^*$ with $D_*$ as modules, and $B_z$ with a local space of $E$-valued residues. The relations among the extended spans now correspond exactly to
+\[
+ \mathcal N=\{P(t)\in E[t]:\deg P< k-d,\ 
+               P\bmod (t-z)^{l_z}\in B_z\text{ for all }z\}.
+\]
+Indeed to sum to zero is to annihilate all coordinate polynomials of $C$, which span $K[t]_{<d}$. Apply~\eqref{eq:mxann} componentwise. For every $z$ some $P\in\mathcal N$ has $P(z)\ne0$. At a double node the coefficient of the derivative of a test polynomial under $\Lambda_F(P\,\cdot)$ is a nonzero scalar times $P(z)$. This follows from perfection on the local ring and the fact that the square of $t-z$ is zero there.
+
+Take any two independent forms $\alpha,\beta$ on $E$. Inequality~\eqref{eq:mxsmall} implies a nontrivial pair of polynomials $u,v$ of degree less than $d$ for which $u\alpha+v\beta$ annihilates all $B_z$ under the local pairings. Indeed after projecting the new factor to two coordinates the space has rank below $2d$ and the preceding polynomial coordinates span all $d$ powers. For $P\in\mathcal N$, multiplication by arbitrary local scalars keeps its residues in $B_z$. Perfection implies that
+\[
+                         u(t)\alpha(P(t))+v(t)\beta(P(t))
+\]
+vanishes modulo every $(t-z)^{l_z}$. Its degree is at most $k-2$, so it is zero as a polynomial.
+
+Applying this to each pair of coordinate forms shows that all two-by-two minors formed from any two members of $\mathcal N$ vanish identically. They are therefore proportional over $K(t)$. Divide any nonzero member by the common gcd of its entries to obtain a primitive vector $Y(t)$ of degree $e$. Every member is a polynomial multiple of $Y$ by B\'ezout's identity. For each $z$ one such multiple is nonzero at $z$ and its scalar is a local unit. Thus $Y$ itself has residue in each $B_z$. We obtain the exact description
+\[
+                       \mathcal N=Y(t)\, K[t]_{<k-d-e},\qquad k>d+e.
+\]
+
+\subsection{Degree, exceptional fibers and distinct values}
+
+\label{sec:mxclose}
+Set $C'(t)=C(t)\otimes Y(t)$, using the prime here only for the enlarged curve. Its degree is $d+e-1$. All its local images lie in $H'_z$. At a double node the primitive $Y$ agrees projectively through first order with the added jet. Indeed the submodule at this node consists of the multiples of that jet, and $Y(z)\ne0$ forces the multiplying scalar to be a unit. Multiplication by $Y$ is injective on every local scalar ring. The relation space among the $k$ evaluated lengths of the enlarged curve therefore has dimension $k-d-e$ by the description of $\mathcal N$. Its evaluated rank is $d+e$, so its coordinate polynomials span all degrees below $d+e$. Every relation among $H'_z$ already comes from these images. Consequently
+\[
+                       R'=d+e+\sum_z(\rho'_z-l_z).
+\]
+It remains to ensure $e\ge1$.
+
+By~\eqref{eq:mxsave} for the new block, $R'\le a+s-1$. Since $d\ge s+1$, the sum of the nonnegative local excesses is at most $a-2$. The $a$ originals have distinct reference residues. At least two originals therefore have zero local excess. At such labels the new product agrees projectively with the new curve at the reference value, by one-dimensionality at simple nodes and the jet condition at double nodes. Their new factors are distinct by separation. This excludes $e=0$ and finishes the induction.
+
+\begin{proposition}\label{prop:mxcurve}
+At the full set there is a product polynomial $C(t)=\bigotimes_j V_j(t)$ of degree $D=\sum_j d_j=d-1$, with all $d_j\ge1$ and with reference degree one, such that
+\begin{equation}\label{eq:mxfinal}
+                    D+\sum_z(\rho_z-l_z)=R_{[m]}-1\le N-2 .
+\end{equation}
+At each simple node $C(z)$ is in the local span, and every relation among the local spans contributes only a multiple of $C(z)$ there. At each double node the normalized product and its first derivative agree with the curve through first order up to a local unit and the reference parameter change.
+\end{proposition}
+The formula incorporates both repeated competitor values and derivatives transverse to the reference direction. Counting a repeated value as if it were an additional interpolation node would invalidate the rank argument.
+
+\section{Real certificates, smooth fibres and the variable threshold}
+
+\label{sec:mxnecess}
+Apply Proposition~\ref{prop:mxcurve} to the ordinary large subsum. All local lengths are one. At each of the $a$ original residues consider the dimension $\rho_z$ of the corresponding local span.
+\begin{enumerate}
+\item If $\rho_z=1$, the original agrees with $C(z)$ projectively in every factor. Put it in $G$.
+\item If $\rho_z=2$, the original either agrees or differs in just one factor. Indeed if the two simple points, the original and $C(z)$, differed in two or more factors, their line would contain only those two simple points by flattening. All local records would then be copies of those points projectively. Since only the $C(z)$ direction can participate in a relation with the other fibers, the sublist of copies of the original would split off. This contradicts connectedness. We can assign the label to $B$ with cost one. The reference factor must agree, by construction.
+\item If $\rho_z\ge3$, put the label in $O$ with cost two.
+\end{enumerate}
+The remaining $r-a$ original labels go into $O$. At least two active originals have zero local excess by the argument of Section~\ref{sec:mxclose}. We have
+\[
+ D+|B|+2|O|\le N-2+2(r-a)\le2r-2.
+\]
+
+The original reference points lie on a real projective line because there are two distinct such points and the line over $\CC$ is unique. Reparametrize it by the prescribed original contrast after normalizing by the original mass form. On this line the mass and the contrast are independent, so this is a projective change of parameter. Every active original has finite new parameter. Homogenizing the vector polynomials before this change preserves the projective agreements and does not increase the degrees. The reference can be represented by the unique mass-one vector on this line with the given contrast.
+
+For each other factor the requirements are real homogeneous linear equations on polynomial coefficients. A complex solution nonvanishing at all prescribed labels implies a real one. Each forbidden zero evaluation cuts out a proper real subspace, and finitely many such subspaces cannot cover the solution space. Divide out any common factor. The two original labels with zero local excess have distinct prescribed values in every factor, so no selected factor becomes constant. This gives Definition~\ref{def:mxcert} with its fixed contrasts. Together with Section~\ref{sec:mxmove} it proves Theorem~\ref{thm:mxcert} for competing expressions.
+
+\subsection{Every infinitesimal ambiguity is realized}
+
+\label{sec:mxint}
+Now take a nonzero real velocity in the kernel. Work with the active labels of~\eqref{eq:mxtangent}. Let $I_2$ be those with nonzero reference derivative and $I_1$ the others, so $k=2|I_2|+|I_1|$. Write $z_i$ for the distinct reference residues. Use $C$ of Proposition~\ref{prop:mxcurve} and ordinary derivative notation $C'$.
+
+For $i\in I_2$, $\lambda_iP_i=u_i C(z_i)$ with $u_i\ne0$, and
+\[
+                c_iP_i+\dot P_i=\alpha_i C(z_i)+\beta_i C'(z_i)
+\]
+for real $\alpha_i,\beta_i$, by the first-order agreement. For $i\in I_1$ the nonzero contribution $c_iP_i+\dot P_i$ must be $\gamma_i C(z_i)$ by the relation assertion of the proposition. This simple tensor is on a line with $P_i$ contained in the product variety. Indeed any simple tensor in the span of $P_i$ and its one-factor changes differs from $P_i$ in at most one factor. Contract by two forms annihilating the corresponding original factors to see this.
+
+Use variables $(u,z)$ at each label of $I_2$ and $v$ at each label of $I_1$. Replace the weighted tensors respectively by
+\[
+                    u C(z),\qquad \lambda_i P_i+v C(z_i).
+\]
+At the starting point use $(u_i,z_i)$ and zero. The differential of the sum maps onto the span of the curve coefficients, of dimension $d$. In fact a polynomial of degree below $d$ vanishing with the specified multiplicities is zero since $k>d$. The chosen velocity is in this differential's kernel in these coordinates, with entries $(\alpha_i,\beta_i/u_i)$ and $\gamma_i$. By the analytic implicit function theorem it is tangent to an analytic arc keeping the sum fixed.
+
+All terms near the start stay positive and simple. Normalization by their masses and marginals recovers the given parameter velocity, because this normalization is a local analytic inverse on each normalized weighted product. The inactive labels are unchanged. Thus \emph{every} kernel vector integrates, including when some labels have zero factor velocity or when some reference velocities vanish.
+
+\subsection{Smooth fibers and the last two universal levels}
+
+\label{sec:mxfinish}
+\begin{proof}[Completion of Theorem~\ref{thm:mxmain}]
+Full column rank implies local isolation by the inverse function theorem on suitable output coordinates. Conversely any kernel vector integrates by Section~\ref{sec:mxint}. Nonuniqueness even over the complex numbers gives the certificate of Section~\ref{sec:mxnecess}, hence positive nonisolation by Section~\ref{sec:mxmove}. The other implications follow by inclusion and the discreteness of permutations.
+
+For smoothness, fix $\rank J$ independent scalar output equations and their analytic level manifold through the parameter point. In analytic coordinates on this manifold every tangent direction is realized by an arc solving all remaining equations. If a remaining centered equation were nonzero as an analytic germ, its lowest nonzero homogeneous term would vanish on the velocities of all those arcs, hence identically. This contradiction shows that the whole level manifold agrees locally with the fiber. The dimension follows from the implicit function theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:mxlast}
+For $m\ge2r-1$ separated mixtures are unique. For $r\ge3$ and $m=2r-2$ ambiguity occurs precisely when all factors are projective lines linked to one common parameter. For $r\ge4$ and $m=2r-3$ ambiguity requires at least $m-1$ such linked factors. The remaining factor must either admit a projective vector polynomial of degree at most two in this parameter or agree with a degree-one parametrization off one label. These descriptions are sufficient as well.
+\end{corollary}
+\begin{proof}
+Use the budget~\eqref{eq:mxdegree}. At equality $m=2r-2$ every degree is one and exceptions are forbidden. One variable below this level the extra unit can pay for one quadratic or one exceptional label. A change between linked reference parameters is projective and preserves degree after homogenization.
+\end{proof}
+
+For example, with $r\ge6$ and $m=2r-3$ take $m-1$ identical binary success columns with distinct entries $t_i\in(0,1)$. The last success column $t_i^2$ permits motion. The column $t_i^3$ gives uniqueness. A rational function of degree at most two agreeing with the cube on at least six distinct points would give a polynomial identity of degree at most five, impossible. A degree-one function off one label is excluded by the same argument with at least five points and degree at most four. The same contrast is valid for every choice of positive weights.
+
+\subsection{At one level the parameters need not be supplied}
+
+\label{sec:mxlaw}
+At $m=2r-2$ we can test the condition of Corollary~\ref{cor:mxlast} directly from the observed law under the promise of a separated expression. For any block $S$ let $X_S$ have columns $P_{i,S}$. With complementary block $T$, the flattening is $X_S\operatorname{diag}(\lambda)X_T^{\,t}$.
+
+Every $X_T$ with $|T|\ge r-1$ has column rank $r$. To isolate one column assign a different variable to each other column. Use a form killing that other column's factor and nonzero on the chosen one, and normalize the remaining variables. More generally every set of at most $|T|+1$ columns is independent.
+
+\begin{proposition}\label{prop:mxlaw}
+For $r\ge4$ and $m=2r-2$ under the stated promise, ambiguity is equivalent to rank two in every one-variable flattening and rank three in every two-variable flattening.
+\end{proposition}
+\begin{proof}
+The complementary block always has at least $r-1$ variables. The ranks in question therefore equal the ranks of the corresponding $X_S$. Two binary factors have projected rank three exactly when there is a bilinear relation. The possibility of a product of linear forms is excluded by the three distinct original values in both coordinates. A nonsingular bilinear form identifies the projective lines. Use Corollary~\ref{cor:mxlast}.
+\end{proof}
+
+In the unique case a single block of size one or two has rank at least its size plus two. Grow it to size $r-2$. Each added separated variable increases rank until full rank is reached. Indeed the row space is normalized to contain $1$, and failure to grow makes it invariant under a diagonal with distinct entries. It would then contain every indicator. Thus the block has rank $r$. The complement splits into a full-rank block of size $r-1$ and one variable. The two large block spaces are obtained from their flattenings. In bases of those spaces the slice by total mass on the last variable is invertible. Multiply a contrasting slice by its inverse on the right. Its eigenlines give the first block products because the contrast values are distinct. Normalize by mass and solve the remaining linear equations for the other weighted products, then take marginals. A separating slice can be found by testing for simple spectrum. For $r=3,m=4$, testing just the single-variable ranks suffices, since any two ordered triples of distinct points on lines are projectively linked.
+
+\subsection{A first obstruction with five variables}
+
+
+\label{sec:mxfive}
+Set $r=m=5$. The distinction between real and complex decompositions is familiar in tensor geometry \cite{MXAB}. Here both expressions have strictly positive rational parameters, and every original factor separates the labels.
+\[
+ t_i=i\ (1\le i\le10),\qquad
+ c=(1,2,3,4,1/(24\cdot10!)),\qquad
+ p_j(t)=\frac{t}{11(1+c_jt^2)}.
+\]
+Use $p_j$ as binary success probability. All values are interior and distinct in each coordinate, since equality at two distinct nodes $x,y$ would require $c_jxy=1$. With $A(t)=\prod_{i=1}^{10}(t-t_i)$ put
+\[
+                w_i=\frac{\prod_j(1+c_j t_i^2)}{t_i A'(t_i)} .
+\]
+The signs alternate. Take the positive and negative sides separately, using absolute weights divided by their common sum.
+
+For a nonempty subset of variables, multiply the success probabilities in that subset and sum with weights $w_i$. The resulting numerator against $1/A'(t_i)$ is a constant times a polynomial of degree at most eight, so the sum is zero by interpolation. For the empty subset the extreme terms against this denominator are $1/t_i$ and $(\prod_j c_j)t_i^9$. Their sums are $-1/A(0)$ and $\prod_j c_j$ by partial fractions and interpolation, and cancel. Thus both mixtures have identical squarefree moments, hence identical cell probabilities by inclusion and exclusion.
+
+The moment Jacobian after removing the weights from factor-derivative columns has rows indexed by masks $S$ with entries in each node block
+\[
+     \left(M_S,\ \left(\mathbf 1_{j\in S}M_S/p_j\right)_{j=1}^5\right),
+              \qquad M_S=\prod_{j\in S}p_j .
+\]
+Use the least significant bit for $j=1$ and increasing node order on each side. Modulo $1000003$ the determinants of the following ordered thirty rows on the odd and even sides are respectively $956847$ and $272373$.
+\[
+\begin{gathered}
+ 0,1,2,4,8,16,6,7,3,9,10,17,12,13,14,15,\\
+ 18,20,5,19,21,11,22,23,24,25,26,27,29,31 .
+\end{gathered}
+\]
+All denominators are units. Thus the two expressions are individually isolated although the same law has both. This argument alone does not count all decompositions.
+
+\subsubsection{Finite tests of the rank criterion}
+
+\label{sec:mxchecks}
+For the following small tests put $t_i=i/(r+2)$ for $1\le i\le r$. In the binary examples the first $m-1$ success columns are all $t$. The table reports the exact Jacobian nullity. We keep all weight variables.
+\[
+\begin{array}{cc|l|rrr}
+ r&m&\text{last success column}&b&\rank J&\dim\ker J\\\hline
+ 3&4&t&15&14&1\\
+ 6&9&t&60&58&2\\
+ 6&9&t^2&60&59&1\\
+ 6&9&t^3&60&60&0\\
+ 6&9&t\text{ except last entry }99/100&60&59&1\\
+ 6&10&t&66&65&1\\
+ 6&10&t^2&66&66&0\\
+ 6&11&t&72&72&0\\
+ 10&11&t&120&112&8\\
+ 10&11&t^2&120&112&8
+\end{array}
+\]
+For $r=6,m=9$ use instead a final three-state variable with all six permutations of $(1/6,2/6,3/6)$, in lexicographic order. No individual state distinguishes all components, but the six vectors are distinct. The rank is $66$ on $66$ columns. A generic contrast is enough in the proof.
+
+The command \pkg{python -B checks/mixtures.py} computes $22$ exact Gram ranks by integer elimination after nonzero column scaling. For $m\le6$ in these families it also constructs all joint cells of the differential. For the five-component pair it compares all $32$ cell probabilities using rational arithmetic, recomputes both Gram ranks and evaluates both displayed modular minors by two elimination methods. The record \pkg{checks/expected/mixtures.json} includes all parameters, probabilities and row orders.
+
+\paragraph{Scope of the rank test.}
+The proof requires a separated original expression, interior probabilities for local motion, and the specified number of variables for the global implication. It does not justify rounding a small singular value to zero. A numerically small singular value concerns stability, which is a separate question.
+
+\section{Exactly two decompositions at equal length}\label{sec:ndbegin}
+Section~\ref{sec:mxfive} verifies the existence and local
+isolation of two decompositions at one boundary point.
+A rank calculation there cannot exclude a third decomposition
+far from both. We next give the exact count for a family
+through every length $m=r\ge5$.
+
+\label{sec:ndstart}
+A binary product distribution with success probabilities $p_1,\ldots,p_m$ has joint tensor $\bigotimes_{j=1}^m(1-p_j,p_j)$. An expression of a joint law as a positive sum of such tensors is \emph{separated} when each variable has pairwise distinct probabilities across all components. In counting complex decompositions we count unordered lists of nonzero simple tensors. All weights are included in those tensors and internal changes of factor scaling have no effect.
+
+\begin{theorem}\label{thm:ndmain}
+For every $m\ge5$ there is a rational binary law with $m$ variables, complex rank $m$ and exactly two decompositions into $m$ complex simple tensors. Both are separated positive rational mixtures. Each has full differential rank $m(m+1)$ with all weight variables included. Even across the two lists all $2m$ probabilities in each variable are distinct. The examples can be chosen with all probabilities in $(1/12,11/12)$, all weights in $(1/(20m),20/m)$ and every within-variable gap greater than $1/(300m^3)$.
+\end{theorem}
+
+For a separated positive $r$-component mixture, full differential rank implies global uniqueness when $m\ge r+1$ by Theorem~\ref{thm:mxmain}. The theorem gives a failure for each $r=m\ge5$. In the five-factor format two complex expressions are known in the generic rank-five situation, as discussed in \cite{NDOS}. See also \cite{MXAB} for the distinction between real and complex decompositions. A generic statement alone does not determine the number or signs for a specific rational law, especially on a singular curve. We prove the count at the constructed points without assuming genericity. Our use of a degree-six equation does not require a description of the entire secant ideal.
+
+\subsection{Alternating interpolation weights}
+
+\label{sec:ndpair}
+Take $2m$ strictly increasing positive numbers $t_i$ and $m$ distinct positive parameters $c_j$. Impose
+\begin{equation}\label{eq:ndbalance}
+            C=\prod_j c_j,\qquad C\prod_i t_i=1.
+\end{equation}
+Choose $L>0$ making $p_j(t)=t/[L(1+c_j t^2)]$ strictly between zero and one at every $t_i$. Set
+\[
+         A(t)=\prod_i(t-t_i),\qquad
+         w_i=\frac{\prod_j(1+c_jt_i^2)}{t_i A'(t_i)}.
+\]
+Use the odd and even indices separately, with weights proportional to $|w_i|$ within each part. Write $D$ for either set of $m$ nodes and $P_D=\prod_{t\in D}t$. The two node products are different since each odd node is smaller than the following even node.
+
+For any nonempty subset $S$ the sum $\sum_iw_i\prod_{j\in S}p_j(t_i)$ vanishes. Its summand has denominator $A'(t_i)$ and polynomial numerator of degree $2m-|S|-1\le2m-2$. Use Lagrange interpolation at the $2m$ nodes. For the empty subset the two extra terms of the numerator are $1/t$ and $Ct^{2m-1}$. Partial fractions of $1/A$ at zero and interpolation give sums $-1/A(0)$ and $C$, which cancel. Thus both sides have equal total mass and equal moments. Inclusion and exclusion give equality of all cells.
+
+A first explicit choice for all $m\ge5$ is
+\begin{equation}\label{eq:ndexplicit}
+     t_i=i,\qquad c_j=j\ (j<m),\qquad
+     c_m=\frac1{(m-1)!\,(2m)!},\qquad L=2m+1 .
+\end{equation}
+No two distinct nodes $x,y$ have equal probabilities in a coordinate, since that would require $c_jxy=1$. Also the probabilities are strictly interior. For the arguments with $m\ge6$ we will use the following nonvanishing condition for $C_S=\prod_{j\in S}c_j$.
+\begin{equation}\label{eq:ndgeneric}
+       C_SP_D\ne1\quad
+       \text{whenever } |S|=m/2 \text{ and }D\text{ is either list}.
+\end{equation}
+It holds in~\eqref{eq:ndexplicit}. If $m\notin S$ the product is greater than one. If $m\in S$ its reciprocal is the corresponding product on the complementary indices and opposite nodes and is greater than one.
+
+\subsection{A curve of products and its one node}
+
+\label{sec:ndcurve}
+An invertible change of coordinates in every binary factor takes $(1-p,p)$ to $(Lp,1)$. The corresponding projective points are
+\[
+        [1:u_j(t)],\qquad u_j(t)=1/t+c_jt,\qquad
+        [t:1+c_jt^2].
+\]
+At $t=0$ and $t=\infty$ the parametrization gives the same product point $Q$ with all coordinates $[0:1]$. This is the node. Two finite nonzero parameters are distinguished by any two factors, since $u_i-u_j=(c_i-c_j)t$. Use the representative $Z_S(t)=\bigotimes_{j\in S}(t,1+c_jt^2)$.
+
+\begin{lemma}\label{lem:ndinterp}
+For $s=|S|\ge1$ the coordinate polynomials of $Z_S(t)$ span the space
+\[
+              \mathcal H_S=\spn\{t,t^2,\ldots,t^{2s-1},1+C_S t^{2s}\}.
+\]
+Any at most $2s-1$ distinct nonzero parameters give independent product vectors. At $2s$ distinct nonzero parameters the vectors are dependent precisely when $C_S$ times their product is one.
+\end{lemma}
+\begin{proof}
+The claim holds for one factor. Add a new factor with parameter $c$. Multiplication by $t$ supplies powers $2$ through $2s$ and $t+C_St^{2s+1}$. If $s\ge2$, multiplying $t$ by $1+ct^2$ supplies $t$ after subtraction of $ct^3$. This also recovers $t^{2s+1}$. For $s=1$ the two expressions $t+C_St^3,t+ct^3$ are independent. Multiplying the old extreme polynomial by $1+ct^2$ now supplies $1+cC_S t^{2s+2}$ after removal of intermediate powers. All rows have the required extreme coefficient relation. This proves the formula. Ordinary Vandermonde evaluation gives independence through $2s-1$. A nonzero polynomial in $\mathcal H_S$ with $2s$ distinct roots must be the product of their linear factors up to scale. Comparing constant and leading coefficients gives the criterion.
+\end{proof}
+
+The same reasoning holds with double roots for value and derivative conditions. In particular the $2m$ value and derivative functionals at one list of $m$ nodes are independent on $\mathcal H_{[m]}$ because $C P_D^2\ne1$.
+
+\section{Forcing the decompositions onto the curve}
+
+\label{sec:ndtriples}
+On a triple of factors with distinct parameters $c_1,c_2,c_3$, all vectors $(u_1,u_2,u_3)=(a+c_j b)_{j=1}^3$ satisfy one linear equation $R=0$ with all three coefficients nonzero. The three products $(a+c_i b)(a+c_j b)$ for $i<j$ form a basis of binary quadratics in $a,b$. To see this evaluate at $a=-c_k b$ for the omitted $k$. In particular
+\[
+        \sum_{i<j}\gamma_{ij}(a+c_i b)(a+c_j b)=ab,\qquad
+        \gamma_{ij}=\frac{-c_k}{(c_i-c_k)(c_j-c_k)}\ne0 .
+\]
+Put $S(u)=\sum_{i<j}\gamma_{ij}u_i u_j-1$. Homogenize $R,S$ to degree one in each factor. Both annihilate the curve, and are linear forms on the three-factor product tensor.
+
+\begin{lemma}\label{lem:ndtrip}
+A simple point in at least three factors that obeys these two equations on every triple belongs to the curve, including its node. On the finite chart the two differentials on a triple cut out precisely the tangent line of the parametrization there.
+\end{lemma}
+\begin{proof}
+On a finite triple the linear equation gives $u_j=a+c_j b$ and the other gives $ab=1$, so $b=t\ne0$ and $a=1/t$. Any two entries determine $a,b$, and all triples therefore give the same parameter. In a triple with exactly one infinite coordinate the homogenized linear equation has just one nonzero term. With exactly two infinite coordinates the homogenized quadratic has just one nonzero term. This leaves only all coordinates infinite as another possibility. For the differential, the first equation cuts out the same two-dimensional linear space of changes, and the second imposes $b\,da+a\,db=0$, a nonzero condition.
+\end{proof}
+
+In particular every simple point in the span of any set of curve records on at least three factors belongs to the projected curve. One contracts all other factors with forms nonzero on the point to get the two equations on any desired triple. Conversely the full linear span has dimension $2s$ by Lemma~\ref{lem:ndinterp}.
+
+\subsection{Even length and the first step for odd length}
+
+\label{sec:ndeven}
+Flatten the joint tensor on any division of the variables. Its matrix is the product of the two block matrices of component columns with the nonzero weights between them. Column scalings arising from the projective changes can be absorbed in the weights.
+
+\begin{proposition}\label{prop:ndeven}
+For even $m=2s\ge6$ under~\eqref{eq:ndgeneric}, the tensor has rank $m$, and every complex decomposition of this length is supported on the curve.
+\end{proposition}
+\begin{proof}
+Every block of size $s$ has column rank $m$ by Lemma~\ref{lem:ndinterp}. Each balanced flattening therefore has rank $m$, proving the tensor rank. In another expression both projected column spaces equal those in the given expression. Each triple can be placed in a block of size $s$. Its two equations hold on every competing product by contraction, and Lemma~\ref{lem:ndtrip} applies.
+\end{proof}
+
+For odd $m=2s+1\ge5$ every split into $s$ and $s+1$ factors has rank $m-1$. The smaller block has any $m-1$ columns independent. The larger block has $m$ independent columns. Let $W$ denote the image on the larger side of this flattening. Thus $W$ has dimension $m-1$, is contained in the span of the $m$ original larger products, and contains none of them. Indeed the unique relation on the smaller side has all coefficients nonzero, so the coefficient hyperplane of $W$ in the larger basis contains no coordinate vector.
+
+\begin{lemma}\label{lem:ndoddimage}
+For odd $m\ge5$ the space $W$ contains at most one projective simple point. Consequently the joint tensor has complex rank $m$.
+\end{lemma}
+\begin{proof}
+Each such point belongs to the larger projected curve by Lemma~\ref{lem:ndtrip}. The span of the $m$ original larger products is a hyperplane in the full curve span of dimension $m+1$. Its equation restricts to a nonzero homogeneous binary polynomial of degree $2(s+1)=m+1$ with $m$ prescribed distinct roots. There is at most one further projective root, including at the boundary. The original products are excluded from $W$. If the rank were $m-1$, $W$ would be spanned by $m-1$ independent simple points, impossible. The flattening rank and the given expression give the two other inequalities.
+\end{proof}
+
+\subsection{Why a rank loss on one side is harmless}
+
+\label{sec:ndodd}
+Continue with $m=2s+1\ge5$. In every length-$m$ competitor each $s$-block must have rank at least $m-1$. No two competing columns can agree projectively on such a block. If they did, their two complementary contributions could be combined after flattening. This would express $W$ as the span of at most $m-1$ vectors, of which $m-2$ are single simple products. The rank $m-1$ forces all these vectors independent, contrary to Lemma~\ref{lem:ndoddimage}.
+
+\begin{lemma}\label{lem:ndodd}
+Every $(s+1)$-block in a length-$m$ competitor has full column rank $m$.
+\end{lemma}
+\begin{proof}
+Suppose such a block has rank $m-1$. Normalize the competing factors by arbitrary local forms nonzero on them. For each deletion of one variable, the remaining $s$-block has the same rank. Hence its row space equals that of the block before deletion. Multiplication by any coordinate of the deleted factor preserves this row space. This holds for every deletion. The space contains the constant and is stable under all coordinate multipliers, so contains the indicators of all distinct block records, by interpolation. These records are distinct even after any one deletion, by the preceding paragraph. This forces rank $m$, a contradiction.
+\end{proof}
+
+For $s\ge3$ the complementary full rank implies that on every $s$-block the span of the competing products is exactly the original flattening image. Every triple is contained in such a block, so all competing products lie on the curve by Lemma~\ref{lem:ndtrip}. When $s=2$ there is no triple inside the smaller block. We treat the five-variable case separately.
+
+\begin{proposition}\label{prop:ndodd}
+For odd $m\ge7$ every minimal complex expression of the law constructed in Section~\ref{sec:ndpair} lies on the given curve.
+\end{proposition}
+No assumption on separation, positivity, or the absence of points at infinity in a competitor has been used. The projection argument is entirely over $\CC$.
+
+\subsection{Only the odd and even lists can occur on the curve}
+
+\label{sec:ndcount}
+\begin{proposition}\label{prop:ndtwo}
+If the complex tensor rank is $m$, the two displayed expressions are the only minimal expressions supported on the curve.
+\end{proposition}
+\begin{proof}
+Each minimal expression uses $m$ distinct projective products, since proportional terms could be combined or canceled. Use $Z_{[m]}(t)$ as representative at finite nonzero parameters and any representative at the node. Compare a proposed list with the original odd list. The coordinates in $\mathcal H_{[m]}$ given by $t^h$, $1\le h\le2m-1$, vanish at the node. If the two lists share a point, or if the new list includes the node, there are at most $2m-1$ finite nonzero parameters in their union. Ordinary Vandermonde independence of these powers forces every coefficient there to agree, giving the same list.
+
+Otherwise the new list $D'$ has $m$ distinct nonzero parameters disjoint from the odd list. By Lemma~\ref{lem:ndinterp} on their union, $C P_{\rm odd}P_{D'}=1$. Thus $P_{D'}=P_{\rm even}$. Let $M_h$ be the common law evaluated on the row representing $t^h$ and write the monic polynomial of $D'$ as $B(t)=\sum_{\ell=0}^m b_\ell t^\ell$. Necessarily
+\[
+                   \sum_{\ell=0}^m b_\ell M_{\ell+h}=0,
+                                  \qquad 1\le h\le m-1 .
+\]
+These equations have rank $m-1$ even on the first $m$ columns. Factor that matrix through the odd list with powers $1$ through $m-1$, a nonsingular diagonal of coefficients, and powers $0$ through $m-1$. Hence the monic solutions form an affine line. The odd and even polynomials are two of its members with distinct constant coefficients. The constant coefficient $(-1)^m P_{\rm even}$ therefore singles out the even polynomial. Independence gives the weights uniquely.
+\end{proof}
+
+This proves the count for $m\ge6$. For $m=5$ it remains to show that every expression lies on the curve. We first establish the differential claim in the larger formats.
+
+\subsection{Independence of the tangent columns}
+
+\label{sec:nddiff}
+\begin{proposition}\label{prop:nddiff}
+For $m\ge6$ each displayed mixture has full differential rank $m(m+1)$, assuming~\eqref{eq:ndgeneric} for even $m$.
+\end{proposition}
+\begin{proof}
+Invertible coordinate changes and normalization of nonzero weights in a smooth chart preserve the rank. In the finite coordinates $u_j$ a kernel relation says that
+\[
+                \sum_{i=1}^m\left(a_i f(u(t_i))+
+                   \sum_j b_{ij}\partial_j f(u(t_i))\right)=0
+\]
+for every multiaffine polynomial $f$. Here the nodes are indexed within the chosen list. Fix a triple and take either of its two equations from Section~\ref{sec:ndtriples} multiplied by any multiaffine polynomial in the other $m-3$ coordinates. The equation vanishes on each node, so only derivatives in the triple remain. The other coordinates have column rank $m$. Indeed $2(m-3)-1\ge m$ when $m\ge7$, and for $m=6$ use~\eqref{eq:ndgeneric}. We may therefore isolate any one node.
+
+It follows that $(b_{ij})_j$ is tangent on every triple. By Lemma~\ref{lem:ndtrip} these tangent restrictions are scalar multiples of the derivative of the same parametrization. The scalars agree by using triples containing a common pair, since $u'_j=c_j-1/t^2$ cannot vanish on both entries of a pair. Thus the full relation involves only values and first derivatives along the curve. Switching to the representative $Z_{[m]}(t)$ changes each such pair of columns by an invertible triangular matrix. Confluent interpolation in Section~\ref{sec:ndcurve} shows independence.
+\end{proof}
+
+For the five-variable choice~\eqref{eq:ndexplicit} the two ranks follow from a small exact calculation. For each node in increasing order use the six columns on moment row $S$ given by $\prod_{j\in S}p_j$ and its five partial derivatives in the success parameters. Index rows by masks with the first variable in the least significant bit. Modulo $1000003$, the determinants on the following row order are $956847$ and $272373$ for odd and even nodes, respectively.
+\[
+\begin{gathered}
+ 0,1,2,4,8,16,6,7,3,9,10,17,12,13,14,15,\\
+ 18,20,5,19,21,11,22,23,24,25,26,27,29,31 .
+\end{gathered}
+\]
+No denominator vanishes. These are the parameters of Section~\ref{sec:mxfive}. Here we also need the equations for all possible competing terms.
+
+\section{The five-variable case and positive examples}
+
+\label{sec:ndsix}
+For $m=5$ work in the transformed coordinates $(1,u_j)$. We need only a single equation vanishing on length-five sums. Compare Oeding and Sam \cite[Section 2.2]{NDOS}. We spell out the contraction and its verification, independently of any generating-set claim.
+
+Use the vertices $0,1,2,3,4,*$. Temporarily index the factors by $j=0,\ldots,4$ in their original order. At factor $j$ use the three directed edges
+\[
+                  (j,*),\quad(j+1,j-1),\quad(j+2,j-2)
+                  \qquad\text{modulo five on finite vertices}.
+\]
+For six simple arguments, multiply the determinants of the corresponding ordered pairs of binary vectors at all fifteen edges, using the factor assigned to that edge. Each argument occurs once in each factor, so the result extends by multilinearity to six tensor arguments. Let $H(X)$ be its evaluation on six copies of $X$.
+
+Every pair of vertices occurs exactly once. Thus $H$ vanishes on sums of five products, since every expanded term repeats a product on two vertices. Write $G=dH_X$ at our law. For every product in any five-term expression, $G$ annihilates its tangent space, by varying just that term in the identity. This includes its radial direction.
+
+Here is a reproducible nonzero check. Scale the five odd products to $(1,u_j(t))$ in each coordinate. In $G$ remove the nonzero common product of the five resulting scalar weights, since all five terms must occur in the other slots. The value on a trial product $(1,v_j)$ is a sum over the $6!$ bijections placing the five odd nodes and the trial product on the six vertices. At an edge $(a,b)$ use entry $u_j(b)-u_j(a)$, with the trial entries $v_j$ at its vertex. Under~\eqref{eq:ndexplicit} the coefficient of $v_0$ alone in this sum is
+\[
+              \frac{-15853825003042568402380799}{252379413804440302734375}
+                      \equiv185881\pmod{1000003}.
+\]
+In particular $G\ne0$. We next identify its possible singular product points using two simple multiaffine forms. Return to indexing factors from one.
+
+\subsection{A determinant and a quadratic form}
+
+\label{sec:ndnormal}
+For the five distinct $c_i$ put
+\[
+    b_i=\frac1{\prod_{j\ne i}(c_i-c_j)},\qquad
+    M_l=\sum_i b_i c_i^l u_i,\qquad
+    (U,V,W,X,Y)=(M_{-1},M_0,M_1,M_2,M_3).
+\]
+These are independent coordinates by the Vandermonde determinant. Use $X$ here as a scalar coordinate. Define
+\[
+     D=\det\begin{pmatrix}U&V&W\\V&W&X\\W&X&Y\end{pmatrix},
+             \qquad B=VX-W^2,\qquad L_0=-1/C.
+\]
+The matrix is a sum of the rank-one matrices $(b_i u_i/c_i)(1,c_i,c_i^2)^t(1,c_i,c_i^2)$. Thus the determinant is multiaffine in the $u_i$, and so is $B$ by direct expansion. Their squarefree coefficients of degree three and two respectively are
+\begin{equation}\label{eq:ndcoeff}
+     [u_i u_j u_h]D=
+        \left(\prod_{a\in\{i,j,h\}}b_a/c_a\right)
+        \prod_{\{a,b\}\subset\{i,j,h\}}(c_a-c_b)^2,\quad
+     [u_i u_j]B=b_i b_j(c_i-c_j)^2 .
+\end{equation}
+All these coefficients are nonzero.
+
+For $u_i=a+c_i b$, interpolation on the $c_i$ gives
+\[
+                    (U,V,W,X,Y)=(a/C,0,0,0,b).
+\]
+Indeed $\sum b_i c_i^k=0$ for $0\le k\le3$, equals one for $k=4$, and $\sum b_i/c_i=1/C$ by partial fractions at zero. On $ab=1$, both $D+L_0 W$ and $B$ vanish together with their first derivatives. They give independent linear forms on the ambient product tensor space, annihilating the five original tangent spaces. By Section~\ref{sec:nddiff} the latter span dimension $30$ in dimension $32$. Therefore these two forms span their annihilator.
+
+The form $G$ of Section~\ref{sec:ndsix} has a nonzero linear term, so up to nonzero scaling it equals
+\[
+                          D+K_0 B+L_0 W
+\]
+for a rational $K_0$. In particular $K_0^2+4L_0\ne0$ because $1/C=10!$ is not a rational square. This final inequality is the only nonvanishing condition of this step needed below.
+
+\subsection{Solving the contact equations including infinity}
+
+\label{sec:ndsing}
+Let $f=D+K_0 B+L_0 W$. A simple point in a five-term expression must have $f=0$ and all first derivatives zero in a local product chart, by Section~\ref{sec:ndsix}.
+
+\paragraph{Finite coordinates.}
+The $U,Y$ equations give $WY=X^2$ and $UW=V^2$. If $W\ne0$, substitute to get $D=-B^2/W$. Euler's identity applied to the three homogeneous parts of $f$, together with $f=0$, gives $D=L_0W$ and $K_0 B=-2L_0 W$. Thus $K_0^2+4L_0=0$, a contradiction. Hence $W=0$ and $V=X=0$. The $W$ equation gives $UY=-L_0=1/C$. By the invertible change in Section~\ref{sec:ndnormal}, the points are precisely $u_i=a+c_i b$ with $ab=1$.
+
+\paragraph{Infinite coordinates.}
+Homogenize separately in each factor. With exactly three infinite coordinates the corresponding cubic coefficient in~\eqref{eq:ndcoeff} survives alone. With exactly four, the derivative moving one of those four off infinity gives a nonzero cubic coefficient. With exactly two, the derivative in any finite coordinate gives a nonzero cubic coefficient as well. Five infinite coordinates give the node.
+
+For exactly one infinite coordinate $i$, the coefficient $f_i$ of $u_i$ in the finite expression and all its other first derivatives must vanish. Put $T_l=\sum_{j\ne i}b_j(c_j-c_i)^2 c_j^l u_j$, $l=-1,0,1$. These three forms are independent, and~\eqref{eq:ndcoeff} gives
+\[
+       f_i/b_i=(T_{-1}T_1-T_0^2)/c_i+K_0T_0+L_0 c_i.
+\]
+Stationarity forces $T_{-1}=T_1=0$ and $T_0=c_iK_0/2$, leaving $c_i(K_0^2/4+L_0)\ne0$ on the right. This excludes the last possibility.
+
+Thus all minimal expressions are on the curve. Lemma~\ref{lem:ndoddimage} gives rank five and Proposition~\ref{prop:ndtwo} gives exactly two expressions. The five-variable argument uses no assumption that the competitor is real, normalized in the probability chart, separated, or already on an irreducible curve.
+
+\subsection{Examples with no extremely small components}
+
+\label{sec:nduniform}
+To obtain the uniform assertions of Theorem~\ref{thm:ndmain}, take the $2m$ increasing points
+\[
+            t_i=1+\frac{1-\cos(\pi(i-1)/(2m-1))}{2m}.
+\]
+Choose distinct $2<c_j<3$ for $j<m$, determine $c_m$ from~\eqref{eq:ndbalance}, and use $L=2$. Thus $1\le t_i\le1+1/m\le6/5$ and $0<c_m<2^{1-m}$. Condition~\eqref{eq:ndgeneric} holds by the same complementary product argument as before. All probabilities are in $(1/12,11/12)$ by substitution. Throughout this interval
+\[
+          \left|\frac{d}{dt}\frac{t}{2(1+c_j t^2)}\right|
+              =\frac{|1-c_jt^2|}{2(1+c_jt^2)^2}>\frac1{72}.
+\]
+This follows using $2<c_j<3$ for $j<m$, and $c_m<1/16$ for the last. The smallest gap of the $t_i$ is
+$\sin^2(\pi/(4m-2))/m>1/(4m^3)$ by the chord bound for sine. This proves the required probability gaps with strict slack.
+
+The magnitudes of $1/A'(t_i)$ agree at all interior nodes and are half as large at the two endpoints. To check it, in the unscaled cosine variable use $(x^2-1)U_{n-1}(x)$ with $n=2m-1$ and $U_{n-1}(\cos\theta)=\sin(n\theta)/\sin\theta$. Its derivative has magnitude $n$ at interior roots and $2n$ at the endpoints. The affine change gives a common factor. The remaining weight multiplier $\prod_j(1+c_j t^2)/t$ has max-to-min ratio at most $(1+1/m)^{2m+1}$. Hence the raw absolute weights have ratio at most $2(1+1/m)^{2m+1}\le(12/5)\exp(2)<20$. Normalizing either part gives the asserted weight bounds.
+
+All bounds persist on an open neighborhood in the free variables $t_i,c_1,\ldots,c_{m-1}$, with $c_m$ determined. Rational choices are dense. For $m=5$ also require both differential minors, the linear coefficient in $G$ and $K_0^2+4L_0$ to be nonzero. These are rational nonvanishing conditions, using the ratio of quadratic and linear coefficients to find $K_0$. The displayed numerical example proves they hold on a nonempty Zariski open set. It is dense in the real free parameter space. We may use $L=2$ here because changing $L$ is an invertible factor transformation. Rational parameters satisfying all requirements therefore exist for every $m$.
+
+\section{Additional observations that separate the two answers}
+
+\label{sec:ndrepair}
+Suppose the original law is as in Theorem~\ref{thm:ndmain} and both lists are known. Add a binary observation $Y$, conditionally independent of the others given the component, with unknown success probabilities. Each expression for the enlarged law of length at most $m$ must project to one of the two lists. Let $X_j$ denote the original binary variables. A scalar observation of the form $\E[Y f(X)]$ is a linear measurement of the new conditional probabilities.
+
+\begin{theorem}\label{thm:ndrepair}
+For the explicit family~\eqref{eq:ndexplicit}, if the new probabilities are not all equal, the correct list and all its new probabilities are determined by $2m-1$ numbers. They are $\E Y$, all $\E[YX_i]$, and $\E[YX_iX_j]$ along any spanning tree of the first $m-1$ variables. This number is optimal for fixed linear measurements of the new slice, requiring uniqueness against all extensions whenever the true probabilities are nonconstant. The same assertion holds for suitable rational examples satisfying the uniform bounds.
+\end{theorem}
+
+\begin{proof}[The criterion and lower bound]
+Form the matrix $M$ of expected feature values on the $2m$ product records, with one row per feature $f$. Its signed null vector $w$ of Section~\ref{sec:ndpair} has full support. Equality for two extensions with success probabilities $y$ on the combined lists means $M\operatorname{diag}(w)y=0$. If $\rank M=2m-1$ only a common constant is possible, and the columns on either list are independent. Thus the list and probabilities are determined for every nonconstant extension.
+
+With fewer rows this kernel has dimension at least two. If a kernel vector is nonconstant on one list, scale it by a small nonzero number and add the constant $1/2$ on both lists. This gives two admissible competing extensions with at least one nonconstant. Otherwise the kernel contains the indicator of either list by dimension. A common small shift of all probabilities on that list preserves the measurements, so recovery fails even knowing the list. This proves the lower bound for the stated task.
+\end{proof}
+
+For comparison, the full enlarged law always has the required rank on these records by Lemma~\ref{lem:ndinterp}. The next calculation explains why only low-order statistics are needed and when other edge selections also work.
+
+\subsection{An exact test for every selection of triples}
+
+\label{sec:ndgraph}
+\begin{proof}[Completion of Theorem~\ref{thm:ndrepair}]
+Put $D(t)=\prod_i(1+c_i t^2)$, $z_i(t)=1/(1+c_i t^2)$. Use any graph $\Gamma$ of measured pairs in the triple statistics, keeping the mean and all two-variable statistics. Conditional independence gives rows $1,p_i,p_i p_j$, where
+\[
+                    p_i p_j=(z_i-z_j)/(L^2(c_j-c_i)).
+\]
+Thus for $q$ connected components, isolated vertices included, the span of these rational functions has dimension $2m+1-q$. Indeed the $m$ odd functions $p_i$ are independent by partial fractions. The $z_i$ are independent and the edge differences give exactly those coefficient vectors summing to zero on each component. The constant is independent by taking $t$ to infinity.
+
+Multiplication by $D$ takes this space to polynomials of degree at most $2m$. Evaluation at the nodes loses at most one dimension, corresponding to $A(t)$. The odd numerators already span all odd polynomials through degree $2m-1$. For the even part write, using~\eqref{eq:ndbalance},
+\[
+               \frac{A(t)+A(-t)}{2A(0)D(t)}
+                    =1+\sum_i b_i z_i(t),\qquad \sum_i b_i=0 .
+\]
+The first identity follows by partial fractions in $t^2$ and the second by evaluation at zero. Consequently the exact rank is
+\[
+           2m+1-q-\mathbf 1_{\{\sum_{i\in U}b_i=0
+                         \ \mathrm{for\ every\ component}\ U\}} .
+\]
+For the proposed tree $q=2$ and $b_m\ne0$ suffices.
+
+At $t=\ii/\sqrt{c_m}$ the numerator is nonzero if
+$\sum_i\arctan(t_i\sqrt{c_m})<\pi/2$. Indeed factor out $t^{2m}$ in $A$ and take the real part. This condition follows for~\eqref{eq:ndexplicit} from $m(2m+1)/\sqrt{(m-1)!(2m)!}<1$ for $m\ge5$, by the value at five and successive ratios. For the bounded examples choose $2.9<c_j<3$ for $j<m$. Then the angle sum is below $(2m+2)/2.9^{(m-1)/2}<\pi/2$ for all $m\ge5$. These strict inequalities persist for the rational choices of Section~\ref{sec:nduniform}. Thus the displayed rank is $2m-1$.
+\end{proof}
+
+\subsection{Reproduction of the finite steps}
+
+\label{sec:ndcheck}
+From the paper directory run \pkg{python -B checks/nodes.py}. The script uses the routines in \pkg{checks/mixtures.py}. It compares the results of the calculation with the reference data in \pkg{checks/expected/nodes.json}. Both programs use only the Python standard library.
+
+\begin{enumerate}
+\item For $m=5$ the two derivative ranks and the nonzero linear coefficient of $G$ are the small finite calculations used in the proof. Each determinant is computed by modular elimination and checked on the selected rows by integer fraction-free elimination. For the other calculation the program constructs the fifteen directed edges, checks that every unordered pair occurs exactly once, then loops over the $720$ assignments. Each edge not incident to the trial vertex contributes its difference directly. Each incident edge contributes a signed linear factor. Multiplying the five linear factors and summing gives all $32$ coefficients.
+\item The program checks every coefficient against Section~\ref{sec:ndnormal} and checks the discriminant separately. For~\eqref{eq:ndexplicit} the ratio $K_0$ is $-4785$ and $L_0=-3628800$. It also checks a rational five-variable example with the stated probability and weight bounds, where the two modular determinants are $19514$ and $136038$ in the row orders stored in the file.
+\item For each $m=5,\ldots,10$ two pairs of lists are tested. The second uses rational nodes near the cosine nodes, with $c_j=29/10+j/(10m)$ for $j<m$. The trigonometric computation only proposes the rounded inputs. All probability inequalities, the $4032$ cell comparisons, and the finite-field rank computations are exact. The record gives the precise rational nodes, independent of any rounding convention.
+\item The program computes the extension ranks directly. For each of the two five-variable pairs it compares the graph criterion with integer elimination on all $1024$ graphs.
+\end{enumerate}
+\[
+\begin{array}{c|rrrr}
+  \text{rank including mean and pair statistics}&6&7&8&9\\\hline
+  \text{number of graphs per example}&1&10&55&958
+\end{array}
+\]
+The rank calculations are for exact distributions. Even with probabilities bounded away from zero, two different laws sampled with noise may be difficult to distinguish. No uniform estimate for numerical conditioning or necessary sample size is asserted.
+
+\clearpage
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CRLP}
+B. Lovitz and F. Petrov.
+\href{https://doi.org/10.1017/fms.2023.20}{A generalization of Kruskal's theorem on tensor decomposition}.
+Forum of Mathematics, Sigma \textbf{11} (2023), e27. See Corollaries 20 and 21.
+\bibitem{CRGS}
+S. L. Gordon and L. J. Schulman.
+\href{https://arxiv.org/abs/2101.11688}{Hadamard extensions and the identification of mixtures of product distributions}.
+See the invariant-subspace argument in Section 2.
+\bibitem{CRCS}
+CSLib Frontier.
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/LinearAlgebra/SquarefreeMoments.html}{Squarefree moments of a finite weighted family}.
+Documentation for the Lean module on squarefree moments and separating marginals.
+
+\bibitem{MXTa}
+B. Tahmasebi, S. A. Motahari and M. A. Maddah-Ali.
+\href{https://arxiv.org/abs/1807.05444}{On the identifiability of finite mixtures of finite product measures}. arXiv:1807.05444.
+\bibitem{MXG}
+S. L. Gordon, E. Jahn, B. Mazaheri, Y. Rabani and L. J. Schulman.
+\href{https://proceedings.mlr.press/v247/gordon24a.html}{Identification of mixtures of discrete product distributions in near-optimal sample and time complexity}.
+Proceedings of Machine Learning Research \textbf{247} (2024), 2071--2091.
+\bibitem{MXMZ}
+D. Mirandola and G. Z\'emor.
+\href{https://arxiv.org/abs/1501.06419}{Critical pairs for the Product Singleton Bound}. See Lemma 4.4.
+\bibitem{MXAB}
+E. Angelini, C. Bocci and L. Chiantini.
+\href{https://arxiv.org/abs/1608.07197}{Real identifiability vs complex identifiability}. arXiv:1608.07197.
+
+\bibitem{NDOS}
+L. Oeding and S. V. Sam.
+\href{https://arxiv.org/abs/1502.00203}{Equations for the fifth secant variety of Segre products of projective spaces}. See Section 2.2 for the degree-six equation and the introduction for the five-factor identifiability background.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1145 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C05, 05C31, 05C15, 05-04}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\vx}{\mathbf h}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\parts}{\operatorname{parts}}
+\newcommand{\dif}{\Delta}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\tgap}{\varepsilon}
+\title{Detecting branch swaps with a large marked component in a tree}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Detecting branch swaps with a large marked component in a tree},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cut edges of a tree and record the number of components and
+the sizes of two ordered, distinct components. Suppose two
+nonisomorphic trees on \(n\) vertices differ by interchanging
+arbitrary batches of branches between two vertices of a fixed
+tree. There is a differing record in which one marked component
+has size at least \(\lceil(n+2)/3\rceil\). The distance between
+the vertices is unrestricted. The proof isolates a pair of
+marked sets by the first number of vertices omitted from their
+union at which rooted counts can differ. For the full table of
+all component sizes, let \(M\) be the largest part in a differing
+partition. We classify the swaps with \(3M=n+2\).
+They occur precisely for \(M=3\cdot 2^j\).
+The rooted trees controlling equality are forced by a rigidity
+property of the rooted forest polynomial. A separate finite
+test distinguishes arbitrary trees through order 31 using
+only the indicated two-mark records.
+\end{abstract}
+
+\section{Two ways of restricting a forest table}
+
+All trees are finite and unlabelled. If \(T\) has \(n\) vertices,
+its full table is the list of coefficients of
+\[
+ U_T(\vx)=\sum_{A\subseteq E(T)}\prod_{D} h_{|D|},
+\]
+where \(D\) runs over the components of \((V(T),A)\).
+On trees this is equivalent to the chromatic symmetric
+function by Stanley's power-sum expansion~\cite{stanley}.
+A natural question is whether
+the table still distinguishes all trees if entries are erased
+whenever every part is less than
+\[
+                     k(n)=\left\lceil\frac{n+2}{3}\right\rceil.
+\]
+A second question asks about counts of
+forests with two ordered distinct components marked, by their
+two sizes and the total number of components. In either question
+an entry includes the multiplicity of the choices.
+
+Consider the further restriction of keeping only the two-mark
+entries with at least one marked size at least \(k(n)\).
+Each of the preceding tables gives these entries.
+For two trees of the same order write \(H\) for the largest
+marked size in any differing two-mark entry, and \(M\) for
+the largest part in any differing full entry. Set the
+corresponding maximum to zero when its set is empty.
+Clearly \(H\le M\). Throughout, a pair of marked components
+may have equal sizes.
+
+\paragraph{Branch swaps.}
+Start with a fixed tree and two distinct vertices \(u,v\).
+Attach two multisets \(\cA,\cB\) of rooted trees by joining
+each root by one edge to the indicated vertex, first at
+\(u,v\) respectively and then at \(v,u\) respectively.
+Call the resulting pair a \emph{branch swap}. Either multiset
+may be empty. We compare the unrooted trees.
+
+
+\begin{theorem}\label{th:bound}
+For any nonisomorphic branch swap on \(n\) vertices,
+\[
+                         3M\ \ge\ 3H\ \ge\ n+2 .
+\]
+\end{theorem}
+
+This includes moving a single attached branch or a single
+leaf to any other vertex. It also includes any interchange
+of the two outer components in a two-edge exchange that
+leaves the middle component fixed with its two attachment
+sites. The proof applies to two specified competing trees.
+It requires a relation between the two trees and allows
+arbitrary shapes for the individual branches.
+
+Here are the constructions needed for the equality statement.
+Let \(X_0,Y_0\) be the three-vertex path rooted respectively
+at the middle vertex and at an end. Given \(X_j,Y_j\),
+join their roots by an edge. The two rootings at these
+endpoints, in that order, are \(X_{j+1},Y_{j+1}\).
+This is the pair of Aliste-Prieto, de Mier and Zamora
+in~\cite[Proposition 11]{rooted}.
+
+\begin{theorem}\label{th:equal}
+Up to isomorphism and interchange of the two trees, all
+nonisomorphic branch swaps with \(3M=n+2\) are obtained
+as follows. Choose \(j\ge0\), set \(k=3\cdot 2^j\), and
+make a tree of order \(k\) with two sites \(u,v\)
+by either of these rules.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Start with the edge \(uv\). Attach any multiset of
+rooted branches of total order \(k-2\) to \(u\).
+\item Start with a path from \(u\) to \(v\) with \(r\ge1\)
+internal vertices. Choose a rooted tree \(J\) of order
+\((k-2)/(r+1)\), required to be integral. Identify each
+internal vertex with the root of a separate copy of \(J\).
+Join one more copy by a single edge from \(u\) to its root.
+\end{enumerate}
+Identify \(u,v\) with the roots of \(X_j,Y_j\), once in
+each order. The two trees have \(n=3k-2\) and \(H=M=k\).
+The description need not be unique.
+\end{theorem}
+
+The restriction on \(k\), the necessity of the rooted pair
+and the analysis of all intervening sites will be proved
+below. The equality being classified is the exact equation
+\(3M=n+2\), stronger than equality in the rounded bound.
+We do not assume that a full-table difference can always
+be seen with two marks.
+
+\begin{theorem}[Finite computation]\label{th:computer}
+For all pairs of nonisomorphic trees of the same order
+\(n\le 31\), one has \(H\ge k(n)\).
+\end{theorem}
+
+\paragraph{Relation to previous results.}
+It is important to control the size of the witness.
+Showing only that a swap changes some count gives no lower
+bound on the size of a component witnessing the change.
+A rooted
+connected-set polynomial used below is closely related to
+the one in~\cite{burghart}. For background on connected
+subsets in unrooted trees see~\cite{amwz}. We include all
+arguments for the swap results.
+
+\section{Connected sets and the two ends of a path}
+
+Write \(\partial W\) for the set of edges with exactly
+one endpoint in \(W\). In the following sums, sets are
+nonempty and connected. Use the polynomials
+\begin{align*}
+ C_T(x)&=\sum_W x^{|W|}z^{|\partial W|},&
+ S_T(x)&=\sum_{W\ni\mathrm{root}} x^{|W|}z^{|\partial W|},\\
+ B_T(x,y)&=\sum_{W\cap Z=\varnothing}
+      x^{|W|}y^{|Z|}z^{|\partial W\cup\partial Z|}.
+\end{align*}
+Only \(S_T\) requires a root. In \(B_T\) the pair is ordered
+and a shared boundary edge is counted once. Let
+\(s=1-z\), and let a star denote \(h_i=z s^{i-1}\).
+For a tree of positive order one has \(U_T^*=z\).
+In fact cutting each edge independently with probability
+\(z\) gives
+\begin{equation}\label{eq:cuts}
+ [x^i] C_T=(\partial_{h_i}U_T)^*,
+ \qquad
+ [x^iy^j]B_T=z(\partial_{h_i}\partial_{h_j}U_T)^* .
+\end{equation}
+Internal edges of the marked sets are retained and all
+boundary edges cut. Dividing out the probabilities for
+internal edges gives the displayed weights. Equivalently,
+a forest with \(\ell\) components and marks of sizes \(i,j\)
+contributes \(z^{\ell-1}s^{n-i-j-\ell+2}\) to \(B_T\).
+For fixed sizes these weights are linearly independent
+in \(\ell\), by division by a common power of \(s\) and use
+of \(z/s\). Thus the largest differing \(x\)-degree of
+\(B_T\) is exactly \(H\). A mark of size \(i\) alone can
+be counted at any \(\ell\ge2\) by summing over the second
+mark and dividing by \(\ell-1\). The entry at \(\ell=1\)
+is fixed. Consequently
+\begin{equation}\label{eq:one}
+                 \deg_x(C_T-C_{T'})\le H.
+\end{equation}
+
+For a batch of branches \(\cA\) put
+\(A(x)=\prod_{R\in\cA}(z+S_R(x))\), and use analogous
+letters for other batches. The tree with those children
+under one root has \(S(x)=xA(x)\). Each \(z+S_R(x)\)
+is monic, reduces to \(x^{|R|}\) modulo \(z\), and has
+constant term \(z\). By Eisenstein over \(\QQ[z]\)
+it is irreducible. Factoring recursively recovers the
+rooted tree. Also \(A(s)=1\).
+
+\subsection{Reducing the path}
+At every vertex of the \(u,v\) path, collect the branches
+of the fixed tree off the path, called its decoration.
+The \emph{site order} is one plus their total order.
+Remove matching end decorations in pairs by moving both
+sites one step inward, absorbing the old end with its
+fixed decoration and moving batch as a single new moving
+branch. This operation gives the same two unrooted trees.
+If the path has at most one internal vertex when a
+matching pair occurs, reversal of the path already gives
+an isomorphism. Thus for a nonisomorphic pair we may
+suppose the two end decorations \(\cC,\cD\) differ,
+as do the moving batches \(\cA,\cB\). Take their respective
+orders \(c\ge d,\ a\ge b\), allowing a relabelling of
+the path and of the trees. The endpoint orders in the first
+tree are \(1+c+a,1+d+b\), in the other \(1+c+b,1+d+a\).
+Write \(w\) for the total order of the interior sites.
+
+There is a convenient cancellation in either \(C\) or
+\(B\). Whenever one marked set contains both sites the
+contributions agree. Keep the marked sets fixed in the
+original tree and carry their parts inside the moving
+batches with those batches. Every size and boundary
+weight is preserved. In particular, after cancelling,
+a marked set that meets one endpoint but misses the
+other has size at most the entire site at the first
+endpoint plus \(w\). A set missing both endpoints lies
+in one interior or exterior component.
+
+\begin{lemma}\label{le:mismatch}
+If \(a>b\) and the sequence of site orders in the fixed
+tree is not palindromic, then \(2H\ge n\).
+\end{lemma}
+\begin{proof}
+Let the fixed tree have order \(h\), and let \(\mathcal P\)
+be the set of orders of nonempty proper prefixes of
+its path of sites. The analogous set for suffixes is
+\(h-\mathcal P\). The coefficient of \(z\) in the
+one-mark difference equals
+\[
+ (x^a-x^b)
+ \left(\sum_{j\in\mathcal P}x^j-
+             \sum_{j\in\mathcal P} x^{h-j}\right).
+\]
+Indeed only the cuts of a single path edge can change.
+The two sets of prefix and suffix orders differ under
+the hypothesis, and their symmetric difference is
+invariant under \(j\mapsto h-j\). Its maximum exceeds
+\(h/2\). Apply \eqref{eq:one} and \(n=h+a+b\).
+\end{proof}
+
+\begin{lemma}\label{le:equal}
+If \(a=b\) and \(c=d\), then \(2H\ge n\).
+\end{lemma}
+\begin{proof}
+Put \(p=1+a+c\). A first marked set of size \(p+w\)
+that survives cancellation must contain a whole end
+site and all the interior sites. The second mark may
+be any connected set in the remaining end tree. There
+is exactly one extra boundary edge, counted once even
+if the second set also meets it. Thus the difference
+at this first size, as a polynomial in the second size
+variable \(y\), is
+\[
+             z y (A(y)-B(y))(C(y)-D(y)).
+\]
+Here uppercase letters with argument \(y\) denote
+the four batch polynomials. Indeed the connected sets
+avoiding the endpoint root cancel in the sum of the two
+end trees. The product is nonzero by rooted factorization.
+This count also holds for \(w=0\), with both choices of
+the first end kept separately.
+\end{proof}
+
+\section{The first difference by vertices left uncovered}
+
+After Lemmas~\ref{le:mismatch} and~\ref{le:equal} there
+are two cases. Give the two paths a common orientation as
+follows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(a=b,\ c>d\), leave the path fixed in both
+trees. Only the end trees change.
+\item If \(a>b\) and the fixed site orders are palindromic,
+reverse the second path to keep the larger moving batch
+on the left. All fixed decorations are now compared with
+their mirror images.
+\end{enumerate}
+In either case the full site orders, including the moving
+batches, agree term by term. The left and right orders
+are \(p>q\) and \(n=p+q+w\). Use subscripts \(0,\ldots,r+1\)
+for the sites. For each site, include the vertex on the path
+as root and all branches at that vertex, without the path
+edges, to form its rooted site tree.
+
+Let the two lists of rooted connected-set polynomials be
+\(S_i\) and \(S'_i\), and write \(v_i\) for the common
+order at \(i\). Define
+\[
+ \delta=\min_{S_i\ne S'_i}
+          \{v_i-\deg_x(S_i-S'_i)\},\qquad
+ e_i=[x^{v_i-\delta}](S_i-S'_i),\qquad e=e_0 .
+\]
+Coefficients at negative exponents mean zero. By rooted
+factorization the two end comparisons are nontrivial.
+Every \(S_i\) is monic. Within a pair of batches of equal
+order \(h\), the difference of their distinct polynomials
+has degree at least one, since they agree at \(s\).
+Multiplication by unchanged factors of leading coefficient
+one preserves the number of degrees lost at the top.
+Consequently
+\begin{equation}\label{eq:delta}
+       1\le\delta\le q-2,\qquad e_{r+1}=-e .
+\end{equation}
+More precisely \(\delta\le a-1\) in (a) and
+\(\delta\le c-1\) in (b). In (a) only the two end
+coefficients are nonzero. In (b) the \(e_i\) are
+antisymmetric under reversal.
+
+For a path edge let \(k\) be the total order of the
+interior sites before that edge, and \(g_k\) the sum
+of the \(e_i\) on its left, including the left end.
+Write \(\cK\) for the set of these \(k\). It includes
+\(0,w\), with one index when \(w=0\).
+In particular \(g_0=g_w=e\).
+The \(g_k\) cannot all be zero, by consecutive
+subtraction and \(\sum e_i=0\).
+
+\begin{lemma}\label{le:delta}
+Either \(H\ge p+w\), or the sum of the terms of total
+\(x,y\)-degree \(n-\delta\) in \(B_T-B_{T'}\), evaluated
+at \(x=t,y=1\), is the following nonzero polynomial:
+\begin{align}
+  z\sum_{k\in\cK}g_k
+    \big(t^{p+k-\delta}-t^{p+k}
+       +t^{q+w-k}-t^{q+w-k-\delta}\big)
+  +ze\big(t^{p+w}+t^{q-\delta}\big).
+  \label{eq:layer}
+\end{align}
+\end{lemma}
+\begin{proof}
+Assume \(H<p+w\).
+Let \(E,F\) denote the left and right site trees,
+and use primes in the second tree. The row of \(B\)
+at first size \(p+w\) after cancellation is
+\(z C_F\), since the only surviving first set uses
+the whole left end and middle. Thus \(C_F=C_{F'}\).
+For a rooted tree put \(I=C-S\), the polynomial for
+connected sets avoiding its root. The two end forests
+together have the same branches before and after the
+swap. For each branch a set avoiding the site root
+pays for the attachment boundary edge exactly when
+it contains the branch root. It follows that
+\[
+ I_E-I_{E'}=-(I_F-I_{F'})=S_F-S_{F'}.
+\]
+Both differences of \(I\)'s have degree at most
+\(q-\delta\). The coefficient of \(I_F-I_{F'}\)
+in that degree is \(e\).
+
+The pairs in the specified layer miss only \(\delta<q\)
+vertices. Both end trees must be met. After cancelling
+a pair in which a single set contains both endpoints,
+the two sets must therefore occur one at each end.
+We first count pairs in which each set contains its
+endpoint.
+
+If at least one interior path vertex belongs to neither
+set, the covered prefixes at the two ends together
+omit at least one site. For fixed prefixes the
+contribution is a product of the \(S_i\)'s on those
+prefixes and a boundary factor \(z^2\). The two
+prefixes can lose fewer than \(\delta\) vertices
+in their own sites, so the two products have equal
+coefficients at the required sizes. The orders of the
+omitted sites agree in the two paths.
+
+Otherwise the sets meet across a single path edge,
+of index \(k\). That boundary edge has weight \(z\).
+At exactly \(\delta\) vertices omitted, the difference
+comes from taking the first differing coefficient at
+one site and the leading coefficients at all the others.
+Loss on the left gives \(g_k\), loss on the right
+gives \(-g_k\). Counting both orders of the sets gives
+the sum in~\eqref{eq:layer}.
+
+Finally, a set meeting an end tree and avoiding its
+root must lie wholly inside that tree. The opposite
+set cannot enter it, since then the two endpoints
+would be in the same set. The internal set contributes
+the corresponding \(I\), independently of the other
+set. If both are internal, both omit at least one vertex
+at their own ends, so both differences vanish at
+these sizes. If only one is internal then the other
+uses a prefix of sites from the opposite end, with
+one outgoing boundary edge. The internal set omits
+at least one vertex, so a change in this prefix
+has no effect at the required total degree. The only
+possible change in the internal count is \(e\) at the
+right end, with \(\delta\) omissions there. The other
+set then uses all \(p+w\) remaining vertices.
+This is the last term in~\eqref{eq:layer}.
+
+If \(e\ne0\), setting \(t=1\) gives \(2ze\).
+If \(e=0\) we are in case (b). The interior orders
+are palindromic, \(\cK\) is stable under \(k\mapsto w-k\),
+and \(g_{w-k}=g_k\). In this case~\eqref{eq:layer}
+equals
+\[
+       z t^{q-\delta}(1-t^\delta)(t^{p-q}-1)
+                 \sum_{k\in\cK}g_k t^k .
+\]
+Each factor is nonzero, which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:bound}]
+For nonisomorphic trees \(n\ge4\), so \(H\ge n/2\)
+suffices. The preceding reductions leave the second
+alternative of Lemma~\ref{le:delta}, where
+\(2H\ge n-\delta\). If \(n\ge3\delta+4\) this suffices.
+Otherwise \(q\ge\delta+2\) gives
+\begin{equation}\label{eq:short}
+                p+w-q=n-2q<\delta .
+\end{equation}
+In particular \(w<\delta\) and hence \(e\ne0\).
+The coefficient of \(t^q\) in~\eqref{eq:layer}
+is \(ze\). Indeed every exponent reduced by
+\(\delta\) is strictly below \(q\), and \(p>q\).
+Thus \(H\ge q\) and
+\(n<2q+\delta\le3q-2\).
+\end{proof}
+
+\section{What exact equality forces at the two ends}
+\label{sec:reduced}
+
+Suppose \(3H=n+2\), and write \(k=H\), \(d_0=k-2\).
+At \(n=4\) the path and the star already differ at
+the split \(3+1\). We may take \(k\ge3\). In particular
+\(H<n/2\), so Lemma~\ref{le:delta} gives
+\[
+       \delta\ge n-2H=k-2,\qquad q\ge\delta+2\ge k.
+\]
+If \(p+w-q<\delta\), the proof from~\eqref{eq:short}
+would give \(3H>n+2\). Therefore
+\[
+         \delta\le n-2q\le k-2.
+\]
+All these inequalities are equalities. In particular
+\begin{equation}\label{eq:forced}
+ q=k,\qquad \delta=d_0,\qquad
+ p=k+b_0,\qquad w+b_0=d_0,\quad b_0>0 .
+\end{equation}
+There is no first difference in the interior since
+\(w<\delta\). In case (b) all interior decorations
+are actually equal to their reflections by the
+definition of \(\delta\) and rooted uniqueness.
+
+In case (a), \(\delta\le a-1\) forces \(a=k-1\)
+and \(d=0\). In case (b), \(\delta\le c-1\)
+forces \(c=k-1\) and \(b=0\). Reversing the second
+path as in (b) makes this the same description:
+two rooted \(k\)-vertex trees \(X,Y\) are identified
+at the ends of a fixed host of order \(k\), in both
+orders. The host has \(b_0\) extra vertices in branches
+at the left end, no such branches at the right, and
+interior sites of total order \(w\). The smaller site
+equality \(C_F=C_{F'}\) and the value of \(\delta\)
+give
+\begin{equation}\label{eq:rooted}
+             C_X=C_Y,\qquad \deg_x(S_X-S_Y)=2 .
+\end{equation}
+
+For \(0\le i,j\le d_0\), consider spanning forests of
+the host with its endpoints in distinct components of
+orders \(i+1,j+1\) in that order. Let \(a_{ij}\) be
+the sum of the monomials in \(\vx\) for all their other
+components, and put
+\[
+                c_{ij}=a_{ij}-a_{ji}.
+\]
+These entries are homogeneous of weight \(d_0-i-j\)
+with \(\wt h_l=l\), and zero for negative weight.
+On the line \(i+j=d_0\) they count differences from
+single path cuts. We claim
+\begin{equation}\label{eq:corners}
+ c_{d_0,0}=1,\qquad c_{0,d_0}=-1,\qquad
+ c_{ij}=0\quad(i+j=d_0,\ ij>0).
+\end{equation}
+Indeed the cut at offset \(j\in\cK\) gives the two
+extra sizes \(b_0+j,w-j\). In~\eqref{eq:layer}
+all \(g_j=e\ne0\). For \(1\le i<d_0\) the coefficient
+of \(t^{k+i}\) is \(-ze c_{i,d_0-i}\).
+All exponents reduced by \(\delta\) are at most \(k\).
+There can be no such higher term. The two corners
+follow directly from the bare right endpoint.
+This proves~\eqref{eq:corners} under equality for the
+marked bound alone.
+
+\subsection{The extra force of the full table}
+
+For a rooted tree let \(P_T(y)\) be the forest sum
+with root component of size \(j\) contributing \(y^{j-1}\)
+instead of \(h_j\). Put \(L(y^j)=h_{j+1}\) by linear
+extension over the coefficient ring. Then
+\[
+ P_T=\prod_{R\text{ child tree}}(yP_R+U_R),\qquad
+ U_T=L(P_T),\qquad yP_T^*(y)=S_T(y).
+\]
+These identities follow by retaining or cutting each
+child edge. Write
+\[
+ r_l=[y^{k-1-l}](P_X-P_Y),\quad
+ f_l=[y^{k-1-l}]P_Y,\quad
+ D_i=\sum_l r_l h_{k+i-l},\quad F_j=\sum_l f_l h_{k+j-l}.
+\]
+Here \(0\le l\le k-1\), and \(f_0=1\).
+The full difference of the swapped trees is
+\begin{equation}\label{eq:host}
+                  \sum_{i,j} c_{ij} D_i F_j .
+\end{equation}
+When the endpoints are joined in the host forest the
+contributions cancel. When separated, a host component
+with \(i\) extra vertices increases its end root component
+size by \(i\). Antisymmetry removes the \(F_i F_j\)
+sum and yields~\eqref{eq:host}.
+
+From here until the end of the classification impose
+\(3M=n+2\). This implies \(3H=n+2\) by
+Theorem~\ref{th:bound}. No variable above \(h_k\)
+can occur in~\eqref{eq:host}. The coefficient of
+\(h_{k+d_0}\) is \(-D_0\), since \(r_0=0\).
+Thus \(U_X=U_Y\). Suppose \(l\) is the first
+nonzero index of \(r_l\) and \(l<d_0\). In the
+coefficient of \(h_{k+d_0-l}h_k\), considering all
+\(h_i\) with \(i\ge k\) as variables, the two indices
+of the host must sum to \(d_0\). Indeed the total
+loss in the two end polynomials is at least \(l\),
+and no coefficient \(r_l,f_l,c_{ij}\) contains such
+a high variable. By~\eqref{eq:corners} the coefficient
+is precisely \(r_l\), a contradiction. Hence
+\begin{equation}\label{eq:linear}
+            U_X=U_Y,\qquad \deg_y(P_X-P_Y)=1
+\end{equation}
+where the equality of degrees uses~\eqref{eq:rooted}.
+
+\section{Rigidity of a linear rooted difference}
+\label{sec:linear}
+
+\begin{lemma}\label{le:leaf}
+Let \(X,Y\) be rooted trees of the same order \(k\) with
+\(\deg_y(S_X-S_Y)=2\). After interchanging them if
+necessary, the root degrees are \(m+1,m\) and
+\[
+             P_X^*(y)-P_Y^*(y)=z^m(y-s).
+\]
+The root of \(X\) has a leaf child. Every child of the
+root of \(Y\) has a leaf child.
+\end{lemma}
+\begin{proof}
+Both starred polynomials take value one at \(s\), and
+their constant coefficients are \(z\) to the powers of
+the root degrees. As their nonzero difference is linear,
+the two degrees differ. Denote them by \(m+d,m\) with
+\(d>0\). The difference is
+\(z^m(1+\cdots+z^{d-1})(y-s)\).
+
+Put \(p_T=P_T^*(-z)\). At a root with \(a\) children
+we have
+\[
+             p_T=z^a\prod_{C}(1-p_C).
+\]
+A leaf has \(p_T=1\), and a nonleaf has \(p_T=0\)
+exactly when it has a leaf child. Otherwise its lowest
+term is \(z^a\). Each nonzero normalized product
+\(p_T/z^a\) is either one or has constant term one
+followed by a negative first nonconstant coefficient.
+Yet
+\[
+              p_Y/z^m-p_X/z^m=1+\cdots+z^{d-1}.
+\]
+The first term on the left has constant coefficient one.
+If \(p_X\ne0\), subtracting a polynomial with lowest
+term \(z^d\) would leave a negative first nonconstant
+coefficient, impossible. Hence \(p_X=0,\ d=1\)
+and \(p_Y/z^m=1\). The latter forces every child of
+the root of \(Y\) to have vanishing \(p_C\).
+\end{proof}
+
+\begin{theorem}\label{th:rigid}
+The only pairs of rooted trees of the same order with
+\(U_X=U_Y\) and \(\deg_y(P_X-P_Y)=1\) are
+\(X_j,Y_j\), up to order of the pair.
+\end{theorem}
+\begin{proof}
+A nonzero full rooted difference implies that \(X,Y\)
+are distinct rooted trees. Rooted uniqueness at the
+star makes \(P_X^*-P_Y^*\) nonzero. It vanishes at
+\(s\), hence has degree one, so Lemma~\ref{le:leaf}
+applies. Orders below three are impossible and order
+three gives \(X_0,Y_0\). Suppose \(k>3\).
+
+The unrooted leaf counts agree by the single-edge split
+\(1+(k-1)\). The coefficient at \(y^{k-1}\) in
+\(S_T\) counts, with weight \(z\), the leaves other
+than the root. These coefficients agree, so \(m\ge2\).
+Consequently the coefficients of \(z\) in \(S_X,S_Y\)
+agree. The coefficient of \(z y^{k-i}\) counts the
+proper descendant subtrees of order \(i\), by one edge
+cut. Hence the maximum child order \(l\) and its
+multiplicity \(c\) agree. Every branch at the root of
+\(Y\) has order at least two. If \(l=2\), all its
+\(m\) branches have order two and \(X\) would have
+those \(m\) branches and a further leaf, impossible.
+Thus \(3\le l\le k-3\).
+
+Remove all the children of order \(l\) on each side,
+meaning the entire branches, to obtain roots with trees
+\(E,F\). Denote the removed trees by \(C_i,D_i\),
+\(1\le i\le c\). Only their factors in the two
+rooted products can contain \(h_l\), each monic linear
+in that variable. Its coefficient at power \(c\)
+in the difference is \(P_E-P_F\). This has degree
+at most one in \(y\) and gives \(U_E-U_F=0\) upon
+application of \(L\). Indeed on a linear polynomial
+\(L\) uses only \(h_1,h_2\), so this coefficient
+extraction commutes with \(L\). The residual root
+degrees still differ, forcing a nonzero difference
+of degree one. In particular \(|E|=|F|\ge3\).
+
+We show there was only one maximum branch.
+Set all variables to their star values except
+\(h_l\), replaced by \(h_l^*+v-z\). Each removed
+factor becomes \(v+S_{C_i}\) or \(v+S_{D_i}\).
+The polynomial
+\[
+ P_E^*\prod_{i=1}^c(v+S_{C_i})
+       -P_F^*\prod_{i=1}^c(v+S_{D_i})
+\]
+still has degree at most one in \(y\).
+Its coefficient at \(v^{c-1}\) vanishes both at zero
+and at \(s\), hence
+\begin{equation}\label{eq:child}
+                 P_E^*\sum_i S_{C_i}
+                       =P_F^*\sum_i S_{D_i}.
+\end{equation}
+If \(c\ge2\) the corresponding second elementary
+symmetric sums also give equality, since that coefficient
+is divisible by \(y^2\). Write \(u_i,v_i\) for the
+root degrees of \(C_i,D_i\). The first equality, at
+degree one in \(y\), gives
+\(\sum z^{v_i}=z\sum z^{u_i}\).
+Thus the \(v_i\)'s are the \(u_i\)'s increased by
+one as multisets. At degree two the second equality
+would require
+\[
+               \sum_{i<j}z^{v_i+v_j}
+                  = z\sum_{i<j}z^{u_i+u_j},
+\]
+whereas the multiplier is \(z^2\). This proves \(c=1\).
+
+Write \(C,D\) for the single removed trees.
+The two rooted trees \(E,F\) have no common child
+type. Any such factor \(z+S_R\) would divide
+\(P_E^*-P_F^*\), a nonzero scalar times \(y-s\),
+but takes value one at \(s\). Divide~\eqref{eq:child}
+by \(y\) and use rooted factorization. The children of
+\(C\) are the children of \(F\) together with a batch
+\(\cJ\), and the children of \(D\) are those of \(E\)
+with the same batch. Therefore in the full polynomials
+\(P_EP_C=P_FP_D\), and
+\[
+                  P_X-P_Y=P_E U_C-P_F U_D.
+\]
+As \(P_E,P_F\) are monic of the same degree at least
+two, we must have \(U_C=U_D\).
+
+Finally, attaching the same batch \(\cJ\) at the roots
+of \(F,E\) changes their one-mark difference from zero
+to
+\[
+            (S_F-S_E)\left(\prod_{R\in\cJ}(z+S_R)-1\right).
+\]
+Indeed connected sets containing the root acquire
+the product, and the new sets lying inside added
+branches cancel. Since \(C_C=C_D\), this forces
+\(\cJ\) empty. Thus \(X,Y\) are the two rootings
+of the tree joining \(E,F\) by the root edge.
+Induction proves necessity.
+
+Conversely \(P_{X_0}-P_{Y_0}=h_1y-h_2\).
+The two joined rootings have the same unrooted
+tree, and each step multiplies the previous difference
+by that previous tree's ordinary polynomial. This is
+also the rooted identity in~\cite[Proposition 11]{rooted}.
+\end{proof}
+
+\section{Which intervening decorations can occur?}
+\label{sec:interior}
+For the pair now forced by Theorem~\ref{th:rigid} we have
+\[
+ P_X-P_Y=W(h_1y-h_2),\qquad D_i=W J_i,\qquad
+ J_i=h_1h_{i+2}-h_2h_{i+1}
+\]
+for a nonzero polynomial \(W\) using only indices below
+\(k\), up to changing the overall sign. In particular
+\(J_0=0\). Since \(i\le d_0\), the \(J_i\) use no
+index above \(k\). The coefficients of \(h_{k+j}\)
+in~\eqref{eq:host} for \(j=d_0,\ldots,1\), taken
+successively, thus give
+\begin{equation}\label{eq:jor}
+                  \sum_i c_{ij} J_i=0\qquad(j\ge1).
+\end{equation}
+This is a triangular calculation since \(F_j\)
+has leading term \(h_{k+j}\).
+
+Differentiate~\eqref{eq:jor} in the direction
+\(h_l\mapsto h_l+\varepsilon x^{l-1}\) and then take
+star values. Each \(J_i^*=0\), and its derivative is
+\(z(x-s)(x^i-s^i)\). The different degrees imply
+\begin{equation}\label{eq:sym}
+                  a_{ij}^*=a_{ji}^* \qquad(i,j\ge1).
+\end{equation}
+For adjacent sites there is no further restriction,
+since \(a_{ij}=0\) for \(i,j\ge1\) if the right site
+is bare. Suppose now that \(r\ge1\) sites intervene.
+
+Write \(C(x)\) for the batch polynomial at the left
+host end, with no moving batch, and \(L_i(x)\)
+for the rooted connected-set polynomial at interior
+site \(i=1,\ldots,r\). Define
+\begin{align*}
+ u_0(x)&=C(x)-C(0),&
+ u_i(x)&=C(x)\prod_{j=1}^{i}L_j(x)\quad(1\le i<r),\\
+ v_l(x)&=\prod_{j=r-l+1}^{r}L_j(x)\quad(1\le l\le r).
+\end{align*}
+Then
+\begin{equation}\label{eq:matrix}
+ \sum_{i,j\ge1}a_{ij}^*x^i y^j
+ =\sum_{i=0}^{r-1}\sum_{l=1}^{r-i}
+    u_i(x)v_l(y)\,\rho_{r-i-l},
+ \qquad \rho_0=1,\quad\rho_t=z\quad(t>0).
+\end{equation}
+The two endpoint components use consecutive initial
+and final segments of the path. The bare right endpoint
+needs at least one interior site for positive extra
+size. On the left we remove the constant term when
+the component does not enter the path. If a nonempty
+middle remains its full polynomial specializes to \(z\).
+In this calculation endpoint components have their
+factors omitted, so the separating edges themselves
+have no weight.
+
+Both lists consist of monic polynomials of strictly
+increasing degrees. The matrix in~\eqref{eq:matrix}
+is invertible, being triangular after reversing the
+columns. The column and row spaces in monomial
+coordinates are thus the spans of the two lists over
+\(\QQ(z)\). By~\eqref{eq:sym} these spans coincide.
+Within a span the possible degrees of nonzero elements
+are precisely the degrees of the list. It follows that
+\(u_0=v_1=L_r\), and that every \(u_i\) equals
+\(v_{i+1}\) plus a linear combination of \(v_1,\ldots,v_i\).
+At \(x=s\), \(C(s)=1\) and \(L_r(s)=s\), so \(C(0)=z\).
+There is exactly one branch at the left end, and it
+is a copy of the last interior rooted site, by factorization.
+
+Set \(L=L_r\). Inductively suppose \(L_1,\ldots,L_{i-1}\)
+and \(L_{r-i+1},\ldots,L_r\) are all \(L\). The next
+linear combination gives
+\[
+       (L+z)L^{i-1}L_i
+                =L^i L_{r-i}+\sum_{j=1}^i \alpha_j L^j .
+\]
+As each \(L_j\) vanishes simply at zero, \(\alpha_j=0\)
+for \(j<i\). Substitution at \(s\) gives \(\alpha_i=z\).
+Consequently
+\[
+                   (L+z)L_i=L(L_{r-i}+z).
+\]
+The irreducible polynomial \(L+z\) is coprime to \(L\)
+and hence equals the monic irreducible \(L_{r-i}+z\).
+It follows that \(L_i=L_{r-i}=L\). For \(i=1,\ldots,r-1\)
+this proves that every interior site is a copy of
+the same rooted tree \(J\). This includes the case
+\(r=1\), where no induction is needed.
+
+\begin{proof}[Completion of Theorem~\ref{th:equal}]
+It remains to show that all the stated hosts work.
+With an adjacent bare end, only \(j=0\) terms can
+survive in~\eqref{eq:host}, since \(D_0=0\).
+In the repeated case, put \(L(x)=xP_J(x)\) in
+the full variables and let \(V_t\) be the ordinary
+polynomial of \(t\) consecutive copies of \(J\)
+joined along their roots, \(V_0=1\).
+Before specialization the right side of~\eqref{eq:matrix}
+has \(v_l=L^l,\ u_0=L,\ u_i=L^{i+1}+U_J L^i\)
+for \(i\ge1\), and \(\rho_t=V_t\).
+The sum of the \(L(x)^{i+1}L(y)^l\) terms is symmetric,
+since the multiplier depends on \(i+1+l\) alone.
+The remaining sum over \(i,l\ge1,\ i+l\le r\) is
+symmetric for the same reason. Therefore \(c_{ij}=0\)
+identically for \(i,j\ge1\) and again only \(j=0\)
+terms survive. No index above \(k\) occurs. The
+coefficient of \(h_k^2\) is \(W h_1\), from
+\(c_{d_0,0}=1\), so the polynomials differ. Theorem
+\ref{th:bound} now gives \(M=H=k\).
+\end{proof}
+
+\section{Finite checks}
+
+\subsection{Tests of the identities}
+The auxiliary Python calculation generates rooted trees
+recursively as unordered lists of their children. For
+\(4\le n\le11\) it uses the two ordered pairs of batches
+\((\cA,\cB),(\cC,\cD)\), larger order first and one
+lexicographic ordering in a tie. For the remaining order
+it uses all lists of interior rooted sites, including the
+empty list. The two members of each batch pair are
+distinct. These choices yield \(13\,866\) parameter
+sets, including \(6\,547\) with adjacent sites.
+The ordinary forest tables were expanded by the rooted
+product recurrence. Through order nine they were also
+obtained by edge subsets. The test compared both \(H,M\)
+with the bound and checked the complete polynomial
+\eqref{eq:layer} whenever the reduction reached it.
+An additional example uses \(X_1,Y_1\) as fixed end
+trees, \(X_0,Y_0\) as interior sites, and a single leaf
+as the only moving branch. The first change then comes
+from the interior, with \(e=0\).
+
+A separate test of Theorem~\ref{th:rigid} grouped
+rooted trees up to order 12 by their ordinary polynomial
+and all terms in \(P\) with \(y\)-degree at least two.
+The only repeated groups were the asserted pairs at
+orders 3, 6 and 12. For nonadjacent hosts with positive
+left extra order and bare right end, the program compared
+\eqref{eq:sym} with the repeated construction up to
+host order 11. At order 11 exactly three of \(2\,962\)
+choices were symmetric. It also verified the largest
+differing part 12 on the eleven nonadjacent choices
+of construction (ii) on 34 vertices. These tests are
+not needed in the proofs above.
+
+\subsection{Proof of Theorem~\ref{th:computer}}
+Here the enumeration allows arbitrary trees. We describe
+the key, why it follows from the restricted observations,
+and how its distinctness is established.
+
+Use the coefficient of \(\varepsilon\eta\) in \(U_T\) with
+\begin{equation}\label{eq:key}
+ h_i=z(1-z)^{i-1}+\varepsilon v_i+\eta w_i+
+                      \varepsilon\eta u_i,\qquad
+       \varepsilon^2=\eta^2=0
+\end{equation}
+over \(\mathbb Z/2^{64}\mathbb Z\).
+The same deterministic values are used for all trees
+of an order, with \(u_i=v_i=0\) for \(i<k(n)\).
+This coefficient is a sum of first derivatives weighted
+by \(u_i\) and ordered second derivatives weighted by
+\(v_iw_j\). The required first derivatives follow from
+the two-mark rows by integer counts before specialization.
+Therefore equality of the restricted records implies
+equality of this key.
+
+For \(n\ge4\), a single edge cut always has a part
+of size at least \(k(n)\). Thus the multiset of smaller
+side sizes of all single cuts is known. Its maximum
+is the maximum branch order \(m\) when rooted at a
+centroid. Indeed every child subtree of the centroid
+rooting has size at most \(n/2\), so the smaller side
+of each cut is its descendant size. The program groups
+by \(m\) and a checksum of these sizes, formed by summing
+a fixed weight for each occurrence modulo a power of
+two depending only on \(n,m\). No vertex-degree
+information is used.
+
+Generate the rooted branch types through order
+\(\lfloor n/2\rfloor\) by child multisets, in order
+of increasing size. The free tree is a centroid with
+a multiset of branches of total size \(n-1\).
+When \(2m=n\) the two halves rooted at the endpoints
+of the centroid edge are ordered by comparing their
+child lists, so exactly one orientation is used.
+For every other \(m\) the centroid is unique.
+Designate a largest branch \(B\) by its largest
+index in the ordered pool. Only branches whose index
+is at least every other index are accepted in this
+role. Repeated identical branches give just one
+choice. For each list of remaining branches in each
+checksum pass, the eligible final indices are drawn
+from the complementary checksum class.
+
+For completeness let \(A_i,B_j\) be the sums in
+the ring~\eqref{eq:key} with the root factors omitted
+on the remaining centroid side and the designated
+branch, by their root-component sizes. The combined
+polynomial is
+\[
+          \sum_i A_i\left(h_i U_B+\sum_j h_{i+j}B_j\right).
+\]
+The two terms in parentheses cut or retain the final
+edge. The parentheses are tabulated once per possible
+\(B\), storing the four coordinates in reverse order
+for the mixed coefficient. The same cut and retention
+recurrence gives the tables for all smaller rooted trees.
+
+Within each group sort the keys and test strict increase.
+The following are the largest orders, with smaller
+ones in the log.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+\(n\)&trees&groups&largest group\\
+\midrule
+21&2144505&10&1066277\\
+22&5623756&11&1844235\\
+23&14828074&11&7083411\\
+24&39299897&16&7622119\\
+25&104636890&24&8019135\\
+26&279793450&56&8413021\\
+27&751065460&137&8943023\\
+28&2023443032&347&9489843\\
+29&5469566585&1056&8417139\\
+30&14830871802&2618&9753493\\
+31&40330829030&5486&10006196\\
+\bottomrule
+\end{tabular}
+\end{center}
+No group contained a repeated key. Since equal observations
+must give the same group and key, this proves
+Theorem~\ref{th:computer}, the orders below four each having
+only one tree. The random-number generator with a fixed
+seed supplies only integer coefficients. No inference
+uses a bound on a collision probability.
+
+\paragraph{An independent check on the counts.}
+Let \(a_n\) count unlabelled rooted trees and \(A(x)=\sum a_nx^n\).
+The multiset of children gives
+\[
+             A(x)=x\prod_{j\ge1}(1-x^j)^{-a_j}.
+\]
+Each coefficient uses only earlier values. If \(T(x)\) counts
+unrooted trees, then
+\[
+             T(x)=A(x)-\tfrac12\big(A(x)^2-A(x^2)\big).
+\]
+Indeed mark a vertex or an undirected edge. Remove the mark if
+it is the centre (a vertex or an edge), leaving one unmarked tree.
+A noncentral vertex points along its first edge towards the centre.
+A noncentral edge is oriented away from the centre. These two
+rules account for all directed edges exactly once, including both
+directions of a central edge, which arise from its two endpoints.
+An undirected edge gives an unordered pair of rooted trees,
+a directed edge an ordered pair. Subtraction gives the formula.
+The complementary count in \texttt{counts.py} agrees with all
+recorded totals. This comparison alone does not test the keys.
+
+\paragraph{What the computation certifies.}
+The proof of the two structural theorems does not use a census.
+The finite assertion for arbitrary trees is computer-assisted.
+Its inputs are the fixed source file \texttt{LargeMarks.java}
+and the census log \texttt{large-marks.txt}. The shorter Python
+checks test the identities and counts. Checking distinctness
+again requires the separate Java enumeration. No conclusion for
+arbitrary trees of larger order is used or inferred.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{stanley} R.~P.~Stanley.
+\href{https://doi.org/10.1006/aima.1995.1020}{A symmetric
+function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} 111 (1995), 166--194.
+\bibitem{rooted} J.~Aliste-Prieto, A.~de Mier and J.~Zamora.
+\href{https://arxiv.org/abs/2002.08186}{On the smallest trees
+with the same restricted \(U\)-polynomial and the rooted
+\(U\)-polynomial}. arXiv:2002.08186.
+\bibitem{burghart} F.~Burghart.
+\href{https://arxiv.org/abs/2302.08394}{Polynomial invariants
+for rooted trees related to their random destruction}.
+arXiv:2302.08394.
+\bibitem{amwz} J.~Aliste-Prieto, J.~L.~Martin, J.~D.~Wagner
+and J.~Zamora.
+\href{https://arxiv.org/abs/2402.10333}{Chromatic symmetric
+functions and polynomial invariants of trees}.
+arXiv:2402.10333.
+\end{thebibliography}
+\end{document}

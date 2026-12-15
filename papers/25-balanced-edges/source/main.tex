@@ -1,0 +1,1066 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C05, 05C31, 05C60}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\newcommand{\wt}[2]{\left[#1\right]_{#2}}
+\newcommand{\dd}{\partial}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Fl}{\mathcal F}
+\newcommand{\N}{\mathsf N}
+\newcommand{\up}{\mathsf u}
+\newcommand{\plus}{\mathsf a}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\tot}{\operatorname{tot}}
+\newcommand{\lead}{\operatorname{top}}
+\newcommand{\wh}{\widehat}
+\title{A sharp path length for reconstructing trees from one marked component}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={A sharp path length for reconstructing trees from one marked component},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Join the roots of two arbitrary trees of order \(g\) by a path
+with \(k\) new internal vertices. Count the connected vertex
+sets of the resulting tree by their order and the number of
+boundary edges. These counts identify the tree among all trees
+if \(k\ge g-6\). For every \(g\ge7\) a known switching family
+gives a counterexample with \(k=g-7\). We prove the upper bound
+by isolating a product at a balanced cut. A sum of coefficients
+of its unobserved part detects whether the product is complete.
+The first ambiguous value of the sum forces a short list of
+root shapes. We give unequal-end bounds and a further criterion
+when the orders of two forest components may be marked.
+\end{abstract}
+
+\section{A path between two rooted trees}
+All trees are finite and unlabelled. Delete any set of edges
+of an \(n\)-vertex tree \(T\). In the resulting forest record
+the number \(r\) of components and the order \(i\) of one
+marked component. Let \(\N_T(r,i)\) count the choices of the
+deletion set and the mark. For two distinct marked components
+in order, let \(\M_T(r,i,j)\) count the analogous choices.
+Summing over \(j\) gives \((r-1)\N_T(r,i)\), and the row at
+\(r=1\) is known. We say that a table identifies a tree if
+every tree with that table is isomorphic to it.
+
+\begin{theorem}[Equal ends]\label{th:eq}
+Join two rooted trees of order \(g\ge2\) by a path between
+their roots, with \(k\ge0\) new internal vertices.
+The table \(\N_T\) identifies the result if \(k\ge g-6\).
+For every \(g\ge7\) this fails in general at \(k=g-7\),
+even for caterpillars. In each of the examples in
+Section~\ref{sec:sharp}, \(\M_T\) separates the two trees.
+\end{theorem}
+
+The same statement holds with \(\N_T\) replaced by
+\begin{equation}\label{eq:C}
+ C_T(y,z)=\sum_{W} y^{|W|}z^{|\partial W|},
+\end{equation}
+where \(W\) ranges over nonempty connected vertex sets and
+\(\partial W\) consists of the edges with just one end in
+\(W\). We prove the equivalence in Section~\ref{sec:path}.
+For example, when \(g=7\), the two known 14-vertex examples
+with no new vertex have the same polynomial. One new vertex
+suffices for every pair of seven-vertex ends.
+
+An edge is \emph{balanced} if its two sides have orders
+\(\lfloor n/2\rfloor,\lceil n/2\rceil\). Root each side at
+its endpoint and repeatedly delete a root with exactly one
+child, taking that child as the new root. Call the two
+remaining trees the cores \(A,B\), ordered so that
+\[
+ |A|=L+1,\quad |B|=\ell+1,\quad L\ge\ell,\qquad
+ h=n-2L\ge1,\quad D=n-L=L+h .
+\]
+A path rooted at its end gives a one-vertex core. These
+cores are well defined up to order. Indeed, if two balanced
+edges exist, \(n\) is odd and their disjoint sides of order
+\(\lfloor n/2\rfloor\) leave only the common incident vertex
+between them. Stripping it gives the same two cores.
+Conversely the cores and \(n\) determine the tree by joining
+the roots with \(k=n-L-\ell-2\) internal vertices. The
+existence of a balanced edge is visible in the two-component
+row of \(\N_T\).
+
+\begin{theorem}[Balanced edge]\label{th:main}
+For a tree with a balanced edge the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The table \(\N_T\) identifies \(T\) if
+\[
+               n\ge3L-3\qquad\text{or}\qquad \ell\le h+1 .
+\]
+\item The table \(\M_T\) also suffices when \(\ell=h+2\).
+Suppose two nonisomorphic trees with equal two-mark tables
+have a balanced edge and a unique larger core. Their \(L\)'s
+agree. Order their smaller parameters as \(\ell\le\ell'\).
+Then
+\[
+     \ell\ge h+3,\qquad \ell+\ell'>D .
+\]
+If \(\ell=\ell'\), the stronger bound \(2\ell\ge D+2\) holds.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unequal ends]\label{cor:unequal}
+Join roots of orders \(g\ge f\ge1\) by a path to form a tree
+of order \(n\ge2g-1\). One mark suffices if
+\[
+ n\ge \min(3g-6,2g+f-4).
+\]
+Two marks suffice if \(n\ge\min(3g-6,2g+f-5)\).
+\end{corollary}
+\begin{proof}
+There is a balanced cut on the joining path, allowing an
+edge incident to a root. Its stripped parameters satisfy
+\(L\le g-1,\ \ell\le f-1\), even if stripping interchanges
+their order. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+\subsection{Relation to previous results}
+The stronger question is whether
+\(\M_T\) identifies every tree. Both tables are determined
+by the chromatic symmetric function through Stanley's
+spanning-subgraph expansion~\cite[Theorem 2.5]{stanley}.
+The connected-set statistics and the switching examples
+are from Aliste-Prieto, Martin, Wagner and Zamora~\cite{apmwz}.
+For the rooted polynomials see Burghart~\cite{burghart}.
+
+OpenAI Codex and Cinna Davis~\cite{balanced} proved the
+balanced-edge criterion \(2L+\ell\le n\) for the full
+chromatic symmetric function. We use their path generators,
+normalization and product formula. Their sufficient order for two
+ends of size \(g\) is \(3g-3\). Our sufficient order is
+\(3g-6\) subject to \(n\ge 2g\), using only the one-mark
+table. This distinction matters for sharpness. The same
+examples need not obstruct recovery from the full chromatic
+symmetric function.
+Here we prove the sharp uniform threshold for one mark.
+The lower-bound trees are already in~\cite[Theorem 14]{apmwz}.
+We specify their placement at the threshold and give a
+direct verification in the notation of this paper.
+The unrestricted two-mark problem remains open.
+
+\section{Path generators and their derivatives}\label{sec:path}
+Write \(U_T\) for the sum, over all sets of edges to delete,
+of the product of \(x_i\) over the resulting component orders.
+Give \(x_i\) weight \(i\), write \(\wt{P}{j}\) for the part
+of weight \(j\), and \(\tau_j P\) for the sum through weight
+\(j\). In the weight completion let
+\[
+ X=\sum_{i\ge1}x_i,\qquad
+ H=(1-X)^{-1}=\sum_{i\ge0}Y_i,\qquad Y_i=\wt{H}{i}.
+\]
+Here \(Y_0=1\) and \(Y_i\) is the polynomial of the path of
+order \(i\), by enumerating compositions. The positive-index
+\(Y_i\)'s are independent generators by triangularity.
+A star superscript denotes the specialization
+\[
+           Y_i=z\quad(i\ge1),\qquad
+           x_i=z s^{i-1},\quad s=1-z .
+\]
+It follows by inserting a variable \(t\) for weight in \(H\).
+
+\begin{lemma}\label{lem:obs}
+The table \(\N_T\), the polynomial \(C_T\) and the polynomial
+\[
+       \zz_T(y,z)=\sum_{j\ge1} y^{j-1}(\dd_{Y_j}U_T)^*
+\]
+determine each other for fixed \(n\).
+The table \(\M_T\) determines all
+\((\dd_{Y_i}\dd_{Y_j}U_T)^*\).
+\end{lemma}
+\begin{proof}
+For a fixed marked connected set of order \(i\), its boundary
+edges must be cut. Each remaining exterior tree contributes
+\(z\) under the specialization, since the sum over a
+\(b\)-vertex tree is \(z(z+s)^{b-1}=z\). Thus
+\[
+ [y^i]C_T=(\dd_{x_i}U_T)^*
+   =\sum_r \N_T(r,i)z^{r-1}s^{n-i-r+1}.
+\]
+At fixed \(i\) the displayed polynomials in \(z\) are linearly
+independent by their orders at zero. Two derivatives in the
+\(x_i\)'s likewise weight the two marked components, including
+ordered choices at equal sizes. Use the triangular chain rule
+for first and second derivatives. For the second derivatives
+the terms with first derivatives are already known.
+\end{proof}
+
+For a rooted tree \(R\) of order \(r\), omit the factor of
+the root component in each term of \(U_R\) to obtain \(P_R\).
+Put
+\[
+     G_R=\tau_{r-1}\big((1-X)P_R\big),\quad
+     F_R(t)=G_R(Y_i=zt^i),\quad
+     E_R=\sum_{j\ge1}y^{j-1}(\dd_{Y_j}G_R)^* .
+\]
+
+\begin{lemma}[Path formula, cf.~\cite{balanced}]\label{lem:path}
+One has \(P_R=\tau_{r-1}(HG_R)\) and
+\(P_R+U_R=\tau_r(HG_R)\).
+The polynomial \(G_R\) is unchanged on adding a unary root.
+It equals \(1\) on a one-vertex tree. If the root has two or
+more children, \(G_R=-Y_{r-1}\) plus a polynomial in lower
+generators. For two rooted ends \(A,B\) joined by a path,
+\begin{equation}\label{eq:H}
+                    U_T=\wt{HG_A G_B}{n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first equality follows by truncation, the second by
+\(U_R=\wt{XP_R}{r}\). The root-deleted product for a new
+unary root is \(P_R+U_R\), proving the invariance. A term
+linear in \(x_{r-1}\) in \(P_R\) would require a single edge
+cutting off that many vertices away from the root. This is
+impossible at a branching root. The coefficient from
+\(-XP_R\) is \(-1\), also in the \(Y_i\)'s.
+
+For \eqref{eq:H}, absorb the internal path vertices into
+one side as unary ancestors. For a side of order \(a\), a
+term \(g_j=\wt{G_R}{j}\) contributes
+\(g_j\tau_{a-j-1}H\) to \(P_R\) and \(g_j Y_{a-j}\) to
+\(U_R\). These are the two path data of order \(a-j\)
+multiplied by \(g_j\). The gluing across a single edge is
+bilinear in the two sides' data. For a deleted edge multiply
+the \(U\)'s. For a retained edge multiply terms of the two
+\(P\)'s and insert the factor for their combined missing
+order. Joining the two residual paths gives a path. Summing
+over their weights proves \eqref{eq:H}.
+\end{proof}
+
+\section{Rooted factors and the correction term}\label{sec:roots}
+For a rooted tree \(R\) let \(y p_R\) be the sum in
+\eqref{eq:C} over connected sets containing the root. If
+\(J\) ranges over its child subtrees, put
+\begin{equation}\label{eq:I}
+ p_R=\prod_J(z+y p_J),\qquad
+ I_R=\frac{(y-1)p_R+z}{y-s}.
+\end{equation}
+For a vertex \(v\) let \(R_v\) be its descendant subtree,
+including \(v\). Write \(h_i(R)\) for the number of
+nonroot \(v\) with \(|R_v|=i\). We suppress parentheses
+when the tree is clear.
+
+\begin{lemma}\label{lem:root}
+With \(r=|R|\) the following identities hold.
+\begin{align}
+ F_R(t)&=t^{r-1}I_R(1/t,z),\qquad F_R(1)=1, \label{eq:F}\\
+ \zz_R&=I_R+zE_R, \label{eq:rootZ}\\
+ (y-s)E_R&=(y-1)\sum_{v\ne\mathrm{root}}I_{R_v}-I_R+1 .
+ \label{eq:E}
+\end{align}
+For the two cores of a balanced cut,
+\begin{equation}\label{eq:Z}
+      \zz_T=y^{k+1} I_A I_B+z(E_A+E_B).
+\end{equation}
+For \(1\le i\le r-1\) one has
+\([zt^i]F_R=h_i(R)-1\).
+Moreover the unordered pair of cores is determined by
+\(F_A F_B\).
+\end{lemma}
+\begin{proof}
+Since \(p_R(s,z)=1\) by recursion, \(I_R\) is a polynomial.
+It is monic in \(y\) of degree \(r-1\), equals \(y^{r-1}\)
+modulo \(z\), and has value \(1\) at \(y=1\). In \(P_R\)
+the weight omitted from the total \(r\) is the size of the
+root component. Hence at \(Y_i=zt^i\) we have
+\(P_R=t^{r-1}p_R(1/t,z)\), by the same argument as in
+Lemma~\ref{lem:obs}. Multiplying this expression by
+\((1-t)/(1-st)\) and discarding degrees above \(r-1\)
+gives \eqref{eq:F}. Indeed adding \(zt^r\) to the numerator
+before division gives the polynomial on the right of
+\eqref{eq:F}. In degree one in the variables, passing from
+\(P_R\) to \(G_R\) subtracts one from each \(h_i\). The
+change of generators preserves these linear coefficients.
+
+Differentiate \(\wt{HG_R}{r}\). Hitting \(H\) gives \(I_R\)
+by reversal. Hitting \(G_R\) leaves a positive weight to be
+taken from \(H\), giving \(zE_R\). The same argument in
+\eqref{eq:H} uses \(F_A(1)=F_B(1)=1\) and \(L+\ell<n\).
+This gives \eqref{eq:rootZ} and \eqref{eq:Z}.
+
+To derive \eqref{eq:E}, the derivative
+\(\sum_i y^{i-1}\dd_{x_i}\) applied to \(Y_j\) and specialized
+is the coefficient of \(t^{j-1}\) in
+\((1-st)^2/((1-t)^2(1-yt))\). Multiplication of this
+coefficient by \((y-1)^2\) gives
+\[
+ (y-s)^2 y^{j-1}+z^2(j-(j-1)y)-2z(y-s).
+\]
+The sum of \((\dd_{Y_j}U_R)^*\) is \(1\) by
+\(U_R^*=z\), and its \(j\)-weighted sum is \(r\) by
+homogeneity. Thus
+\[
+ (y-1)^2 C_R/y=(y-s)^2\zz_R+
+              z^2(r-(r-1)y)-2z(y-s).
+\]
+Substitute \(C_R/y=p_R+z\sum_{v\ne\mathrm{root}}p_{R_v}\),
+grouping by the highest vertex in the connected set.
+Equations \eqref{eq:I} and \eqref{eq:rootZ} give \eqref{eq:E}.
+
+At a root with \(b\ge2\) children,
+\(I_R(0,z)=-z-\cdots-z^{b-1}\).
+Eisenstein at \(z\) proves irreducibility in
+\(\mathbb Q[z,y]\). A one-vertex tree contributes \(1\),
+and a unary root multiplies \(I\) by \(y\). The nonconstant
+core factors follow by reversing \(F_A F_B\) in its actual
+degree and factoring. Fill any empty slots with one-vertex
+cores. Finally \(I_R\) gives \(p_R\) by \eqref{eq:I}.
+Each \(z+y p_J\) is again monic and Eisenstein at \(z\),
+so recursive factorization recovers the rooted structure.
+\end{proof}
+
+Let \(\up R\) denote the addition of a unary root and
+\(\plus R\) the addition of a leaf as another child of the
+existing root. In addition to the unary identities we have
+\begin{equation}\label{eq:add}
+ I_{\plus R}=(y+z)I_R-z,\qquad E_{\plus R}=E_R+1-I_R
+\end{equation}
+by \eqref{eq:I} and \eqref{eq:E}.
+
+\begin{lemma}\label{lem:leading}
+Suppose \(R\) has a branching root and \(f_R=f\) rooted
+leaves. From each leaf follow its path to the first branching
+ancestor. Let the lengths of the paths in edges be
+\(b_1,\ldots,b_f\), and put \(S_j(u)=1+\cdots+u^{j-1}\).
+Then
+\begin{align}
+ [y^{r-2}]E_R&=-1,\qquad
+ [y^{r-3}]E_R=h_{r-2}-1+(2-f)z, \label{eq:two}\\
+ \lead_{\tot} E_R&=-y^{r-f}(y+z)^{f-2},\label{eq:total}\\
+ [z^{f-1}] I_R&=-[z^{f-2}]E_R
+       =(y-1)y^{r-1-\sum b_i}\prod_{i=1}^f S_{b_i}(y).
+ \label{eq:arms}
+\end{align}
+Here the total degree is \(r-2\) for \(E_R\), and the
+\(z\)-degrees are \(f-1,f-2\) for \(I_R,E_R\), respectively.
+\end{lemma}
+\begin{proof}
+No proper subtree has order above \(r-2\). Apply
+\eqref{eq:E} and use \([y^{r-2}]I_R=(f-1)z\), which follows
+from the linear term of \(F_R\) and \(\deg_{\tot} I_R\le r-1\).
+For the latter bound, a connected set containing the root
+has at most as many boundary edges as omitted vertices.
+Equality requires that the omitted vertices be leaves.
+Thus the top part of \(p_R\) is \(y^{r-1-f}(y+z)^f\).
+Using \eqref{eq:I} and then \eqref{eq:E} gives
+\eqref{eq:total} as well as the bound used above.
+
+The maximum number of boundary edges is \(f\). Attaining it
+requires cutting once on each terminal path and nowhere
+else. The numbers of included vertices on these paths
+range independently from \(0\) to \(b_i-1\). This gives
+the top coefficient of \(p_R\) in \(z\), and division in
+\eqref{eq:I} gives that of \(I_R\). A proper subtree has
+at most \(f-1\) leaves. Its \(I\) has \(z\)-degree at most
+\(f-2\), also when it is a path rooted at an end. Now use
+\eqref{eq:E} again.
+\end{proof}
+
+\section{How to tell that the product is complete}\label{sec:tail}
+Put
+\[
+   V=F_AF_B=\sum_j V_jt^j,\qquad E=E_A+E_B .
+\]
+Writing \eqref{eq:Z} in descending powers of \(y\) gives
+\begin{equation}\label{eq:coeff}
+       [y^{n-1-j}]\zz_T=V_j+z[y^{n-1-j}]E \qquad (0\le j<n).
+\end{equation}
+As \(L\le\lceil n/2\rceil-1\) and \(\deg_y E\le L-1\),
+all \(V_j\) through \(\lceil n/2\rceil-1\) are visible.
+Consider \([z]V_j\) in this range. Its last nonzero index
+is \(L\) if either core is nontrivial. Indeed a branching
+core contributes \(-1\) at its final index. Thus \(L\)
+and its multiplicity \(m\in\{1,2\}\) are known. In the
+remaining case the tree is a path. We assume \(L>0\) below.
+By \eqref{eq:two} the correction at \(j=D\) is \(-mz\).
+Hence we know all \(V_j\) through \(D\), as well as
+\(V(1)=1\). The degree distribution of \(T\) is available
+from \([y]C_T\), including the total number of leaves,
+which equals \(f_A+f_B\) when both cores branch.
+
+The next argument works whenever the coefficients through
+\(D_0=L+H_0\) are known for an integer \(H_0\ge1\). Define
+\[
+                  B(D_0)=[z^2]\sum_{j>D_0} V_j.
+\]
+Its value is determined by the prefix and \(V(1)=1\).
+
+\begin{lemma}[A sum with no cancellation]\label{lem:positive}
+Every tree as above satisfies
+\[
+  B(D_0)\ge0,\qquad B(D_0)=0\iff \ell\le H_0,
+  \qquad \ell=H_0+1\ \Longrightarrow\ B(D_0)=1 .
+\]
+\end{lemma}
+\begin{proof}
+At each vertex group its child subtrees in any binary
+merging order. At a merge let \(p,q\) be the two aggregate
+orders. Set
+\[
+       C_R^\circ(t)=\sum_{\text{merges of }R} t S_p(t)S_q(t).
+\]
+Then
+\[
+ [z]F_R=\sum_{i=1}^{r-1}(h_i-1)t^i=(1-t)C_R^\circ(t).
+\]
+Indeed for a child subtree of size \(p\), including its root
+adds \(t^p\) to the fringe sum. Its reference sum becomes
+\(t+\cdots+t^p\). Combining two such sums and subtracting
+\(t+\cdots+t^{p+q}\) leaves \((1-t)t S_p S_q\).
+Iterate over the tree.
+
+Since \(D_0>L\), neither single factor contributes a
+\(z^2\) term beyond the cutoff when the other is taken in
+\(z\)-degree zero. For \(R=C_A^\circ C_B^\circ\) this yields
+\begin{equation}\label{eq:diff}
+             B(D_0)=[t^{D_0-1}]R-[t^{D_0}]R .
+\end{equation}
+Each pair of merges contributes \(t^2 S_p S_q S_u S_v\).
+Use
+\[
+ S_p S_q=\sum_{a=0}^{\min(p,q)-1}t^a S_{p+q-1-2a}
+\]
+and the same expansion for \(S_u S_v\), with index \(b\).
+For fixed \(a,b\) the coefficients of
+\[
+        t^{2+a+b}S_{p+q-1-2a}S_{u+v-1-2b}
+\]
+rise by ones, are constant on a possibly trivial interval,
+and fall by ones. The
+center is \((p+q+u+v)/2\le L\).
+Thus every contribution in \eqref{eq:diff} is nonnegative.
+
+For \(a=b=0\) the last index of the constant interval is
+\(\max(p+q,u+v)\le L\), and the final nonzero index is
+\(p+q+u+v-2\). This gives one precisely when
+\(p+q+u+v>D_0\). The final root merges have totals
+\(L,\ell\) when both cores branch. All other merge totals
+in the same core are strictly smaller. This proves the
+zero test. When \(L+\ell=D_0+1\), only the two final merges
+with \(a=b=0\) reach the required index.
+\end{proof}
+
+Thus \(\ell\le H_0\) forces the whole product to be known
+for every competitor. In particular \(\N_T\) suffices if
+\(\ell\le h\). If \(\ell=H_0+1\), competitors with this
+same parameter have just one missing coefficient, fixed by
+\(V(1)\). We next examine a larger competing parameter.
+
+\section{A sum of one and the first threshold}\label{sec:one}
+Primes denote a competitor. Let \(\Delta\) subtract the
+primed quantity from the unprimed one. Suppose throughout
+this section that the one-mark observations agree, that
+\(V,V'\) agree through \(D_0=L+H_0\) with \(H_0\ge h\), and
+\begin{equation}\label{eq:config}
+              \ell=H_0+1,\qquad \ell'=\ell+d<L,\quad d\ge1 .
+\end{equation}
+
+\begin{lemma}\label{lem:one}
+The core \(A'\) consists of a root with a leaf and one other
+child. Removing the leaf leaves at least \(d\) unary roots.
+For \(H_0\ge2\) the same holds for \(B'\), and
+\begin{align}
+ y^d(I_A I_B-z^2)&=I_{A'}I_{B'}-z^2,\label{eq:switch}\\
+ \Delta E&= z y^{k'+1}(1-y^d),\quad
+             k'+1=L+h-\ell-d-1. \label{eq:Eswitch}
+\end{align}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:positive}, \(B'(D_0)=1\), writing \(B'\)
+here for the sum of the competitor. The two final merges
+already contribute one from \(a=b=0\).
+Other merges in \(A'\) have total at most \(L-d-1\),
+since a total at least \(L-d\) paired with \(\ell'\)
+would give another one. In \(B'\), other totals are at most
+\(\ell-1\).
+
+If both groups at the final merge of \(A'\) have size at
+least two, the term with \(a=1,b=0\) in the proof of
+Lemma~\ref{lem:positive} contributes one more. The last
+index of its constant interval is
+\(\max(L-1,\ell'+1)\le L\), and its final nonzero index
+\(L+\ell'-3\) is at least \(D_0-1\). Thus one group is a
+leaf. The other group cannot combine several children,
+as it would need a preceding merge of total \(L-1\).
+After removing the leaf the order is \(L\), and the first
+branching core below it has order at most \(L-d\). This
+proves the assertion for \(A'\). For the final merge of
+\(B'\) use \(a=0,b=1\). Its constant interval ends at
+\(\max(L+1,\ell'-1)<D_0\) when \(H_0\ge2\).
+The same argument now applies.
+
+In that case both \(I_{A'},I_{B'}\) equal \(-z\) modulo
+\(y^d\) by \eqref{eq:add}. Hence the coefficients of \(V'\)
+strictly above \(D_0+1\) consist only of \(z^2\) at the
+final index \(D_0+1+d\), together with zeros. As \(V(1)=V'(1)\),
+\[
+       V-V'=z^2 t^{D_0+1}(1-t^d).
+\]
+Reversal gives \eqref{eq:switch}. Substitution into
+\eqref{eq:Z}, using \(k=k'+d\), gives \eqref{eq:Eswitch}.
+\end{proof}
+
+\begin{proposition}\label{prop:h1}
+One mark identifies \(T\) whenever \(\ell\le h+1\).
+\end{proposition}
+\begin{proof}
+Take \(H_0=h\). The preceding zero test and the value at
+\(t=1\) leave only \eqref{eq:config}, since the multiplicity
+of \(L\) agrees. We have
+\[
+     [y^{L-2}z]\Delta E=f_{A'}-f_A
+\]
+by \eqref{eq:two}, because the shorter cores can contribute
+only a constant to this \(y\)-coefficient.
+
+If \(h=1\), then \(\ell=2\) and \(B\) is a root with two
+leaves. There is no merge except the last in \(B'\), so it
+has two path branches. Thus both have two leaves and
+\(f_A=f_{A'}\). But
+\[
+ [z^2] V_{D+1}=1,\qquad [z^2] V'_{D+1}\le0 .
+\]
+For the second assertion use the coefficient of \(y^d z^2\)
+in \(I_{A'}I_{B'}\). We have \(I_{A'}=-z\bmod y^d\) and
+\([y^dz]I_{A'}=0\), since after removing its extra leaf and
+\(d\) unary vertices there are \(L-d\ge3\) vertices left.
+The contribution is therefore \(-[y^dz]I_{B'}=1-h_2(B')\),
+nonpositive since one path branch has length at least two.
+This contradicts \eqref{eq:coeff} at \(D+1\).
+
+Now let \(h\ge2\). The highest \(y\)-power in \eqref{eq:Eswitch}
+is \(L-2\). Thus \(f_A=f_{A'}+1\), and equality of the
+total leaf counts gives \(f_{B'}=f_B+1\). Put
+\(F=\max(f_A,f_{B'})\ge3\). The coefficient of \(z^{F-2}\)
+in \(\Delta E\) is nonzero. Indeed only \(A,B'\) can supply
+it, and in a tie their \(y\)-degrees differ by \(L-\ell'>0\)
+by \eqref{eq:arms}. Therefore \(F=3\), with
+\[
+    (f_A,f_B,f_{A'},f_{B'})=(3,2,2,3).
+\]
+Take \(z^3\) in \eqref{eq:switch}. The long path branch of
+\(A'\) has length \(L-1\), so a primitive \((L-1)\)-st
+root of unity in \(y\) kills the right side by
+\eqref{eq:arms}. Every terminal length of \(A\) is at most
+\(L-2\), and those of \(B\) are still shorter. The left
+side is nonzero there. This final contradiction proves the
+proposition.
+\end{proof}
+
+\section{Two cores of maximum size}\label{sec:equalcore}
+We finish the one-mark upper bound.
+
+\begin{proposition}\label{prop:3L}
+One mark identifies \(T\) whenever \(n\ge3L-3\).
+\end{proposition}
+\begin{proof}
+Suppose there is a nonisomorphic competitor. Thus \(h\ge L-3\),
+and both smaller parameters exceed \(h+1\) by
+Proposition~\ref{prop:h1}. If \(m=1\), this forces
+\(h=L-3\) and \(\ell=\ell'=L-1\).
+Only \(V_{D+1},V_{D+2}\) remain unknown. By \eqref{eq:coeff}
+and \eqref{eq:two}, \(\Delta V_{D+1}\) has \(z\)-degree at
+most two. But the last coefficient of either product has
+the form \(z^2+O(z^3)\) by \eqref{eq:I}.
+Since the two differences sum to zero, both vanish.
+
+Assume \(m=2\). The coefficient \([y^{L-2}]E\) is known
+by \eqref{eq:two}, since \(h_{L-1}(A)+h_{L-1}(B)\)
+is given by \([zt^{L-1}]V+2\) and the sum of the leaf counts
+is known. So \(V_{D+1}\) is known as well. If \(h\ge L-2\),
+at most one coefficient remains. We are left with
+\[
+        h=L-3,\qquad D=2L-3,\qquad k=L-5,\qquad L\ge5 .
+\]
+Here \(\Delta V_{2L-1}\) has \(z\)-degree at most three by
+\eqref{eq:coeff} and \(\deg_{\tot} E\le L-1\).
+The last two differences sum to zero. As the last coefficient
+is \(z^2+O(z^3)\) in each product, we obtain, for some
+nonzero integer \(\lambda\),
+\begin{align}
+  I_A I_B-I_{A'}I_{B'}&=\lambda z^3(1-y),\label{eq:lastI}\\
+  \Delta E&=\lambda z^2 y^{L-4}(y-1).\label{eq:lastE}
+\end{align}
+
+Compare top total degrees in \eqref{eq:lastE} via
+\eqref{eq:total}, and divide by \(y^{L-1}\). With \(w=1+z/y\),
+the negative difference of the two sums of \(w^{f_R-2}\)
+equals \(\lambda(w-1)^2\). Each sum has only two terms.
+Interchanging the trees and the two ends if needed gives
+\[
+       (f_A,f_B,f_{A'},f_{B'})=(4,2,3,3),\quad \lambda=-1.
+\]
+In \(z\)-degree two, only \(E_A\) contributes to the left
+of \eqref{eq:lastE}. By \eqref{eq:arms} all four terminal
+lengths of \(A\) are one.
+
+Write \(b_R\) for the root's number of children.
+At \(y=0\), equation \eqref{eq:lastI} divided by \(z^2\)
+is
+\[
+ S_{b_A-1}(z)-S_{b_{A'}-1}(z)S_{b_{B'}-1}(z)=-z ,
+\]
+since \(b_B=2\). The possible pairs of root counts are
+\((2,2)\) against \((3,2)\), or \((4,2)\) against \((3,3)\).
+In the latter case \(A\) is a four-leaf star, impossible for
+\(L\ge5\). In the former, set \(b_{A'}=3\).
+Vertex degrees in \(T\) equal the rooted child counts plus
+one at every core vertex. Thus the degree distribution
+requires a ternary vertex in \(A\), as \(B\) has only two
+path branches. Since the sum of \(b_v-1\) over branching
+vertices equals the number of leaves minus one, \(A\) has
+only its binary root and that ternary vertex as branchings.
+The root's other branch is a leaf by the terminal lengths.
+
+Set \(u_R=p_R(-z,z)=\prod_J z(1-u_J)\) over child subtrees.
+For \(0<z<1\) these values lie in \([0,1]\), with \(1\)
+only for the one-vertex tree. On a nonleaf, \(u_R\) is
+zero if there is a leaf child, and otherwise has leading
+term \(z^{b_R}\) at zero. We have \(u_A=0\) and
+\(I_R(-z,z)=(1+z)u_R-z\). Now \eqref{eq:lastI} becomes
+\[
+ u_B-u_{A'}-u_{B'}+(1+z)u_{A'}u_{B'}/z=z^2 .
+\]
+The coefficient of \(z^2\) forces \(u_B\ne0,\ u_{B'}=0\),
+because \(b_{A'}=3\) and \(b_B=b_{B'}=2\).
+Thus \(u_B-u_{A'}=z^2\), which on \(0<z<1\) implies
+\(u_B=z^2\). Each of the two path branches of \(B\) must
+therefore have value zero, so each has order two. This
+would give \(L=4\). The contradiction completes the proof.
+\end{proof}
+
+\section{Using two marked components}\label{sec:two}
+Throughout this section \(L>\ell\). Put \(W=G_A G_B\)
+and define
+\[
+ \eta_i(t)=(\dd_{Y_i}W)(Y_j=zt^j),\qquad
+ \eta_{ij}(t)=(\dd_{Y_i}\dd_{Y_j}W)(Y_a=zt^a).
+\]
+From \eqref{eq:H}, with negative coefficients taken as zero,
+\begin{align}
+ (\dd_{Y_i}U_T)^*&= V_{n-i}+z\eta_i(1), \label{eq:dfull}\\
+ (\dd_{Y_i}\dd_{Y_j}U_T)^*
+  &=[t^{n-i-j}](\eta_i+\eta_j)+z\eta_{ij}(1).
+ \label{eq:d2}
+\end{align}
+In particular, \(\eta_L=-F_B,\ \eta_{LL}=0\).
+A second index above \(L\) in \eqref{eq:d2} recovers all
+coefficients of \(F_B\) of degrees below \(h\) when \(i=L\).
+Taking \(i=j=L\) gives \(-2[t^h]F_B\). Thus \(\M_T\) gives
+\(F_B\) through \(h\). If \(B\) is nontrivial, its number of
+leaves is \(1+[zt]F_B\).
+
+\begin{lemma}\label{lem:next}
+Suppose two trees have the same two-mark observations and
+\(\ell\le\ell'<L\). If \(\ell\ge h+2\) then \(V,V'\)
+agree through \(D+1\).
+\end{lemma}
+\begin{proof}
+The numbers \(f_B,f_A\) are known, using the total for the
+second one. There is a potential contribution from \(B\) when
+computing \([y^{L-2}]E\).
+Write \(\epsilon=\mathbf1_{\ell=L-1}\).
+By \eqref{eq:two} that coefficient is
+\[
+  h_{L-1}(A)-1-\epsilon+(2-f_A)z
+                   =[zt^{L-1}]V+(2-f_A)z .
+\]
+Here \(F_B\) contributes \(-\epsilon\) in degree \(zt^{L-1}\).
+This gives the coefficient without having to decide
+\(\epsilon\) separately. Apply \eqref{eq:coeff}.
+\end{proof}
+
+\begin{lemma}\label{lem:extra}
+The configuration \eqref{eq:config} with \(H_0\ge2\) is
+impossible if \(F_B,F_{B'}\) agree through \(\ell-2\).
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:one}. Evaluate \eqref{eq:switch} at
+\(y=-z\). Both primed cores have a leaf child, so
+\(I_A(-z,z)I_B(-z,z)=z^2\). In the notation of
+Proposition~\ref{prop:3L}, \(0\le u_R\le z^2\) for a
+branching root. For small positive \(z\),
+\(-z\le (1+z)u_R-z<0\).
+Consequently \(u_A=u_B=0\), and both cores have a leaf child.
+
+Write
+\[
+ A=\plus M,\quad B=\plus N,\qquad
+ A'=\plus\up^d U,\quad B'=\plus\up^d J.
+\]
+Here \(|N|=|J|=\ell\). By \eqref{eq:add},
+\[
+ F_B=(1+zt)F_N-zt^\ell,\qquad
+ F_{B'}=(1+zt)F_J-zt^{\ell+d}.
+\]
+Thus \(F_N,F_J\) agree through \(\ell-2\), have degree
+at most \(\ell-1\), and agree at one. They are equal.
+Reversal in their common order and the rooted recursion give
+\(N=J\) up to isomorphism.
+
+Substitute into \eqref{eq:switch} and cancel to obtain
+\(I_M I_B=I_U I_{B'}\).
+The irreducible factors \(I_B,I_{B'}\) are distinct since
+their degrees differ. Each of \(I_M,I_U\) is a power of
+\(y\) times at most one nontrivial core factor. Hence
+\[
+ M=\up^q B',\qquad U=\up^q B,\qquad
+ q=L-\ell-d-1\ge0.
+\]
+Using \eqref{eq:add} and unary invariance gives
+\[
+ \Delta E=y^q(y^d I_B-I_{B'})=z y^q(1-y^d).
+\]
+But \(k'+1=q+h\), contrary to \eqref{eq:Eswitch} since
+\(h\ge1\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Part (i) follows from Propositions~\ref{prop:h1}
+and~\ref{prop:3L}. For part (ii), if \(\ell=h+2=L\)
+apply (i). Otherwise we may order a proposed pair as
+\(\ell\le\ell'<L\), and both smaller parameters must be
+at least \(h+2\). Lemma~\ref{lem:next} permits \(H_0=h+1\).
+If \(\ell=h+2\), then a same-size competitor gives the
+whole product by its value at one, while a larger competitor
+contradicts Lemma~\ref{lem:extra}, since \(F_B\) is known
+through \(h\). Thus \(\ell\ge h+3\).
+
+To go further put
+\[
+    a_*=\min\{L-\ell'-1,\lfloor(L-1)/2\rfloor\}.
+\]
+For \(a=1,\ldots,a_*\) in turn, set \(i=L-a\).
+As \(i>\ell'\), in each tree
+\[
+ \eta_i=\alpha_i F_B,\qquad
+ \alpha_i(t)=(\dd_{Y_i}G_A)(Y_j=zt^j),\qquad
+ \deg_t\alpha_i\le a,\qquad \eta_{iL}=0.
+\]
+We know \(F_B\) through \(h+a-1\) by induction. Taking
+\(j>L\) in \eqref{eq:d2} recovers \(\eta_i\) through
+\(h+a-1\ge a\). Divide by \(F_B\) at zero to find all
+of \(\alpha_i\). Since \(i>L/2\), at most one proper
+descendant subtree of \(A\) can have order \(i\), by
+disjointness. Thus \(\alpha_i(0)=h_i(A)-1\le0\).
+Now \eqref{eq:d2} with \(j=L\) gives
+\[
+                [t^{h+a}](\alpha_i-1)F_B .
+\]
+The new coefficient of \(F_B\) has nonzero multiplier
+\(\alpha_i(0)-1\), so is recovered. Also \(\eta_i(1)=\alpha_i(1)\),
+giving \(V_{D+a}\) by \eqref{eq:dfull}.
+
+Use Lemmas~\ref{lem:positive} and~\ref{lem:extra} at
+\(H_0=h+a_*\), using the already proved \(\ell\ge h+3\)
+if \(a_*=0\). They require \(\ell\ge h+a_*+2\).
+If \(a_*=L-\ell'-1\) this gives \(\ell+\ell'>D\).
+In the other case \(2\ell>D\) directly.
+
+Finally suppose \(\ell=\ell'\) and \(2\ell=D+1\).
+Put \(a=L-\ell\), so \(a_*=a-1\). The induction has
+recovered the smaller factor through \(h+a-1=\ell-2\)
+and \(V\) through \(D+a-1\). Thus \(F_A\) is known through
+\(\ell-2\) as well. For \(i=\ell\) we now have
+\(\eta_i=\alpha_i F_B-F_A\). Again \eqref{eq:d2} with
+\(j>L\) recovers \(\eta_i\) through \(\ell-2\ge a\).
+This determines all of \(\alpha_i\), hence
+\(\eta_i(1)=\alpha_i(1)-1\). Equation~\eqref{eq:dfull}
+therefore gives \(V_{D+a}=V_{L+\ell-1}\).
+Its last coefficient follows at one. By Lemma~\ref{lem:root}
+the cores agree, a contradiction.
+\end{proof}
+
+\section{Sharpness from a switching family}\label{sec:sharp}
+Here is a placement of the switching examples
+of~\cite[Theorem 14]{apmwz}. In their composition notation
+take \(\gamma=(1^h,2)\) with \(h\ge1\), where \(1^h\) means
+\(h\) copies of one. The two compositions are
+\[
+   (1,2)\circ\gamma=(1^h,2,1^h,3,1^{h-1},2),\qquad
+   (2,1)\circ\gamma=(1^h,3,1^{h-1},2,1^h,2).
+\]
+Adding one to both endpoint parts and reading each part as
+one spine vertex together with its attached leaves gives
+the two caterpillars below. The first case \(h=1\) is
+Example 15 of that paper.
+
+Let \(o\) be a single vertex, \(Y\) the rooted cherry
+with two leaf children, and abbreviate \(\up^h o\) by
+\(P_{h+1}\). Write a tuple of rooted trees for a new root
+with the listed children. Use
+\[
+\begin{array}{lll}
+ A=(o,o,\up^{h-1}Y), & B=(o,P_{h+1}), & k=h,\\
+ A'=(o,\up^h Y),     & B'=(o,o,P_{h+1}),& k'=h-1 .
+\end{array}
+\]
+Both have \(n=3h+8,\ L=h+4\). Their smaller parameters are
+\(\ell=h+2,\ \ell'=h+3\), respectively, so the trees are
+nonisomorphic. They admit balanced edges on the indicated
+joining paths. Put \(x=y+z,\ Q=I_Y=xy-z,\ R=y^h\).
+The four \(I\)'s, in order \(A,B,A',B'\), are
+\[
+ x^2 RQ-z(x+1),\quad xyR-z,\quad
+ xyRQ-z,\quad x^2 yR-z(x+1).
+\]
+By multiplication and \eqref{eq:add} we have
+\begin{align*}
+ y I_A I_B-I_{A'} I_{B'}&=z^2(y-1)(x+1),\\
+ \Delta E&=R\big((y-x-1)Q+xy\big)
+         =-z y^h(y-1)(x+1).
+\end{align*}
+These cancel in \eqref{eq:Z}. The one-mark tables agree.
+The two-mark tables differ, since the leaf counts of
+\(B,B'\) are two and three, distinguished by \([zt]F_B\)
+from Section~\ref{sec:two}.
+
+In fact a single three-component partition suffices. The
+orders \(1,h+2,2h+5\) occur six times in the first tree
+and seven in the second. To see this, read the spine in the
+order of the displayed compositions, from \(B\) or \(B'\)
+toward the cherry. Both trees have six leaves. In each
+there is just one spine cut with a side of order \(h+2\),
+a suffix with two leaves. Cutting a leaf outside this side
+gives four choices. The only spine cut with a side of order
+\(h+3\) has this side as a prefix in the first tree, a
+suffix in the second. Either side contains two leaves,
+giving two more choices by cutting one inside it.
+These exhaust the pendant-edge cases. A singleton between
+two spine cuts requires a vertex with no attached leaves
+separating the other two orders. Only the second tree has
+such a vertex, immediately before the suffix of order \(h+2\).
+
+\begin{proof}[Proof of Theorem~\ref{th:eq}]
+Apply Corollary~\ref{cor:unequal} with \(f=g\) for the
+upper bound. For \(g\ge7\), take \(h=g-5\) in the example.
+Include two of the internal vertices in the smaller end of
+the first tree and one in that of the second, as unary
+ancestors. Both presentations have end orders \(g,g\) and
+\(g-7\) internal vertices, as required.
+\end{proof}
+
+The first tree also gives sharpness of the uniform one-mark
+bound for \(f=g-2\) and \(f=g-1\), with identification
+understood among all trees. Absorb zero or one vertex at
+the smaller end. The resulting \(k\) is respectively \(g-5\)
+or \(g-6\), one below the sufficient threshold in each case.
+
+\section{Finite checks and scope}
+For \(2\le n\le22\) the accompanying program generates
+3,268,237 trees with a balanced edge, by pairing the stripped
+cores that fit the two sides. Each tree occurs once.
+Of these, 135,468 meet Theorem~\ref{th:main}(i).
+Within each \((n,L)\), an evaluation of \(C_T\) suffices to
+separate these trees from all others. The scan finds 113
+repeated evaluations after the first in each class. For
+all of these, exact forest counts confirm the one-mark
+equalities and separate every pair by two marks. Five
+repetitions occur at \(n=3L-4\).
+
+The program also checks \eqref{eq:Z} by direct edge masks
+at two integer evaluation points on all 454 balanced trees
+through order twelve, with the \(L,L\) second derivative
+checked on the 310 with unique larger core. The first 32
+switches above agree as full connected-set polynomials.
+To guard against evaluation collisions in the census, the
+program rechecks each repeated value with exact integers.
+At order \(n\), set \(z=2^{n+1}\) and \(y=z^{n+1}\).
+The exponent of \(z\) now separates order and boundary size,
+and no digit can carry since there are fewer than \(2^n\)
+nonempty vertex sets. Independently, enumerating forest
+partitions recursively permits a comparison of both marked
+tables. The arguments for arbitrary order are independent of these
+computations. The remaining unequal-end and two-mark thresholds are open
+in this analysis.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{stanley} R.~P.~Stanley.
+\href{https://doi.org/10.1006/aima.1995.1020}{A symmetric
+function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} 111 (1995), 166--194.
+\bibitem{burghart} F.~Burghart.
+\href{https://arxiv.org/abs/2302.08394}{Polynomial invariants
+for rooted trees related to their random destruction}.
+arXiv:2302.08394.
+\bibitem{apmwz} J.~Aliste-Prieto, J.~L.~Martin, J.~D.~Wagner
+and J.~Zamora.
+\href{https://arxiv.org/abs/2402.10333}{Chromatic symmetric
+functions and polynomial invariants of trees}.
+arXiv:2402.10333.
+\bibitem{balanced} OpenAI Codex and
+\href{https://itsdavis.com/}{Cinna Davis}.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/balanced-arms/}{Recovering unequal core shapes across a balanced tree edge}.
+Public research note, 2026.
+\end{thebibliography}
+\end{document}

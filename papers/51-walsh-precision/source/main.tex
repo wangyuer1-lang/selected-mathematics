@@ -1,0 +1,1817 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 42A38, 05E18, 94A17}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\nu_2}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\mathrm d}
+
+\newcommand{\GL}{\mathrm{GL}}
+\title{Low bits of pair counts on the Boolean cube: precision and reflection}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Low bits of pair counts on the Boolean cube: precision and reflection},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform binary word on $\mathbb F_2^d$, its weight and the lowest $O(\sqrt{d\log d})$ bits of every labelled pair count determine the word up to translation with probability $1-2^{-\Omega(d)}$. At odd weight two bits suffice deterministically. For independent letters of any fixed fully supported law on a finite integer alphabet, we analyze a second regime with a known histogram. With exact product sums all rivals are translates of the word or of its numerical reflection except with probability $2^{-\Omega(d^2)}$. We compute the reflection probability and give two further bounds for precision near $d/2$. The arguments use Walsh digits, divided powers in a square-zero algebra and tests on affine subspaces. All displacements are observed.
+\end{abstract}
+\section{The binary experiment}
+Two objectives lead to different useful bounds on precision. The first is recovery of a typical fair binary word using few bits. The second is a classification of the surviving errors at a finer probability scale for a fixed integer alphabet. Theorem~\ref{thm:main} addresses the first. Section~\ref{sec:integer} starts the second, retaining the algebraic estimates but resetting the input notation.
+Let \(G=\F^d\), \(N=2^d\), and write a subset as its indicator \(x\).
+The full labelled pair table is
+\[
+ P_x(h)=\sum_{g\in G}x_gx_{g+h}\qquad(h\in G).
+\]
+Each unordered pair at a nonzero displacement contributes twice.
+The value at zero is the weight. Inversion on \(G\) is the identity.
+Write \(\log\) for \(\log_2\) and \(\ln\) for the natural logarithm.
+
+\begin{theorem}\label{thm:main}
+Put \(n=d-1\). For all sufficiently large \(d\), let \(T\) be the
+least power of two at least \(3\sqrt{n\ln n}\), and take \(b\ge T+2\).
+For uniform \(x\in\{0,1\}^G\), the probability that some binary \(y\)
+of the same weight satisfies
+\[
+   P_y(h)\equiv P_x(h)\pmod {2^b}\quad(h\ne 0)
+\]
+without being a translate of \(x\) is at most \(N^{-c_0}\) for an
+absolute \(c_0>0\). For any \(d\) and any odd weight, \(b=2\) suffices
+without exception.
+\end{theorem}
+
+In particular the number of low bits per count can be
+\(o(\log N)\), even though there is no random hash between the
+integer and the retained bits. The number of displacements here
+is \(N-1\). No sampling conclusion
+is drawn from retaining few bits.
+
+Radcliffe and Scott \cite{rs} asked about typical recovery on
+cyclic groups. At weight \(N/2\), complementation still preserves
+the integer table. We pay its full probability in our estimate.
+
+\paragraph{Proof outline.}
+The proof separates a deterministic reduction from a probabilistic
+estimate. The first one uses the parity of an integer Walsh
+transform twice. First, it aligns the two candidates on a hyperplane
+or its coset. Next, it turns the remaining choice into a set of
+changes on \(2^n\) pairs. These changes form a mask \(f\) below a
+fair binary word \(z\). For a fixed choice of coordinates the word
+is fair before imposing any rank or parity conditions.
+We retain the congruences in the integral group ring throughout
+the reduction.
+
+In the binary group algebra the mask belongs to a linear space
+\(\K(z)\). At low degree it is a multiple of a single high divided
+power. This yields strong bounds even after forgetting some
+coordinates. To locate isolated points of a sparse mask we encode
+one projected mask and a first moment for each forgotten bit.
+The upper bound on the number of bits spent per point tends to at
+most \(4/\sqrt{2\pi e}+0.016<1\). A fresh random bit per occupied
+fibre then rules out all such masks.
+
+\section{Integral Walsh calculations}\label{sec:walsh}
+On \(\F^s\) set \(\widehat u(t)=\sum_g u_g(-1)^{t\cdot g}\).
+We use pointwise multiplication of transforms and convolution
+of coefficient vectors. The Walsh matrix squared is \(2^s\)
+times the identity. In particular all identities of transforms
+over the integers are identities of coefficient vectors.
+Write \(\A_s\) for the group ring over the \(2\)-adic integers,
+identified with its Walsh image. Only elementary divisibility
+and convergent geometric sums will be used. Membership in
+\(2^b\A_s\) means divisibility of the original coefficients.
+
+Set \(u_i=[e_i]-[0]\), where \([g]\) is a unit point mass, and put
+\(u_S=\prod_{i\in S}u_i\). These elements are an integral basis by
+triangularity. They satisfy \(u_i^2=-2u_i\), and
+\(\widehat u_S(t)=(-2)^{|S|}\prod_{i\in S}t_i\), using zero-one
+representatives. Consequently the multilinear coefficients of
+a Walsh image at \(S\) are divisible by \(2^{|S|}\).
+Pointwise divisibility by a fixed power of two passes to all
+multilinear coefficients by finite differences.
+
+Modulo two the group ring is
+\[
+ \B_s=\F[u_1,\ldots,u_s]/(u_1^2,\ldots,u_s^2),
+ \qquad \I_s^j=\langle u_S:|S|\ge j\rangle_{\F}.
+\]
+Write \(J_s=\sum_g[g]=u_{[s]}\) in this ring. All elements
+of positive degree square to zero. A change of basis of the
+group preserves the filtration \(\I_s^j\) and acts on the associated
+graded algebra by linear substitution, since
+\([a+b]-[0]=([a]-[0])+([b]-[0])+([a]-[0])([b]-[0])\).
+Forgetting coordinates sets the corresponding \(u_i\) to zero.
+
+\subsection{Odd weight}
+If the weight is odd, the integral group-ring element \(x\)
+is invertible. Its reduction is \(1+t\), \(t^2=0\), so one
+lifts the inverse by a geometric sum. Write \(a=y/x\).
+Then \(a^2\equiv1\bmod 4\A_d\) and \(a\) has odd augmentation,
+where augmentation is the sum of coefficients. Multiply by a
+point mass to make the linear terms of \(a\bmod 2\) zero.
+This preserves the square. Write the result as \(a_0+v\)
+in the \(u_S\) basis, with \(a_0\) odd and \(v\) of zero
+augmentation. We have \(v\equiv v^2/2\bmod 2\). In the latter
+expression all repeated monomials vanish modulo two, since
+singletons have even coefficients and \(u_S^2=(-2)^{|S|}u_S\).
+Only products of distinct disjoint monomials remain. A first
+nonzero degree of \(v\bmod 2\) is impossible. Thus the original
+\(a\bmod 2\) is a point mass. Binary coefficients now give equality
+up to translation.
+
+\subsection{An inverse estimate}
+We will need to go from alignment of signs at individual
+frequencies back to coefficientwise information.
+
+\begin{lemma}\label{lem:inverse}
+Let \(2F\in\A_s\), with \(F\) taking odd integral values everywhere.
+Put \(L=\lceil\log(s+2)\rceil\). Then \(2^L/F\in\A_s\).
+If \(X=2F\), \(Y\in\A_s\), \(X^2-Y^2\in2^b\A_s\),
+\(X-Y\) is pointwise divisible by eight, and \(b\ge2L+4\),
+then \(X-Y\in 2^{L+2}\A_s\).
+\end{lemma}
+
+\begin{proof}
+Write the multilinear polynomial \(F=F(0)+P\). Each nonconstant
+coefficient at \(S\) has valuation at least \(\max(1,|S|-1)\).
+Expand the reciprocal in powers of \(P\). In a contribution with
+\(k\) factors and \(r\) distinct nonempty monomials \(S_j\), of
+multiplicities \(m_j\), the coefficient gains
+\(\val(k!)-\sum_j\val(m_j!)=\sum_j s_2(m_j)-s_2(k)\)
+from the multinomial factor, where \(s_2\) counts binary ones.
+The first copy of each monomial supplies at least \(|S_j|-1\)
+factors of two and all further copies at least one. The valuation
+is therefore at least
+\[
+ \big|\textstyle\bigcup S_j\big| + (k-r)-s_2(k).
+\]
+For \(k\le s\) the claimed loss follows at once. For \(k>s\) the
+individual factors already give valuation at least \(k\), larger
+than any possible degree. The series converges, proving the first
+assertion.
+
+Put \(E=(X^2-Y^2)/2^b\) and \(D=X-Y\). Pointwise,
+\[
+ D=2^{b-2}E/F+D^2/(4F).
+\]
+Iterate this map starting at zero. All iterates lie in
+\(2^{L+2}\A_s\) by the first assertion. They and \(D\) are pointwise
+multiples of eight. Subtracting two instances of the recurrence
+improves agreement by at least one binary digit at each step.
+Walsh inversion loses at most \(s\) digits, so the limit belongs
+to the same lattice.
+\end{proof}
+
+\section{The two halves at even weight}\label{sec:halves}
+Let \(X=\widehat x\) and \(Y=\widehat y\). At even weight \(k\)
+write \(a=\sum_g x_g g\) in \(G\). We have
+\[
+ X(t)\equiv k-2(t\cdot a)\pmod4 .
+\]
+Assume \(a\ne0\). Choose a last basis vector \(a\) and a complement
+of dimension \(n=d-1\). Splitting according to the last frequency
+bit gives \(X_+\) and \(X_-\), the transforms of the pairwise sums
+and differences \(x_0+x_1\), \(x_0-x_1\), respectively. Use the
+subscript \(H\) on the half with valuation one everywhere and
+\(L\) on the other half. Each restriction is a homomorphism of
+integral group rings, so square congruences persist. Pointwise
+comparison modulo eight gives the same two divisibility patterns
+for \(Y\).
+
+Both
+\[
+ q_H=(X_H/2-1)/2\bmod2,\qquad q_L=X_L/4\bmod2
+\]
+are Boolean polynomials of degree at most two. Their quadratic
+parts coincide, since the two underlying coefficient vectors are
+equal modulo two. Call this part \(Q\), viewed as a homogeneous
+element of \(\B_n\) by taking top degree. Its rank is that of
+the alternating matrix of the quadratic form. We assume rank
+\(2R\ge6\), and at first need no quantitative estimate beyond this.
+
+\begin{lemma}[Alignment]\label{lem:align}
+For \(b\ge2\lceil\log(n+2)\rceil+4\), there are a translate \(y'\)
+of \(y\) and a sign \(\sigma\) such that for \(Y'=\sigma\widehat{y'}\),
+\[
+  Y'_H=X_H,\qquad
+  V=(X_L-Y'_L)/2\in\A_n,\qquad V\equiv0\pmod8
+  \quad\text{pointwise}.
+\]
+Also \(\sigma=1\) if \(H\) is the sum half.
+\end{lemma}
+
+\begin{proof}
+Write \(F=X_H/2\), \(H_0=(X_H-Y_H)/4\). The latter is integral
+pointwise, with multilinear coefficients of valuation at least
+\(|S|-2\). Put \(h=H_0\bmod2\), of degree at most two, and
+lift its coefficients to zero or one to get \(h^*\).
+Then \(H_0=h^*+2h_1\) with \(h_1\bmod2\) of degree at most three.
+Since \(H_0(F-H_0)\equiv0\bmod4\), comparison of degree four in
+\[
+ (H_0^2-H_0)/2\equiv hq_H\pmod2
+\]
+gives
+\begin{equation}\label{eq:pf}
+ \sum_{\{A,B\}} h_A h_B u_{A\cup B}=h_2 Q .
+\end{equation}
+Here \(h_2\) is the quadratic part, and the sum is over unordered
+disjoint pairs of two-element sets. Indeed the left side in
+degree four comes from \(((h^*)^2-h^*)/2\). In a top-degree product
+over the Boolean cube any overlap lowers degree, which explains
+the square-zero multiplication in \eqref{eq:pf}.
+
+We may use any basis before doing the calculation, since an
+invertible linear change on Walsh indices permutes the original
+sites. Put \(h_2\) into disjoint-pair form \(\sum_{i=1}^s a_i b_i\)
+by elimination of its alternating matrix. For any two distinct
+pairs the two corresponding coefficients of \(Q\) must sum to
+one. This is impossible for \(s\ge3\). For \(s=1\), the part of
+\(Q\) off the two variables must vanish, giving rank at most four.
+For \(s=2\), comparing a full pair with two outside variables, or
+a full pair with one variable of the other pair and one outside
+variable, confines \(Q\) to the four paired variables. These
+contradictions show \(h_2=0\).
+
+Multiply \(Y\) by a signed character so that its value on the
+high half is multiplied by \((-1)^h\). This is possible for
+every affine \(h\). The new \(H_0\) is even, since negating \(Y_H\)
+changes its residue by the odd number \(Y_H/2\) pointwise.
+Lemma~\ref{lem:inverse} gives equality on that half, since a
+coefficient of the difference has absolute value at most four.
+If the high half contains zero, equality of the original weights
+and \(k>0\) force positive sign.
+
+Equality on one half gives integrality of \(V\) in the group ring:
+the two changes in a physical pair agree up to a fixed sign.
+For the current signed transform put \(W=X_L-V\). We have
+\begin{equation}\label{eq:vw}
+   VW\in2^{b-2}\A_n .
+\end{equation}
+Since \(X_L\) is pointwise a multiple of four, \(V\) must be one
+as well. Otherwise \(V,W\) would have equal valuation below two.
+The polynomial \(g=V/4\bmod2\) has degree at most two and
+\(g(1+q_L)=0\) by \eqref{eq:vw}. Its quadratic part obeys
+\(g_2Q=0\). In a basis with \(Q\) the sum of \(R\) disjoint pairs,
+each cross term or term involving a radical variable is seen by
+multiplying by a disjoint full pair. These coefficients must
+vanish, and all full-pair coefficients coincide. Thus \(g_2=0\)
+or \(Q\). After subtracting \(q_L\) if necessary, an affine
+polynomial \(l\) satisfies \(l(1+q_L)=0\). A nonconstant \(l\)
+would make \(q_L\) constant on a hyperplane, forcing rank at most
+two by using \(l\) as a coordinate. A nonzero constant is also
+impossible. Hence \(g=0\) or \(q_L\).
+In the second case flip just the low half. This is multiplication
+by a signed character, obtained from translation by \(a\) with
+the appropriate global sign. It interchanges \(V\) and \(W\),
+so the new \(V\) is divisible by eight pointwise.
+\end{proof}
+
+\subsection{Which pairs can change?}
+Replace \(y'\) by its complement if \(\sigma=-1\), calling the
+resulting binary vector \(y^*\). In this case the high half is the
+difference half, so high-half equality still holds. The following
+table describes the freedom on a pair. All entries in the last two
+columns are binary. Write \(v\) for the integer vector with transform
+\(V\), and \(\bar v\) for its reduction.
+\[
+\begin{array}{ccll}
+\toprule
+ H&\sigma&\text{eligible pairs }z&\text{changed pairs }f\\
+\midrule
+ +&+1&x_0+x_1&\bar v\\
+ -&+1&1+x_0+x_1&\bar v\\
+ -&-1&1+x_0+x_1&\bar v+J_n\\
+\bottomrule
+\end{array}
+\]
+Here \(z=1\) means that the two entries differ in the first row,
+and that they agree in the last two rows. In the first row an
+eligible pair may be exchanged. In the other rows \(00\) may be
+exchanged with \(11\). In the last row \(v\) has an extra one
+on each pair before reduction, from replacing the signed vector
+by its complement. Thus
+\[
+ \supp f\subseteq\supp z,\quad
+ f=0\ \Longrightarrow\ y^*=x .
+\]
+For a fixed nonzero \(a\), a fixed complement and either eligibility
+rule, \(z\) is an independent fair binary vector before conditioning.
+We work with these unconditioned vectors and use a union bound.
+In \(\B_n\), the element \(z\) has zero constant and linear terms
+and quadratic part \(Q\) on the event under consideration.
+This follows from \(4\mid X_L(t)\) and the multilinear basis.
+Likewise \(f\in\I_n^3\) since \(8\mid V(t)\).
+
+\section{Divided powers and inclusion matrices}\label{sec:dp}
+For a positive-degree element \(a=\sum_A a_A u_A\) of \(\B_s\)
+define
+\[
+ \D_k(a)=\sum_{\{A_1,\ldots,A_k\}}
+    a_{A_1}\cdots a_{A_k}u_{A_1\cup\cdots\cup A_k},
+ \qquad \D_0(a)=1 .
+\]
+The sets are nonempty and pairwise disjoint. Expanding unordered
+collections gives
+\begin{align}
+ \D_k(a+b)&=\sum_{i=0}^k\D_i(a)\D_{k-i}(b),\label{eq:dpplus}\\
+ \D_j(a)\D_k(a)&=\binom{j+k}{k}\D_{j+k}(a).\label{eq:dptimes}
+\end{align}
+For a homogeneous quadratic \(Q\), the degree \(2k\) expression
+\(\D_k(Q)\) is invariant under change of coordinates in the sense
+that the operation commutes with linear substitution. Indeed
+\(\D_j(ab)=0\) for \(j\ge2\) and positive-degree \(a,b\):
+for each two collections of \(j\) disjoint monomials on disjoint
+supports there are \(j!\) matchings in their product.
+This counting also works before cancellations because repeated
+copies of the same nonempty monomial cannot occur together.
+Apply \eqref{eq:dpplus} to a sum of products of two linear forms.
+The same argument proves commutation on elements of \(\I_s^2\)
+under substitutions by positive-degree elements, including group
+basis changes. Coordinate projections commute directly.
+
+\begin{lemma}\label{lem:div}
+If an integral group-ring vector \(w\) has pointwise Walsh values
+divisible by four, then \(w^k/k!\) is integral over the \(2\)-adics,
+and reduces to \(\D_k(\bar w)\). In the situation of
+Lemma~\ref{lem:align}, with \(b\ge T+2\), we have in \(\B_n\)
+\begin{equation}\label{eq:implicit}
+   f\D_k(z+f)=0\qquad (1\le k<T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the integral \(u_S\) basis, \(w\) has constant term divisible
+by four and singleton coefficients divisible by two. Expand the
+divided power by multiplicities \(j\), with denominator \(j!\)
+for each monomial. Since \(\val(j!)\le j-1\) for \(j\ge1\), constants
+and singletons used at all give even terms. For \(|S|\ge2\) and
+\(j\ge2\), the identity \(u_S^j=(-2)^{|S|(j-1)}u_S\) gives an even
+term as well. The surviving products must be disjoint. Apply this
+to \(w\) with transform \(W\). By \eqref{eq:vw}, \(v w^k/k!\) is
+even for \(1\le k<T\). The replacements of \(\bar v,\bar w\) by
+\(f,z+f\) can add \(J_n\), which kills every element of positive
+degree. Formula~\eqref{eq:dpplus} gives \eqref{eq:implicit}.
+\end{proof}
+
+\subsection{A calculation with all small inclusion maps}
+Write \(E_k\) for the degree \(k\) elementary symmetric function
+in \(L\) square-zero variables. Regard degree \(p\) as the vector
+space of functions on the \(p\)-subsets. Multiplication by \(E_k\)
+sends \(c\) to \(B\mapsto\sum_{A\subset B,\ |A|=p}c_A\) at level
+\(p+k\). An out-of-range level means the zero space.
+
+We recall the Bier basis \cite{bier,rank}. Call
+\(A=\{a_1<\cdots<a_i\}\subseteq [L]\) ballot if \(a_j\ge2j\).
+On level \(p\), the functions \(x_A(B)=\one_{\{A\subseteq B\}}\)
+for ballot \(A\) of size at most \(\min(p,L-p)\) form a basis.
+Here is a short proof over \(\F\). Induct on \(L\), handling
+\(p\le L/2\) first. Split rows according to whether \(L\) belongs
+to \(B\). Columns avoiding \(L\) on rows avoiding \(L\) give the
+basis for level \(p\) on \(L-1\) points, since at \(2p=L\) every
+ballot \(p\)-set contains \(L\). Columns containing \(L\) vanish
+on these rows and on the remaining rows give the basis at \(p-1\).
+Level zero is immediate. Complementing the argument \(B\) of
+\(x_A\) gives \(\prod_{i\in A}(1+x_{\{i\}})\), a triangular
+change on the same ballot subsets, which proves the other levels.
+In particular the number of ballot sets of size \(i\le L/2\) is
+\(\binom Li-\binom L{i-1}\).
+
+\begin{lemma}\label{lem:inc}
+Let \(T\ge2\) be a power of two. Write \(U_p\) for the common
+kernel of multiplication by \(E_k\), \(1\le k<T\), on level \(p\).
+Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(p<L/2\), \(U_p\) is precisely the image of
+multiplication by \(E_{T-1}\) from level \(p-T+1\).
+\item At every level,
+\[
+ \dim U_p\le
+ \left(\binom Lp-\binom L{p+1}\right)_+
+ +\sum_{0\le i\le L/2-T/2}\binom Li ,
+ \quad a_+=\max(a,0).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In (a) the image is killed by every \(E_k\) in question, since
+\(\binom{T-1+k}k\) is even. We use the binary parity rule for
+binomials, which follows by factoring \((1+t)^m\) over \(\F\)
+according to the binary digits of \(m\).
+For the reverse inclusion take a nonzero combination in the
+Bier basis and let \(i\) be the largest size with nonzero
+coefficient. Multiplication by \(E_k\) takes an \(x_A\) of size
+\(i\) to \(\binom{p+k-i}k x_A\) on the target level. If \(p-i\)
+does not end in \(\log T\) binary ones, let \(k\) be the place
+value of its lowest zero bit. Then \(k<T\), \(k\le p-i+1\)
+and \(p+k\le L-i\). All the \(x_A\)'s used remain independent at
+the target level and the multiplier at size \(i\) is odd. This is
+impossible. Thus \(p-i\equiv-1\bmod T\). Each term of size \(i\)
+then comes from the same \(x_A\) at level \(p-T+1\), with
+multiplier \(\binom{p-i}{T-1}\) odd. Subtract these terms and repeat.
+
+For (b) take complements and put \(j=L-p\). Orthogonality to
+the inclusion rows says that the vector on \(j\)-subsets is
+orthogonal to every \(x_A\) with \(|A|=j-k\), \(1\le k<T\).
+A ballot column of size \(i<j\) is in the span of these constraints
+if \(j-i\) is not a multiple of \(T\). Indeed take \(k\) the
+lowest set bit of \(j-i\) and sum the columns of size \(j-k\)
+whose indices contain \(A\). The coefficient is \(\binom{j-i}k\),
+which is odd. The missing columns of size \(j\) give the positive
+part in the bound. All other possible missing columns have
+\(i\le\min(j-T,L-j)\le L/2-T/2\).
+\end{proof}
+
+\section{A linear space containing the changes}\label{sec:linear}
+For \(a\in\I_s^2\) define the ideal
+\[
+ \K(a)=\{f\in\B_s:\ f\D_k(a)=0,\quad 1\le k<T\}.
+\]
+An ideal is a linear code in the physical point-mass coordinates
+invariant under all translations, because translation multiplies
+by a point mass. Write \(D(a)=\D_{T-1}(a)\).
+
+\begin{lemma}[Low degrees]\label{lem:factor}
+If the quadratic part \(Q\) of \(a\) has rank \(2R\), then
+\[
+  \K(a)\subseteq D(a)\B_s+\I_s^R .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose \(f\in\K(a)\) has first nonzero homogeneous part \(f_j\)
+at \(j<R\). We have \(f_j\D_k(Q)=0\) for \(1\le k<T\) by taking
+degree \(j+2k\). Use a paired basis for \(Q\), and decompose
+monomials by their exact selections of singleton variables from
+paired blocks and of variables in the radical. In such a block
+let \(s_1\) be the number of singleton pairs, and \(a_0\) the
+number of selected radical variables. There remain \(L=R-s_1\)
+pairs available to be used whole. A monomial selects
+\(p=(j-s_1-a_0)/2\) of them. Multiplication by \(\D_k(Q)\) on this
+block is just multiplication by \(E_k\) on the \(L\) choices.
+Since \(p<L/2\), Lemma~\ref{lem:inc}(a) represents the component
+as a multiple of \(E_{T-1}\). Collecting components gives
+\(f_j=\D_{T-1}(Q)u\) with \(u\) homogeneous of degree \(j-2(T-1)\).
+If this degree is negative there is no such nonzero component.
+The element \(D(a)u\) lies in \(\K(a)\) by \eqref{eq:dptimes}
+and agrees in degree \(j\). Subtract and continue up to degree \(R\).
+\end{proof}
+
+\begin{proposition}\label{prop:linear}
+Assume \(T\ge4\), \(z\in\I_n^2\) has quadratic rank \(2R\), and
+\(2R+\min(R,2T-2)>n\). If \(f\in\I_n^3\) satisfies
+\eqref{eq:implicit}, then
+\[
+ f\in\K(z),\qquad f\in D(z)\B_n+\I_n^R,\qquad
+ f\in\I_n^{\min(R,2T-2)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Set \(w=z+f\), which has the same quadratic part. By
+Lemma~\ref{lem:factor}, applied to \(\K(w)\), write
+\(f=A+H\) with \(A=D(w)u\) and \(H\in\I_n^R\).
+We claim \(\D_j(A)=0\) for \(j\ge2\). First, if \(l=T-1\),
+\[
+ \D_j(\D_l(w))=\frac{(jl)!}{j!(l!)^j}\D_{jl}(w).
+\]
+The coefficient counts partitions into equal-sized unordered
+blocks. Its valuation is \(j s_2(l)+s_2(j)-j-s_2(jl)\),
+at least \((j-s_2(j))(s_2(l)-1)>0\), by binary expansion of the
+product. Next split \(u\) into a constant and a positive-degree
+part. The latter times \(D(w)\) has vanishing higher divided
+powers by the matching argument, and the cross product vanishes
+because \(D(w)^2=0\). This proves the claim by \eqref{eq:dpplus}.
+
+Now \(f\D_1(f)=0\). For \(k\ge2\) expand
+\[
+ f\D_k(f)=(A+H)\big(\D_k(H)+A\D_{k-1}(H)\big).
+\]
+Since \(A^2=0\), every surviving term has degree at least
+\(2R+\min(R,2T-2)>n\). Thus \(f\D_k(f)=0\) for all \(k\ge1\).
+Expanding \(f\D_k(w+f)\) for \(1\le k<T\) proves \(f\in\K(z)\)
+by \eqref{eq:implicit}. Apply Lemma~\ref{lem:factor} again, now
+with the known coefficient \(z\). The last assertion follows
+from \(D(z)\in\I_n^{2T-2}\).
+\end{proof}
+
+\section{Projections and the dimension estimate}\label{sec:dimension}
+In the rest of the proof set
+\[
+ \eta=1/100,\qquad R_0=\lfloor(n-\eta\sqrt n)/2\rfloor,\qquad
+ T=2^{\lceil\log(3\sqrt{n\ln n})\rceil}.
+\]
+We work uniformly with \(R\ge R_0\) as \(n\) tends to infinity.
+The rate of a binary linear code is dimension divided by length.
+
+Split the coordinates into \(m=n-\ell\) retained and \(\ell\)
+forgotten ones. For \(a\in\B_n\) write \(a_0,a_i\in\B_m\)
+for the coefficients of \(1,u_i\) in the forgotten variables,
+\(1\le i\le\ell\), ignoring terms with more forgotten variables.
+In the physical basis these are respectively the parities on
+each fibre and the parities after restricting to points whose
+\(i\)th forgotten bit is one. We can use any linear coordinates.
+Write \(D_0,D_i\) for these projections of \(D(z)\).
+Both are determined by \(z_0,z_i\), since setting all other
+forgotten variables to zero commutes with divided powers.
+
+For \(f\) as in Proposition~\ref{prop:linear}, \(f_0\in\K(z_0)\).
+Once \(f_0\) is given, the differences between any two possible
+\(f_i\)'s belong to the ideal
+\begin{equation}\label{eq:codes}
+ C_i=\K(z_0)\ \cap\
+ \big(\I_m^{R_0-1}+D_0\B_m+D_i\B_m\big).
+\end{equation}
+Indeed the coefficient at \(u_i\) in \(f\D_k(z)\) is
+\(f_i\D_k(z_0)+f_0(\D_k(z))_i\). Taking the same coefficient in
+\(f=D(z)u+H\), \(H\in\I_n^{R_0}\), gives the second constraint.
+Thus \(z_0,z_i\) alone, with \(f_0\), fix a system giving the
+claimed bound on the differences. Even if we consider all lifts
+consistent with those projected data, the same bound applies.
+
+\begin{lemma}[Rates]\label{lem:rates}
+For every such projection and all sufficiently large \(n\),
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item if \(0\le\ell\le10\sqrt{n\ln n}\), the rate of
+\(\K(z_0)\) is \(O(n^{-1/2})\);
+\item if \(1\le\ell\le n\), then
+\(\ell\,\dim(C_i)/2^m\le0.99\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Multiplication in \(\B_m\) by an element of \(\I_m^h\) has
+rank at most
+\begin{equation}\label{eq:rankprod}
+  2\cdot 2^m \exp\big(-h^2/(2m)\big)\qquad (m>0).
+\end{equation}
+Indeed count the input monomials of degree at most
+\((m-h)/2\), then the remaining output monomials, which have
+degree above \((m+h)/2\). The two binomial tail estimates follow
+from the usual exponential moment bound for a fair binomial.
+For \(m=0\) and \(h>0\) the rank is zero. Here \(D_0,D_i\) have
+degrees at least \(2T-2,2T-3\), respectively, so it costs
+\(O(n^{-12})\) in rate to add their images. In particular we need
+only bound the rate of \(\K(z_0)\cap\I_m^{R_0-1}\), up to that
+error. If \(\ell>10\sqrt{n\ln n}\), the binomial tail for
+\(\I_m^{R_0-1}\) itself is \(o(1/n)\), giving (ii) in this range.
+
+Now let \(0\le\ell\le10\sqrt{n\ln n}\). The quadratic part of
+\(z_0\) is the restriction of the alternating form to a subspace
+of codimension \(\ell\) in frequency space. Its rank \(2r\)
+is at least \(2R-2\ell\), by deleting \(\ell\) rows and columns.
+Its radical dimension \(a=m-2r\) is at most
+\(\eta\sqrt n+\ell+2\). We give the details for
+\(\K(z_0)\cap\I_m^h\) with \(h=0\) or \(R_0-1\).
+Filtering by degree bounds the dimension by the sum of dimensions
+of the possible leading parts at degrees \(j\ge h\). Each leading
+part is killed by every \(\D_k(Q_0)\), \(1\le k<T\), for the
+restricted quadratic part \(Q_0\).
+
+As in Lemma~\ref{lem:factor}, fix the chosen singles and radical
+monomial. Write \(L\) for the number of available pairs and \(A\)
+for the number of selected radical variables. The degree of a
+monomial using \(p\) whole pairs is \(r-L+A+2p\). On this block
+Lemma~\ref{lem:inc}(b), summed over the allowed degrees,
+telescopes to
+\[
+  \binom L{p_*}+(L+1)2^L \exp\big(-T^2/(2L)\big),
+ \qquad
+ p_*=\max\left(\left\lceil L/2\right\rceil,
+       \left\lceil (h-r+L-A)/2\right\rceil\right).
+\]
+The binomial is zero past level \(L\) and the error is zero if
+\(L=0\). A uniformly random monomial makes \(L\) and \(A\)
+independent binomials with parameters \((r,1/2)\) and \((a,1/2)\).
+Averaging the normalized bound over blocks thus gives the rate
+bound
+\begin{equation}\label{eq:rate}
+    \E\big[2^{-L}\tbinom L{p_*}\big]+O(n^{-8}),
+\end{equation}
+since \(L\le n/2\). This argument bounds dimensions of linear
+spaces, with a random monomial only used to express a sum.
+
+Outside a probability \(o(n^{-3})\) we have
+\(L=n/4+O(\sqrt n\ln n)\) and
+\(|A-a/2|\le n^{1/3}\) by binomial tails. The central binomial
+bound proves (i). For \(h=R_0-1\) we have
+\[
+ p_*-L/2=(\ell-\eta\sqrt n)_+/4+O(n^{1/3}+1).
+\]
+Suppose along a subsequence \(\ell/\sqrt n\to c<\infty\).
+Stirling's formula, applied uniformly on the preceding event,
+bounds \(\sqrt n\) times \eqref{eq:rate} by
+\[
+       4\ph((c-\eta)_+)+o(1),
+       \qquad \ph(t)=e^{-t^2/2}/\sqrt{2\pi}.
+\]
+If instead \(\ell/\sqrt n\to\infty\), the ratio of the shifted
+binomial to a central one is at most
+\(O(\exp(-\Omega(\ell^2/n)))\), by multiplying consecutive
+ratios. Hence \(\ell\) times \eqref{eq:rate} tends to zero there.
+For every finite \(c\ge0\),
+\[
+  4c\ph((c-\eta)_+)\le \frac4{\sqrt{2\pi e}}+
+              \frac{4\eta}{\sqrt{2\pi}}<0.985.
+\]
+This proves (ii) uniformly, since a violating sequence would have
+a subsequence of one of the two kinds.
+\end{proof}
+
+\subsection{Counting masks of low weight}
+We use three elementary facts in physical coordinates.
+\begin{lemma}\label{lem:entropy}
+Let \(C\subseteq\F^M\) be a translation-invariant linear code
+on a group of order \(M\), of rate \(\rho\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The number of words of weight at most \(t\le M/2\)
+in any fixed coset is at most
+\(2^{\rho M H_2(t/M)}\le 2^{\rho t\log(eM/t)}\),
+where \(H_2\) is binary entropy.
+\item The dimension of the subspace supported on any specified
+\(t\) sites is at most \(\rho t\).
+\item On \(\F^n\), every nonzero word in \(\I_n^j\) has
+weight at least \(2^j\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose \(\rho M\) coordinates on which projection is injective
+on \(C\), by taking pivot columns of a generator matrix.
+All translates of this set are also information sets. For (a),
+apply entropy subadditivity to a uniform word in the specified
+subset of a coset, then average over translates and use concavity.
+For (b) choose a translate meeting the specified sites at most
+\(\rho t\) times. For (c), write a word as \(a+u_n b\) with
+\(a\in\I_{n-1}^j,\ b\in\I_{n-1}^{j-1}\). Its two physical halves
+are \(a+b,b\). If \(a\ne0\) their total weight is at least
+\(\wt(a)\). Otherwise it is \(2\wt(b)\). Induction starting at
+\(j=0\) proves the bound.
+\end{proof}
+
+\section{Excluding a nonempty mask}\label{sec:exclude}
+Let \(z\) be uniform on \(\F^M\), \(M=2^n\), with independent
+fair bits in physical coordinates. Consider the joint event that
+\(z\in\I_n^2\) has quadratic rank at least \(2R_0\), and there
+is a nonempty mask \(f\in\I_n^3\) satisfying
+\[
+    \supp f\subseteq\supp z,\qquad f\D_k(z+f)=0
+                         \quad (1\le k<T).
+\]
+We bound its probability by \(o(2^{-3n})\). We do not condition
+on the rank event when exposing random bits. Whenever a
+projection has no extension of the required rank, it contributes
+no candidates. Every dimension estimate is used only on
+projections that admit such an extension.
+
+By Proposition~\ref{prop:linear} and Lemma~\ref{lem:entropy}(c),
+any possible weight \(t=\wt(f)>0\) is at least \(2^{2T-2}\) for
+large \(n\). Thus factors \(2^{O(n^2)}\) from all ordered bases
+and all weights are negligible compared with \(2^{\delta t}\)
+for any fixed \(\delta>0\).
+
+\subsection{Sparse masks}
+Suppose
+\[
+ \ell=\left\lfloor\log(M/t)-3\log n\right\rfloor\ge2,\qquad
+ m=n-\ell,\qquad n^3 t\le 2^m<2 n^3t .
+\]
+There is a choice of coordinates for which at most \(t/n^2\)
+support points share a projected site with another support point.
+Indeed a fixed pair of distinct points collides under a random
+choice with probability \((2^\ell-1)/(M-1)\le2^{-m}\).
+The expected number of nonisolated points is at most \(t^2/2^m\).
+We union bound over all choices, now fixing the coordinates.
+
+Expose on each fibre the parity and all \(\ell\) first moments
+of \(z\). Each individual site of that fibre is still fair:
+flipping all bits preserves the exposed data because \(2^\ell\)
+and \(2^{\ell-1}\) are even. Different fibres are conditionally
+independent. We enumerate masks using only the exposed data.
+
+First list all nonisolated support points, at cost
+\(O(n+t/n)=o(t)\) bits by giving full positions. Then describe
+\(f_0\), of weight at most \(t\) and length less than \(2n^3t\).
+For \(\ell\le10\sqrt{n\ln n}\), Lemmas~\ref{lem:rates}(i)
+and~\ref{lem:entropy}(a) give cost \(O(t\log n/\sqrt n)=o(t)\).
+For larger \(\ell\) we use
+\[
+   f_0\in D_0\B_m+\I_m^{R_0}
+\]
+from Proposition~\ref{prop:linear}. Its rate is \(o(n^{-4})\)
+by \eqref{eq:rankprod} and the same large-deviation estimate as in
+Lemma~\ref{lem:rates}. Again the cost is \(o(t)\).
+
+Outside the explicitly listed fibres the occupied sites of \(f_0\)
+are exactly the isolated projected points. For each forgotten bit
+the possible first moments \(f_i\) now differ only on those sites.
+By \eqref{eq:codes} and Lemma~\ref{lem:entropy}(b) their logarithmic
+count is at most \(t\,\dim(C_i)/2^m\). Even multiplying all these
+counts costs at most \(0.99t\) bits by Lemma~\ref{lem:rates}(ii).
+The first moments give the unique location of each isolated point.
+Thus the entire list, before consulting the remaining random bits,
+has size at most \(2^{0.99t+o(t)}\). Each proposed mask requires
+a one at the specified location in every isolated fibre, at
+conditional probability at most \(2^{-t+t/n^2}\).
+This excludes this range with probability of failure
+\(2^{-\Omega(t)}\) per weight and basis.
+
+\subsection{Dense masks}
+It remains to treat \(t>M/(4n^3)\). Put \(w=z+f\), the part of
+the support of \(z\) outside \(f\). Except on an event of
+probability \(2^{-\Omega(M)}\), every possible \(w\) has weight
+at least \(M/50\). Indeed \(w\) has nonzero quadratic part and
+no lower terms. Multiplication by it has rank at least \(M/4\)
+over \(\F\): keep a pair appearing in that quadratic part,
+multiply by arbitrary polynomials avoiding these two variables,
+and extract the coefficient containing both variables. The
+resulting multiplier on the remaining variables has constant
+one, hence is a unit. Also \(wz=0\) by \(fz=0\) and \(z^2=0\).
+For fixed \(w\) the latter costs probability at most \(2^{-M/4}\).
+A union bound works since \(H_2(1/50)<1/4\).
+
+For disjoint supports of sizes \(t\) and at least \(M/50\),
+choose a nonzero displacement \(a\) taking at least \(t/50\)
+points of the first to the second, by averaging. Complete \(a\)
+to a two-dimensional kernel. At least \(t/200\) of its four-point
+fibres meet both supports. Again allow all choices of coordinates.
+
+Reveal both projections of \(z\) obtained by forgetting just one
+of these two bits. In a four-point fibre they specify the row
+and column parities of a binary square. The two possible patterns
+are complements, with a fair independent choice on each fibre.
+Each corresponding projection of \(f\) lies in the ideal of its
+projected \(z\), at dimension parameter \(n-1\). There are at most
+\(2^{o(t)}\) pairs of projected masks. For \(t\le M/4\) this follows
+from the weight bound of Lemma~\ref{lem:entropy}(a) and
+\(\log(M/t)=O(\log n)\). For \(t>M/4\) use the entire dimension
+\(O(M/\sqrt n)\).
+
+In each fibre the projected candidate fixes an unordered pair
+\(\{F,F^c\}\) of subsets, and the exposed word fixes
+\(\{Z,Z^c\}\). Every fibre meeting both actual supports has
+\(F\) nonconstant and the two unordered pairs distinct, since
+the actual change set is nonempty and strictly contained in
+the actual eligible set. These two tests are observable from
+the projections. On any fibre passing both tests, at most one
+orientation of \(Z\) contains a member of \(\{F,F^c\}\).
+Indeed if both orientations did, the two nonempty members
+would have to be contained in opposite sides, giving equality
+of the unordered pairs. We may discard any candidate passing
+the tests on fewer than \(t/200\) fibres. Each remaining candidate
+therefore costs probability at most \(2^{-t/200}\), as required.
+This finishes the mask estimate.
+
+\section{Completion and scope}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The odd case was proved in Section~\ref{sec:walsh}.
+The probability of even weight and \(a=0\) is \(1/(2N)\),
+since the constant and \(d\) coordinate functions are independent
+over \(\F\). Conditional on even weight and a fixed nonzero \(a\),
+choose a fixed adapted basis. The degree-two coefficients of
+the full binary group-ring element in this basis are independent
+fair bits, since fixing the constant and linear coefficients leaves
+the others uniform by the invertible basis change. In particular
+the quadratic matrix on the first \(n\) variables is uniform
+alternating. It is the same for both eligibility rules.
+
+A fixed \(k\)-space lies in the radical with probability
+\(2^{-k(n-k)-\binom k2}\) by choosing a basis adapted to it.
+There are at most \(4\cdot2^{k(n-k)}\) such spaces, by counting
+ordered bases and using
+\(\prod_{i\ge1}(1-2^{-i})>1/4\)
+(the first three factors and a union bound on the tail suffice).
+With \(k=\lfloor\eta\sqrt n\rfloor\), rank below \(2R_0\)
+thus costs \(2^{-\Omega(n)}\).
+
+For the remaining inputs the alignment lemma applies for large
+\(n\). For each fixed nonzero \(a\) and either eligibility rule,
+the probability of the joint event in Section~\ref{sec:exclude}
+is \(o(2^{-3n})\) before imposing any parity conditions.
+Summing over the fewer than \(2N\) possibilities still gives
+\(o(N^{-1})\). Outside this event the mask is zero, so there is
+only translation or translation followed by complementation.
+The latter requires weight \(N/2\), of probability
+\(2^{-N}\binom N{N/2}=O(N^{-1/2})\).
+Combining the bounds proves the theorem.
+\end{proof}
+
+\paragraph{What remains.}
+The proof uses the congruence at every displacement, in particular
+in the inverse estimate and the passage to divided powers.
+These estimates give no sampling threshold or list exponent for a random design. The proof also leaves open how
+few low bits suffice on the whole table at even weight. Its
+exceptional probability estimate for that case is deliberately
+coarse. The argument uses independent fair bits, with no separate
+claim at a fixed even weight.
+
+\section*{Finite checks and a small contrast}
+For \(d=4\) the program examines all \(65{,}536\) binary inputs,
+forms translation orbits, and records the weight and each pair
+count modulo four. It obtains the following counts.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Weight & Orbits & Records & Largest list of orbits\\
+\midrule
+Odd  & \(2{,}048\) & \(2{,}048\) & 1\\
+Even & \(2{,}288\) & \(607\) & 120\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular two bits cannot handle all even inputs in this
+example. The table carries no asymptotic implication for the
+typical even-weight case. Three checks at a different level are
+useful when auditing the proof.
+\begin{itemize}
+\item With \(Q\) of rank six on six variables the program tests
+all \(32{,}768\) quadratic parts in \eqref{eq:pf}. Only zero passes.
+\item The calculation of \(\D_k\) is compared with integral
+Walsh multiplication in 560 tests. One divides out the two-part
+of \(k!\), since the remaining denominator is a unit modulo two.
+The transition from \(\K(z+f)\) to \(\K(z)\) is tested on 60
+constructed masks.
+\item For \(0\le L\le13\) and \(T\in\{2,4,8,16\}\), the program
+computes the ranks of the actual stacked inclusion matrices over
+\(\F\). It verifies 420 dimension bounds and all 196 image
+equalities below the middle.
+\end{itemize}
+
+\section{One product sum per displacement}\label{sec:integer}
+Let \(\A\) be a fixed finite subset of \(\Z\) with at least two
+elements, and \(p\) a fixed positive probability law on it.
+Extend \(p\) by zero. Put \(G=\F^d\), \(N=2^d\), and let
+\(x=(x_g)_{g\in G}\) have independent letters of law \(p\).
+Together with the histogram we observe
+\[
+ P_x(h)=\sum_{g\in G}x_g x_{g+h}\pmod {2^b}\quad (h\ne0).
+\]
+Use \(b=\infty\) for exact values. The histogram gives \(P_x(0)\)
+exactly. We retain displacement names and have no table of
+coloured pair frequencies. All logarithms are to base two except
+\(\ln\).
+
+Write \(x^\dagger_g=\min\A+\max\A-x_g\), and let \(h_N\) be the
+probability that \(x^\dagger\) has the histogram of \(x\).
+Let \(p_N(b)\) be the probability that a word with the same data
+exists outside the translates of \(x\).
+
+\begin{theorem}\label{thm:integer}
+There is \(c>0\), depending only on \(\A,p\), with the following
+property. Outside an event of probability at most \(e_d(b)\),
+every compatible word is a translate of \(x\) or \(x^\dagger\).
+We can take
+\[
+\begin{array}{c|c}
+ \text{precision}& e_d(b)\\ \hline
+ b=\infty & 2^{-\Omega(d^2)}\\
+ b\ge d/2+20\log d & 2^{-\Omega(d\log d)}\\
+ b\ge d/2-c\sqrt d & (1/2+o(1))\,2^{-d}.
+\end{array}
+\]
+Here and below an upper bound with a noninteger precision is
+understood at integer \(b\) satisfying the inequality. In each range,
+\[
+ h_N-2^{-\Omega(N)}\le p_N(b)\le h_N+e_d(b).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:reflection}
+If \(p\) is not symmetric about the alphabet midpoint,
+\(h_N=2^{-\Omega(N)}\) as an upper bound. Otherwise let
+\(p_1,\dots,p_s\) be the probabilities of one letter in each
+nontrivial reflected pair. Put \(a=1\) if the midpoint is present
+and \(a=2\) otherwise. Then
+\[
+    h_N=(a+o(1))\prod_{i=1}^s (4\pi N p_i)^{-1/2}.
+\]
+For a fair binary word, \(h_N=2^{-N}\binom N{N/2}\) exactly.
+\end{corollary}
+
+The cyclic question of Radcliffe and Scott~\cite{rs} concerns a different family of groups. Our input may have more than two letters and the observer receives only the scalar product sum above for each displacement, together with the histogram. For fair binary input Theorem~\ref{thm:main} uses substantially fewer bits with a coarser error estimate. We specify which algebraic facts from the first proof transfer to the new setting.
+
+\paragraph{Plan of proof.}
+An alignment in frequency space makes the difference between
+two candidates divisible by a large power of two at every frequency.
+A description of its nonzero frequencies suffices in the first two
+rows of Theorem~\ref{thm:integer}. For the third row it suffices for
+small changes. The remaining case is handled without a spectral
+size bound. On projected data a short list of integer changes is
+available. We prove that any large change must disturb many affine
+subspaces on which a simple local configuration could forbid
+all changes. This gives a probability estimate for the whole list.
+
+\section{Normalisation and reflection}\label{sec:reflection}
+Translate the alphabet to minimum zero and divide by the greatest
+common divisor \(g\) of its differences, writing \(D\) for the new
+maximum. For candidates with matched histogram the difference
+of the old product sums is \(g^2\) times the difference of the new
+ones. We thus lose at most \(2\val(g)\) bits. In the proof \(b\)
+denotes the precision after this loss. It will suffice to prove the
+second row with \(19\log d\) in place of \(20\log d\), and the last
+row with a slightly larger positive coefficient of \(\sqrt d\).
+We use the same notation for the normalized letters and law.
+
+Reflection now means \(x^\dagger=D-x\). A reflected word with
+the same histogram has sum \(ND/2\). Expansion then gives the
+same exact product sums. The event \(x^\dagger=T_hx\), where
+\(T_hx(g)=x(g+h)\), costs \(p(D/2)^N\) for \(h=0\), with the
+usual zero convention. For \(h\ne0\) it costs
+\((\sum_j p(j)p(D-j))^{N/2}\). Both bases are less than one.
+This proves the lower bound in Theorem~\ref{thm:integer}, and the
+upper bound will follow from the asserted classification.
+
+\begin{proof}[Proof of Corollary~\ref{cor:reflection}]
+Asymmetry gives a difference of two empirical counts with nonzero
+linear mean, so the conclusion follows by a bounded-sum tail bound.
+In the symmetric case the vector of differences is the sum of
+\(N\) independent steps with characteristic function
+\[
+   \psi(\theta)=p(D/2)+2\sum_{j=1}^s p_j\cos\theta_j .
+\]
+Fourier inversion integrates \(\psi^N\) on the \(s\)-torus with
+normalized volume. The only point with \(\psi=1\) is the origin,
+where \(\psi=1-\sum_j p_j\theta_j^2+O(\|\theta\|^4)\).
+A point with \(\psi=-1\) exists precisely in the absence of the
+midpoint, at the all-\(\pi\) vector. It makes the same contribution
+since \(N\) is even. Away from fixed small neighbourhoods the
+integrand is exponentially small. Rescale by \(\sqrt N\) in the
+neighbourhoods and use a Gaussian bound to obtain the formula.
+\end{proof}
+
+\section{Alignment and divisibility}\label{sec:align}
+We use unnormalized Walsh transforms,
+\(X(t)=\sum_g x_g(-1)^{t\cdot g}\), and likewise \(Y\).
+Point masses multiply by convolution, so the observation is
+\(x^2\equiv y^2\bmod 2^b\) coefficientwise. Its Walsh consequence
+is \(X^2\equiv Y^2\bmod2^b\) pointwise. We will distinguish these
+two uses of congruence carefully.
+
+\subsection{Facts from the binary calculation}
+In dimension \(n\), put \(u_i=[e_i]-[0]\) in the integral group
+ring. The products \(u_S\) form a basis, \(u_i^2=-2u_i\), and
+their Walsh transforms are \((-2)^{|S|}\prod_{i\in S}t_i\).
+Consequently the multilinear polynomial of a Walsh transform
+has coefficients at \(S\) divisible by \(2^{|S|}\).
+Reduction gives
+\[
+ \B_n=\F[u_1,\ldots,u_n]/(u_i^2:1\le i\le n),
+ \qquad
+ \I_n^j=\langle u_S:|S|\ge j\rangle_{\F}.
+\]
+A bar means reduction modulo two in physical coordinates.
+The all-ones vector is the top monomial in \(\B_n\).
+For \(A\in\I_n^1\), the polynomial \(\D_k(A)\) is the sum of the
+products of unordered collections of \(k\) disjoint monomials
+of \(A\), with \(\D_0=1\). Thus
+\(\D_i(A)\D_j(A)=\binom{i+j}i\D_{i+j}(A)\).
+On \(\I_n^2\) the operations commute with coordinate changes and
+projections, as follows by expanding products, or by the discussion
+before Lemma~\ref{lem:div}. If the Walsh values of an integral
+vector \(a\) are all multiples of four, \(a^k/k!\) is integral over
+the \(2\)-adics and reduces to \(\D_k(\bar a)\)
+by Lemma~\ref{lem:div}. The square-zero algebra also describes
+the top-degree product of Boolean polynomials.
+
+\subsection{The three cases}
+Let \(k=\sum x_g=\sum y_g\), \(a=\sum_g x_g g\in\F^d\). First,
+if \(k\) is odd, the transforms are odd and the parity of
+\((X-Y)/2\) is linear. Multiplication of \(Y\) by a character
+makes \(X-Y\) pointwise divisible by four. The transform \(X\)
+is a unit in the \(2\)-adic group ring, since modulo two every
+element of augmentation one squares to one. For \(U=X-Y\) iterate
+\[
+ U=(X^2-Y^2)/(2X)+U^2/(2X)
+\]
+starting at zero. All iterates belong to \(2^{b-1}\) times the
+integral \(2\)-adic group ring. They converge pointwise to \(U\)
+because the difference gains a digit per step on multiples of
+four. Walsh inversion loses at most \(d\) digits, so \(U\) belongs
+to the same lattice. Since the original coefficients are bounded
+and \(b\to\infty\), the translated word is \(x\).
+
+Now take \(k\) even. We describe the subsequent data using
+\(n=d-1\) if \(a\ne0\), and \(n=d\) if \(a=0\).
+Set \(M=2^n\). We write \(R\) for half the rank of an alternating
+quadratic part below, and assume \(R\ge 5\).
+
+\paragraph{Nonzero first moment.}
+Choose the last basis vector to be \(a\) with a fixed complementary
+basis. The two frequency halves are the Walsh transforms of
+\(x_0+x_1\) and \(x_0-x_1\). Since \(X(t)\equiv k-2t\cdot a\bmod4\),
+one half has valuation one throughout, and the other is divisible
+by four. Call the first half the high half. Write \(z\) for the
+physical vector of sums or differences on the other half and
+\(Z=\widehat z\). The quadratic part \(Q\) of \(Z/4\bmod2\)
+is the degree-two part of \(\bar z\). Its rank is \(2R\).
+
+Lemma~\ref{lem:align} supplies a signed translate
+\(\sigma y'\) which agrees with \(x\) in transform on the high
+half. On the other half put
+\[
+ V=(Z-\sigma Y'_L)/2,\qquad W=Z-V .
+\]
+Then \(V\) is the Walsh transform of an integer vector \(v\)
+and is pointwise divisible by eight. The lemma applies unchanged
+to bounded integer words in the present precision ranges.
+Indeed its polynomial comparisons use only integrality and
+\(2R\ge6\). Its single use of a numerical bound on coefficients
+is after Lemma~\ref{lem:inverse} gives divisibility by
+\(2^{\lceil\log(n+2)\rceil+2}\) on the high half. Here an upper
+bound \(4D\) still suffices for large \(n\). The equality on the
+high half gives integrality of \(v\) by adding or subtracting
+the two equations in each physical pair. If that half is the sum
+half, \(\sigma=1\) because \(k>0\). Writing \(w=z-v\), we retain
+the coefficientwise congruence
+\begin{equation}\label{eq:prod}
+   vw\equiv0\pmod {2^{b-2}} .
+\end{equation}
+Indeed the half restriction is a group-ring homomorphism and
+\(4vw\) is the difference of the two squares after restriction.
+
+\paragraph{Zero first moment.}
+Now \(z=x\) and \(Z=X\) is divisible by four everywhere.
+Let \(q=Z/4\bmod2\) and \(Q\) its quadratic part, again of rank
+\(2R\). Square comparison shows that \(Y\) is divisible by four
+and \(Y/4\equiv q\bmod2\). The polynomial
+\(h=(X-Y)/8\bmod2\) has degree at most three, and is zero wherever
+\(q=0\), by comparing the squares after division by \(64\).
+In fact \(h=lq\) for an affine \(l\). To see this, the top part
+\(h_j\) of a nonzero \(h\) obeys \(h_j Q=0\), by \(h(1+q)=0\).
+For \(j<R\), every such homogeneous element is divisible by \(Q\)
+in the square-zero algebra. Put \(Q\) into disjoint-pair form.
+On each block specified by its singleton selections from the pairs
+and its radical variables, multiplication by \(Q\) is multiplication
+by the sum of the available whole pairs, viewed as square-zero
+variables. At least one is available since \(j<R\). Taking the
+formal derivative in one of them gives a contracting identity
+\(\partial(E_1 f)=f+E_1\partial f\). Thus the kernel is the image.
+Lift the factor to a Boolean polynomial and subtract its product
+with \(q\), reducing the degree and retaining the same vanishing
+condition. Iteration proves the claim.
+
+Change \(Y\) by the signed character \((-1)^l\).
+This adds \(lq\) to the residue of \((X-Y)/8\). For the resulting
+signed translate \(\sigma y'\) put
+\[
+ V=(Z-\sigma Y')/2,\qquad W=Z-V .
+\]
+Again \(8\mid V\) pointwise. Here only \(2V\) is asserted to be
+the transform of an integer vector. We use \(VW\equiv0\bmod2^{b-2}\)
+pointwise in this case.
+
+\subsection{A uniform gain in divisibility}
+The next lemma is useful also when the first moment vanishes.
+For an integer \(u\), digit \(i\) means the coefficient of \(2^i\)
+in \(u\bmod2^{i+1}\), with \(i\ge0\).
+
+\begin{lemma}\label{lem:digit}
+Let \(Z\) be a Walsh transform on \(n\) variables whose values
+are divisible by four, with \(Q\) as above. The \(i\)th digit of
+\(Z/4\) has Boolean degree at most \(2^{i+1}\). Its part in that
+degree is \(\D_{2^i}(Q)\).
+\end{lemma}
+\begin{proof}
+Write \(Z/4=\sum c_S t_S\) in multilinear form. Each nonzero
+\(c_S\) has valuation at least \(\max(0,|S|-2)\). In the formal
+power series \((1+u)^{Z/4}\) over \(\F\), the coefficient of
+\(u^{2^i}\) is the digit in question. This holds for negative
+exponents too, by reducing modulo \(2^{i+1}\) in the exponent
+before truncation. The factor for \(S\) is
+\(1+t_S((1+u)^{c_S}-1)\). Its first possible positive power costs
+\(2^{\val(c_S)}\), and \(|S|\le2\cdot 2^{\val(c_S)}\). Equality
+is possible only for an odd quadratic coefficient. To attain
+degree \(2^{i+1}\), the chosen terms must all be of this kind
+and their supports disjoint. This gives the formula.
+\end{proof}
+
+\begin{lemma}\label{lem:divisibility}
+In either even case put \(L=\lceil\log(d+2)\rceil\). The values of
+\(V\) are all divisible by
+\[
+      2^{\min(R-1,b-L-5)} .
+\]
+For exact observations the second exponent is omitted.
+\end{lemma}
+\begin{proof}
+If \(V\) is nonzero let \(j=\min_t\val(V(t))\ge3\).
+The nonzero Boolean polynomial \(h=V/2^j\bmod2\) has degree
+\(r\le j+1\) since \(2V\) is an integral Walsh transform.
+Wherever \(h=1\), the congruence for \(VW\) gives
+\[
+       Z\equiv 2^j\bmod 2^{\min(j+1,b-2-j)} .
+\]
+Suppose \(j<R-1\) and \(j<b-L-5\). The first
+\(u=\min(j-1,b-4-j)\) digits of \(Z/4\) are constant on the
+support of \(h\). By Lemma~\ref{lem:digit}, taking top degrees
+after multiplication by \(h\) yields
+\(h_r\D_{2^i}(Q)=0\) for \(0\le i<u\).
+The divided power product identity gives
+\(h_r\D_k(Q)=0\) for every \(1\le k<2^u\) by multiplying the
+distinct binary powers. This range contains
+\(1,\ldots,\lfloor r/2\rfloor+1\), including when \(j=3\).
+
+In paired coordinates fix the singletons and the radical
+monomial. Among the remaining \(L'\) whole pairs, suppose a term
+of \(h_r\) uses \(p\). Then \(p<L'/2\) since \(r<R\). Write \(a_S\)
+for the coefficients on the \(p\)-subsets of this block.
+For each set \(B\) of size \(p+k\), \(1\le k\le p+1\), the
+preceding annihilations give
+\(\sum_{S\subseteq B,\ |S|=p}a_S=0\).
+For a fixed \(p\)-set \(A\) choose a disjoint set \(C\) of
+\(p+1\) elements. Sum these equations over \(B=A\cup D'\) with
+\(\varnothing\ne D'\subseteq C\). The coefficient of \(a_A\)
+is odd, whereas every other coefficient is even. Hence \(a_A=0\).
+This contradicts \(h_r\ne0\) and proves the bound.
+\end{proof}
+
+\subsection{The physical change}
+Let \(c_\sigma=0\) for \(\sigma=1\) and \(c_\sigma=D\) for
+\(\sigma=-1\). The aligned target is \(c_\sigma+\sigma y'\).
+For \(a=0\), write \(f=x-c_\sigma-\sigma y'\). For \(a\ne0\),
+write \(f=v-c_\sigma\one\), the subtraction being in physical
+coordinates. The following description explains this choice.
+\[
+\begin{array}{c|c|c|c}
+ \text{high half}&\text{source pair }P_i &z_i&r_i\\ \hline
+ \text{sum}&(x_{0i},D-x_{1i})&x_{0i}-x_{1i}&z_i\\
+ \text{difference}&(x_{0i},x_{1i})&x_{0i}+x_{1i}&z_i-D
+\end{array}
+\]
+In both rows the pair made from the aligned target in the same
+way is \(P_i-(f_i,f_i)\), by high-half equality. Also
+\(r_i=P_{i,1}+P_{i,2}-D\). Each target letter lies in \([0,D]\).
+In particular the two types \((0,D),(D,0)\) force \(f_i=0\).
+Call these types anchors. For a fixed basis and row, the pairs
+are independent with every allowed type of positive probability.
+
+In either case \(|f_i|\le D\), and \(f=0\) gives a classified
+answer. At every nonzero frequency \(\widehat f=V\) in the paired
+case and \(\widehat f=2V\) otherwise. The only correction at
+zero is \(-M c_\sigma\). By Lemma~\ref{lem:divisibility}, if
+\(2R\ge 4n/5\) and \(b\ge d/2-O(\sqrt d)\), every nonzero change
+has, for large \(d\),
+\begin{equation}\label{eq:minweight}
+     t=|\supp f|\ge 2^{0.38d}.
+\end{equation}
+Indeed a nonzero Walsh value has magnitude at least the indicated
+power in that lemma, and every Walsh value has magnitude at most
+\(Dt\).
+
+\section{The random coefficients}\label{sec:random}
+Here we record the probability estimates used on the source alone.
+For any fixed adapted basis, a coefficient at \(S\) in the binary
+group ring of \(x\) equals \(\sum_g x_g\prod_{i\in S}g_i\bmod2\).
+The joint law of all these coefficients through degree two has
+total variation distance \(2^{-\Omega(N)}\) from uniform. In
+fact every nontrivial binary linear combination uses at least
+\(N/4\) letters, by the elementary minimum-weight bound for a
+nonzero Boolean polynomial of degree at most two. For completeness,
+splitting a polynomial of degree \(r\) by a variable in a highest
+monomial, its two restrictions differ by a degree \(r-1\)
+polynomial. Induction gives at least \(2^{d-r}\) ones.
+Normalized letters take both parities with positive probability.
+Each nontrivial Fourier bias is thus at most
+\(|\E(-1)^{x_g}|^{N/4}\), and there are only \(2^{O(d^2)}\)
+coefficients in Fourier inversion.
+
+In particular
+\begin{equation}\label{eq:zeroa}
+ \Pr(k\text{ even},a=0)=1/(2N)+2^{-\Omega(N)}
+ \quad\text{up to a signed error}.
+\end{equation}
+Given the constant and linear coefficients, the alternating
+quadratic matrix in adapted coordinates is still uniform up to
+an exponentially small error. For \(a\ne0\) we take the restriction
+to the first \(n\) coordinates, regardless of which high half
+occurs. For a uniform alternating \(n\)-matrix the probability
+of radical dimension at least \(h\) is at most
+\(4\cdot 2^{-\binom h2}\): a fixed \(h\)-space imposes
+\(h(n-h)+\binom h2\) independent zero entries in suitable
+coordinates, and there are at most \(4\cdot 2^{h(n-h)}\) such
+spaces. Thus \(2R<4n/5\) costs \(2^{-\Omega(d^2)}\), while
+\(2R<n-2\sqrt n\) costs \(o(1/N)\).
+
+\subsection{Frequencies divisible by a large power}
+For a word in either case define
+\[
+    E_J=\{t:2^J\mid Z(t)\}\cup\{0\}.
+\]
+For the exact case take \(J=\lfloor d/25\rfloor\) and otherwise
+take \(J=\lceil10\log d\rceil\).
+
+\begin{lemma}\label{lem:rare}
+Except with probability \(2^{-\Omega(dJ)}\),
+\(|E_J|\le M/d^2\). The number of distinct sets \(E_J\), as the
+source varies, is at most \(2^{\,2^{0.3d}}\) for large \(d\).
+\end{lemma}
+\begin{proof}
+For size it suffices to bound the corresponding set for \(X\)
+on the original group by \(N/(3d^2)\), as the two types of \(Z\)
+are a restriction or the entire transform. Choose
+\(k_0=\lfloor d/4\rfloor\) independent uniform frequencies, allowing
+repetitions. With probability \(1-2^{-\Omega(d^2)}\) the list
+contains \(l=\lfloor k_0/2\rfloor\) linearly independent ones:
+otherwise it lies in an \(l\)-space, and
+\(4\cdot 2^{l(d-l)}2^{-(d-l)k_0}\) bounds that probability.
+
+For any such \(l\) frequencies their Walsh columns exhibit
+all sign patterns equally often. Choose \(l\) independent sign
+patterns. The sums of the letters in their respective classes are
+independent, each with maximal residue probability at most
+\(2^{1-J}\) modulo \(2^J\) for all large \(d\).
+Indeed the letter characteristic function has modulus bounded
+by \(\exp(-c\,\mathrm{dist}(\theta,2\pi\Z)^2)\) for some \(c>0\),
+by the gcd normalization, compactness and positive variance.
+Fourier inversion after \(2^{d-l}\) summands gives the claimed
+bound since \(2^{d-l-2J}\) grows exponentially.
+Condition on all other classes. The selected sign matrix has
+determinant of absolute value at most \(l^{l/2}\) and nonzero.
+By integer diagonal reduction the number of residue preimages
+of a vector is at most this absolute value. Thus all tested values
+are divisible by \(2^J\) with probability at most
+\(2^{-\Omega(d^2)}+l^{l/2}2^{(1-J)l}\).
+Multiplying by \((3d^2)^{k_0}\) gives \(2^{-\Omega(dJ)}\)
+for the specified choices of \(J\), by the moment bound.
+
+For the count of possible sets, only degrees below \(J\) in
+the integer Walsh polynomial matter modulo \(2^J\). The number
+of bits to specify their coefficients is at most
+\(J\sum_{j<J}\binom nj\le2^{0.3d}\), using
+\(H_2(1/25)<0.25\) and the binary entropy bound. This also
+covers the smaller eventual choice \(\lceil10\log d\rceil\).
+\end{proof}
+
+\section{Describing changes with few nonzero frequencies}
+The next argument is uniform in the fixed direction, basis and
+case. No conditioning on the event that selected the direction
+is needed.
+
+\begin{lemma}\label{lem:small}
+Fix \(\alpha>0\). Assume the rank and size estimates
+\(2R\ge4n/5\), \(|E_J|\le M/d^2\). The probability of a
+nonzero compatible change in any of the following ranges,
+jointly with those estimates, is at most \(2^{-2^{\Omega(d)}}\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item With exact data, all weights \(t\).
+\item For \(b\ge d/2+19\log d\), all weights \(t\).
+\item For \(b\ge d/2-(\alpha/4)\sqrt d\), all
+\(t\le M 2^{-\alpha\sqrt d}\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:divisibility} gives \(2^J\mid V\) pointwise.
+Off \(E_J\), \(W=Z-V\) has valuation strictly below \(J\).
+Thus \(\widehat f\) is zero there with exact data.
+With finite precision its nonzero values there have magnitude
+at least
+\[
+    A=2^{b-2-J}
+\]
+by \(VW\equiv0\bmod2^{b-2}\). In (ii) and (iii) we have
+\(d^2 t/A^2=o(1)\) uniformly over the stated weights.
+
+We describe a set containing all frequencies at which
+\(|\widehat f|\ge A\). If \(Dt<A\), take the empty set.
+Otherwise sample \(m_0=\lceil C d D^2t^2/A^2\rceil\) independent
+uniform sites of \(\supp f\), retaining their signed values.
+For a sufficiently large absolute \(C\), some sample has
+\[
+ \max_\chi\left|\frac{t}{m_0}\sum_{j=1}^{m_0}
+                  f(i_j)\chi(i_j)-\widehat f(\chi)\right|<A/4.
+\]
+This follows from the bounded-sum exponential inequality
+and a union bound over all \(M\) characters. Retain the frequencies
+with estimated absolute value at least \(A/2\). All these have
+true absolute value at least \(A/4\). By Parseval the set has size
+at most \(16MD^2t/A^2=o(M/d^2)\). The sample costs
+\(O(d+d^2t^2/A^2)=o(t)\) bits by \eqref{eq:minweight}.
+We use existence of a description only. In (i) omit this step.
+
+Adding \(E_J\) costs at most \(2^{0.3d}=o(t)\) more bits.
+For a fixed resulting support bound \(S\) in frequency space,
+the real vector space of words with Walsh support in \(S\)
+is translation invariant and has dimension \(|S|\le2M/d^2\).
+Choose \(|S|\) coordinates on which projection is injective.
+Every translate of these coordinates also works. A word of
+weight \(t\) has at most \(2t/d^2\) nonzero values on some such
+translate. Giving that translate, the positions and values there
+costs \(O(d+(t/d^2)(d+\log(2D+1)))=o(t)\) bits.
+The list of possible nonzero changes thus has size \(2^{o(t)}\),
+independently of the source.
+
+For each fixed proposed change at each nonzero site, at least
+one endpoint of the first source coordinate is forbidden, since
+the changed coordinate must remain in \([0,D]\). Positions are
+independent, so feasibility costs at most
+\((1-\min(p(0),p(D)))^t\). This argument also applies without
+the pairing in the zero-moment case. Summing over descriptions,
+weights and possible directions costs at most the asserted
+probability, by \eqref{eq:minweight}.
+\end{proof}
+
+\section{Lists after projecting a fixed number of coordinates}\label{sec:projected}
+We return to \(a\ne0\) and assume \(2R\ge n-2\sqrt n\).
+We will use an arbitrary fixed integer \(h\ge1\). Project the
+physical vectors \(z,v\) onto \(\F^n/U\) by summing on each
+coset of an \(h\)-space \(U\). Denote the projections by \(z_U,v_U\),
+and similarly for \(f,r\). Projecting is a ring homomorphism.
+In particular \eqref{eq:prod} persists, and the pointwise
+divisibilities of \(Z,V\) persist by restriction. The rank of the
+quadratic part of \(\bar z_U\) has dropped by at most \(2h\).
+
+\begin{lemma}\label{lem:list}
+For some constant \(C_h\) depending only on the alphabet and \(h\),
+given \(z_U\) and \(c_\sigma\), the number of possible projected
+changes \(f_U\) of original weight at most \(t\), subject to the
+rank requirement, is at most
+\[
+       2^{C_h t(1+\log(M/t))/\sqrt n},\qquad 1\le t\le M .
+\]
+It suffices that \(b\ge 8\sqrt{d\ln d}+O_{D,h}(1)\) for large \(d\).
+\end{lemma}
+
+\begin{proof}
+Work in dimension \(m=n-h\). Use a power of two \(T\) between
+\(3\sqrt{n\ln n}\) and \(6\sqrt{n\ln n}\). In the notation
+of Sections~\ref{sec:dp}--\ref{sec:dimension}, define
+\[
+ \K(q)=\{g\in\B_m:g\D_j(q)=0,\ 1\le j<T\}.
+\]
+The code \(\K(\bar z_U)\) has rate \(O(1/\sqrt n)\).
+For clarity, the proof of Lemma~\ref{lem:rates}(i) uses the rank
+assumption only to have \(m-O(\sqrt n)\) rank in this application.
+In its formula~\eqref{eq:rate} each normalized central binomial is
+\(O(1/\sqrt n)\) outside a binomial tail of exponentially small
+probability. The bound with constant \(2\sqrt n+O_h(1)\)
+on the rank defect follows without changing the argument.
+The much sharper constant in part (ii) there is not needed here.
+
+We describe \(v_U=f_U+2^h c_\sigma\one\) one binary digit at a time.
+In the lowest digit, \(\bar v_U\) lies in \(\K(\bar z_U)\).
+Indeed \eqref{eq:prod} and the divided-power calculation give
+\(\bar v_U\D_j(\bar z_U+\bar v_U)=0\) for \(1\le j<T\).
+We have \(\bar v_U\in\I_m^3\). Proposition~\ref{prop:linear}
+applies, since twice the half-rank plus
+\(\min(\text{half-rank},2T-2)\) exceeds \(m\) for large \(n\).
+
+For a later digit suppose \(v_1,v_2\) are projected possibilities
+agreeing modulo \(2^s\), \(s\ge1\). Their difference divided by
+\(2^s\), say \(u\), satisfies
+\[
+    u(z_U-v_1-v_2)\equiv0\bmod 2^{b-2-s}
+\]
+by subtraction. The second factor has Walsh values divisible
+by four and reduces to \(\bar z_U\). Multiplying by its
+\((j-1)\)st power and dividing by \(j!\) shows
+\(\bar u\in\K(\bar z_U)\) as before. Only \(O_{D,h}(1)\) digits are
+required to specify the projected value because all entries are
+bounded in terms of \(D,h\). Within each prefix, therefore, the
+next digit of \(f_U\) lies in a fixed coset of this code.
+
+Each digit of \(f_U\) has weight at most \(t\). A code of rate
+\(\rho\) invariant under translations on \(m'=2^m\) sites has at
+most \(2^{\rho t\log(em'/t)}\) words of weight at most \(t\)
+in any coset for \(t\le m'/2\). Indeed choose an information set
+of \(\rho m'\) coordinates by elimination, take entropy of the
+uniform word on the indicated set of possibilities, and use
+subadditivity averaged over translates of the information set,
+then concavity of binary entropy. For larger \(t\) use the entire
+dimension. Multiplying the resulting bounds proves the lemma.
+\end{proof}
+
+\section{A test using affine subspaces of fixed dimension}
+We use the pair notation in Section~\ref{sec:align}.
+Fix \(h\ge2\) with \(B=2^h\ge2D+2\). Call a coset of an
+\(h\)-space a flat. Its test is
+\[
+      \sum_{i\text{ in flat}} r_i=0,\qquad
+      \sum_{i\text{ in flat}} f_i\ne0 .
+\]
+We first show that a fixed positive fraction, relative to the
+size of the change, of these tests must succeed. We then bound
+the probability of so many successes for any projected candidate.
+
+\begin{lemma}\label{lem:flats}
+Fix \(\beta>0\). For either row of the pair table and an
+independent source with the specified pair law, outside an
+event of probability \(\exp(-\Omega(M^{1/2}))\), the following
+holds simultaneously for every integer \(f\) of weight \(t>0\)
+with
+\[
+   P_i-(f_i,f_i)\in[0,D]^2,\qquad |\supp(r-f)|\ge\beta M .
+\]
+Some \(h\)-space has at least \(\gamma t\) cosets passing the test,
+where \(\gamma>0\) depends only on \(h,\beta\) and the pair law.
+\end{lemma}
+
+\begin{proof}
+Write \(\mathcal P\) for the finite set of possible pair types,
+and \(\pi_P>0\) for their probabilities. A labelled flat is a
+uniform affine injection of \(\F^h\) into \(\F^n\). A pattern
+assigns a specified type to each of its \(B\) slots.
+
+We need a uniformity fact for the random array of types.
+For every fixed pattern, allow zero, one or two distinct slots
+to be assigned in advance to any distinct prescribed sites.
+Among affine injections with these assignments the proportion
+matching the remaining pattern is
+\[
+          (1+o(1))\prod_{\text{remaining slots }j}\pi_{P_j}
+\]
+simultaneously, with the exception probability claimed above.
+Indeed each such injection uses distinct other sites, giving
+the stated expectation. For at most two prescribed slots the
+affine span of their images contains no other site. The stabilizer
+of the assigned images acts transitively on the remaining sites.
+Changing a type at one unassigned site therefore changes the
+proportion by at most \(B/(M-2)\). The bounded-differences
+inequality gives the assertion with additive error \(M^{-1/4}\)
+and a union bound over \(O_h(M^2)\) choices, with constants also
+depending on the finite type set. Empirical type frequencies
+obey the same relative approximation. Work henceforth with an
+array satisfying these estimates.
+
+For type \(P\), let \(\mu_P,\tau_P^2\) be the mean and variance
+of \(f_i\) over all sites of this type, and put \(\delta=t/M\).
+Condition a uniform injection to match a given pattern. Its
+one-slot and two-slot laws agree to relative error \(o(1)\)
+with uniform sampling from the specified type classes, without
+replacement for two equal types. This follows by taking ratios
+of the preceding counts. Consequently for every pattern,
+uniformly even for an adversarial marking \(f\),
+\begin{equation}\label{eq:moments}
+ \E_{\rm flat}\left[\left(\sum_j f_{i_j}\right)^2
+          \ \middle|\ \text{pattern}\right]
+   =\sum_j \tau_{P_j}^2+
+       \left(\sum_j\mu_{P_j}\right)^2+o(\delta).
+\end{equation}
+For the error, each class has size \(\Omega(M)\), marks are
+bounded, and a nonzero term of the expansion requires a marked
+site. Thus the error from relative approximations is
+\(o(1)O(\delta)\). Sampling without replacement changes the
+comparison with independent draws by \(O(\delta/M)\).
+
+Use the following finite family of patterns of zero total \(r\),
+padding any unfilled slots with type \((0,D)\). Denote the types
+\((D,D),(0,0)\) by \(P_+,P_-\). First take one of each.
+For every type \(P\) take \(D\) copies of \(P\) and
+\(|r(P)|\) copies of the opposite extreme, \(P_-\) when
+\(r(P)>0\) and \(P_+\) when \(r(P)<0\). At zero use no extremes.
+Every specified pattern has fixed positive probability in the
+limit. The padding marks are zero.
+
+We claim the probability of a passing flat is bounded below
+by a positive constant times \(\delta\). Otherwise take a
+sequence with the ratio tending to zero and with \(\delta\)
+converging. The left side of \eqref{eq:moments} is \(o(\delta)\)
+for every pattern in the family, by boundedness. All within-type
+variances are \(o(\delta)\). If \(\delta\to0\), each mean is
+\(O(\delta)\), so the empirical mean of \(f_i^2\) is \(o(\delta)\).
+This contradicts integrality and the definition of \(t\).
+If \(\delta\) has a positive limit, take a further subsequence
+on which all empirical within-type laws converge. Each is
+concentrated at a single integer \(v_P\). The patterns imply
+\[
+      v_{P_+}+v_{P_-}=0,\qquad
+      v_P=\lambda r(P),\qquad \lambda=v_{P_+}/D\in[0,1].
+\]
+The integers \(r(P)\) have gcd one since their differences
+include all differences of first letters. Thus \(\lambda\) is
+an integer. Zero contradicts the positive limit of \(\delta\).
+One contradicts \(|\supp(r-f)|\ge\beta M\). This proves the
+claim uniformly. Averaging over the underlying \(h\)-spaces,
+each with \(M/B\) cosets, proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:remaining}
+Under the rank assumption in Section~\ref{sec:projected}, except on an event of
+probability \(\exp(-\Omega(M))\), every compatible change has
+\(|\supp(r-f)|\ge\beta M\) for some \(\beta>0\).
+\end{lemma}
+
+\begin{proof}
+Modulo two \(r-f\) equals \(\bar z+\bar v\) up to the top
+monomial. It has first nonzero part \(Q\) of degree two and
+annihilates \(\bar z\) by \eqref{eq:prod} and
+\(\bar v^2=0\). Multiplication by any such fixed binary vector
+has rank at least \(M/4\). Choose two variables supporting
+a quadratic term. Multiply by all polynomials avoiding those
+variables, and read the coefficient of their product as a
+polynomial in the remaining variables. The resulting multiplier
+has constant one and is invertible. This proves the rank bound.
+
+For a fixed basis and row before conditioning,
+the parity bits of \(z\) are independent and their maximum atom
+is \(q<1\). For a fixed vector as above the probability of
+annihilation is at most \(q^{M/4}\), by solving for pivot bits.
+The number of binary vectors of weight at most \(\beta M\) is
+at most \(2^{M H_2(\beta)}\) for \(\beta<1/2\). Choose
+\(H_2(\beta)<-\tfrac14\log q\). If the integer support were
+too small the binary support would also be too small.
+\end{proof}
+
+\begin{proposition}\label{prop:large}
+There is \(\alpha>0\) depending only on the alphabet and its law
+such that, under \(a\ne0,\ k\) even and \(2R\ge n-2\sqrt n\),
+the probability of a compatible change of weight
+\(t\ge M2^{-\alpha\sqrt d}\), jointly with these conditions, is
+at most \(2^{-2^{\Omega(d)}}\). This holds already for
+\(b\ge 8\sqrt{d\ln d}+O_{D,h}(1)\).
+\end{proposition}
+
+\begin{proof}
+Use Lemmas~\ref{lem:flats} and~\ref{lem:remaining}. For a
+fixed basis, row, sign and \(U\), expose \(z_U\), equivalently
+the totals \(r_U\). The bins are independent conditional on
+their respective totals. In every bin of total \(r=0\), the
+probability of having all its pairs equal to \((0,D)\) is at
+least \(\lambda=\pi_{(0,D)}^B>0\). On that event the change
+vanishes throughout the bin. Thus any fixed projected change
+that is nonzero on at least \(\gamma t\) zero-total bins costs
+conditional probability at most \((1-\lambda)^{\gamma t}\).
+
+The list of possible projections \(f_U\) can be formed from
+\(z_U\) alone and the public parameters, by the constraints
+of Lemma~\ref{lem:list}. In particular we take a list allowing
+all extensions of the exposed data, before testing the actual
+unseen types. The union bound for the list is
+\[
+     2^{C_h t(1+\log(M/t))/\sqrt n}\,(1-\lambda)^{\gamma t}.
+\]
+Take \(\alpha\) sufficiently small that the exponent is
+negative by a fixed multiple of \(t\) whenever
+\(t\ge M2^{-\alpha\sqrt d}\). Lemma~\ref{lem:flats} guarantees
+that some \(U\) would need this many nonzero projected changes.
+There are at most \(2^{nh}\) choices of \(U\), and at most
+\(O(N)\) cases from the direction and sign using a fixed basis
+for each direction. Summing over these and \(t\) proves the
+proposition, including the two exceptional events.
+\end{proof}
+
+\section{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:integer}]
+The odd case is deterministic for large \(d\). For the first
+two precision ranges allow either value of the first moment,
+and reject quadratic rank below \(4n/5\).
+Lemma~\ref{lem:rare}, the rank estimates and
+Lemma~\ref{lem:small}(i),(ii) give the two asserted errors.
+For the last range set aside even total with zero first moment
+using \eqref{eq:zeroa}. Reject rank below \(n-2\sqrt n\), at
+cost \(o(1/N)\), and apply Proposition~\ref{prop:large} and
+Lemma~\ref{lem:small}(iii) with the same \(\alpha\).
+The former handles large weights and the latter all remaining
+nonzero ones. Taking for instance \(c=\alpha/8\) covers the
+normalization loss for large \(d\). Zero change is exactly the
+classification required. The reflection calculation in Section~\ref{sec:reflection} completes the proof.
+\end{proof}
+
+\paragraph{Boundary of the result.}
+Proposition~\ref{prop:large} works at a lower precision than
+the last row of the theorem. In the gap between the two
+precisions it confines a competitor to a very small fraction
+of changed pairs, with the qualifications on the first moment
+and rank stated there. At that precision the spectral description
+in Lemma~\ref{lem:small} need not be economical. The constant
+\(c\) may be small. No effective finite sample recommendation
+is intended. All estimates use the whole table of displacements.
+
+\subsection*{A deterministic exception and finite checks}
+The three-letter case has exceptions even for the exact table.
+In binary lexicographic order on \(\F^3\), take
+\[
+   x=(0,0,1,1,0,2,1,1),\qquad
+   y=(0,0,0,2,1,1,1,1).
+\]
+Both tables are \((8,4,4,4,4,4,4,4)\). The unique letter \(2\)
+forces a translating vector to be \(5\mathbin{\mathrm{xor}}3=6\),
+which fails at position zero. Reflection about \(1\) would swap
+the unequal multiplicities of \(0\) and \(2\). Extend both words by
+zero outside a fixed three-space in any larger cube. Extra
+displacements have count zero, and the unique letter \(2\) still
+forces the same failed translation. Thus the probability
+qualification cannot be removed.
+
+The check program counts original inputs rather than orbits in
+dimension three. The last column counts inputs having a rival
+outside both classes in Theorem~\ref{thm:integer}.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Alphabet & Inputs & With a rival & Outside both\\
+\midrule
+\(\{0,1\}\) &256&0&0\\
+\(\{-2,0,2\}\)&6,561&784&112\\
+\(\{0,1,3\}\)&6,561&0&0\\
+\(\{0,1,2,3\}\)&65,536&8,848&6,160\\
+\bottomrule
+\end{tabular}
+\end{center}
+It also checks the top terms of 192 Walsh digits, the cubic
+support calculation on 21 quadratic levels, and the extreme-type
+constraints for four alphabets.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bier} T.~Bier.
+Remarks on recent formulas of Wilson and Frankl.
+\emph{European J. Combin.} 14 (1993), 1--8.
+\bibitem{rank} R.~Plaza and Q.~Xiang.
+\href{https://doi.org/10.1007/s10801-017-0791-1}
+{Resilience of ranks of higher inclusion matrices}.
+\emph{J. Algebraic Combin.} See the section on Bier's bases.
+\bibitem{rs} A.~J.~Radcliffe and A.~D.~Scott.
+\href{https://people.maths.ox.ac.uk/scott/Papers/reconzn.pdf}
+{Reconstructing subsets of \(\Z_n\)}.
+\emph{J. Combin. Theory Ser. A} 83 (1998), 167--198.
+\end{thebibliography}
+\end{document}

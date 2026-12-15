@@ -1,0 +1,4 @@
+-- mixtures.py
+PASS 22 exact Gram ranks. Both 5-component models have all 32 cells equal, determinants [956847, 272373]
+-- nodes.py
+PASS 12 pairs, 4032 cells, rank tests, both sextics and 2048 graphs

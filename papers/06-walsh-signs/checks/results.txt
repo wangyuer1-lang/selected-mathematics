@@ -1,0 +1,7 @@
+walsh_fibres.csv 100 rows verified
+walsh_samples.csv 4 rows verified
+n = 32 zero outputs 497684480 singleton inputs 171737088 largest fibre 64
+n = 32 plus outputs 389151713 singleton inputs 140693376 largest fibre 622
+n = 32 minus outputs 497684480 singleton inputs 171737088 largest fibre 64
+n = 32 free outputs 599401185 singleton inputs 105867264 largest fibre 638
+Punctured input masks 0x2fe4ae86 0x37e4ae86 0x3fe4ae82 0x3fe4be86

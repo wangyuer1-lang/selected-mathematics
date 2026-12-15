@@ -1,0 +1,12 @@
+-- chains.py
+Counter({1: 13131, 2: 40, 3: 4, 4: 2, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1}) 13187
+PASS: chains
+-- transfer.py
+Counter({2: 188, 3: 188, 4: 188, 5: 188, 6: 188, 7: 188, 8: 188}) 1316
+PASS: transfer
+-- centroid.py
+Counter({'gap': 6092, 'equal': 2892, 'one': 1368, 'two': 540}) 10892
+PASS: centroid
+-- obstruction.py
+PASS: order eight, J at (2,3): [232, -312, 136, -312]
+PASS: three exact signed relations on 127 trees, determinant 59234278440960

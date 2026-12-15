@@ -1,0 +1,30 @@
+Switching family, 1 through 32: complete connected-set polynomials agree.
+The (1,h+2,2h+5) partitions occur 6 vs 7 times in all 32 pairs.
+Direct edge masks for h=1,2: one-mark counts agree, two-mark counts differ.
+Direct derivatives at z=3, y=7: 454 gradients, 310 diagonal Hessian entries.
+Direct derivatives at z=-2, y=-4: 454 gradients, 310 diagonal Hessian entries.
+n  balanced    guaranteed    repeats  at_3L-4
+ 2          1          1          0          0
+ 3          1          1          0          0
+ 4          1          1          0          0
+ 5          2          2          0          0
+ 6          3          3          0          0
+ 7          7          7          0          0
+ 8         10         10          0          0
+ 9         30         30          0          0
+10         45         45          0          0
+11        144         67          1          1
+12        210        210          0          0
+13        770        266          1          0
+14       1176        322          2          2
+15       4392       1310          1          0
+16       6670       1444          3          0
+17      26335       2121         14          1
+18      41041       7354          4          0
+19     164879       9075         19          0
+20     258840      11822         18          1
+21    1066277      47184         14          0
+22    1697403      54193         36          0
+sums: 3268237 135468 113 5
+Every repeat after a first representative agrees in full one-mark counts and differs from every earlier member with two marks.
+PASS

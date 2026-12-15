@@ -1,0 +1,375 @@
+{
+  "construction": [
+    {
+      "k": 1,
+      "positions": 6,
+      "orbit_size": 2,
+      "all_one_tests": 6,
+      "patterns_including_empty": 729,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 270,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "full_fibre_size": 4
+    },
+    {
+      "k": 2,
+      "positions": 9,
+      "orbit_size": 6,
+      "all_one_tests": 45,
+      "patterns_including_empty": 19683,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 4860,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "full_fibre_size": 3
+    },
+    {
+      "k": 3,
+      "positions": 12,
+      "orbit_size": 12,
+      "all_one_tests": 298,
+      "patterns_including_empty": 531441,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 72900,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "full_fibre_size": 3
+    },
+    {
+      "k": 4,
+      "positions": 15,
+      "orbit_size": 36,
+      "all_one_tests": 1940,
+      "patterns_including_empty": 14348907,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 1312200,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "full_fibre_size": 3
+    },
+    {
+      "k": 5,
+      "positions": 18,
+      "orbit_size": 72,
+      "all_one_tests": 12615,
+      "patterns_including_empty": 387420489,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 19683000,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "k": 6,
+      "positions": 21,
+      "orbit_size": 216,
+      "all_one_tests": 82159,
+      "patterns_including_empty": 10460353203,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 354294000,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "k": 7,
+      "positions": 24,
+      "orbit_size": 432,
+      "all_one_tests": 536154,
+      "patterns_including_empty": 282429536481,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 5314410000,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "k": 8,
+      "positions": 27,
+      "orbit_size": 1296,
+      "all_one_tests": 3505698,
+      "patterns_including_empty": 7625597484987,
+      "max_distinct_on_three": 2,
+      "nonconstant_patterns": 95659380000,
+      "two_counts": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "nonabelian": [
+    {
+      "group": "S3",
+      "action": "left regular",
+      "order": 6,
+      "orbits": 16,
+      "orders": {
+        "1": {
+          "max_fibre": 4,
+          "min_cap_for_three": 3
+        },
+        "2": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "3": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    },
+    {
+      "group": "D4",
+      "action": "left regular",
+      "order": 8,
+      "orbits": 43,
+      "orders": {
+        "1": {
+          "max_fibre": 13,
+          "min_cap_for_three": 2
+        },
+        "2": {
+          "max_fibre": 2,
+          "min_cap_for_three": null
+        },
+        "3": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    },
+    {
+      "group": "Q8",
+      "action": "left regular",
+      "order": 8,
+      "orbits": 37,
+      "orders": {
+        "1": {
+          "max_fibre": 11,
+          "min_cap_for_three": 2
+        },
+        "2": {
+          "max_fibre": 4,
+          "min_cap_for_three": 8
+        },
+        "3": {
+          "max_fibre": 2,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    },
+    {
+      "group": "D5",
+      "action": "left regular",
+      "order": 10,
+      "orbits": 120,
+      "orders": {
+        "1": {
+          "max_fibre": 26,
+          "min_cap_for_three": 5
+        },
+        "2": {
+          "max_fibre": 2,
+          "min_cap_for_three": null
+        },
+        "3": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    },
+    {
+      "group": "D6",
+      "action": "left regular",
+      "order": 12,
+      "orbits": 382,
+      "orders": {
+        "1": {
+          "max_fibre": 90,
+          "min_cap_for_three": 2
+        },
+        "2": {
+          "max_fibre": 3,
+          "min_cap_for_three": 12
+        },
+        "3": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    },
+    {
+      "group": "A4",
+      "action": "left regular",
+      "order": 12,
+      "orbits": 368,
+      "orders": {
+        "1": {
+          "max_fibre": 86,
+          "min_cap_for_three": 4
+        },
+        "2": {
+          "max_fibre": 2,
+          "min_cap_for_three": null
+        },
+        "3": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    },
+    {
+      "group": "D7",
+      "action": "left regular",
+      "order": 14,
+      "orbits": 1236,
+      "orders": {
+        "1": {
+          "max_fibre": 246,
+          "min_cap_for_three": 7
+        },
+        "2": {
+          "max_fibre": 2,
+          "min_cap_for_three": null
+        },
+        "3": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    },
+    {
+      "group": "D8",
+      "action": "left regular",
+      "order": 16,
+      "orbits": 4243,
+      "orders": {
+        "1": {
+          "max_fibre": 845,
+          "min_cap_for_three": 2
+        },
+        "2": {
+          "max_fibre": 4,
+          "min_cap_for_three": 16
+        },
+        "3": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        },
+        "4": {
+          "max_fibre": 1,
+          "min_cap_for_three": null
+        }
+      }
+    }
+  ],
+  "three_orbits_one_count_dihedral_six": [
+    0,
+    2,
+    4
+  ]
+}

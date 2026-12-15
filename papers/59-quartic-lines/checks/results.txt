@@ -1,0 +1,29 @@
+PASS. q=73. First hits [44, 16, 4, 6, 2, 1] Orbit of the example 192 distinct lines, no translates.
+Seed and sieve check complete {'fields': 93869, 'projective': 621, 'refined': 1128, 'minorant': 90440, 'standard': 1680}
+Prime powers verified: {'seeds': 621, 'separated': 1128, 'rough': 90301, 'ordinary': 1819}
+2 5 representatives, all nonprimitive
+3 6 representatives, all nonprimitive
+4 42 representatives, all nonprimitive
+5 96 representatives, all nonprimitive
+7 44 representatives, all nonprimitive
+8 129 representatives, all nonprimitive
+9 29 representatives, all nonprimitive
+11 1800 representatives, all nonprimitive
+13 6714 representatives, all nonprimitive
+17 1203 representatives, all nonprimitive
+19 2037 representatives, all nonprimitive
+23 15704 representatives, all nonprimitive
+25 669 representatives, all nonprimitive
+27 13 representatives, all nonprimitive
+29 14394 representatives, all nonprimitive
+31 1420 representatives, all nonprimitive
+37 14 representatives, all nonprimitive
+41 67 representatives, all nonprimitive
+43 4722 representatives, all nonprimitive
+47 56 representatives, all nonprimitive
+73 1 representatives, all nonprimitive
+PASS. Independent rational sieve, primitive polynomial quotients, examples, orbit lengths and sums: [2846, 99, 200017, 161, 3736514, 508, 49165, 59]
+PASS. Scans: {'universal': 1169450, 'local': 190830, 'projective_scans': 1360280, 'punctures': 464382708, 'exact': 22, 'complete_fields': 370, 'large_universal': 1168742, 'large_local': 188949, 'large_punctures': 464264016}
+Stored projective log checked, full Java scan NOT repeated.
+Affine Java enumeration NOT repeated.
+PASS. Certificate audit only. Run --full for the complete enumeration.

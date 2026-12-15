@@ -1,0 +1,579 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C25, 05C69}
+% End of shared layout definitions.
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{Repeated two-vertex deletions and the support of card isomorphisms}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Repeated two-vertex deletions and the support of card isomorphisms},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a graph of order $n$, mark a pair of vertices if deleting it
+produces the same unlabelled graph as deleting some other pair.
+The graph of marked pairs is determined on the occurrences of the
+ordinary vertex-deleted cards. We prove that a non-reconstructible
+graph would have at least
+$(\tfrac12-o(1))n\log n/\log\log n$ marked pairs.
+More precisely, for each fixed $d$, only a bounded number of its
+cards could admit an isomorphism to the corresponding card of
+a non-isomorphic reconstruction moving at most $d$ names.
+The bounds for $d=3,4,5$ are $0,36,143$.
+The proof shortens the cycles of an isomorphism through a vertex
+cover of the differences. A small set of coordinates then
+constrains all deletions at once. We also give a test using
+admissible assignments of names to the vertices of a card.
+\end{abstract}
+
+\section{Which pairs are repeated?}
+
+Let $G$ be a finite simple undirected graph on $n\ge3$ vertices.
+Its deck is the multiset of isomorphism types of the $n$ induced
+graphs obtained by deleting a single vertex. The Kelly--Ulam
+reconstruction problem asks whether equality of decks implies
+isomorphism. See \cite{survey} for background.
+We give sufficient conditions that use only this ordinary deck.
+
+A common way to compare two cards is to find a uniquely occurring
+induced subgraph inside them. In the terminology of
+Farhadian~\cite{anchor}, such a subgraph is an anchor.
+Here we use all unique two-vertex deletions together.
+No condition on their automorphism groups is imposed.
+The quantitative question concerns the complementary set of pairs.
+
+Give the \emph{occurrences} of the cards names from a set $V$.
+Every realization can be put on $V$ by naming each vertex after
+the occurrence to which its deletion has been assigned.
+All statements below hold for every such assignment, even if
+several cards are isomorphic. Fix a representative $K_i$ of card $i$.
+For each unlabelled graph $K$ on $n-2$ vertices put
+\[
+ c_i(K)=|\{a\in V(K_i):K_i-a\cong K\}|,\qquad
+ M(K)=\tfrac12\sum_{i\in V}c_i(K).
+\]
+Then $M(K)$ counts unordered pairs whose deletion gives $K$.
+If $M(K)=1$, exactly two occurrences $i,j$ have $c_i(K)=c_j(K)=1$.
+This identifies the pair $\{i,j\}$, and even identifies the
+position of $j$ in $K_i$ and that of $i$ in $K_j$.
+
+Let $U$ have as edges the pairs obtained in this way, and put
+$R=\overline U$. Thus $R$ records the repeated pairs.
+Write $b_i=\deg_R(i)$. A type of multiplicity $r\ge2$ contributes
+$r$ edges to $R$, counted in the original vertex set.
+
+\begin{theorem}\label{thm:main}
+Set $B_3=0$. For $d\ge4$ put
+\[
+ a_d=\sum_{j=2}^{d-1}j!,\qquad
+ B_d=4a_d+\max\{4,a_d/2-1\}.
+\]
+If more than $B_d$ occurrences $i$ have $b_i\le d$ for some
+$d\ge3$, then $G$ is reconstructible. In particular, one occurrence
+with $b_i\le3$ suffices, as do $37$ occurrences with $b_i\le4$.
+Along any sequence of non-reconstructible graphs of increasing order,
+\[
+ |E(R)|\ \ge\
+ \left(\frac12-o(1)\right)\frac{n\log n}{\log\log n}.
+\]
+\end{theorem}
+
+The numbers $B_d$ are upper bounds. We make no assertion that they
+can be attained. A complete graph has every pair repeated and is
+reconstructible from its degrees alone.
+
+\subsection{A statement about two realizations}
+
+Assume for the proof that $G,H$ are non-isomorphic realizations
+of the same deck on the set $V$. Choose, for each $i$, an isomorphism
+$\phi_i:G-i\longrightarrow H-i$ moving a minimum number of names.
+Extend it to $V$ by fixing $i$. Define
+\[
+ S_i=\supp(\phi_i)=\{x:\phi_i(x)\ne x\},\qquad
+ s_i=|S_i|,\qquad N_d=|\{i:s_i\le d\}|.
+\]
+The uniqueness observation above gives $S_i\subseteq N_R(i)$.
+We shall prove $N_d\le B_d$. This implies the finite assertion
+and allows further bounds on $s_i$ to be used in place of $b_i$.
+
+\section{The signed differences}
+
+Let $A,B$ denote the adjacency matrices of $G,H$.
+The deck gives the number of edges $m$ by dividing the sum of the
+card sizes in edges by $n-2$. Both realizations have degree
+$d_i=m-|E(K_i)|$ at $i$. Write $d=(d_i)_{i\in V}$ when discussing
+degrees. Let $L$ consist of the nonzero entries of $A-B$, regarded
+as signed edges. Every vertex has equally many incident edges of
+each sign. In particular $L$ is nonempty, its degrees are even,
+and every component containing an edge has an even number of edges.
+
+\begin{lemma}\label{lem:cover}
+Each $S_i$ is a vertex cover of $L$. Every edge $xy$ of $L$
+satisfies $xy\in E(R)$ and $N_R(x)\cup N_R(y)=V$.
+\end{lemma}
+\begin{proof}
+A pair of names fixed by $\phi_i$ has the same adjacency in
+$A,B$ if both survive the deletion. For $x\ne i$ fixed by $\phi_i$,
+comparison of its two card degrees gives
+$d_x-A_{ix}=d_x-B_{ix}$. This also settles a pair containing $i$.
+Consequently $S_i$ meets every edge of $L$. Apply the inclusion
+$S_i\subseteq N_R(i)$ to all $i$, including $x$ and $y$.
+\end{proof}
+
+In particular, adjacency is known for every pair at distance at
+most two in $U$. For an edge of $U$ with two-vertex deletion $K$,
+its adjacency entry is $|E(K)|-m+d_i+d_j$. For two neighbours of
+$k$ in $U$, both positions are known in $K_k$. One can also discard
+from $R$ all edges failing Lemma~\ref{lem:cover}, then repeatedly
+delete vertices of degree below two. An empty remainder certifies
+reconstruction since $L$ has no vertex of degree one.
+
+\begin{lemma}\label{lem:three}
+Every $s_i$ is at least four.
+\end{lemma}
+\begin{proof}
+The sum $h_x$ of the degrees of the neighbours of $x$ is known
+for every name. Indeed, if $P$ and $P_x$ are the sums of squares
+of degrees in $G$ and $G-x$, then
+\[
+ P-P_x=d_x^2+2h_x-d_x.
+\]
+In particular $Ad=Bd=h$.
+
+Pull $B$ back along $\phi_i$ to a matrix $B'$.
+It agrees with $A$ off row and column $i$. For $x\ne i$ put
+\[
+ z_x=B'_{ix}-A_{ix}=d_{\phi_i(x)}-d_x.
+\]
+The entries are in $\{0,1,-1\}$, sum to zero and vanish outside
+$S_i$. At least one is nonzero, since otherwise $G\cong H$.
+If $s_i\le3$ the only changes are $z_a=1,z_b=-1$.
+Equality of degree multisets implies $d_a+1=d_b$.
+Since $A_{ia}=0$ and $A_{ib}=1$, the vertices $a,b$ have equal
+degree in the card.
+
+For $x\notin S_i\cup\{i\}$ the adjacency row and neighbour degree
+sum at $x$ agree in $A$ and $B'$. Only the degrees of $a,b$
+have changed. Hence $A_{xa}=A_{xb}$.
+There is at most one further position of the card outside
+$\{a,b\}$ at which these adjacencies might differ.
+Equality of the two card degrees rules it out. The transposition
+of $a,b$ now preserves the card and carries the missing edges
+of one completion to those of the other, a contradiction.
+\end{proof}
+
+\section{Shortening an isomorphism through a cover}
+
+Fix a vertex cover $C$ of $L$, write $c=|C|$, and set $J=V\setminus C$.
+Thus $A[J]=B[J]$. For $i\in J$ abbreviate $\phi=\phi_i$.
+Erase all members of $J$ from the cycles of $\phi$, omitting
+empty cycles. The remaining cycles define a permutation $\sigma$
+of $C$, extended by the identity on $J$. In particular $\phi$
+need not preserve $C$.
+
+\begin{lemma}\label{lem:shorten}
+For every $x\in J\setminus(S_i\cup\{i\})$,
+\begin{equation}\label{eq:match}
+ A_{xu}=B_{x,\sigma(u)}\quad\hbox{for every }u\in C .
+\end{equation}
+If \eqref{eq:match} holds for all $x\in J$, then $\sigma$ is
+an isomorphism from $G$ to $H$.
+\end{lemma}
+\begin{proof}
+Follow $\phi$ from $u\in C$ until its first return to $C$.
+It avoids the fixed points $i,x$. Each step from $v$ to $w$
+gives $A_{xv}=B_{xw}$, and at the intermediate positions
+$B_{xw}=A_{xw}$ since $w\in J$. The endpoint is $\sigma(u)$.
+
+Assume the equality holds throughout $J$. Write
+$B^*_{uv}=B_{\sigma(u),\sigma(v)}$ and $Q=\sigma^{-1}\phi$.
+The matrices $B^*,A$ can differ only inside $C$, and
+\[
+ A_{uv}=B^*_{Q(u),Q(v)}\qquad(u,v\ne i).
+\]
+Each excursion of $\phi$ from $C$ to its next visit to $C$
+is closed by $Q$ at its own starting vertex. Thus every cycle
+of $Q$ meets $C$ in at most one point. Starting with distinct
+$u,v\in C$, follow both along $Q$ to their first simultaneous
+return to $C$. They return to $(u,v)$ itself. Neither visits $i$,
+and all intermediate pairs meet $J$, where the two entries agree.
+Chaining the displayed equalities proves $A_{uv}=B^*_{uv}$.
+\end{proof}
+
+We next select vertices of $J$ before choosing the deletion.
+This order is crucial in counting the possible supports.
+
+\begin{lemma}\label{lem:common}
+If $c\ge2$ and $J\ne\varnothing$, there is a set $X\subseteq J$
+such that
+\[
+ 1\le |X|\le\max\{2,c-1\},\qquad
+ (S_i\cup\{i\})\cap X\ne\varnothing\quad(i\in J).
+\]
+The same set works for every choice of the card isomorphisms.
+\end{lemma}
+\begin{proof}
+Form two multisets of $c$ binary words, the rows of $A[C,J]$
+and of $B[C,J]$. We choose $X$ so that any permutation matching
+the words on $X$ necessarily matches them on $J$.
+
+If the multisets agree, choose one coordinate at a time separating
+two different words that still have the same projection.
+Each coordinate increases the number of classes, so $c-1$
+coordinates suffice. If the multisets differ, choose a smallest
+set of coordinates on which their projections differ.
+Let $s$ be its size. The difference of the two projected
+multiplicity tables is a nonzero integer array on $\{0,1\}^s$
+whose every coordinate sum vanishes by minimality. Flipping
+one bit negates the entry. All $2^s$ cells are therefore nonzero.
+Their absolute values sum to at most $2c$, giving
+$s\le\lfloor\log_2(2c)\rfloor\le\max\{2,c-1\}$.
+In this case no permutation matches the projections.
+
+If some $S_i\cup\{i\}$ avoids $X$, then
+Lemma~\ref{lem:shorten} gives a match on $X$, hence on $J$,
+and finally a graph isomorphism. This is impossible.
+Since $J$ is nonempty, it also shows that $X$ cannot be empty.
+\end{proof}
+
+\section{Counting the small supports}
+
+Fix an integer $d\ge4$, now denoting the support threshold. For
+each $C\subseteq V$ put
+\[
+ F(C)=|\{i:s_i\le d,\ C\subseteq S_i\}|.
+\]
+Define $f_{d+1}=0$ and, in descending order, set
+\[
+ f_c=\max\{2,c-1\}(1+f_{c+1})\qquad(2\le c\le d).
+\]
+
+\begin{lemma}\label{lem:count}
+For $2\le |C|\le d+1$ we have $F(C)\le f_{|C|}$.
+In particular
+\[
+ f_3=a_d,\qquad f_2=2(1+a_d),\qquad f_4=a_d/2-1 .
+\]
+\end{lemma}
+\begin{proof}
+The initial value holds because a support counted by $F$
+has size at most $d$. Suppose $|C|=c\le d$.
+If an edge $xy$ of $L$ avoids $C$, Lemma~\ref{lem:cover} gives
+\[
+ F(C)\le F(C\cup\{x\})+F(C\cup\{y\})\le2f_{c+1}.
+\]
+If $C$ is a cover, all indices counted by $F(C)$ lie in
+$J=V\setminus C$ since $i\notin S_i$. When $J$ is empty the
+count vanishes. Otherwise use the same $X$ from Lemma~\ref{lem:common}
+for all these indices. An index lies in $X$ or its support
+contains some $x\in X$. Thus
+\[
+ F(C)\le |X|+\sum_{x\in X}F(C\cup\{x\})\le f_c.
+\]
+This proves the induction. Expanding from $c=3$, the successive
+products are $2!,3!,\ldots,(d-1)!$. The other identities follow.
+\end{proof}
+
+The first few choices of $C$ admit a sharper count. Denote by
+$P_6$ a path on six distinct vertices and by $T$ two triangles
+with a single common vertex. All containments in the next lemma
+are as subgraphs, so additional edges are allowed.
+
+\begin{lemma}\label{lem:patterns}
+The graph $L$ contains a four-cycle, a copy of $P_6$, or a copy of $T$.
+\end{lemma}
+\begin{proof}
+Take a component with an edge. Its degrees are even, so its edges
+decompose into simple cycles, by successively removing cycles.
+A cycle of length at least six contains $P_6$. If there is a
+five-cycle and no four-cycle, it has no chord. The component
+cannot consist solely of the five-cycle, since its number of
+edges is even. An edge leaving this cycle, followed by four
+consecutive cycle edges, gives $P_6$. If only triangles occur in
+the decomposition, at least two meet since the component is
+connected and has an even number of edges. Two edge-disjoint
+triangles meeting at a vertex give $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:three} we may take $d\ge4$.
+Every $S_i$ contains a minimal vertex cover of any chosen subgraph
+in Lemma~\ref{lem:patterns}. For a four-cycle, either opposite pair
+suffices, and every cover contains one of them. Hence $N_d\le2f_2$.
+The other two subgraphs each have four minimal covers of size three
+and one of size four. The following lists write $135$ for
+$\{1,3,5\}$, and so on. Number the path consecutively and take
+the triangles to be $123$ and $145$.
+\[
+\begin{array}{c|cccc|c}
+  &\multicolumn{4}{c|}{\text{size three}} &\text{size four}\\ \hline
+ P_6&135&235&245&246&1346\\
+ T  &124&125&134&135&2345
+\end{array}
+\]
+For the path, the unchosen vertices form a maximal independent
+set, with successive gaps two or three and at most one omitted
+position at either end. For $T$, including the common vertex leaves
+one edge in each triangle to cover, and excluding it forces all
+four neighbours. These descriptions give the displayed lists.
+Thus in the last two cases $N_d\le4f_3+f_4$. In all cases
+\[
+ N_d\le\max\{2f_2,4f_3+f_4\}=B_d .
+\]
+Since $s_i\le b_i$, this proves the finite criterion.
+
+For fixed $0<\varepsilon<1$ let
+$d=\lfloor(1-\varepsilon)\log n/\log\log n\rfloor$.
+For sufficiently large $n$, $B_d\le5d^d$ and
+$\log B_d\le(1-\varepsilon+o(1))\log n$.
+All but $o(n)$ indices therefore satisfy $b_i\ge s_i>d$.
+Summing $b_i$ and then letting $\varepsilon$ decrease to zero
+gives the claimed asymptotic bound.
+\end{proof}
+
+The recursion also retains information about the minimum vertex
+cover size $\tau$ of $L$. If $\tau>d$ there are no such supports.
+For $2\le\tau\le d$ we may branch on an uncovered edge for exactly
+$\tau$ levels, giving $N_d\le 2^\tau f_\tau$. For instance if
+$\tau=d$ this is just $2^d(d-1)$.
+
+\section{Recognizing more positions on a card}
+
+A repeated pair can still determine a position on a particular
+card. For every $i$ let $\mathcal P_i$ consist of all bijections
+$\lambda:V\setminus\{i\}\to V(K_i)$ with
+\begin{equation}\label{eq:test}
+ d_j-\deg_{K_i}(\lambda(j))\in\{0,1\},\qquad
+ c_j(K_i-\lambda(j))>0\qquad(j\ne i).
+\end{equation}
+As before the subscript on $c_j$ refers to a card occurrence,
+and its argument is taken up to isomorphism. Every realization
+gives such a bijection. The first condition reads the adjacency
+to $i$ and the second uses the same pair in the opposite order.
+Write $T_i$ for the set of names having at least two possible
+images and let
+\[
+ r_i=\max_{\lambda,\mu\in\mathcal P_i}
+       |\{j:\lambda(j)\ne\mu(j)\}|.
+\]
+
+\begin{proposition}
+In the finite criterion of Theorem~\ref{thm:main} one can replace
+$b_i$ by $|T_i|$ or by $r_i$.
+\end{proposition}
+\begin{proof}
+Choose the maps to $K_i$ induced by two realizations.
+Composing the first with the inverse of the second gives a card
+isomorphism whose support is exactly the set of names on which
+they disagree. A position producing a unique pair deletion is
+forced by the second condition in \eqref{eq:test} and bijectivity.
+Thus $s_i\le r_i\le |T_i|\le b_i$, as required.
+\end{proof}
+
+For example, take vertices $0,\ldots,7$ and edges
+\[
+ 03,\ 06,\ 12,\ 14,\ 15,\ 16,\ 25,\ 26,\ 27,\ 34,\ 35,\ 37 .
+\]
+The degrees in $R$ in that order are $(5,6,6,4,6,6,5,6)$.
+No $b_i$ is at most three, and the larger thresholds require
+more than eight cards. On card $1$, using the inherited numbering
+only to display the calculation, the possible lists of images
+of $0,2,3,4,5,6,7$ are
+\[
+ (0,2,3,4,5,6,7),\quad (0,2,3,4,7,6,5),\quad
+ (0,2,3,5,7,6,4),\quad (0,2,3,7,5,6,4).
+\]
+Here $T_1=\{4,5,7\}$. The refined test certifies reconstruction.
+The accompanying script obtains the lists by testing all $7!$
+bijections and comparing the $28$ two-vertex deletions using a
+minimum over the $6!$ labellings of each. It also checks the cover
+lists and the first values of the recurrence. The general bounds
+use no enumeration of graphs.
+
+A practical refinement is to retain only bijections compatible
+with known adjacency entries. Each bijection already gives a
+complete labelled graph by \eqref{eq:test}. If all remaining
+bijections for one card agree on an entry, impose it on every
+card and repeat. No true realization is lost. The argument supplies
+a finite test and makes no claim about polynomial running time.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{survey}
+E.~Dufresne, G.~Jeronimo, J.~Kenkel, H.~Lindo and N.~Villamizar.
+\href{https://arxiv.org/abs/2604.16567}{Shuffling the deck: invariant theory and the graph reconstruction conjecture}.
+Preprint, arXiv:2604.16567, 2026.
+
+\bibitem{anchor}
+A.~Farhadian.
+\href{https://arxiv.org/abs/1611.01609}{Reconstruction of graphs via asymmetry}.
+Preprint, arXiv:1611.01609, 2016.
+\end{thebibliography}
+\end{document}

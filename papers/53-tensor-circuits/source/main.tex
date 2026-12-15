@@ -1,0 +1,534 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{15A69, 05B35, 14N07}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Minimum span on a product of lines and the trees of shortest circuits}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Minimum span on a product of lines and the trees of shortest circuits},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a connected list of product tensors have $m$ nonconstant factors. Its span has dimension at least $m+1$ by the splitting theorem of Lovitz and Petrov. We prove that equality is decided by the ranks of the two-factor projections and the dimensions of the individual factors. At excess $\delta$, deleting at most $2\delta$ factors restores equality, and this bound is attained by circuits for every $\delta$. If three records are distinguished in every factor, we obtain a stronger conclusion. We classify the circuits on $m+2$ labels by trees, count them over finite fields, and determine the equality cases and all one-coordinate images for a bound on spaces of signed squarefree moments.
+\end{abstract}
+\section{When does a list have the least possible span?}
+A low-dimensional span can come from a common restriction shared by many factors. We ask when testing only pairs detects the smallest possible span, and how far from that structure a list of slightly larger rank can be. The classification at the minimum leads to an exact count over finite fields. The final sections use the same representation to keep track of the original weights in a signed moment problem.
+
+
+\label{sec:sgsetup}
+A product tensor records all products of one entry from each of several vectors. For binary factors $(1,x)$ it records the squarefree monomials in the entries $x$, including the constant. We ask when these observations carry as few independent numbers as possible. The labels are useful for computation. The answers are unchanged if we permute them all at once.
+
+Let $K$ be any field. Write $P_i=\bigotimes_{j=1}^m v_{ij}$ for a finite nonempty indexed list of nonzero product tensors. Only the projective points $[v_{ij}]$ matter for dependencies up to rescaling. We assume $m\ge1$ and discard constant factors. Put
+\[
+ R(S)=\dim\spn\{\textstyle\bigotimes_{j\in S}v_{ij}:i\in I\},\qquad
+ d_j=R(\{j\})\ge2,\qquad
+ \delta(S)=R(S)-1-|S|.
+\]
+We set $R(\varnothing)=1$ and write $\delta=\delta([m])$. A factor of dimension $d_j=2$ will be called binary. It may take many different values on its projective line.
+
+A list is \emph{connected} if no partition into two nonempty sublists gives disjoint linear spans, meaning intersection $\{0\}$. A circuit is a minimally dependent list. Every circuit is connected. Repetitions are allowed throughout unless excluded by a hypothesis. A projection keeps the entire index set.
+
+\begin{lemma}\label{lem:sglp}
+Every projection of a connected list is connected. For disjoint blocks $S_1,\ldots,S_a$ of coordinates,
+\[
+ \delta(S_1\cup\cdots\cup S_a)\ \ge\ \sum_{h=1}^a \delta(S_h),
+ \qquad \delta(S)\ge\sum_{j\in S}(d_j-2).
+\]
+\end{lemma}
+\begin{proof}
+If projected spans split, tensoring them with the ambient space on the remaining factors keeps their intersection zero. This would split the original list. Apply the splitting theorem of Lovitz and Petrov \cite[Theorem 4]{CRLP} to the projected list grouped into blocks. It gives dimension at least $1+\sum_h(R(S_h)-1)$. Empty blocks may be omitted, and a single block gives equality. Use singleton blocks for the second assertion.
+\end{proof}
+In particular, a connected nonconstant factor takes at least three projective values. Two would split it. Ranks and connectedness of a fixed list are preserved under field extension, since the dimensions of the two spans and their sum are preserved for every partition. We may use a larger infinite field to choose affine charts, including when the list meets every point of a finite line.
+
+\section{A test on pairs of factors}
+
+\label{sec:sgpairs}
+Call two binary factors \emph{linked} if one projectivity takes the first list of values to the second, label by label. Linked factors form equivalence classes. A \emph{cross} means that there are values $a,b$ for which every recorded pair $(x,y)$ satisfies $x=a$ or $y=b$.
+
+\begin{lemma}\label{lem:sgcross}
+In a connected list two binary factors have rank three precisely when they are linked or form a cross. The alternatives are exclusive. Every other binary pair has rank four.
+\end{lemma}
+\begin{proof}
+The rank is at least three by Lemma~\ref{lem:sglp}. A rank below four amounts to a nonzero bilinear form vanishing on the recorded pairs. A rank-one form gives the two lines of a cross. A nonsingular form pairs every projective point with the unique point annihilated by its image in the dual. This is a projectivity of lines. Both descriptions give a vanishing form. A cross contains at most two points of a projectivity graph, whereas a linked pair here has at least three distinct values.
+\end{proof}
+
+\begin{theorem}\label{thm:sgpair}
+For a connected list, $\delta=0$ if and only if every factor is binary and every two-factor projection has rank three.
+\end{theorem}
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:sglp}. For sufficiency identify the factors of each linked class by projectivities and choose a chart in which their finitely many values are finite. We may extend the field. Rescaling each nonzero factor does not affect any rank. A class $T$ of size $k_T$ now contributes identical vectors $(1,t_T)$.
+
+For different classes, the centers of the cross must occur among the recorded values, since neither coordinate is constant. Thus for some finite $a,b$ we have
+\[
+                       t_Tt_U=b t_T+a t_U-ab.
+\]
+Every monomial involving two classes reduces to terms of smaller total degree, without increasing any individual degree. All row functions of the product matrix are therefore in the span of
+\[
+                  1,\quad t_T,t_T^2,\ldots,t_T^{k_T}
+                  \quad\text{for all classes }T.
+\]
+This gives rank at most $1+\sum_T k_T=m+1$, as required.
+\end{proof}
+The argument also describes every sublist of coordinates attaining the minimum. It does not require a bound on the number of records or distinct observed points.
+
+\section{How many factors need to be deleted?}
+
+\label{sec:sgcover}
+Let $H$ be the set of factors of dimension greater than two. Form a graph $\Gamma$ on the binary factors with an edge for each pair of rank four. Write $\tau$ and $\nu$ for vertex cover number and matching number.
+
+\begin{theorem}\label{thm:sgdelete}
+The minimum number of factors to discard for the remaining coordinates $S$ to have $R(S)=|S|+1$ equals $|H|+\tau(\Gamma)$. Moreover
+\[
+ \sum_{j\in H}(d_j-2)+\nu(\Gamma)\le\delta,\qquad
+ |H|+\tau(\Gamma)\le2\delta-|H|.
+\]
+\end{theorem}
+\begin{proof}
+Every projection stays connected. Apply Theorem~\ref{thm:sgpair} to it. For the inequalities group the endpoints of each edge of a maximum matching into one block and keep every other coordinate alone. Use Lemma~\ref{lem:sglp} and the fact that the endpoints of a maximum matching cover all edges.
+\end{proof}
+
+\begin{theorem}\label{thm:sgdense}
+Suppose three specified records have pairwise distinct projective values in every factor. Partition the binary coordinates into linked classes and put each member of $H$ in its own singleton class. For largest class size $L$,
+\[
+                     \delta\ \ge\ \min(\lfloor m/2\rfloor,m-L).
+\]
+Consequently if $m\ge2$ and $\delta<\lfloor m/2\rfloor$, at least $m-\delta$ factors are binary and linked to one another.
+\end{theorem}
+\begin{proof}
+A cross cannot contain three pairs with both entries distinct across the pairs. A pair meeting $H$ has rank at least four by Lemma~\ref{lem:sglp}. Thus every pair in different classes contributes at least one unit of excess. A complete multipartite graph on these classes has matching number $\min(\lfloor m/2\rfloor,m-L)$. When $L>m/2$ match all outside vertices to the largest class. Otherwise list the classes consecutively and pair positions $i$ and $i+\lfloor m/2\rfloor$ for $1\le i\le\lfloor m/2\rfloor$. Each such pair lies in different classes. The matching bound follows by grouping these pairs. In the indicated range $L\ge m-\delta>1$, so this class cannot be a singleton from $H$.
+\end{proof}
+For example, in a circuit on $n$ labels the excess equals $n-m-2$. Three separated labels therefore force projective agreement on all but at most $n-m-2$ factors whenever this number is below $\lfloor m/2\rfloor$.
+
+\section{Joining circuits and attaining the deletion bound}
+
+\label{sec:sgsharp}
+\begin{lemma}\label{lem:sgglue}
+Take circuits $(p,P_i)$ and $(q,Q_j)$ of product tensors on disjoint factor sets, each with at least three terms. Then the list
+\[
+                     (P_i\otimes q)_i,\qquad(p\otimes Q_j)_j
+\]
+is a circuit. Its excess is the sum of the two excesses. The graph on the binary factors is the disjoint union of the original graphs.
+\end{lemma}
+\begin{proof}
+The $P_i$ form a basis for their span containing $p$, and $p$ has all coefficients nonzero in that basis. The same holds on the other side. The two displayed spans intersect exactly in the line through $p\otimes q$, as one sees in bases beginning with $p$ and $q$. Equating its two expansions gives the only relation up to scalar, with all coefficients nonzero. The dimensions add with a loss of one. Each old projection is recovered with possible repeated labels, and every pair from opposite sides is a cross.
+\end{proof}
+
+\begin{proposition}\label{prop:sgsharp}
+For each integer $h\ge1$ there is a binary circuit of excess $h$ on $3h$ factors over $\QQ$ for which exactly $2h$ factors must be deleted.
+\end{proposition}
+\begin{proof}
+Start with the six permutations $(x,y,z)$ of $(0,1,2)$ and factors $(1,x),(1,y),(1,z)$. The alternating sum of the six tensors vanishes. In each row monomial two of the exponents are equal, and the corresponding transposition cancels the terms in pairs. Rank is at least five. Indeed $x^2=3x-xy-xz$ and similarly for $y^2$, so the rows span $1,x,y,x^2,y^2$. A relation would give $f(x)+g(y)=0$ on all off-diagonal pairs from three values, with both degrees at most two. Any two $y$ values have a common allowed $x$, forcing $g$ constant, and likewise $f$. Only the trivial relation among the five rows results.
+
+Thus the six tensors are a circuit of excess one. Each pair projects to all six off-diagonal pairs, which lie on neither a projectivity graph nor a cross. Its graph is a triangle. Join $h$ such circuits successively by Lemma~\ref{lem:sgglue}. There are $4h+2$ records, and the graph consists of $h$ disjoint triangles. Theorem~\ref{thm:sgdelete} gives the assertion.
+\end{proof}
+A matching alone detects only half the required deletions in this example. Both the constant two and its attainment by minimally dependent configurations follow without a search.
+
+\section{Nested supports at the minimum}
+
+\label{sec:sgnest}
+Take a connected list attaining $\delta=0$. Distinguish a label $0$. Identify the linked factors of each class as in Theorem~\ref{thm:sgpair} and take the value at $0$ to be zero in each chart. Use the set of labels
+\[
+               T=\{i:t_T(i)\ne0\}
+\]
+as the name of its class. This notation is justified by the following lemma. The supports and the partitions into equal values are independent of charts.
+
+\begin{lemma}\label{lem:sglam}
+Distinct classes have disjoint supports or a strict inclusion of supports. In the latter case the larger class parameter is constant on the smaller support. A class of $k_T$ factors has at least $k_T+1$ different nonzero parameter values.
+\end{lemma}
+\begin{proof}
+In the cross equation $(t_T-a)(t_U-b)=0$, evaluation at the distinguished label gives $ab=0$. If both vanish then the supports are disjoint. If $a=0$ and $b\ne0$, the parameter $t_U$ equals $b$ on all of $T$. Hence $T\subset U$, strictly because $t_U$ has at least three values including zero. The other case is symmetric.
+
+If the class took at most $k_T+1$ values in total, its powers through $k_T$ would span all functions of that parameter by interpolation. The complete row space, obtained by multiplying these functions by rows on other factors and taking the span, would then be closed under restriction to each fiber with zero outside. The rank would be the sum of the ranks on a fiber and on its complement, a splitting. This contradicts connectedness.
+\end{proof}
+
+Form the family consisting of these supports, the whole set $I\setminus\{0\}$ and all its singleton subsets, with repetitions removed. Link each proper set to its smallest strict container. The result is a rooted tree. Each internal node $T$ has $c_T\ge2$ children partitioning $T$. Give a node with no assigned class the count $k_T=0$. A class parameter is constant on each child, so
+\[
+                c_T\ge k_T+1,\qquad
+                \sum_{T\ {\rm internal}}(c_T-1)=|I|-2.
+\]
+The second formula counts edges in the rooted tree. The surplus $|I|-m-2$ measures exactly how much room there is for extra children beyond the local minimum. In contrast, the dimension excess $\delta$ here is zero regardless of the number of labels.
+
+\section{Classification of circuits with the most factors}
+
+\label{sec:sgtree}
+A circuit with $m$ nonconstant factors has at least $m+2$ labels by the splitting bound \cite[Corollary 21]{CRLP}. We describe the entire limiting case. For earlier work on small configurations see Ballico \cite{SGBal}.
+
+\begin{theorem}\label{thm:sgtree}
+The projective circuits on $m+2$ labels with $m$ nonconstant factors are precisely the following lists, with each factor restricted to its actual span.
+\begin{enumerate}
+\item Choose an unrooted tree with those labelled leaves and all internal degrees $d_v\ge3$. Distribute the $m$ distinct factors among the vertices, giving $d_v-2$ to $v$.
+\item At $v$ mark the incident branches by distinct points of a projective line over $K$ in a first assigned factor. For every other factor at $v$ apply an independently chosen projectivity to the marks.
+\item In any assigned factor the value of leaf $i$ is the mark of the branch containing $i$.
+\end{enumerate}
+The labelled tree and the vertex assignment are unique up to isomorphism. The first factor at each vertex can be specified as the least in the given ordering.
+\end{theorem}
+\begin{proof}
+The circuit has rank $m+1$, so each factor is binary. Apply Lemma~\ref{lem:sglam}. Equality in the child count is necessary at every internal node, since $\sum k_T=m=|I|-2$. Thus every internal node has a class, and its children have distinct nonzero marks. Attach leaf $0$ to the root and forget the rooting. The additional branch at every internal vertex leads towards $0$ and has the distinguished mark in all its assigned factors. The degrees and the claimed assignment follow.
+
+The construction uses only equality of labels in each factor. Identifications of linked lines are defined over $K$, since three ordered distinct points determine a unique projectivity to another such triple. Recovering the tree by choosing the same leaf as $0$ in any proposed representation gives exactly its rooted branch sets. This proves uniqueness.
+
+Conversely a single vertex with $k=d_v-2$ assigned factors gives $k+2$ points on the diagonal after identifying its lines. Any $k+1$ are independent by the Vandermonde determinant in a finite chart over an extension. All lie in dimension $k+1$ by the powers description. Cut an internal edge of a larger tree into two marked leaves. Join the two resulting circuits at those leaves by Lemma~\ref{lem:sgglue}. Values on the other side of the cut are precisely those of the marked branch. Induction finishes the proof.
+\end{proof}
+
+\section{An exact formula over a finite field}
+
+\label{sec:sgcount}
+Fix the standard line $\mathbb P^1(\FF_q)$ in every coordinate. Count projective configurations with ordered factors and ordered records. Set $G=q(q^2-1)$ and let $(a)_{\underline b}$ denote a falling factorial, equal to one at $b=0$ and zero for integers $b>a\ge0$.
+
+\begin{theorem}\label{thm:sgcount}
+The number $N_m(q)$ of ordered shortest circuits is
+\[
+ G^m m!\sum_{r=1}^m\frac{(m+r)!}{r!}
+ \sum_{\substack{e_1+\cdots+e_r=m\\e_i\ge1}}
+           \prod_{i=1}^r
+           \frac{(q-2)_{\underline{e_i-1}}}{(e_i+1)!\,e_i!}.
+\]
+Divide by $(m+2)!$ to forget the record ordering, or divide the ordered count by $G^m$ for orbits under separate projectivities of the ordered factors.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:sgtree}. Temporarily number the $r$ internal vertices and put $e_i=d_i-2$. A tree with the specified labelled leaves and these internal degrees has a Pr\"ufer word of length $m+r$ with multiplicities $e_i+1$ at the internal vertices and zero elsewhere. Thus the number of trees is $(m+r)!/\prod_i(e_i+1)!$. There are $m!/\prod_i e_i!$ assignments of factors. Divide by $r!$ after summing over ordered degree data. An automorphism fixing all leaves fixes every internal vertex, since it is the common meeting point of paths among three leaves in distinct branches.
+
+At a vertex with $e$ assigned factors, marking the first line gives $(q+1)_{\underline{e+2}}$ choices. Each of the other $e-1$ lines has exactly $G$ choices, by sharp transitivity on ordered triples. This gives $G^e(q-2)_{\underline{e-1}}$. Multiplying proves the formula. No two records of a circuit of this length coincide, and at least three values occur in each factor. Hence the two individual actions used for division are free. We make no assertion about their combined action.
+\end{proof}
+
+For $q=2$ every internal degree must be three. The ordered orbit count becomes $(2m)!/2^m$. For $m=1,2,3$ the corresponding numbers of unordered circuits with fixed coordinates and fixed marks are $1,9,162$. All three numbers are checked directly by enumerating subsets of the finite product.
+
+\section{Squarefree moments and the marginal spaces}
+
+\label{sec:sgmarg}
+Let $x_1,\ldots,x_m$ be functions on a nonempty finite label set $I$ with values in $K$. Let $V$ be the span of the functions $\prod_{j\in S}x_j$ including $1$. A space $W\subseteq V^\perp$ consists of signed weights annihilating every squarefree moment. Use the ordinary coordinate pairing over $K$. Write $M_j w$ for the vector of sums of weights on the fibers of $x_j$.
+
+For $M_j W\ne0$ at every coordinate, CSLib Frontier \cite{CRCS} gives
+\begin{equation}\label{eq:sgcs}
+                         |I|\ge m+1+\dim W .
+\end{equation}
+The invariant-space dimension argument is related to Gordon and Schulman \cite{CRGS}. We determine which arrays attain this bound, including when the witnesses for different coordinates differ.
+
+\begin{theorem}\label{thm:sgcs}
+For $m\ge1$ the marginal conditions and equality in~\eqref{eq:sgcs} together hold precisely under the following conditions.
+\begin{enumerate}
+\item $W=V^\perp$. Every column is nonconstant. Each pair of columns is linked on the projective line or lies on a cross.
+\item Every linked class of size $k$ takes at least $k+2$ distinct values in any one of its factors.
+\end{enumerate}
+Equivalently $W=V^\perp$ and the list $\bigotimes_j(1,x_j(i))$ is connected with all factors nonconstant and rank $m+1$. In these cases, if column $j$ in a class of size $k$ takes $b$ values, then
+\[
+                               \dim M_j W=b-k-1 .
+\]
+\end{theorem}
+\begin{proof}[Necessity]
+Split the list into connected components by successive direct sums. For a component $C$ put $m_C$ equal to the number of coordinates varying on $C$. Its rank is at least $m_C+1$. Each weight annihilating the full list restricts to a relation on each component, so it sums to zero there. If a coordinate were constant on every component separately, every fiber sum for it would vanish. Hence $\sum_C m_C\ge m$. Writing $a$ for the number of components gives
+\[
+               |I|-\dim W\ge\dim V\ge a+\sum_C m_C\ge a+m.
+\]
+Equality in~\eqref{eq:sgcs} forces $a=1$, $\dim V=m+1$ and $W=V^\perp$. The pair and value conditions follow from Theorem~\ref{thm:sgpair} and Lemma~\ref{lem:sglam}.
+\end{proof}
+
+\section{Keeping the original weights in the equality test}
+
+\label{sec:sgproof}
+\begin{proof}[Sufficiency and the image formula in Theorem~\ref{thm:sgcs}]
+Subtract the entry of one fixed record from every column. This preserves $V$ and all fiber partitions. We must keep the actual affine weights, since projective rescaling at individual labels can change fiber sums.
+
+In a class $T$ of $k_T$ factors choose the first centered column as parameter $t_T$. All other columns in the class have the form $a_j t_T/(1+b_jt_T)$ with $a_j\ne0$ and no poles on the observed values. Include the first column with $a_j=1,b_j=0$. The row space using this class alone is exactly
+\[
+                U_T=\{p(t_T)/D_T(t_T):\deg p\le k_T\},\qquad
+                D_T(t)=\prod_{j\in T_{\rm col}}(1+b_jt),
+\]
+where $T_{\rm col}$ is the set of columns in the class, and $T$ denotes its support. Indeed the two linear polynomials $1+b_jt,a_jt$ span all polynomials of degree at most one. Products of such spaces span degrees through $k_T$. Evaluation is injective because there are at least $k_T+2$ values.
+
+The cross analysis in Lemma~\ref{lem:sglam} uses only the pair and value conditions for nesting. Write $U_T^0$ for the functions in $U_T$ vanishing at zero. The product of two such functions at distinct nodes is zero on disjoint supports, or a scalar multiple of the function on the smaller support. Thus $V=K\one+\sum_T U_T^0$ and $\dim V\le m+1$.
+
+In fact $V$ intersects the space of all functions of $t_S$ in precisely $U_S$. To prove this, center such a function at the fixed record and represent it as a sum of the displayed centered terms. Eliminate first, from smallest to largest, all nodes strictly below $S$ or disjoint from $S$. On each of these supports the target and all terms of strict ancestors are constant. A centered member of $U_T$ constant on the support is zero, since subtracting that constant gives a numerator of degree at most $k_T$ with at least $k_T+1$ distinct roots.
+
+Next eliminate strict ancestors $T$ of $S$ from largest to smallest. Outside the next support towards $S$ their terms must vanish. At most one of the nonzero parameter values is lost when that next support is removed. This leaves at least $k_T$ nonzero roots in addition to zero, so the term vanishes identically. Only the $S$ term remains.
+
+The annihilator of $M_j(V^\perp)$ consists exactly of the fiber functions whose pullbacks belong to $V$. Its dimension is $k_S+1$, giving the formula and nonzero marginal images. The component inequality in the necessity proof now forces equality and connectedness.
+\end{proof}
+
+\section{Which marginal vectors are compatible?}
+
+\label{sec:sgflow}
+There is a distinction between prescribing one marginal and prescribing all of them. In the setting of Theorem~\ref{thm:sgcs}, use one parameter $t_T$ per class and the supports obtained from one distinguished label. Marginals in the same class are permutations of one another. A proposed vector $\mu_T$ gives a weight sum at each observed value of $t_T$, including zero. Set $s_T=\sum_{a\ne0}\mu_T(a)$.
+
+Call the maximal proper class supports inside $T$ its children here. At each nonzero value $a$ let $\mathcal C(T,a)$ consist of the children on which $t_T=a$, and let $F(T,a)$ be the labels in that fiber outside those children. Finally let $F_0$ be the labels outside all maximal supports. It contains the distinguished label. These $F$ sets partition $I$ when empty sets are ignored.
+
+\begin{proposition}\label{prop:sgflow}
+There is a single $w\in W$ realizing all proposed marginals if and only if $\mu_T$ annihilates $U_T$ at every class and
+\[
+              \mu_T(a)=\sum_{C\in\mathcal C(T,a)}s_C
+                \quad\text{whenever }F(T,a)=\varnothing .
+\]
+The space of realizations, when nonempty, has dimension
+$\sum_{F\ne\varnothing}(|F|-1)$ over all parts of this partition.
+\end{proposition}
+\begin{proof}
+A child contributes its entire support sum to the indicated parent fiber, so both conditions are necessary. For each nonempty $F(T,a)$ assign weights of total $\mu_T(a)-\sum_{C\in\mathcal C(T,a)}s_C$ arbitrarily. On $F_0$ assign total $-\sum s_T$ over the maximal supports. Induction from the smallest supports gives the desired nonzero fiber sums and total sum zero. The zero fibers follow since $\mu_T$ annihilates the constant. As $V$ is the sum of the $U_T$, the resulting weight lies in $V^\perp$. The independent choices on the nonempty parts give exactly the stated dimension.
+\end{proof}
+
+Thus knowing every one-coordinate marginal can still leave signed weights undetermined. All remaining freedom is redistribution inside these explicitly specified sets. In fact these parts are precisely the classes of identical complete records. A label in $F(T,a)$ has $T$ as its smallest nonzero support, mark $a$ there, fixed marks at its ancestors and zeros elsewhere. This description is reversible, including the all-zero case. In particular distinct records make the joint marginal map injective even though most squarefree rows collapse.
+
+\section{Two kinds of equality and finite verification}
+
+\label{sec:sgchecks}
+Take five records with three factors over $\QQ$. The array with rows $(i,i,i)$ for $i=0,\ldots,4$ has one vertex in its tree. A different array is
+\[
+   \begin{array}{c|ccc|r}
+      i&x&y&z&w_i\\\hline
+      0&0&0&0&1\\
+      1&1&0&0&-2\\
+      2&2&1&0&2\\
+      3&2&2&1&-2\\
+      4&2&2&2&1
+   \end{array}
+\]
+Here $w$ annihilates every squarefree row, including the constant. The three nonzero supports are nested. Each new vertex has two children when oriented away from label zero. The underlying unrooted tree has three internal vertices. The full rank in both arrays is four.
+
+\paragraph{Finite checks.}
+The independent program \pkg{checks/segre.py} enumerates subsets, tests their ranks and every single deletion directly, reconstructs the supports of each resulting circuit and compares with Theorem~\ref{thm:sgcount}. Coordinates and projective marks are fixed. Records are unordered.
+\[
+\begin{array}{rr|r|r|rrr}
+ q&m&\text{subsets}&\text{circuits}&r=1&r=2&r=3\\\hline
+ 2&1&1&1&1&0&0\\
+ 2&2&126&9&0&9&0\\
+ 2&3&80730&162&0&0&162\\
+ 3&2&1820&168&24&144&0\\
+ 5&2&58905&5400&1800&3600&0
+\end{array}
+\]
+For affine examples the program normalizes each nonconstant column by centering at the first label and scaling its first nonzero value to one. It tests unordered column families with repetitions, computing the marginal dimensions by adjoining fiber indicators to a basis of $V$. Over the prime fields with $(q,|I|,m)$ equal to $(3,5,2),(3,5,3),(5,5,2),(7,4,2),(5,4,3)$ the test covers $31655$ families. It checks the individual images and the dimension of the simultaneous kernel. It also joins up to three triangles over $\FF_{101}$ and enumerates the minimum deletions. See \path{checks/expected/segre.json}. These checks illustrate the general proofs. No claim of priority or formal verification is intended.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CRLP}
+B. Lovitz and F. Petrov.
+\href{https://doi.org/10.1017/fms.2023.20}{A generalization of Kruskal's theorem on tensor decomposition}.
+Forum of Mathematics, Sigma \textbf{11} (2023), e27. See Corollaries 20 and 21.
+\bibitem{CRGS}
+S. L. Gordon and L. J. Schulman.
+\href{https://arxiv.org/abs/2101.11688}{Hadamard extensions and the identification of mixtures of product distributions}.
+See the invariant-subspace argument in Section 2.
+\bibitem{CRCS}
+CSLib Frontier.
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/LinearAlgebra/SquarefreeMoments.html}{Squarefree moments of a finite weighted family}.
+Documentation for the Lean module on squarefree moments and separating marginals.
+
+\bibitem{SGBal}
+E. Ballico.
+\href{https://arxiv.org/abs/2002.09720}{Linearly dependent and concise subsets of a Segre variety depending on $k$ factors}. Preprint arXiv:2002.09720.
+\end{thebibliography}
+\end{document}

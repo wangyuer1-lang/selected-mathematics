@@ -1,0 +1,7 @@
+Minimal covers ['13', '24']
+Minimal covers ['135', '235', '245', '246', '1346']
+Minimal covers ['124', '125', '134', '135', '2345']
+Recurrence checked for 4 to 100. First three bounds [36, 143, 683]
+Repeated-pair degrees [5, 6, 6, 4, 6, 6, 5, 6]
+Admissible maps [(0, 2, 3, 4, 5, 6, 7), (0, 2, 3, 4, 7, 6, 5), (0, 2, 3, 5, 7, 6, 4), (0, 2, 3, 7, 5, 6, 4)]
+Names with multiple positions on card 1 [4, 5, 7]

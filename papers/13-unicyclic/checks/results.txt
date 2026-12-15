@@ -1,0 +1,354 @@
+-- short.py
+3 words, profiles, unresolved pairs up to relabelling (4, 4, 0)
+4 words, profiles, unresolved pairs up to relabelling (14, 14, 0)
+5 words, profiles, unresolved pairs up to relabelling (61, 61, 0)
+6 words, profiles, unresolved pairs up to relabelling (414, 381, 3)
+All four factorizations verified as polynomial identities.
+-- cycles/check_cycles.py
+g  partitions   >=3 types   pairs   incident   switch    six   quadratic   cubic
+3           5           1       0          0        0      0           0       0
+4          15           7       0          0        0      0           0       0
+5          52          36       0          0        0      0           0       0
+6         203         171      33         12       21      0           0       0
+7         877         813     777        273      504      0           0       0
+8        4140        4012   15798       5082    10074    180         444      18
+No unresolved comparison.
+12-cycle example 6553167490027966 6553167556133038 absolute difference 66105072
+-- cycles/check_branches.py
+n 1 graphs 1 classes {'P': 1} cumulative Lie tests 0 seconds 0.0
+n 2 graphs 1 classes {'P': 1} cumulative Lie tests 0 seconds 0.0
+n 3 graphs 2 classes {'P': 1, 'C': 1} cumulative Lie tests 0 seconds 0.0
+n 4 graphs 5 classes {'P': 1, 'C': 1, 'R': 2, 'B': 1} cumulative Lie tests 3 seconds 0.0
+n 5 graphs 13 classes {'P': 1, 'C': 1, 'R': 6, 'B': 5} cumulative Lie tests 20 seconds 0.0
+n 6 graphs 35 classes {'P': 1, 'C': 1, 'R': 12, 'B': 21} cumulative Lie tests 65 seconds 0.01
+n 7 graphs 92 classes {'P': 1, 'C': 1, 'R': 24, 'B': 66} cumulative Lie tests 192 seconds 0.05
+n 8 graphs 233 classes {'P': 1, 'C': 1, 'R': 40, 'B': 191} cumulative Lie tests 468 seconds 0.39
+n 9 graphs 555 classes {'P': 1, 'C': 1, 'R': 69, 'B': 484} cumulative Lie tests 1107 seconds 3.36
+Total graphs 937 total Lie tests 1107
+-- odd_even/check_path.py
+degree-seven path: nonzero polynomial, zero Lie recursion
+spine  model_terms  surviving_Lie_terms  selected_last_letter_coefficient
+2 0 0 0
+3 11 0 2
+4 20 0 2
+5 28 0 2
+6 36 0 2
+7 44 0 2
+8 52 0 2
+9 60 0 2
+PASS
+-- odd_even/check_blocks.py
+blocks  degree  endpoint_exponents  method  columns  nullity
+2 4 01 exact 5 0
+3 3 01 exact 30 0
+4 2 01 exact 120 0
+5 1 01 sampled 40 0
+6 0 01 sampled 16 0
+2 4 2 exact 5 0
+3 3 2 exact 30 0
+4 2 2 exact 120 0
+5 1 2 sampled 40 0
+6 0 2 sampled 16 0
+2 5 12 exact 6 0
+3 4 12 exact 45 0
+4 3 12 exact 240 0
+5 2 12 exact 900 0
+6 1 12 sampled 96 0
+7 0 12 sampled 32 0
+PASS
+-- odd_even/check_gaps.py
+spine  after_gaps  after_shear_reversal_spiders
+11 80 0
+12 60 0
+13 36 0
+14 16 0
+15 4 0
+PASS
+-- odd_even/check_arm.py
+spine  columns  after_contraction  tuples  final_nullity
+2 13 6 4 0
+3 35 10 6 0
+4 78 21 12 0
+5 155 26 15 0
+6 278 34 20 0
+7 466 31 18 0
+8 735 26 16 0
+9 1110 17 10 0
+10 1611 12 6 0
+PASS
+-- odd_even/check_cycles.py
+period 15 first_order 6 shift 0 two_offsets 723726 716382 difference 7344
+period_15_all_normalized_checks_through_5 3876
+period 315 first_order 7 shift 8 two_offsets 12466056420 12466348020 difference -291600
+period 24255 first_order 8 shift 25 two_offsets 298459920227411250 298459874018725650 difference 46208685600
+period 1050 first_order 10 shift 17 two_offsets 438456028553715900 438456066656115900 difference -38102400000
+period_12_adjacency_pairs 3136
+PASS
+-- unicyclic/example_1050.py
+length 175 order 1 representatives checked 1
+length 175 order 2 representatives checked 175
+length 175 order 3 representatives checked 15400
+length 6 order 1 representatives checked 1
+length 6 order 2 representatives checked 6
+length 6 order 3 representatives checked 21
+length 6 order 4 representatives checked 56
+length 6 order 5 representatives checked 126
+first 12 (125, 129, 102, 97, 96, 95, 100, 106, 95, 97, 91, 95) (125, 106, 102, 97, 91, 95, 98, 106, 102, 92, 91, 100)
+vertices per graph 106050
+sum over edges of (leaf count product)^5 121734957230238692199300
+sum over edges of (leaf count product)^5 121734957230221682199300
+difference 17010000000
+dihedral order-ten difference 34020000000
+PASS
+-- unicyclic/block_tests.py
+degree blocks active_columns local_nullity projected_dimension
+7 2 7 0 0
+7 3 42 0 0
+7 4 140 0 0
+7 5 280 1 0
+7 6 336 0 0
+7 7 224 0 0
+7 8 64 0 0
+8 2 8 0 0
+8 3 56 0 0
+8 4 224 1 1
+  all orders reduced to 12 columns, nullity 1
+8 5 560 9 2
+  all orders reduced to 120 columns, nullity 1
+8 6 896 4 0
+8 7 896 6 0
+8 8 512 0 0
+8 9 128 0 0
+merge 5 columns 570 nullity 15 permutations 49 pair space = constants
+merge 6 columns 911 nullity 11 permutations 49 pair space = constants
+PASS
+-- unicyclic/local_tests.py
+lift at six blocks: 57 columns including the scale, nullity 1
+contraction from 5 blocks: first, second = 0 407
+contraction from 6 blocks: first, second = 0 407
+overlap illustration, n=4 through 16: six terms each
+PASS
+-- unicyclic/arm_tags.py
+unmarked alternating sums: integer recursion passed
+S 2 [0]
+S 3 [0]
+S 4 [1]
+    all brackets 12 1
+S 5 [0]
+S 6 [0]
+S 7 [0]
+F 2 [0]
+F 3 [1]
+    all brackets 3 1
+F 4 [6]
+    all brackets 72 0
+F 5 [0]
+F 6 [0]
+F 7 [0]
+star 3 [0, 0, 0]
+star 4 [0, 0, 0, 0]
+star 5 [0, 0, 0, 0, 0]
+star 6 [0, 0, 0, 0, 0, 0]
+star 7 [0, 0, 0, 0, 0, 0, 0]
+PASS
+-- unicyclic/arm_claw.py
+seven-vertex caterpillars 10 extra tree 1 nullity 0
+PASS
+-- unicyclic/arm_finish.py
+two templates: elementary identities verified
+positions prefiltered kernel entries_in_exact_basis
+2 31 1 20
+3 60 1 44
+4 125 4 246
+5 218 4 427
+6 354 4 812
+7 494 4 773
+8 656 4 958
+short profiles checked
+length  gap_space  after_shear_and_reversal  after_pruning
+9 271 57 1
+length profiles 9 4 6 0
+length profiles 10 3 8 2
+two exact joint lifts 9 144 503
+exact pure lift 9 340 {2: 0, 1: 2, 0: 4}
+exact pure lift 9 164 {2: 2, 1: 2, 0: 2}
+final joint check 9 82 44 0
+10 248 47 1
+length profiles 10 4 9 0
+length profiles 11 3 10 2
+two exact joint lifts 10 168 612
+exact pure lift 10 388 {2: 0, 1: 2, 0: 4}
+exact pure lift 10 184 {2: 2, 1: 2, 0: 2}
+final joint check 10 89 47 0
+11 206 25 0
+12 160 9 0
+13 111 0 0
+14 61 0 0
+15 24 0 0
+16 5 0 0
+17 0 0 0
+18 0 0 0
+19 0 0 0
+20 0 0 0
+21 0 0 0
+PASS
+-- unicyclic/joint_base.py
+m  dimension  U  F  rank_after_L1_to_six  exact_entries
+2 1 0 1 - 22
+3 3 0 3 - 146
+4 10 4 6 - 872
+5 15 8 7 - 2928
+6 18 11 8 - 7366
+7 17 10 7 17 9524
+8 17 10 7 17 14383
+9 17 10 7 17 20396
+10 17 10 7 17 27635
+type, total, two summands 0 10 3 7
+type, total, two summands 2 7 4 3
+short 2 43 39 57 1
+short 3 144 90 70 3
+short 4 420 218 102 10
+short 5 1034 446 159 15
+short 6 2306 831 255 18
+short 7 4668 1341 383 17
+short 8 8846 2021 553 17
+PASS
+-- unicyclic/joint_tags.py
+degree-six quotients of paths: injective
+F 2 [0]
+F 3 [3]
+F 4 [18]
+F 5 [7]
+   all orders 5 420 0
+F 6 [3]
+   all orders 6 1080 0
+F 7 [0]
+F 8 [0]
+S 2 [0]
+S 3 [0]
+S 4 [4]
+S 5 [0]
+S 6 [3]
+   all orders 6 1080 0
+S 7 [0]
+S 8 [0]
+star 3 [0, 0, 0]
+star 4 [1, 1, 1, 1]
+   all orders 4 12 1
+   weighted sum has exactly the constant relation
+star 5 [1, 1, 1, 1, 1]
+   all orders 5 60 1
+   weighted sum has exactly the constant relation
+star 6 [0, 0, 0, 0, 0, 0]
+star 7 [0, 0, 0, 0, 0, 0, 0]
+star 8 [0, 0, 0, 0, 0, 0, 0, 0]
+spider length recurrences: full rank
+PASS
+-- unicyclic/joint_profiles.py
+L 9 S 3
+S 9 1 width 4 filter 0 out 0
+S 9 2 width 75 filter 0 out 0
+S 9 3 width 372 filter 55 out 1
+S 9 4 width 617 filter 351 out 0
+L 10 S 3
+S 10 1 width 3 filter 0 out 0
+S 10 2 width 84 filter 0 out 0
+S 10 3 width 484 filter 16 out 0
+L 9 F 7
+F 10 1 width 3 filter 0 out 0
+F 10 2 width 84 filter 0 out 0
+F 10 3 width 484 filter 16 out 0
+L 10 F 7
+F 11 1 width 4 filter 0 out 0
+F 11 2 width 96 filter 0 out 0
+F 11 3 width 636 filter 0 out 0
+PASS
+-- unicyclic/joint_arm.py
+seven blocks with merger terms (348, 224) kernel 0
+short 7 sum-zero dimension and rank through three occupied x differences 7
+partial 9 1 False 15 5
+struct 3 (93, 30) (63, 93)
+test 9 1 5 survivors 0 through composition 1
+partial 9 2 False 320 110
+struct 4 (168, 80) (88, 168)
+test 9 2 110 survivors 7 through composition 84
+h 2 5 0
+partial 9 3 False 1230 414
+struct 5 (228, 120) (110, 228)
+test 9 3 414 survivors 2 through composition 126
+h 2 2 0
+short 8 sum-zero dimension and rank through three occupied x differences 7
+partial 10 1 False 15 5
+test 10 1 5 survivors 0 through composition 1
+partial 10 2 False 370 128
+test 10 2 128 survivors 5 through composition 120
+h 2 5 0
+partial 10 3 False 1680 576
+test 10 3 576 survivors 6 through composition 210
+h 2 2 0
+partial 11 3 True 40 20
+test 11 3 20 survivors 0 through composition 10
+partial 12 3 True 0 0
+partial 13 3 True 0 0
+partial 14 3 True 0 0
+partial 15 3 True 0 0
+partial 9 4 True 775 248
+struct 6 (192, 96) (96, 192)
+test 9 4 248 survivors 0 through composition 20
+partial 10 4 True 940 318
+test 10 4 318 survivors 0 through composition 28
+partial 11 4 True 950 336
+test 11 4 336 survivors 0 through composition 36
+partial 12 4 True 800 296
+test 12 4 296 survivors 0 through composition 130
+partial 13 4 True 555 214
+test 13 4 214 survivors 0 through composition 176
+partial 14 4 True 305 124
+test 14 4 124 survivors 0 through composition 232
+partial 15 4 True 120 52
+test 15 4 52 survivors 0 through composition 309
+partial 16 4 True 25 12
+test 16 4 12 survivors 0 through composition 378
+partial 17 4 True 0 0
+partial 18 4 True 0 0
+partial 19 4 True 0 0
+partial 20 4 True 0 0
+partial 21 4 True 0 0
+PASS
+-- unicyclic/joint_series.py
+short dimension and intersection rank 2 0
+short dimension and intersection rank 3 0
+short dimension and intersection rank 4 2
+short dimension and intersection rank 5 4
+short dimension and intersection rank 6 5
+short dimension and intersection rank 7 5
+short dimension and intersection rank 8 5
+patterns [72, 545, 749, 787, 72]
+depth 0 15 2400 15 2
+depth 1 53 8219 53 3
+depth 2 130 15639 130 5
+depth 3 207 20577 207 9
+depth 4 203 20816 203 11
+depth 5 185 19577 185 12
+depth 6 174 19341 174 7
+depth 7 168 19258 168 8
+depth 8 168 19363 168 9
+depth 9 168 19274 168 10
+depth 10 0 0 168 0
+order nine intersection minor
+-4 -5 -4 -15 -10
+3 2 6 7 0
+-2 -3 -4 -5 -4
+0 0 0 0 -2
+3 5 8 7 12
+column relation through length 20, determinant -80
+PASS
+-- unicyclic/count_trees.py
+both placements of the two readouts, including all singleton splits
+-8 -10 -8 -30 -20
+6 4 12 14 0
+-4 -6 -8 -10 -8
+0 0 0 0 -4
+6 10 16 14 24
+PASS
+20 independent executions completed

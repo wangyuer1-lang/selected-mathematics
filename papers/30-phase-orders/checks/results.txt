@@ -1,0 +1,80 @@
+--- check_supports ---
+support27.json thresholds 5 5 5 6
+k / dimension / torsion / matroid components / generic pieces / specified pieces / bad codim
+2 3 1 0 1 1 0
+3 3 1 0 1 1 0
+4 3 1 0 1 1 0
+5 0 1 1 1 4 1
+6 0 1 1 1 1 None
+support128.json thresholds 4 6 8 10
+k / dimension / torsion / matroid components / generic pieces / specified pieces / bad codim
+2 4 1 0 1 1 0
+3 4 1 0 1 1 0
+4 0 2 4 16 2 0
+5 0 2 4 16 2 0
+6 0 1 2 2 2 0
+7 0 1 2 2 2 0
+8 0 1 1 1 2 3
+9 0 1 1 1 2 3
+10 0 1 1 1 1 None
+support_signs.json thresholds 4 5 5 6
+k / dimension / torsion / matroid components / generic pieces / specified pieces / bad codim
+2 1 2 0 2 2 0
+3 1 2 0 2 2 0
+4 0 4 1 4 2 0
+5 0 1 1 1 2 1
+6 0 1 1 1 1 None
+direct support-order tests 227
+finite support-order pairs 374
+fourth-root fibres with multiplicity 3121
+generic below uniform 32
+grid characters 10825
+multiple answers 872
+oriented below generic 39
+supports 277
+--- check_paths ---
+Signed path determinant checks 2608
+Independent length-three triples 891
+Two-primary classes including zero, counted per triple 1857
+--- check_extrema ---
+Parameter triples 79
+Thresholds verified on attaining constructions 237
+--- example128 ---
+k / multisets / zero sums / oriented discrepancies / averaged discrepancies
+1 9 1 0 0
+2 45 5 0 0
+3 165 5 0 0
+4 495 23 0 0
+5 1287 23 0 0
+6 3003 83 8 0
+7 6435 83 8 0
+8 12870 262 40 0
+9 24310 262 40 0
+10 43758 726 160 16
+Tenth-order spatial averages: 1030660096659 1030665257619 difference 5160960
+Distinct under all 256 translations and reflected translations.
+--- check_family ---
+Convolution checks for the integer family: m=3,...,20
+Pairs of spatial moments checked 468
+All first differences at k=2m+4 equal 128*(2m+2)! after normalization.
+--- check_binary ---
+Group size / number of ones 8192 3072
+Shortest oriented / averaged Fourier discrepancies 6 12
+Distinct reachable frequency-phase states through twelve 32768
+Signs 1 1 six forward / twelve forward / twelve reverse 224 5 4
+Signs 1 -1 six forward / twelve forward / twelve reverse 224 4 4
+Signs -1 1 six forward / twelve forward / twelve reverse 192 4 4
+Signs -1 -1 six forward / twelve forward / twelve reverse 192 4 5
+All 4095 proper subsets of the twelve offsets agree after averaging.
+Fourier support / ordinary pairs / involutions 100 48 3
+Certified rank / components / index at four 48 1 4
+Averaged difference with twelve distinct offsets: 1/16384
+--- check_size ---
+admissible one-letter vectors 58017
+admissible pairs on distinct retained axes 130608
+subgroups with split counted separately 687
+--- diagonal ---
+(3, 5, 7) phase and order pairs 384 generic 10 uniform 12
+(4, 4, 4) phase and order pairs 320 generic 8 uniform 8
+(3, 3, 4, 6) phase and order pairs 1280 generic 9 uniform 10
+All checks passed.

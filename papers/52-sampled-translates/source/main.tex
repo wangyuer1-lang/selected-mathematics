@@ -1,0 +1,1403 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 43A25, 60C05, 94A12}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\zero}{\boldsymbol{0}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\un}{\mathbf{1}}
+\title{Robust recovery from sampled higher-order correlations on finite abelian groups}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Robust recovery from sampled higher-order correlations on finite abelian groups},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A signal on a finite abelian group of order \(n\) has independent
+entries from a fixed finite integer alphabet. A template of
+\(k\) distinct sites gives one sum of products over translations.
+For each fixed \(k\ge3\), a uniform sample of \(Cn\) template
+classes suffices, with probability tending to one, for recovery
+up to translation given the histogram. Every other signal of
+that histogram disagrees on at least a fixed positive proportion
+of the sampled entries. The result is uniform in the group.
+It allows reduction modulo any prescribed integers at least
+\(C'\sqrt n\), and uses no lower order observations.
+The main estimate concerns sparse changes. We clip the Fourier
+coefficients smoothly and obtain a concentration estimate with
+exponential rate \(n\) for the average absolute first variation.
+Sampling at the conjectured scale \(n/\log n\) remains open.
+\end{abstract}
+
+\section{The observations and the result}
+Write \(G\) additively, with \(|G|=n\). Fix \(k\ge3\) and a
+probability law of full support on a fixed finite alphabet
+\(\cA\subset\Z\), \(|\cA|\ge2\). Take \(X=(X_g:g\in G)\)
+with this independent product law. For a set \(S\) of exactly
+\(k\) sites the observed integer is
+\begin{equation}\label{eq:observation}
+                    M_X(S)=\sum_{h\in G}\prod_{i\in S}X_{h+i}.
+\end{equation}
+Every \(h\) contributes, even if \(S\) has a nontrivial
+stabilizer. We are also given the histogram of \(X\).
+The order of the sites in \(S\) is immaterial. Its orbit
+under translations is called its template class.
+No identification with its negative is made unless the two
+sets are translates. All logarithms in sampling statements
+are to base \(2\).
+
+\begin{theorem}[Linear sampling with erasures]\label{thm:main}
+There are positive constants \(C,K,\delta\) depending only
+on \(k\) and the input law with the following property.
+Use either of these independent designs with \(m\ge Cn\).
+\begin{enumerate}[label=(\roman*)]
+\item Sample \(m\) different template classes uniformly
+without replacement, when this many are available.
+\item Sample \(m\) independent uniform \(k\)-subsets of \(G\)
+with replacement.
+\end{enumerate}
+Fix one modulus \(q_i\ge K\sqrt n\) per sampled position,
+with \(q_i=\infty\) allowed for exact observation. These choices
+may depend on the design, independently of the signal.
+For every fixed \(A>0\), except with probability \(O_A(n^{-A})\),
+every signal \(Y\) of the same histogram satisfies one of the
+following alternatives.
+\begin{enumerate}[label=(\alph*)]
+\item \(Y\) is a translate of \(X\) or, for even \(k\), a
+translate of \(-X\).
+\item At least \(\delta m\) positions have different readings
+after the prescribed reductions.
+\end{enumerate}
+The estimates are uniform in the finite abelian group \(G\).
+\end{theorem}
+
+In particular it suffices to keep the lowest
+\(\lceil(\log n)/2+\log K\rceil\) bits of each integer.
+Retaining extra bits at any of the positions preserves the
+separation on the same event. The theorem also holds
+simultaneously for any polynomial number of prescribed
+modulus schedules by a union bound. This includes all common
+moduli above the stated threshold, since the raw differences
+are \(O(n)\).
+
+\begin{corollary}\label{cor:sign}
+The probability that exact recovery up to translation fails,
+under either design and the prescribed precisions, is
+\[
+ {\bf 1}_{2\mid k}\,
+    \PP\{\text{the histogram of }X\text{ is invariant under }
+                    a\mapsto-a\}+O_A(n^{-A})
+\]
+for every fixed \(A>0\). This is \(O(n^{-1/2})\) in general.
+For the binary alphabet \(\{0,1\}\) it is \(O_A(n^{-A})\).
+The same formula holds for the probability of a rival orbit
+at distance less than \(\delta m\) in the observed entries.
+\end{corollary}
+
+Consequently, with probability tending to one, removing fewer
+than \(\delta m\) entries adversarially preserves uniqueness.
+Fewer than \(\delta m/2\) alterations permit correction by
+minimum distance. This is an information statement without
+a running time claim.
+
+For the binary law \eqref{eq:observation} counts the starting
+positions at which all sites of the template are black.
+For a larger alphabet there is still just one integer per
+template. A candidate leading threshold at full precision is
+\(2nH(p)/\log n\), with \(H(p)\) the input entropy in bits.
+A direct counting converse is given below.
+Theorem~\ref{thm:main} leaves a logarithmic gap from that
+scale. A local result for lower precisions is
+Theorem~\ref{thm:local} below. At the conjectured sample size it
+rules out all rivals within \(c n/\log n\) changed entries for
+an appropriate \(c>0\) at full precision.
+
+Triple correlations and reconstruction from complete decks
+are studied by Jaming and Kolountzakis \cite{jk} and by
+Keleti and Kolountzakis \cite{kk}. In particular, \cite{kk}
+gives an exponentially small upper bound for ambiguity of a
+random subset on a cycle from its full 3-deck. The present
+sampling problem uses (only) order \(k\), random choices in
+the original template coordinates, and arbitrary finite abelian
+groups. Equality for a positive fraction of templates may be
+possible even for unrelated signals under piecewise changes,
+so the proof does not assume that agreement is as rare as
+for two independent sums of products.
+
+\paragraph{Outline.}
+Call a probability \emph{rapid} if it is \(O_A(n^{-A})\) for
+every fixed \(A>0\). We first separate pairs drawn from a deterministic set of
+typical signals. Large changes are controlled by the
+near orthogonality of translates. Small changes require a
+uniform estimate on the first variation in every sparse
+direction, proved in Sections~\ref{sec:first} and \ref{sec:clip}.
+The arguments use complete arrays on ordered tuples as an
+analytic device only. A difference on a cube of \(2^k\)
+tuples removes every lower order contribution.
+We then pass to sets of distinct sites and to sampled templates.
+The last counting step is needed to cover \emph{all} competitors,
+including those outside the typical set.
+
+\section{Normalizations and typical inputs}\label{sec:typical}
+Let \(\mu\) be the mean and \(\sigma^2>0\) the variance.
+Write \(x=(X-\mu)/\sigma\) and \(x^\circ=x-\E_g x_g\).
+Here \(\E_g\) always denotes uniform averaging on \(G\).
+We use the following array on \(G^j\), allowing all tuples:
+\[
+ C(z_1,\ldots,z_j)(a)
+      =\sum_{h\in G}\prod_{i=1}^j z_i(h+a_i),\qquad
+ C_j(z)=C(z,\ldots,z).
+\]
+Norms of arrays in \(a\) are probability norms.
+For real signals put
+\[
+ R_{uv}(h)=\E_g u(g)v(g+h),\qquad R_u=R_{uu}.
+\]
+By expanding the two sums,
+\begin{equation}\label{eq:time}
+ \ip{C(u_1,\ldots,u_j)}{C(v_1,\ldots,v_j)}
+                   =n\sum_h\prod_{i=1}^j R_{u_i v_i}(h).
+\end{equation}
+Take the unitary Fourier transform
+\(\wh z(\xi)=n^{-1/2}\sum_g z(g)\overline{\xi(g)}\)
+with additive notation for characters. Write
+\(|v|_p=(n^{-1}\sum_\xi|v_\xi|^p)^{1/p}\)
+for probability norms on its output. We reserve
+\(\norm{\cdot}_{\ell^2}\) for the unnormalized Euclidean norm.
+Fourier inversion and orthogonality give
+\begin{align}
+ \norm{C(z_1,\ldots,z_j)}_2^2
+ &=n^{2-j}\sum_{\xi_1+\cdots+\xi_j=0}
+                          \prod_i|\wh z_i(\xi_i)|^2,\label{eq:freq}\\
+ \sum_h |R_{uv}(h)|^2
+ &=\E_\xi|\wh u(\xi)|^2|\wh v(\xi)|^2
+             \le |\wh u|_4^2|\wh v|_4^2. \label{eq:parseval}
+\end{align}
+In particular \( |\wh z|_2^2=\E_g |z(g)|^2\).
+The estimates below are uniform in the structure of \(G\).
+
+\begin{lemma}\label{lem:typical}
+For some fixed \(A\), the following hold except with rapid
+probability:
+\begin{align}
+ &R_x(0)=1+o(1),\qquad
+       \max_{h\ne0}|R_x(h)|=o(1),\label{eq:orth}\\
+ &|\wh x|_6\le A,\qquad
+       |\wh x|_\infty\le A\ln n,\label{eq:six}\\
+ &\norm{C_k(x)}_4\le A\sqrt n.\label{eq:four}
+\end{align}
+One can use \(n^{-1/4}\) for both tolerances in
+\eqref{eq:orth}. The same bounds with enlarged constants
+apply to \(x^\circ\).
+\end{lemma}
+
+\begin{proof}
+Changing one site alters \(R_x(h)\) by \(O(1/n)\).
+Independent bounded differences and the usual bounded-sum
+estimate on real and imaginary parts, followed by a union bound,
+give \eqref{eq:orth} and the maximum in \eqref{eq:six}.
+Here and below these estimates follow by exposing one independent
+input at a time and applying the exponential bound for bounded
+martingale increments.
+
+For the sixth moment, expand a product of a fixed number
+\(2d\) of normalized Fourier coefficients and their conjugates.
+Any surviving term has no singleton site. Patterns with fewer
+than \(d\) distinct sites contribute \(O_d(n^{-1})\).
+For the pair patterns drop the distinctness requirement at
+another cost \(O_d(n^{-1})\). Then each pair contributes
+one if its signed frequencies sum to zero, and zero otherwise.
+In particular \(\E|\wh x(\xi)|^6=O(1)\) and the covariance
+of the sixth powers at \(\xi,\eta\) is \(O(1/n)\) unless
+\(\eta=\pm\xi\), when it is \(O(1)\).
+The average sixth power has variance \(O(1/n)\).
+
+To prove \eqref{eq:four}, start with a tuple \(a\) of
+distinct sites. Each summand in \(C_k(x)(a)\) is centered,
+bounded and depends on \(k\) sites. For any two fixed tuples,
+a translate of either intersects only \(O_k(1)\) translates
+of the two, counting multiplicities. In an expansion of a
+product of \(s\) sums, connect the \(s\) selected translates
+when their site sets intersect. A component of size one gives
+zero expectation. A pattern with \(d\) connected components
+has \(O_k(n^d)\) choices for fixed \(s\le8\), by fixing one
+translate per component and using a spanning forest.
+This gives a fourth moment \(O(n^2)\) and an eighth moment
+\(O(n^4)\).
+
+If the two underlying sets are not translates of one another,
+a component of size two involving both tuples has zero mean
+product, since some site occurs just once. Thus the covariance
+of the two fourth powers is \(O(n^3)\). Indeed, terms with
+no cross-intersection cancel, and a nonzero joint term with
+a cross-intersection cannot have four components of size two.
+In the product of the two separate expectations, requiring a
+cross-intersection also leaves at most three components.
+The fraction of pairs of tuples from the same orbit is
+\(O_k(n^{1-k})\). The average fourth power over distinct tuples,
+divided by \(n^2\), has bounded mean and variance \(O(1/n)\).
+
+Repeated-site tuples of probability \(O_k(1/n)\) with at
+least one singleton site still have centered summands and
+fourth moment \(O_k(n^2)\). By Markov's inequality they give
+\(o(n^2)\) to the tuple average with probability tending to one.
+Those without a singleton have probability
+\(O_k(n^{-\lceil k/2\rceil})\), and the deterministic bound
+\(O_k(n^4)\) on the fourth power suffices as \(k\ge3\).
+
+
+We justify the rapid error for these fixed polynomial
+moment bounds. On a fixed finite product alphabet, a polynomial
+\(F\) of degree at most \(D\) has
+\(\norm F_{L^{2p}}\le C_{p,D}\norm F_{L^2}\) for every
+fixed positive integer \(p\), uniformly in the number of
+variables. To see this, expand in products of an orthonormal
+basis on each site starting with the constant function.
+At most \(D\) nonconstant sites occur in a term. For one
+site and its nonconstant basis functions \(b_i\),
+\[
+       \E\big|a+\textstyle\sum_i b_i c_i\big|^{2p}
+                   \le (a^2+C_p\textstyle\sum_i c_i^2)^p
+\]
+for real scalars. In the expansion the term linear in the
+\(c_i\) vanishes and all higher terms are bounded by the
+even powers on the right with a sufficiently large constant,
+by boundedness and interpolation between successive even
+powers. Apply the \(L^p\) triangle inequality in the remaining
+variables after taking the \(p\)-th root of that one-site
+bound. Iteration gives squared norm bounded by the sum of
+squared coefficients weighted by \(C_p\) per nonconstant site.
+This proves the claim. Apply it to the deviations from
+expectation of the two normalized averages with variance
+\(O(1/n)\). For the repeated tuples with a singleton, their
+normalized average including their probability weight is a
+nonnegative polynomial of mean \(O(1/n)\).
+The same inequality at \(p=2\) and interpolation give an
+\(L^2\) norm at most a fixed multiple of its mean.
+Thus its chance of exceeding one is rapid as well.
+
+Finally, empirical centering removes only frequency zero,
+and changes every correlation in \eqref{eq:orth} by
+\(O((\ln n)^2/n)\). The projection
+\begin{equation}\label{eq:centre}
+         \mathcal P=\prod_{i=1}^k(I-\E_{a_i})
+\end{equation}
+takes \(C_k(x)\) to \(C_k(x^\circ)\). Its \(L^4\) operator
+norm is at most \(2^k\).
+\end{proof}
+
+
+\section{Mean size of the first variation}\label{sec:first}
+Let \(\mathcal V\subset\R\) be a fixed finite set containing
+zero and at least one nonzero number. Write
+\(t=|\supp f|>0\) for \(f\in\mathcal V^G\).
+All constants in the next estimates may also depend on
+\(\mathcal V\). Define
+\begin{equation}\label{eq:variation}
+ B_f(x)=\sum_{i=1}^k C(x,\ldots,x,\underset{i}{f},x,\ldots,x).
+\end{equation}
+
+\begin{theorem}[Uniform first variation]\label{thm:first}
+There are constants \(c,\eta>0\) such that except with rapid
+probability
+\[
+              \norm{\mathcal P B_f(x)}_1\ge c\sqrt t
+       \quad\text{for all } f\in\mathcal V^G,\quad 1\le t\le\eta n.
+\]
+On the same event the \(L^2\) norm of \(B_f(x)\) is
+\(O(\sqrt t)\).
+\end{theorem}
+
+We first give a bound for each fixed \(f\).
+No independence between a subsequently chosen change and the
+observations will be needed in the theorem.
+
+\begin{lemma}\label{lem:mean}
+For \(n\) sufficiently large, \(\E_X\norm{B_f(x)}_1\ge c_0\sqrt t\),
+uniformly in \(f\).
+\end{lemma}
+\begin{proof}
+Fix a tuple of \(k\) distinct sites. For each \(i,h\) the
+term is a coefficient \(f(h+a_i)\) times a squarefree monomial
+of degree \(k-1\) in independent centered variables of variance
+one. Distinct site sets give orthogonal monomials.
+The multiplicity of each site set is at most \(k(k-1)\):
+choose the omitted slot and the image of a specified remaining
+site. Thus the conditional second moment over \(X\) is \(O(t)\).
+
+We need a matching lower bound after averaging tuples.
+With probability \(1-O_k(1/n)\), deleting different slots
+does not give translates of the same set. To see this, fix
+the deleted slot \(i\) and expose every site other than
+\(a_i\). For deletion of \(j\ne i\) to give a translate,
+one of the \(k-2\) common sites must be the image of a site
+in the first set. There are boundedly many possible shifts,
+and then boundedly many choices of \(a_i\).
+
+When \(k-1\ge3\), a uniform \((k-1)\)-set has trivial
+stabilizer except with probability \(O_k(1/n)\).
+In fact, for a fixed nonzero shift of order \(q\ge2\)
+the set must be a union of \((k-1)/q\) cycles, so there
+are \(O_k(n^{(k-1)/q})\) choices, and none unless \(q\mid k-1\).
+Sum over at most \(n\) shifts and divide by the number of sets.
+On the remaining tuples all monomials are distinct and the
+second moment is \(k\norm f_{\ell^2}^2\).
+
+For \(k=3\), a two-site set has an extra stabilizer exactly
+when its displacement \(h\ne0\) satisfies \(2h=0\).
+For each omitted slot the extra term in its second moment,
+averaged over distinct tuples, is
+\[
+ \frac{1}{n-1}\sum_{h\in G[2]\setminus\{0\}}\sum_g f(g)f(g+h)
+                    \ \ge\ -\frac{\norm f_{\ell^2}^2}{n-1}.
+\]
+Here \(G[2]\) is the subgroup killed by two. Including \(h=0\)
+makes the numerator a sum of squares of coset sums.
+The exceptional cross-slot coincidences cost \(O_k(t/n)\)
+by the uniform second moment bound. This gives a lower bound
+\(c_1 t\) for the averaged second moment in all cases, since
+the nonzero values of \(\mathcal V\) are bounded away from zero.
+
+The fourth moment for each distinct tuple is \(O(t^2)\).
+For completeness, for any real \(A,B\) and one standardized
+entry \(x_g\),
+\[
+       \E(A+x_g B)^4\le (A^2+C B^2)^2
+\]
+with \(C\) depending only on the law, by expansion and
+\(2|AB^3|\le A^2B^2+B^4\).
+For a multilinear polynomial, separate the last variable,
+then take the \(L^2\) triangle inequality in the other variables
+on the right. Iterating bounds its squared fourth norm by
+the sum of its squared coefficients weighted by \(C\) to
+the monomial degree. Apply this after collecting equal
+monomials. Interpolation of first, second and fourth moments
+over both \(X\) and distinct tuples gives a first moment
+at least \(c_2\sqrt t\). Distinct tuples have probability
+\(1-O_k(1/n)\) among all tuples.
+\end{proof}
+
+\section{Fourier clipping and uniformity}\label{sec:clip}
+The factor \(k-1\ge2\) makes two useful estimates possible.
+A single large Fourier coefficient can be removed at small
+average cost, and after clipping the first variation has small
+Euclidean derivative. We detail both.
+
+\subsection{The clipping error}
+For \(K_0\ge1\), take a twice continuously differentiable map
+\(\psi:\C\to\C\) equal to the identity on \(|z|\le K_0\),
+zero on \(|z|\ge2K_0\), with \(|\psi(z)|\le|z|\) and
+\(\psi(\bar z)=\overline{\psi(z)}\). Use a smooth radial
+cutoff multiplied by \(z\), with bounded first two derivatives
+as a real map. Let \(u=\wh x\), \(v_\xi=\psi(u_\xi)\) and
+let \(w\) be the inverse transform of \(v\). It is real.
+Equation~\eqref{eq:freq}, with \(f\) in a distinguished slot,
+gives
+\begin{align}
+ \norm{B_f(x)}_2
+     &\le C_k\norm f_{\ell^2}|u|_4^{k-1},\label{eq:unclipped}\\
+ \norm{B_f(x)-B_f(w)}_2
+     &\le C_k\norm f_{\ell^2}|u-v|_4 |u|_4^{k-2}.
+                                                   \label{eq:cliperror}
+\end{align}
+Indeed, for each frequency in the distinguished slot, the
+remaining sum with the prefactor \(n^{2-k}\) is the normalized
+convolution of \(k-1\) squared magnitudes at a specified point.
+Use Cauchy--Schwarz on two of them and probability \(L^1\)
+norms for the others. In the difference use a telescoping
+expansion with \(|u-v|^2\) in one of the two chosen factors.
+The bound
+\[
+                 |u-v|_4^4\le K_0^{-2}|u|_6^6
+\]
+now shows that the error is \(O_A(K_0^{-1/2}\sqrt t)\)
+on \eqref{eq:six}, for all \(f\) at once.
+It is \(O(K_0^{-1/2}\sqrt t)\) also in expectation for each
+\(f\), since every fixed moment of \(|u|_6\) is uniformly
+bounded by Jensen and the bounded-sum estimate at each frequency.
+
+\subsection{Smooth absolute values}
+For a fixed \(\tau>0\) put
+\[
+       F_f(x)=\E_{a\in G^k}\sqrt{\tau^2 t+B_f(w)(a)^2}.
+\]
+The function of the entry inside the average differs from
+absolute value by at most \(\tau\sqrt t\). Its first derivative
+has magnitude at most one and its second derivative is at most
+\(1/(\tau\sqrt t)\).
+There is a constant \(C_0\) depending on the fixed parameters
+\(K_0,\tau,k,\mathcal V\) such that for all real \(x\)
+\begin{equation}\label{eq:gradient}
+ \norm{\nabla F_f(x)}_{\ell^2}\le C_0\sqrt{t/n},
+ \qquad
+ \max_j|\partial_j^2 F_f(x)|\le C_0\sqrt t/n .
+\end{equation}
+
+Here is the derivative calculation. In the array
+\(U(x)=B_f(w)\), differentiating once introduces a transformed
+direction with Euclidean norm at most \(C\norm h_{\ell^2}\)
+for direction \(h\). All other transformed slots apart from
+\(\wh f\) are bounded by \(2K_0\). Fix the two frequencies
+of \(f\) and the differentiated slot in \eqref{eq:freq}.
+There are \(n^{k-3}\) ways to assign the remaining frequencies,
+including exactly one when \(k=3\). Consequently
+\[
+             \norm{DU(x)[h]}_2^2
+                  \le C n^{-1}\norm f_{\ell^2}^2\norm h_{\ell^2}^2.
+\]
+This proves the gradient bound by the chain rule.
+A coordinate direction has transformed entries of modulus
+\(n^{-1/2}\). Differentiating twice in that direction puts
+either one bounded second derivative times \(1/n\) in one
+slot or two terms of size \(O(n^{-1/2})\) in different slots.
+Holding only the frequency of \(f\) fixed now gives
+\[
+              \norm{\partial_j^2 U(x)}_2\le C\sqrt t/n.
+\]
+The chain rule adds at most
+\(\norm{\partial_j U(x)}_2^2/(\tau\sqrt t)\),
+proving \eqref{eq:gradient}.
+
+\subsection{Concentration on the product space}
+Let \(d_j(x)\) be the largest absolute change of \(F_f\) when
+site \(j\) alone is replaced by a possible standardized value.
+Taylor's formula and the bounded alphabet give
+\[
+        \sum_j d_j(x)^2
+        \le C\left(\norm{\nabla F_f(x)}_{\ell^2}^2+
+                          \sum_j t/n^2\right)\le C t/n .
+\]
+This holds at each input with the \emph{same} input on the
+left for all \(j\).
+
+We recall briefly the exponential estimate for this bound.
+For \(Z=e^{\lambda F_f}\) write
+\(\Ent Z=\E Z\ln Z-\E Z\ln\E Z\).
+On a product space
+\(\Ent Z\le\sum_j \E\Ent_j Z\), with the subscript denoting
+entropy in one site. This follows by conditioning on the
+last site, using the two-block entropy identity and convexity
+of entropy as a function of the nonnegative vector of values,
+and inducting. For a single site Jensen's inequality bounds
+\(\Ent_j Z\) by \(\operatorname{Cov}_j(Z,\ln Z)\).
+Symmetrize using an independent copy of that site and use
+\[
+          |e^a-e^b|\le |a-b|(e^a+e^b)/2
+\]
+to bound this by \(\lambda^2\E_j[Z d_j(x)^2]/2\).
+Thus \(\Ent Z\le C\lambda^2(t/n)\E Z\).
+Integrating the bound on the derivative of
+\(\lambda^{-1}\ln\E e^{\lambda F_f}\) for \(\lambda>0\)
+and applying it also to \(-F_f\) gives
+\begin{equation}\label{eq:tail}
+    \PP\{|F_f-\E F_f|>a\sqrt t\}\le2\exp(-c_a n)
+                              \quad (a>0\text{ fixed}).
+\end{equation}
+The constants are independent of the support and values of \(f\).
+
+\subsection{Removing the zero frequency}
+\begin{proof}[Proof of Theorem~\ref{thm:first}]
+Take \(K_0\) large enough that the expectation error and the
+error on \eqref{eq:six} in \eqref{eq:cliperror} are both at
+most \(c_0\sqrt t/8\), where \(c_0\) is from Lemma~\ref{lem:mean}.
+Take \(\tau<c_0/8\). By \eqref{eq:tail} the smoothed statistic
+is at least \(3c_0\sqrt t/4\) except with probability
+\(2\exp(-c_3 n)\) for each fixed \(f\).
+The number of allowed changes of support at most \(\eta n\)
+is bounded by
+\[
+        \sum_{i\le\eta n}\binom ni(|\mathcal V|-1)^i
+                \le\exp\!\big(O_{\mathcal V}(\eta\ln(2/\eta))n\big)
+\]
+for small \(\eta>0\). Take \(\eta\) sufficiently small.
+Undoing smoothing and clipping gives a simultaneous lower bound
+\(c_0\sqrt t/2\) on \(\norm{B_f(x)}_1\) except with rapid
+probability. Its second norm is \(O(\sqrt t)\)
+by \eqref{eq:unclipped}.
+
+In the Fourier sum for each term of \eqref{eq:variation} the
+projection \(\mathcal P\) removes tuples with at least one zero
+frequency. If the zero is in the \(f\) slot, the squared norm
+removed is at most \(C|\wh f(0)|^2\le Ct^2/n\) by the same
+convolution bound. If it is an \(x\) slot, fix the frequencies
+of that slot and \(f\) and use the maximum in \eqref{eq:six}
+on all \(x\) slots. The squared norm removed is at most
+\(Ct(\ln n)^{2k-2}/n\).
+Consequently
+\[
+          \norm{(I-\mathcal P)B_f(x)}_2^2
+                          \le Ct(t/n+o(1)).
+\]
+A further decrease of \(\eta\) finishes the proof.
+\end{proof}
+
+\section{Separating pairs of typical signals}\label{sec:separation}
+Use the finite set \(\mathcal V\) of all differences and sums
+of two standardized alphabet values, including zero.
+For the Hamming distance \(d_H\), write
+\begin{equation}\label{eq:dist}
+ d(x,y)=\min_{h\in G,\ e\in E_k} d_H(x,e\,y(\cdot+h)),
+ \qquad E_k=
+ \begin{cases}
+    \{1\},& k\text{ odd},\\
+    \{1,-1\},& k\text{ even}.
+ \end{cases}
+\end{equation}
+Let \(\cT\) consist of the signals satisfying the deterministic
+bounds in Lemma~\ref{lem:typical} and Theorem~\ref{thm:first},
+with the constants fixed there. These are translation invariant
+conditions, since the variation bound runs over all \(f\).
+
+\begin{proposition}\label{prop:centred}
+For all \(X,Y\in\cT\) with \(d=d(x,y)>0\) we have
+\[
+ c_4\sqrt d\le
+   \norm{\mathcal P(C_k(y)-C_k(x))}_1
+     \le \norm{\mathcal P(C_k(y)-C_k(x))}_2\le C_4\sqrt d
+\]
+for fixed positive constants.
+\end{proposition}
+
+\begin{proof}
+First suppose \(d\le\eta n\), with \(\eta\) to be made smaller
+if necessary. Use a minimizing translation and sign, neither
+of which changes \(C_k(y)\), and write the resulting signal
+as \(x+f\). Now \(t=d\) in Theorem~\ref{thm:first}.
+Put \(\alpha=t/n\). The terms of order at least two in \(f\)
+are small uniformly. Indeed,
+\begin{align*}
+  \norm{R_f}_{\ell^\infty}&\le C\alpha,\qquad
+  \sum_h |R_f(h)|^2=|\wh f|_4^4
+     \le|\wh f|_2|\wh f|_6^3\le C\sqrt\alpha .
+\end{align*}
+We used both sixth moment bounds for \(|\wh f|_6\).
+In \eqref{eq:time} for the squared norm of a higher term,
+use a supremum on one \(R_f\), the counting \(2\)-norm on
+a second \(R_f\), and the counting \(2\)-norm on one more
+factor. This last factor exists since \(k\ge3\) and has
+bounded norm by \eqref{eq:parseval}. Use bounded suprema
+elsewhere. The squared norm is at most
+\[
+                           C n\alpha^{5/4}=Ct\alpha^{1/4}.
+\]
+The number of terms is bounded, and \(\mathcal P\) contracts
+the second norm. Theorem~\ref{thm:first} proves the estimates
+after decreasing \(\eta\).
+
+Now fix that \(\eta\) and assume \(d>\eta n\).
+Use \(u=x^\circ,\ v=y^\circ\). The centered squared norms
+satisfy
+\[
+          \norm{C_k(u)}_2^2/n=\sum_h R_u(h)^k=1+o(1),
+\]
+and likewise for \(v\). The absolute sum away from zero is at most
+\[
+ \sup_{h\ne0}|R_u(h)|^{k-2}\sum_h R_u(h)^2=o(1).
+\]
+Since the alphabet is finite, for every \(h\) and \(e\in E_k\)
+the mean square difference of \(x\) and \(e\,y(\cdot+h)\)
+is bounded below by a positive constant. Removing their means
+changes this by \(o(1)\). Thus for some \(\theta>0\),
+\[
+               e\,R_{uv}(h)\le1-\theta
+                  \qquad(h\in G,\ e\in E_k).
+\]
+
+For fixed \(a>0\), there are at most \(C/a^2\) shifts with
+\(|R_{uv}(h)|>a\) by \eqref{eq:parseval}. On these shifts
+the sum of the squared correlations is at most \(1+o(1)\).
+Indeed the corresponding translates of \(v\) have Gram matrix
+\(I+o(1)\) in operator norm in the probability inner product,
+by \eqref{eq:orth} and their bounded number.
+The squared norm of \(u\) in that inner product is \(1+o(1)\).
+For odd \(k\) drop negative summands when taking an upper bound.
+It follows that
+\[
+              \sum_h R_{uv}(h)^k
+              \le (1-\theta)^{k-2}(1+o(1))+Ca^{k-2}.
+\]
+Choose \(a\) sufficiently small. Equation~\eqref{eq:time}
+gives a lower bound of order \(n\) on
+\(\norm{C_k(u)-C_k(v)}_2^2\). The fourth moment bounds of
+Lemma~\ref{lem:typical} and interpolation give a lower
+bound of order \(\sqrt n\) on its first norm as well.
+Since \(d>\eta n\), this proves the result.
+\end{proof}
+
+\subsection{Using only the observed order}
+Suppose two typical inputs have the same histogram and
+\(d>0\). For a tuple \(a\), write
+\[
+               Z(a)=C_k(Y)(a)-C_k(X)(a).
+\]
+These are unstandardized signals. Applying \(\mathcal P\)
+kills the mean terms and gives
+\[
+            \mathcal P Z=\sigma^k\mathcal P(C_k(y)-C_k(x)).
+\]
+Take two independent uniform choices \(a_i^0,a_i^1\) for
+each slot. Form the alternating sum
+\[
+             W=\sum_{\omega\in\{0,1\}^k}(-1)^{|\omega|}
+                         Z(a_1^{\omega_1},\ldots,a_k^{\omega_k}).
+\]
+Any function missing a slot has zero alternating sum, so
+one can replace \(Z\) by \(\mathcal P Z\) here.
+Moreover \(\E[W\mid a^0]=\mathcal P Z(a^0)\).
+Proposition~\ref{prop:centred} and Jensen's inequality give
+\[
+                       \E |W|\ge c\sqrt d,\qquad
+                       \E W^2\le C d .
+\]
+By Cauchy--Schwarz, \(\PP(|W|\ge c\sqrt d/2)\) is bounded
+below by a positive constant. Hence at least one of the
+\(2^k\) tuples gives a raw difference of size at least
+\(c\sqrt d/2^{k+1}\) on an event of constant probability.
+A union bound over the tuples, all of the same marginal law,
+proves
+\begin{equation}\label{eq:raw}
+             \PP_a\{|Z(a)|\ge c_5\sqrt d\}\ge c_6>0 .
+\end{equation}
+
+There is also a uniform upper tail estimate. Let \(m_0\) denote
+the common empirical mean of the raw signals. Expand
+\(X=m_0+\sigma x^\circ\) and \(Y=m_0+\sigma y^\circ\)
+in \(Z\). The constant terms cancel and terms with one centered
+factor vanish. Every term with \(j\ge2\) centered factors has
+squared norm \(O(n)\) on tuples, by \eqref{eq:time} and
+\eqref{eq:parseval}, since
+\(\sum_h |R_u(h)|^j\le C\) for \(u=x^\circ,y^\circ\).
+All coefficients are bounded, so \(\E_a Z(a)^2\le Cn\).
+For a fixed sufficiently large \(K\), the chance of
+\(|Z(a)|\ge K\sqrt n\) is at most \(c_6/4\).
+The chance of any repeated site is \(O_k(1/n)\).
+On a uniform tuple of distinct sites, therefore, the two
+bounds \(c_5\sqrt d\le |Z(a)|<K\sqrt n\) hold together with
+probability at least \(c_6/2\) for large \(n\).
+
+This step did not require the statistician to obtain all
+the tuples of an alternating sum. It is a counting argument
+for the proportion of individual sets giving a separation.
+
+
+\subsection{Reflections in the alphabet mean}
+For even \(k\) there is one further case. Suppose
+\(Y=2\mu-X\) after translation and the histograms agree.
+The common empirical mean is necessarily \(\mu\).
+If \(\mu=0\) this is genuine global negation, allowed by
+Theorem~\ref{thm:main}. Suppose \(\mu\ne0\).
+Here \(k\ge4\). Averaging \(Z\) in the last slot and projecting
+to the centered part in the first \(k-1\) slots gives exactly
+\[
+       -2\mu\sigma^{k-1} C_{k-1}(x^\circ).
+\]
+Include also the fourth moment bound of
+Lemma~\ref{lem:typical} at order \(k-1\) in the definition
+of \(\cT\) when \(k\) is even. The second norm of this last
+correlation array is \((1+o(1))\sqrt n\) by
+\eqref{eq:time} and \eqref{eq:orth}, so its first norm is
+at least \(c\sqrt n\). Projection has first-norm operator
+bound \(2^{k-1}\) and averaging is a contraction. Thus
+\(\norm{Z}_1\ge c'\sqrt n\).
+The earlier second moment argument applies to \(Z\), so
+\eqref{eq:raw} and the upper window estimate hold here with
+\(d\) replaced by \(n\) and adjusted constants.
+
+For the rest of the proof call two signals equivalent when
+they differ by translation, allowing negation also at even
+orders. For two inequivalent signals of equal histogram put
+\(d_*=d\) if \(d>0\) and \(d_*=n\) otherwise.
+In particular \(d_*>0\).
+
+\section{Sampling and the unrestricted competitor}\label{sec:sampling}
+The sets arising from ordered uniform tuples of distinct sites
+are uniform \(k\)-subsets. This gives the required lower bound
+on the population proportion for design (ii).
+The stabilizer of a \(k\)-set has order at most \(k\), since
+the orbit of any one site under the stabilizer lies inside
+the set. Thus the size of any template class lies between
+\(n/k\) and \(n\). A lower bound \(c_6/2\) for uniform sets
+gives at least \(c_6/(2k)\) for uniform classes. This distinction
+also handles groups of exponent two.
+
+Put \(Z_S=M_Y(S)-M_X(S)\). \begin{lemma}\label{lem:sample}
+For all sufficiently large \(m\ge Cn\) and either admissible
+design, except with probability exponentially small in \(n\),
+the following holds for every inequivalent typical pair of
+equal histogram:
+\begin{equation}\label{eq:sample}
+ \frac1m\#\{S\text{ sampled}:c_5\sqrt{d_*}\le |Z_S|<K\sqrt n\}
+                        \ge c_7 .
+\end{equation}
+In this expression a sampled position is counted with its
+multiplicity.
+\end{lemma}
+\begin{proof}
+For a fixed pair the number of successful sampled positions
+has binomial or hypergeometric distribution with success
+proportion at least \(c_6/(2k)\). The chance that fewer than
+half its mean are successful is at most \(\exp(-c_8 m)\).
+For sampling without replacement, expose the draws in order.
+For a count of marked draws the conditional expectations
+after two possible next draws differ by at most one, by
+coupling the tail by one exchange. Bounded martingale
+differences therefore suffice for this estimate as well.
+Sum over at most \(|\cA|^{2n}\) pairs, taking \(C\) large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work conditionally on a design satisfying Lemma~\ref{lem:sample}
+and the chosen moduli. The Hamming distance between the measured
+vectors of any inequivalent pair of typical signals of the same
+histogram is at least \(c_7 m\). Indeed a nonzero integer
+of magnitude less than every specified modulus cannot
+vanish after reduction. Put \(\delta=c_7/3\).
+
+An arbitrary fixed atypical signal \(Y\notin\cT\) can be within
+distance less than \(\delta m\) of typical signals of its
+histogram from at most one equivalence class. This follows
+from the triangle inequality in the space of actual readings.
+Each such class contains at most \(2n\) signals. Since
+individual inputs of a given histogram are equiprobable,
+the total probability of typical inputs with such a competitor
+is at most
+\[
+                     2n\,\PP\{X\notin\cT\}.
+\]
+The bound is rapid, as is the chance of atypical \(X\)
+itself. The exceptional designs have exponentially small
+probability. This proves the assertion.
+
+The upper window in \eqref{eq:sample} is used only for
+\emph{pairs} in the typical set. It is the Hamming distance
+after reduction that can be transferred to unrestricted
+competitors by the triangle inequality.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sign}]
+For even \(k\), \(M_{-X}=M_X\) on every template.
+When the histogram is sign symmetric, \(-X\) is an admissible
+competitor. The chance it is a translate of \(X\) is exponentially
+small. For the zero shift this requires all entries zero.
+For a nonzero shift, its cycles contain a disjoint matching
+of at least \(n/3\) pairs of neighbors. Each pair has probability
+at most \(\max_a\PP\{X_0=a\}<1\) of being opposite,
+and one can sum over the shifts. Theorem~\ref{thm:main}
+gives the matching upper bound on the failure probability,
+also for the specified distance event.
+
+Take any nonzero letter of positive probability. If the opposite
+letter has zero probability, symmetry has exponentially small
+probability. Otherwise condition on the total count of these
+two letters, which is at least a positive multiple of \(n\)
+except with exponentially small probability. Equality of their
+counts has conditional probability \(O(n^{-1/2})\)
+by the binomial point bound. This proves the stated estimates.
+\end{proof}
+
+
+\section{Smaller samples at lower precision}\label{sec:local}
+There is a useful local conclusion even when the modulus is
+much smaller than \(\sqrt n\). For this statement use ordinary
+Hamming distance up to translation only:
+\[
+               d_+(X,Y)=\min_{h\in G} d_H(X,Y(\cdot+h)).
+\]
+
+
+We strengthen the local estimate from a fixed positive separation
+probability to an upper bound on agreement that tends to zero
+when both \(t\) and \(n/t\) tend to infinity.
+
+\begin{lemma}[A small interval estimate]\label{lem:small}
+Fix \(q\), with \(q=\infty\) denoting the exact experiment.
+We can further restrict \(\cT\) at a cost of rapid probability
+so that the following holds for every \(X,Y\in\cT\) with
+\(1\le t=d_+(X,Y)\le\eta n\) and \(q\ge\sqrt t\).
+For either population of templates, the proportion with
+\(M_X(S)=M_Y(S)\bmod q\) is at most
+\begin{equation}\label{eq:anti}
+             C_6 \min(t,n/t)^{-a/2^k},
+                    \qquad a=1/(200k).
+\end{equation}
+The constants are independent of \(q\).
+\end{lemma}
+
+\begin{proof}
+Use the notation \(\Delta\) for the alternating difference on
+two independent uniform choices in each of the \(k\) slots.
+For each fixed \(f\) of weight \(t\) put
+\[
+          V_f(x)=t^{-1/2}\Delta B_f(x),\qquad s=\min(t,n/t).
+\]
+In the first part of the proof the input is random and
+the two choices in each slot are fixed.
+We may discard a proportion \(O_k(1/n)\) of choices where
+the \(2k\) sites are not distinct. Each term in \(V_f\)
+can be indexed by an omitted slot \(i\), a corner \(\omega\)
+and a site \(l\in\supp f\). It is
+\begin{equation}\label{eq:star}
+  \frac{(-1)^{|\omega|} f(l)}{\sqrt t}
+          \prod_{j\ne i} x(l-a_i^{\omega_i}+a_j^{\omega_j}).
+\end{equation}
+There are \(O_k(t)\) terms, and a term shares a variable
+with only \(O_k(1)\) others. Indeed fixing its site and the
+role and corner in another term determines the latter's \(l\).
+
+For any distinct two indices in \eqref{eq:star}, the probability
+that their site sets coincide is \(O_k(1/n)\) over the corner
+choices. Fix a bijection of the retained slots. Each equality
+of two matched sites has the form
+\[
+               l-A+B=l'-A'+B'
+\]
+where the capital letters are among the \(2k\) independent
+positions. If a letter occurs only once, it has coefficient
+\(1\) or \(-1\), and the equality costs \(1/n\) in any group.
+Otherwise \(\{A,B\}=\{A',B'\}\) as pairs of variable names,
+since a center and a leaf are different names. If all matched
+edges have this property, the common center is determined by
+two distinct leaves as \(k-1\ge2\). The corner, the omitted
+slot and then \(l\) must all agree. This proves the claim
+after a union bound over bijections.
+
+The sum of squared coefficients before collecting terms is
+\(k2^k\norm f_{\ell^2}^2/t\), bounded below by a positive
+constant. By orthogonality the possible decrease of the
+variance from collecting monomials is at most \(C/t\)
+times the number of coincident pairs. Its expected upper
+bound over distinct positions is \(O(t/n)\).
+Thus outside a proportion \(O(t/n+1/n)\) the variance
+\(v=\E_X V_f(x)^2\) is bounded above and below by positive
+constants. Bounded multiplicities give the upper bound.
+
+\paragraph{A smooth normal comparison.}
+On such a choice of positions write \(V_f=\sum_i Z_i\)
+with the terms in \eqref{eq:star} indexed singly.
+Let \(D_i\) consist of term \(i\) and its neighbors by
+intersection of site sets, and put \(U_i=\sum_{j\in D_i}Z_j\).
+Each \(Z_i\) is independent of the sum outside its neighborhood,
+has mean zero, and \(|Z_i|,|U_i|\le C/\sqrt t\).
+For any smooth real \(g\) with bounded first two derivatives,
+Taylor expansion and this independence give
+\[
+  \E[V_f g(V_f)]=\sum_i\E[Z_i U_i g'(V_f)]
+                       +O(t^{-1/2}\norm{g''}_\infty).
+\]
+To factor the expectation of each \(Z_i Z_j g'(V_f)\)
+for \(j\in D_i\), first remove the terms in \(D_i\cup D_j\)
+from the argument of \(g'\), use independence, then restore
+those terms in its expectation. This costs at most
+\(C t^{-3/2}\norm{g''}_\infty\) per pair. Since
+\(\sum_i\E Z_i U_i=v\), it follows that the right side
+equals \(v\E g'(V_f)+O(t^{-1/2}\norm{g''}_\infty)\).
+With \(G_0\) an independent centered normal of variance \(v\),
+differentiate
+\(\E\phi(\sqrt u\, V_f+\sqrt{1-u}\,G_0)\)
+for \(0<u<1\). Use this last identity conditionally on \(G_0\)
+with \(g(z)=\phi'(\sqrt u\,z+\sqrt{1-u}\,G_0)\),
+and normal integration by parts for the other term.
+The main terms cancel and the error in the derivative is
+\(O(\sqrt u\, t^{-1/2}\norm{\phi'''}_\infty)\).
+Integration gives
+\begin{equation}\label{eq:normal}
+   |\E_X\phi(V_f)-\E\phi(G_0)|
+           \le C t^{-1/2}\norm{\phi'''}_\infty .
+\end{equation}
+
+\paragraph{Uniformity in the change.}
+Assume \(s\) exceeds a sufficiently large fixed constant,
+since otherwise \eqref{eq:anti} is immediate by increasing
+\(C_6\). Write \(\lambda=s^{-a}\) and take the lattice
+\[
+                  \Lambda=\frac{q}{\sigma^k\sqrt t}\Z ,
+\]
+using \(\{0\}\) in the exact case. Its distinct points are
+separated by at least \(\sigma^{-k}\). Take a smooth cutoff
+\(0\le\phi\le1\), equal to one within distance \(\lambda\)
+of \(\Lambda\) and zero past \(2\lambda\), with derivative
+bounds \(C_j\lambda^{-j}\) for \(1\le j\le3\).
+This uses disjoint translates of one scaled bump.
+Bounded normal density summed along such a lattice gives
+\(\E\phi(G_0)\le C\lambda\) for the range of variances above.
+Averaging \eqref{eq:normal} and adding the exceptional positions
+yields
+\[
+       \E_X\E_{a^0,a^1}\phi(V_f(x))
+          \le C(\lambda+t^{-1/2}\lambda^{-3}+t/n)\le C'\lambda .
+\]
+
+Smoothly clip as in Section~\ref{sec:clip} with \(K_0=s^{6a}\).
+The first two derivatives of the clipping map may be bounded
+independently of \(K_0\ge1\) by scaling.
+Since \(\Delta\) has norm at most \(2^k\) into the corresponding
+probability \(L^2\) space, the clipping cost for the averaged
+cutoff is \(O(K_0^{-1/2}/\lambda)=O(\lambda^2)\)
+both in expectation and deterministically on \eqref{eq:six}.
+Apply the gradient calculation of Section~\ref{sec:clip} to
+\[
+                  F=\E_{a^0,a^1}\phi(V_f(w)).
+\]
+In detail, after division by \(\sqrt t\) the first derivative
+of the array has operator norm at most \(C K_0^k/\sqrt n\);
+the second coordinate derivatives have second norm at most
+\(C K_0^k/n\). These bounds follow by retaining the stated
+powers of \(2K_0\) in that calculation. Thus
+\[
+ \norm{\nabla F}_{\ell^2}\le C K_0^k/(\lambda\sqrt n),\qquad
+ \max_j|\partial_j^2F|\le C K_0^{2k}/(\lambda^2 n).
+\]
+Taylor's formula bounds the sum of squared site changes by
+\(C K_0^{4k}/(\lambda^4 n)\). The entropy calculation
+preceding \eqref{eq:tail} bounds the probability of an
+upward deviation exceeding \(\lambda\) by
+\[
+        \exp(-c n\lambda^6/K_0^{4k})
+                         \le\exp(-c n s^{-1/4}).
+\]
+For weight \(t\) the logarithm of the number of possible \(f\)
+is at most \(C t\ln(e n/t)\), hence at most
+\(C n\ln(e s)/s\) since \(t/n\le1/s\).
+Above a sufficiently large constant \(s\) the latter cost is
+absorbed by half of the exponent. As \(s\le\sqrt n\),
+summing over \(t\) has rapid failure probability.
+Undoing the clipping gives a simultaneous upper bound
+\(C\lambda\) on the averaged cutoff for all such \(f\).
+
+\paragraph{Returning to raw agreements.}
+Align the two typical signals positively and take \(f=y-x\).
+The higher terms estimated in Proposition~\ref{prop:centred}
+imply
+\[
+             \left\|
+             \frac{\Delta Z}{\sigma^k\sqrt t}-V_f(x)
+              \right\|_2\le C(t/n)^{1/8},
+\]
+since the alternating difference kills all lower orders.
+By the second moment bound the probability that this error
+exceeds \(\lambda\) is \(O((t/n)^{1/4}\lambda^{-2})
+=O(\lambda)\).
+Thus \(\Delta Z\) is zero modulo \(q\) with probability
+at most \(C\lambda\).
+Let \(H(a)\) be the indicator of raw agreement modulo \(q\)
+on a tuple of distinct sites, and zero on repeated tuples.
+Repeated Cauchy--Schwarz gives the cube inequality
+\[
+      (\E H)^{2^k}
+        \le \E_{a^0,a^1}\prod_{\omega\in\{0,1\}^k}
+                   H(a_1^{\omega_1},\ldots,a_k^{\omega_k}).
+\]
+Indeed, at each step average first over the next variable,
+square by Jensen in all other variables, and introduce two
+independent copies of that next variable.
+The product on the right requires \(\Delta Z=0\bmod q\).
+Taking the \(2^k\)-th root, conditioning on distinct sites
+and using the orbit size comparison prove \eqref{eq:anti}.
+\end{proof}
+
+\begin{theorem}\label{thm:local}
+There are positive constants \(\eta_0,K_1,C_1,\delta_1,c_9\)
+such that the following holds under either design. Let
+\[
+           1\le r\le\eta_0 n,\qquad
+           m\ge C_1 r\left(1+\frac{\log(e n/r)}{\log(2+r)}\right),\qquad q\ge K_1\sqrt r .
+\]
+Use the common integer modulus \(q\) or any multiples of it,
+including exact entries. Except with probability at most
+\(O_A(n^{-A})+\exp(-c_9m)\) for every fixed \(A>0\),
+\emph{all} competitors \(Y\) of the same histogram with
+\(1\le d_+(X,Y)\le r\) differ from \(X\) in at least
+\(\delta_1 m\) of the reported positions.
+\end{theorem}
+
+\begin{proof}
+Take two typical signals with \(1\le d_+(X,Y)=d'\le2r\)
+and use only a positive alignment. The small-change proof of
+Proposition~\ref{prop:centred} applies with \(d'\), provided
+\(2\eta_0\le\eta\). Thus the alternating sum in
+Section~\ref{sec:separation} satisfies
+\(\E |W|\ge c\sqrt{d'}\) and \(\E W^2\le C d'\).
+For \(K_1\) sufficiently large we obtain
+\[
+                     \PP\{0<|W|<q\}\ge c_{10}>0
+\]
+by Cauchy--Schwarz and the second moment upper bound.
+If all \(2^k\) raw differences vanish modulo \(q\),
+so does \(W\). Discard the \(O_k(1/n)\) probability of a
+repeated site in any of the tuples and take a union bound over
+the corners. As before, a fixed positive proportion of both
+populations separates this pair modulo \(q\).
+
+For larger \(s=\min(d',n/d')\) we use
+Lemma~\ref{lem:small}, taking its further typicality conditions
+at the prescribed common modulus \(q\). For a fixed pair the
+chance that fewer than \(3\delta_1m\) samples differ is at most
+\begin{equation}\label{eq:localcost}
+            \exp\big(-c_{12} m\ln(2+s)\big)
+\end{equation}
+for a sufficiently small \(\delta_1>0\). To see this, for
+large \(s\) the event requires agreement at at least half the
+positions. It has probability at most
+\(2^m(C_6s^{-a/2^k})^{m/2}\) when the base is below one.
+The probability of agreement at specified positions without
+replacement is at most the corresponding power of the
+population proportion. This proves the bound above a fixed
+cutoff. Below it use the constant separation just proved
+and the sampling estimate of Lemma~\ref{lem:sample}.
+
+Fix a typical \(X\). For each \(1\le t\le2r\), the logarithm
+of the number of competitors at distance \(t\) is at most
+\(C_2t\ln(e n/t)\), including the choice of a translation.
+For \(s=\min(t,n/t)\) and \(2r\le n/2\) we have
+\[
+       \frac{t\ln(e n/t)}{\ln(2+s)}
+          \le C_3 r\left(1+\frac{\ln(e n/r)}{\ln(2+r)}\right).
+\]
+Indeed if \(s=n/t\) the left side is \(O(t)\).
+Otherwise use monotonicity of \(t/\ln(2+t)\)
+for the term with \(\ln(e n/r)\), and
+\(t\ln(r/t)\le r/e\) for the other.
+Taking \(C_1\) large and using \eqref{eq:localcost} gives,
+except with probability \(\exp(-c_{11} m)\) over the design,
+distance at least \(3\delta_1m\) modulo \(q\) from every
+typical competitor of positive distance at most \(2r\).
+The summation over \(t\) is absorbed since the sample bound
+can be taken to exceed a sufficiently large multiple of
+\(\ln n\). This estimate is for the one fixed input.
+
+Fix the design and call a typical input good when this last
+property holds. The total probability cost of typical inputs
+that are not good, averaged over designs, is at most
+\(\exp(-c_{11}m)\). Any fixed atypical competitor of the
+prescribed histogram can be within radius \(r\) in \(d_+\)
+and within strictly less than \(\delta_1m\) in measured
+distance of good signals from at most one translation orbit.
+Otherwise two such good signals have \(d_+\) in \([1,2r]\)
+and measured distance less than \(2\delta_1m\).
+Count the probability of these inputs by at most \(n\) times
+the probability of atypical inputs, using histogram weights.
+This is rapid. All further moduli divisible by \(q\) preserve
+the observed differences.
+\end{proof}
+
+For instance when \(m\asymp n/\log n\), the theorem excludes
+rivals within \(c n/\log n\) changes at full precision
+for sufficiently small \(c>0\). With \(b\) low bits the
+radius may be reduced to the smaller of this radius and
+\(c'4^b\). The scale \(4^b\) comes from squaring the modulus \(2^b\).
+
+\section{Examples and limits of the argument}
+\paragraph{A sign example.}
+For the uniform alphabet \(\{-1,1\}\) and any fixed even
+\(k\ge4\), the failure probability is
+\[
+    2^{-n}\binom n{n/2}+O_A(n^{-A})
+\]
+for every fixed \(A\), with the binomial coefficient taken
+as zero at odd \(n\). This holds for the linear sample in
+Theorem~\ref{thm:main}. It also holds for the full collection
+of distinct-site template classes. For \(\{0,1\}\) the color
+exchange on a balanced set is a reflection about \(1/2\),
+so the calculation with \(k-1\) slots explains why it need
+not preserve these higher order observations.
+
+\paragraph{Why three slots matter.}
+Two separate uses of the extra slot are essential.
+With \(k=2\) the powers in the large-change argument leave
+no small factor on the correlations below \(a\).
+Also \eqref{eq:cliperror} has only one free Fourier factor
+after distinguishing \(f\), so the pointwise convolution
+bound there is unavailable. A result for pairs would need
+different arguments. No conclusion about the two-point
+minimum erasure problem follows.
+
+
+\paragraph{A converse for independent designs.}
+Here is the obstruction even for exact measurements. Fix $\varepsilon>0$ and suppose $m\le(2H(p)-\varepsilon)n/\log n$, where logarithms are to base two. With probability tending to one there are exponentially many candidate translation orbits. To see this, condition on any input-independent template list. Changing one letter affects at most $k$ summands in a measurement, each by a bounded amount. Expose the letters consecutively. The martingale increments of each reading have conditional ranges of bounded length $C_0$ by the same coupling. The exponential moment bound for a centered variable in an interval of length $C_0$ is $\exp(t^2 C_0^2/8)$, so a union bound puts every reading within $O(\sqrt{n\ln n})$ of its own mean except with probability $o(1)$. These integer windows and the polynomially many histograms give at most
+\[
+ 2^{(m/2)\log n+O(m\log\log n+\log n)}
+\]
+typical records. Outside another exceptional event of probability $o(1)$ an input has mass at most $2^{-n(H(p)-\varepsilon/8)}$ by the law of large numbers. Each record with fewer than $2^{\varepsilon n/8}$ candidate orbits contributes at most $n2^{\varepsilon n/8}$ such inputs. Multiplying the three bounds proves the assertion. Reducing measurements modulo prescribed integers only merges records. This converse also permits repeated templates.
+
+\paragraph{The sampling gap.}
+The fixed fraction \(c_7\) in Lemma~\ref{lem:sample} gives
+an exponential bound in the number of samples. This offsets
+an exponential number of ordered pairs when \(m\) is a
+sufficiently large multiple of \(n\). To reach the proposed
+scale \(n/\log n\) by a pair count one would need finer
+information on how many pairs agree on a given fraction of
+templates. A uniform bound tending to zero on agreement
+cannot hold even on a typical set. For instance on
+\(G=H\times\Z/2\Z\), shift the two layers of a signal by
+different elements of \(H\). Any template confined to one
+layer retains its reading, since its translates test the layers
+separately. Such templates have asymptotic proportion
+\(2^{1-k}\) among uniform \(k\)-sets. Fixed distinct shifts
+preserve the product input law, so both signals are typical
+with probability tending to one. They are inequivalent with
+probability tending to one. For a proposed translation, the
+relative permutation moves at least \(n/2\) sites, so a
+disjoint matching of at least \(n/6\) pairs gives an exponential
+bound as in the proof of Corollary~\ref{cor:sign}, with either
+sign. Sum over all proposed translations.
+
+
+\section{Finite checks}
+\paragraph{Small groups can behave differently.}
+For \(G=\mathbb F_2^3\) the alternating difference at order
+three is identically zero whenever the six sites at the corners
+are all distinct, for every real input. Each distinct triple
+spans an affine plane, and all triples with the same plane
+direction are translates: within a plane the omitted point
+can be translated to any other point. For any fixed direction,
+the indicator that the three sites lie in one of its cosets
+has the form
+\[
+          \tfrac14(1+\chi(a)\chi(b)+\chi(a)\chi(c)+\chi(b)\chi(c)),
+\]
+where \(\chi\) is the sign character of the quotient of order
+two. Each summand misses a slot. On distinct triples the
+order-three reading is a linear combination of these indicators,
+one for each direction. This explains the exact cancellation
+seen in the checks. The estimate on exceptional corners in
+Lemma~\ref{lem:small} is asymptotic.
+
+For the two-layer example take \(H=\Z/9\Z\) and interleave
+the two layers, taking layer zero first at each position.
+The binary word \(110001110010100100\) and the word obtained
+by moving only the second layer one step forward are not
+translates. Among the \(816\) triples of distinct positions
+there are \(168\) confined to one layer, and \(312\) with
+equal readings in total. The verification enumerates these
+triples and checks the first variation and the cube calculation
+on four further groups.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Triple classes & Directions & Corners & Variance range\\
+\midrule
+\(\Z/7\Z\)&5&98&37&14--140\\
+\(\Z/8\Z\)&7&128&148&0--102\\
+\(\mathbb F_2^3\)&7&128&148&0--0\\
+\(\mathbb F_3^2\)&12&162&442&12--162\\
+\bottomrule
+\end{tabular}
+\end{center}
+Directions here run through all nonzero ternary vectors of
+weight at most two in the test of Lemma~\ref{lem:mean}.
+For the last two columns take every 137th ordered selection
+of six distinct sites in lexicographic order, starting
+with the first. We report the variance of
+\(\Delta B_f\) before division by \(\sqrt t\), with
+\(f\) the difference of the first two unit vectors.
+The script compares direct evaluation on all sign inputs
+with the sum of squared coefficients after collecting
+monomials in \eqref{eq:star}.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{jk}
+P.~Jaming and M.~N.~Kolountzakis.
+\href{https://arxiv.org/abs/math/0207051}{Reconstruction of
+functions from their triple correlations}.
+arXiv:math/0207051.
+\bibitem{kk}
+T.~Keleti and M.~N.~Kolountzakis.
+\href{https://arxiv.org/abs/math/0603415}{On the determination
+of sets by their triple correlation in finite cyclic groups}.
+arXiv:math/0603415.
+\end{thebibliography}
+\end{document}

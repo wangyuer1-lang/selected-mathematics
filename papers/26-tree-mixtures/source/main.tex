@@ -1,0 +1,1417 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C05, 16T30, 62H30}
+% End of shared layout definitions.
+\usepackage{tikz}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sh}{\mathbin{\mathrm{sh}}}
+\newcommand{\ex}{\operatorname{exc}}
+\newcommand{\rnd}{\mathcal R}
+\newcommand{\br}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eqd}{\doteq}
+\newcommand{\Ch}{\mathcal C}
+\title{Four tree exposure records are independent and the first dependence has order nine}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Four tree exposure records are independent and the first dependence has order nine},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a uniformly random order of a tree, each vertex reports
+its number of earlier neighbours. Can two different mixtures
+of two trees give the same distribution of reports? We prove
+that any four nonisomorphic trees have linearly independent
+word enumerators. In particular the two-component law determines
+the trees and their mixing weights. The proof uses an observation
+at a vertex of weight at least two, a restriction on equal
+residual trees from pendant cuts, and an induction which keeps
+one-mark records together with the records of all descendant
+subtrees. The first dependence of any length occurs on nine
+vertices. Its unique relation up to scale equates two uniform
+mixtures of six trees. The four-term theorem is independent of
+the finite rank calculations.
+\end{abstract}
+
+\section{The mixture question}
+
+For a finite simple graph \(G\), order its vertices as
+\(v_1,\ldots,v_n\), and set
+\[
+ w_i=|\{j<i:v_jv_i\in E(G)\}|,\qquad
+ E_G=\sum_{\text{orders}}[w_1\cdots w_n].
+\]
+Brackets denote word basis vectors. The probability vector for
+one uniform order is \(E_G/n!\). We use nonempty trees and
+identify isomorphic trees.
+
+\begin{theorem}\label{main}
+For every set of at most four distinct trees \(T_i\), the
+vectors \(E_{T_i}\) are linearly independent over the reals.
+\end{theorem}
+
+\begin{corollary}\label{mixture}
+Among probability measures supported on at most two tree types,
+the distribution of one exposure word determines the measure.
+A single tree law cannot equal a mixture supported on three
+other trees either.
+\end{corollary}
+\begin{proof}
+Subtract the two measures and divide each remaining coefficient
+by the corresponding factorial. There are at most four terms.
+\end{proof}
+
+The question concerns the
+exact mixture distribution. The corollary identifies every
+positive mass, including the weights in an unequal mixture.
+The theorem is a statement about small subfamilies, as the
+following comparison shows.
+
+\begin{theorem}\label{first}
+Up to order eight all the tree records are independent. At
+order nine the \(47\) records have rank \(46\). The relation
+space is generated by the difference of two sums of six
+distinct records each, with no terms in common.
+\end{theorem}
+
+Trees of different orders have disjoint word lengths. The first
+theorem does not identify the least possible number of terms
+of a relation over all orders.
+
+\paragraph{Sources and proof strategy.}
+Wang~\cite{wang} proved tree reconstruction using shuffle
+multiplication and connected cuts. The proofs below include the
+root-orbit and marked-product arguments used in passing from
+single trees to mixtures. Passing from three terms
+to four permits two separate cancellations in a leading
+coefficient. The main extra tools here are as follows.
+\begin{itemize}
+\item Two or more units of weight at one vertex allow the
+recovery, by a linear map, of the full shuffle product of
+its marked branches (Lemma~\ref{repeat}).
+\item An ambiguity after removing a pendant piece of fixed
+size leaves room for only two pieces of that size in the
+whole tree (Lemma~\ref{two}). This also gives a restriction
+on products of differences at different roots of one tree.
+\item When the same surroundings occur in all four terms, we
+follow a smaller marked tree together with all its descendant
+counts (Lemma~\ref{descent}). A single marked class by itself
+is never assumed to be four-wise independent.
+\end{itemize}
+We work over \(\Q\). All matrices of enumerators have rational
+entries, so the resulting rank assertions hold over \(\mathbb R\).
+
+\section{Linear observations from words}\label{words}
+
+\subsection{Lie tests and connected blocks}
+
+For a tree \(T\) with nonnegative integer weights \(\lambda_v\)
+add \(\lambda_v\) to the letter reported at \(v\). Write
+\(E_{T,\lambda}\) for this enumerator. Define
+\[
+ C(B,x)=E_{B,\mathbf1_x},\qquad
+ q_h(B,x)=q(E_{B,h\mathbf1_x}),\qquad
+ \xi(B,x)=q_1(B,x).
+\]
+Here \(q\) is the quotient of the positive-length shuffle
+algebra by the space of shuffle products of two positive-length
+elements. The shuffle product sums all interleavings with
+multiplicity. In particular a disjoint union of weighted graphs
+gives the shuffle product of their enumerators.
+
+We recall the word facts used below. Pair words with
+concatenation polynomials by the orthonormal word basis.
+The coproduct dual to shuffle is multiplicative for
+concatenation, with letters primitive. Hence every Lie bracket
+in letters annihilates proper shuffle products. In each
+bidegree of length and letter sum the dual of the quotient is
+the space of Lie tests. In fact the Poincar\'e--Birkhoff--Witt
+theorem~\cite{reut} gives a basis of ordered products of a
+homogeneous free Lie basis. Dually the shuffle algebra is
+polynomial on variables dual to the individual Lie basis
+elements. To see this, pair a shuffle monomial of such dual
+variables with an ordered product. The primitive coproduct
+distributes its Lie factors to the slots and preserves their
+order within each slot. The answer is zero unless the lists
+agree as multisets, when it is the product of the multiplicity
+factorials. Thus one can regard \(q\) as keeping the linear
+part in these variables. All uses involve finite bidegrees.
+
+On any consecutive blocks of fixed lengths in an order, fix
+the vertex set in each block. The contributions factor into
+enumerators of the induced graphs, with each vertex receiving
+its original weight and one extra unit per edge to an earlier
+block. Taking a Lie test on every block requires each to be
+connected. For a connected tree block of length \(l\), the
+letter sum minus \(l-1\) is its total weight including incoming
+edges. We call this number the incoming total when the initial
+weight convention is understood.
+
+For tests, let the excess be the letter sum minus length.
+In a PBW order put positive excess first, zero next and
+negative last. On an unweighted tree every nonempty prefix
+has strictly negative excess. Its enumerator therefore pairs
+to zero with every ordered product starting with nonnegative
+excess. As the total excess is \(-1\), the only remaining
+products have one Lie factor. This recovers \(E_T\) linearly
+from \(q(E_T)\), the critical section of~\cite{wang}.
+
+Use independent commuting variables \(Y_w\) indexed by words,
+of weight their length. Put
+\[
+                 Y(T)=\sum_w [w]E_T\,Y_w ,
+\]
+where \([w]E_T\) denotes coefficient extraction. This is a
+linear form, in a separate ring from the shuffle coordinates.
+It can be read from any connected weighted tree class after
+recording the incoming total \(d\). Indeed, lower one letter
+\(j\) by one with multiplier \(j\), summing over positions
+and ignoring zero letters. This is a shuffle derivation.
+On an enumerator it deletes an edge or lowers a unit of
+weight, with the indicated multiplicities. Each tree edge
+deletion vanishes in the quotient. After \(d\) applications
+and division by \(d!\) we have \(q(E_T)\). Sending all
+variables of weight \(l\) to \(1/l!\) normalizes \(Y(T)\)
+to one.
+
+\subsection{Connected subsets and rooted factors}
+
+For nonempty connected vertex sets \(A\) use the product
+\[
+                 M_T(A)=\prod_{B\in\operatorname{Comp}(T-A)} Y(B).
+\]
+Let \(F(T)\) be the sum of these products and \(R(T,x)\)
+the sum for \(A\ni x\). We also use \(R_{v,x}(T)\) for sets
+containing \(v,x\). For a rooted tree \(D=(B,x)\) abbreviate
+\(R(D)=R(B,x)\), \(Y(D)=Y(B)\), and set
+\[
+ L(D)=Y(B)+R(B,x),\qquad
+ R(D)=\prod_{U\in\br(D)}L(U),                                 \tag{1}\label{prod}
+\]
+where \(\br(D)\) is the multiset of its child trees rooted
+at the neighbours of \(x\). The identity follows by either
+omitting each branch or keeping its root.
+Both \(R\) and \(L\) have constant term one. Each \(L(D)\)
+is irreducible, being linear with a nonzero constant leading
+coefficient in a variable of weight \(|D|\). The terms of
+\(R(D)\) have total weight at most \(|D|-1\). Consequently
+both \(R\) and \(L\) distinguish rooted trees. Factorization
+recovers all child factors and deletion of a factor's
+highest-weight part gives its rooted polynomial recursively.
+
+\begin{lemma}\label{prune}
+The observations \(F(T)\) and \(R(T,x)\) are linear outputs
+of \(q(E_T)\) and of \(\xi(T,x)\), respectively, at fixed
+order.
+\end{lemma}
+\begin{proof}
+Use the connected pruning argument of~\cite{wang}.
+Split a word into two consecutive nonempty blocks, subtract
+the flipped split and pass to \(q\) in each slot. This
+operation descends to \(q\) since its dual on Lie tests
+is their bracket. Repeat on the retained last slot to peel
+\(l\) pieces, keeping a nonempty final tree \(A\). Every
+peeled piece and every remainder must be connected. For
+each split of a tree exactly one edge crosses. One sign
+puts an incoming unit on the remaining side, the opposite
+sign on the peeled side.
+
+Read \(Y\) on each peeled piece after lowering. On the final
+piece read \(t^d\) after normalization, using its incoming
+total. For fixed peeled sets the two signs at each split
+supply \(t-1\) if its remaining endpoint is in \(A\),
+and \(1-1\) otherwise. A surviving tuple is precisely an
+ordering of the components of \(T-A\). All \(l!\) orders work.
+The initial unit at \(x\), if present, contributes a further
+\(t\) exactly when \(x\in A\). Divide by \(l!(t-1)^l\)
+and in the marked case take the coefficient of \(t\).
+Summing also the term for \(l=0\) gives the claim.
+\end{proof}
+
+For later use an unmarked tree gives two oriented edge
+observations. At any split sizes, read the first part by \(Y\)
+and the second by \(\xi\) with its mark at the cut endpoint.
+This gives the sum of \(Y(U)\otimes \xi(V)\) over the cuts
+of those sizes, each side rooted at the cut when required.
+At equal sizes both orientations occur. One may normalize
+the first factor to one.
+
+\section{A repeated mark and four independent products}
+\label{repeated}
+
+We call a family \(r\)-wise independent when every subfamily
+of at most \(r\) distinct indices is linearly independent.
+We first work under the induction hypothesis
+\[
+  \text{the unrooted records are four-wise independent
+  through order }m.                                      \tag{2}\label{IH}
+\]
+By separation of lengths we can mix orders in this statement.
+In the final induction we use \(m=n-1\).
+
+A tree has a unique strict centroid if some vertex has all
+branches strictly smaller than half its order. Otherwise
+there is a unique balanced edge splitting it into equal
+halves. These alternatives follow by walking towards a side
+larger than half while there is one. At a vertex incident with
+an equal split no other direction can have that size. All
+other edges then have a side strictly contained in one half.
+
+\begin{lemma}[Root orbits]\label{orbit}
+Under~\eqref{IH}, for a fixed tree \(B\) of order at most
+\(m\) the polynomials \(R(B,x)\), one per vertex orbit,
+are linearly independent. The same holds for \(\xi(B,x)\).
+The family \(\xi\) over all rooted trees through order \(m\)
+is three-wise independent.
+\end{lemma}
+\begin{proof}
+Fix a vertex \(v\) first and take representatives for the
+orbits of the subgroup fixing \(v\). The functions
+\(f_x=R_{v,x}(B)/R(B,v)\) have \(f_v=1\). For \(x\) in the
+child tree \(D=(A,u)\) at \(v\),
+\[
+               f_x=\frac{R(D)}{L(D)}
+                    \frac{R_{u,x}(A)}{R(D)}.
+\]
+Use induction on the order. In a rational relation choose
+a child type of greatest order \(b\) with a nonzero coefficient.
+Identical children can be permuted, so one copy suffices.
+Over the field of variables of weights below \(b\), the
+denominators of the order-\(b\) groups are nonassociated
+affine factors. Indeed proportional linear parts force
+the same unrooted tree by~\eqref{IH} and normalization,
+and equal lower parts then force equal rootings. Clear these
+denominators and reduce modulo the chosen one. Only that
+group survives, and its numerator is independent of weight-\(b\)
+variables. Independence inside \(D\) eliminates the group.
+This leaves only the constant function.
+
+At a strict centroid \(v\), setting all variables of weight
+at least \(|B|/2\) to zero in \(R(B,x)\) gives \(R_{v,x}(B)\).
+In the balanced case write \(U,V\) for the rooted polynomials
+of the two halves at the cut endpoints. In a proposed relation
+let \(X,Z\) be the corresponding sums on the two halves with
+the endpoint and the chosen vertex both required. Suppress
+variables above half size, and send each half-size form
+\(Y\) to the same indeterminate by normalization. Only sets
+meeting at least one endpoint survive. The constant and linear
+coefficients of the relation give
+\[
+                      XV+ZU=0,\qquad X+Z=0 .
+\]
+If \(U\ne V\) both sums are zero. If \(U=V\) we can choose
+all representatives in one half and get the same conclusion.
+The fixed-vertex result applies on each half.
+
+Lemma~\ref{prune} proves the assertion for \(\xi\) on one
+tree. For a relation of at most three rooted types, lower to
+\(Y\). The coefficients of each underlying tree sum to zero
+by~\eqref{IH}. With no zero coefficients only a single
+underlying tree is possible.
+\end{proof}
+
+\begin{lemma}[Reading a repeated mark]\label{repeat}
+For \(h\ge2\), \(q_h(T,x)\) gives, by a linear map, the
+entire shuffle product
+\[
+                     P(T,x)=\mathop{\prod\nolimits^{\sh}}_{D\in\br(T,x)} C(D).
+\]
+Here \(C(D)\) denotes the record with one incoming unit at
+the root of \(D\). An empty product is one.
+\end{lemma}
+\begin{proof}
+A word of \(C(D)\) has total excess zero and no prefix of
+positive excess. The latter follows because a nonempty prefix
+induces a forest with at most one initial unit. Both properties
+persist in a shuffle product. In the PBW order of Section~\ref{words}
+it therefore suffices to test \(P(T,x)\) on concatenations
+\(L_1\cdots L_a\) of homogeneous Lie elements of excess zero.
+A positive first factor would give zero and the total excess
+rules out negative factors in the remaining products.
+
+Use the single Lie test
+\[
+                     [\cdots[[[h],L_1],L_2],\ldots,L_a]
+\]
+on the repeated-mark class, with \([h]\) the singleton letter.
+Every term having a Lie factor \(L_i\) first vanishes. In
+fact the initial block would have to be connected, and its
+excess would be either \(-1\) or \(h-1\) according as it
+avoids or contains \(x\). Only the term
+\([h]L_1\cdots L_a\) remains. Its first letter forces \(x\)
+to be first. The suffix is exactly the stated product.
+The empty suffix uses just the singleton test. This proof
+also explains the need for \(h\ge2\).
+\end{proof}
+
+\begin{lemma}[Products of marked records]\label{fourP}
+Under~\eqref{IH}, shuffle products of the \(C(D)\) with
+\(|D|\le m\), indexed by distinct finite multisets, are
+four-wise independent. In particular \(q_h(T,x)\) for
+\(h\ge2\) is four-wise independent on rooted trees of orders
+at most \(m+1\), for each fixed \(h\).
+\end{lemma}
+\begin{proof}
+We will use a monomial fact repeatedly. If a family of
+linear forms is \(r\)-wise independent, its products indexed
+by distinct multisets are \(r\)-wise independent. Separate
+degrees and cancel the common monomial. Set a factor
+occurring in at least one term to zero. At least one and
+at most \(r-1\) terms survive, with distinct multisets in
+the remaining labels. On this hyperplane the other forms
+are \((r-1)\)-wise independent, by lifting a relation and
+adjoining the chosen form. This proves the fact by induction,
+starting with nonvanishing for \(r=1\).
+
+Now induct on the greatest permitted order \(l\) of a factor.
+For \(l=0\) there is only one product. In the shuffle polynomial
+coordinates of length \(l\), with all shorter variables in the
+coefficient field, \(C(D)\) of order \(l\) is an affine form
+with linear part \(\xi(D)\). Homogenize and include the
+homogenizing variable. Any four of these forms are independent.
+Indeed Lemma~\ref{orbit} covers every selection using the
+homogenizing variable and every selection of at most three
+other forms. In a dependence of four other forms the linear
+parts would have rank three, so the coefficients could be
+taken rational by the one-dimensional kernel. Dehomogenize.
+The result is a rational dependence of four \(C(D)\) in the
+shuffle algebra.
+
+Deleting a first letter 1, with zero for the empty word
+and all other initials, is a shuffle derivation. It sends
+\(C(D)\) to \(P(D)\) since only the root can report an
+initial 1. Four different rooted trees have different
+multisets of children. Thus we would have a relation of four
+distinct lower products, against the induction hypothesis.
+
+Finally group the original products by their order-\(l\)
+multisets. Their distinct top products are independent over
+the shorter field by the monomial fact, homogenizing to one
+degree. Within each group use independence on the shorter
+products. This proves the induction. The last assertion
+follows from Lemma~\ref{repeat}.
+\end{proof}
+
+\section{Two restrictions from pendant pieces}
+
+An oriented side of an edge is the component on one chosen
+side after deleting the edge, rooted at the endpoint on that
+side. Call it a pendant \(s\)-piece when it has \(s\) vertices
+and \(s\) is at most half the tree order. At equality count
+both orientations. For each fixed \(s\) these pieces are
+disjoint. More generally two edge sides are disjoint, nested,
+or have union the whole tree. This follows by looking at
+the path between their edges.
+
+\begin{lemma}[Fixed attachment]\label{attach}
+Adjoin a fixed nonempty rooted tree \(S\) by one edge from
+its root to a vertex \(x\) of a fixed tree \(B\). The
+unrooted result determines the orbit of \(x\) in \(B\).
+\end{lemma}
+\begin{proof}
+This is a special case of the interchange theorem of
+Krasikov~\cite{kras}. Here is a direct inventory proof.
+Write \(s=|S|\), \(m=|B|\). For increasing
+\(t\le\lfloor m/2\rfloor\) recover the rooted \(t\)-piece
+of \(B\) containing \(x\), if present, with the position
+of \(x\) in it up to rooted automorphisms.
+
+From the rooted \(t\)-piece inventory of the enlarged tree
+subtract the known sides inside \(S\) away from \(B\),
+including the whole of \(S\) at \(t=s\). The remainder
+is the inventory in \(B\) minus the piece containing \(x\),
+plus the old \((t-s)\)-piece containing \(x\) augmented
+at \(x\) by \(S\), if such a piece exists. The plus term
+is already known. This determines the missing rooted type.
+Within that type the largest earlier piece containing \(x\)
+is exactly the child containing \(x\), with the position
+already known. If none occurred, \(x\) is the root. Equal
+children are interchangeable. At the final step the largest
+piece found locates \(x\) in a centroid branch or a balanced
+half. If none occurred, \(x\) is the strict centroid.
+\end{proof}
+
+\begin{lemma}[Number of pieces]\label{two}
+Let \(s<N/2\) in a tree \(H\) of order \(N\). If two
+pendant \(s\)-pieces in distinct edge orbits leave isomorphic
+unrooted trees when removed, there are exactly two pendant
+\(s\)-pieces in \(H\). In particular a given residual type
+can come from at most two orbits, also at equality \(2s=N\).
+\end{lemma}
+\begin{proof}
+Call the two pieces \(U,V\). They have different rooted types.
+Otherwise delete both. In the common remaining tree, attaching
+one copy at either of the two positions gives isomorphic
+trees. Lemma~\ref{attach} makes the positions equivalent.
+To see the exchange explicitly, a tree admits an automorphism
+interchanging any two vertices in the same orbit. Root it
+at its centroid, inserting a midpoint if balanced. At the
+first split of the two root paths, swap the two children
+by a rooted isomorphism carrying one position to the other
+and its inverse. This also works after suppressing the
+inserted midpoint. Coincident positions allow direct
+exchange of the two copies.
+
+Suppose a third \(s\)-piece \(W\) exists. We will construct
+disjoint pendant pieces \(U_j,V_j\) of orders \(js\) for all
+\(j\ge1\), avoiding \(W\). Each contains exactly one
+\(s\)-piece of \(H\), respectively \(U,V\), and they have
+different rooted types. Start with \(U,V\).
+
+At step \(j\) one has \(N\ge(2j+1)s\). Compare the rooted
+inventories of pieces of order \(js\) in \(H-U\) and \(H-V\).
+Removal of \(U\) loses exactly \(U_j\) from this inventory.
+Any new piece must come from an original edge side of size
+\((j+1)s\) containing \(U\). The corresponding statements
+hold for \(V\). The two inventories after deletion are equal,
+so a new side is required on each side of the comparison.
+Indeed the types lost are different and the total numbers
+lost are equal.
+
+Choose one such original side \(U_{j+1}\). It contains
+\(U_j\) by nesting, since their sizes sum to at most \(N\)
+and they intersect. It cannot contain any other \(s\)-piece.
+Such a piece would have to be disjoint from \(U_j\), leaving
+two proper inward subtrees which exhaust \(U_{j+1}\)
+and omit its attachment vertex. More explicitly, neither
+proper side contained in \(U_{j+1}\) can contain the endpoint
+of the edge to its exterior. This is impossible. Nor can
+an \(s\)-piece meet \(U_{j+1}\) only partially, by the
+same size and nesting test. Thus \(U_{j+1}\) avoids \(W,V\).
+The corresponding \(V_{j+1}\) avoids \(W,U\).
+They are distinct and cannot cover \(H\) since both avoid
+\(W\). They are therefore disjoint, hence each smaller
+than half. Their rooted types differ since their unique
+inward \(s\)-pieces differ. This completes the impossible
+induction. At a balanced edge the assertion on orbits is
+immediate.
+\end{proof}
+
+The control of the total number of pieces will matter when
+two different residual types occur in a single tree.
+
+\subsection{Products of differences at roots}
+
+\begin{lemma}\label{chord}
+Assume~\eqref{IH} and fix a tree \(B\) of order \(b\le m\).
+Use one \(x\) from each vertex orbit and abbreviate
+\(R_x=R(B,x)\). Over the field \(K\) of all variables of
+weight strictly below \(b/2\), any three distinct \(R_x\)
+are affinely independent.
+
+In particular, for fixed \(z\), products of a fixed number
+of the differences \(R_x-R_z\), \(x\ne z\), determine their
+index multiset. If two distinct monic products of the same
+degree
+\[
+                    Q_i(u)=\prod_x(u+R_x)^{m_{i,x}}
+\]
+are subtracted, the multiplicity of \(u+R_z\) in \(Q_1-Q_2\)
+is exactly \(\min(m_{1,z},m_{2,z})\).
+\end{lemma}
+\begin{proof}
+Each \(R_x\) is affine linear in the variables of weights
+at least \(b/2\), since two omitted components of these
+orders leave no room for the retained root.
+
+Suppose we have an affine relation of three terms over \(K\).
+Distinct polynomials cannot occur alone in a two-term affine
+relation, so all three coefficients are nonzero. Let \(l\)
+be the largest order of a branch at the three roots. Then
+\(l\ge b/2\), since at most one vertex is a strict centroid.
+Each root with such a branch \(C\) has just one, and
+\[
+       R_x=a_x\big(Y(C)+R(C,p_x)\big),\qquad
+       a_x=R(B-C,x),\qquad s=b-l,                           \tag{3}\label{large}
+\]
+where \(p_x\) is its neighbour in \(C\). The multiplier
+\(a_x\) uses only weights below \(s\).
+
+Compare the weight-\(l\) variables. By~\eqref{IH} each
+unrooted \(C\) at this level has to occur at least twice.
+Lemma~\ref{two} gives at most two orbits with a fixed \(C\),
+as the root is the endpoint on the removed side.
+Thus two roots \(x,y\) have the same \(C\) and \(z\) has
+smaller branches. In particular \(l>b/2\). The affine
+relation must read
+\[
+                a_y R_x-a_xR_y=(a_y-a_x)R_z .             \tag{4}\label{aff}
+\]
+Let \(p\) count the pendant \(s\)-pieces in \(B\).
+The vertex \(z\) belongs to none, as otherwise it has a
+branch of order at least \(l\). The ordinary degree of
+\(R_z\) in the variables of weight \(s\) is exactly \(p\).
+All \(p\) pieces can be omitted together, and the coefficients
+are nonnegative. In \(R(C,p_x)\) the same degree is at most
+\(p-1\). Each omitted component of order \(s\) is also a
+pendant piece of \(B\) away from \(p_x\), distinct from
+the one already removed. This applies to \(y\) as well.
+The \(Y(C)\) terms cancel on the left of~\eqref{aff}.
+Comparison of degrees therefore forces \(a_y=a_x\), which
+would imply \(R_x=R_y\). This proves the affine assertion.
+
+For fixed \(z\) any two of the differences are linearly
+independent over \(K\). At most one is constant over \(K\).
+All the nonconstant ones are nonassociated irreducible
+affine factors over \(K\). Unique factorization recovers
+their multiplicities and the prescribed number of factors
+accounts for the possible constant one. Finally cancel the
+common power of \(u+R_z\) in the two products. If one still
+vanishes at \(-R_z\), the other does not. If neither does,
+equality there would give identical remaining multisets by
+the assertion on differences.
+\end{proof}
+
+\section{A rooted descent with descendant counts}\label{desc}
+
+For a rooted tree \(D=(T,x)\) orient the edges away from
+the root. Every vertex other than \(x\) heads a subtree
+consisting of itself and all its descendants. Define
+\[
+ J_j(D)=\sum_{\substack{U\text{ such a subtree}\\ |U|=j}}
+                        \xi(U).
+\]
+Write \(M(D)\) for the largest order of a child, or zero
+if there is none. Then \(J_j(D)=0\) for \(j>M(D)\).
+
+\begin{lemma}\label{descent}
+Under~\eqref{IH}, on rooted trees of a common order \(d\le m\)
+the vectors
+\[
+                    \big(\xi(D),J_1(D),\ldots,J_{d-1}(D)\big)
+\]
+are four-wise independent.
+\end{lemma}
+\begin{proof}
+Suppose there is a relation with nonzero coefficients \(c_i\)
+on at most four distinct rooted trees \(D_i\). Choose the
+least possible \(d\). Lowering \(\xi\) to \(Y\) groups the
+indices by underlying tree with coefficient sum zero in
+each group. One group alone is impossible by
+Lemma~\ref{orbit}. Thus there are two groups of size two.
+In particular at least one root is not a strict centroid.
+Put \(b=\max_i M(D_i)\ge d/2\). Each participant reaching
+\(b\) has a unique such child \(B_i\). Denote the rooted
+tree left after removing it by \(S_i\).
+
+Apply the antisymmetrized connected split to \(\xi(D_i)\)
+with one block of order \(b\) and incoming total zero
+and the other of order \(d-b\) and total two. The zero block
+must occur first, avoiding the mark. It is a descendant
+subtree of size \(b\), hence a whole maximal child. The
+remaining mark and the cut unit are both at the original
+root. With \(I\) the indices reaching \(b\), this gives
+\[
+                 \sum_{i\in I}c_iY(B_i)\otimes q_2(S_i)=0.
+\]
+By~\eqref{IH} and Lemma~\ref{fourP} coefficients sum to
+zero by the pair (unrooted \(B_i\), rooted \(S_i\)).
+A single group is impossible, because \(J_b\) gives
+\(\sum_{i\in I} c_i\xi(B_i)=0\) and the rootings in that
+group are distinct on one underlying tree. Hence all four
+indices occur, in two groups. Relabel these as \(1,2\)
+and \(3,4\). Write \(S=S_1=S_2\) and \(S'=S_3=S_4\),
+using equality for rooted isomorphism.
+
+Using \(J_b\) with Lemma~\ref{prune}, then \(\xi(D_i)\)
+with~\eqref{prod}, gives the two identities
+\[
+ \sum_i c_iR(B_i)=0,\qquad \sum_i c_i R(S_i)L(B_i)=0 .
+\]
+The \(Y(B_i)\) terms cancel within each pair. Subtracting
+\(R(S')\) times the first equation leaves
+\[
+                   c_1\big(R(S)-R(S')\big)
+                        \big(R(B_1)-R(B_2)\big)=0.
+\]
+Thus \(S=S'\). The rooted \(B_i\) are now all distinct.
+For \(j<b\) the terms in \(J_j(D_i)\) from the fixed \(S\)
+cancel, leaving the same relation for \(J_j(B_i)\).
+Together with the \(J_b\) equation this contradicts minimality
+of \(d\).
+\end{proof}
+
+Here is how we use this lemma on an unrooted tree. Suppose
+each tree in a proposed relation consists of a fixed rooted
+tree \(H\) joined by a single edge to a rooted \(D_i\) of
+order \(d\le m\). Suppose that \(|H|\ge\max_i M(D_i)\)
+and that the relation already gives
+\(\sum_i c_i\xi(D_i)=0\). For \(j\le\max_i M(D_i)\),
+take the oriented edge observation of Section~\ref{words}
+on the side of order \(j\), normalizing its complement.
+Here \(j<d\), \(j\le |H|\). An orientation in \(H\) towards
+\(D_i\) would contain all \(d\) vertices, and one in \(D_i\)
+towards \(H\) would have at least \(|H|+1\) vertices.
+The edges of \(H\) towards its own descendants and the
+possible side \(H\) of the joining edge contribute constants,
+which cancel since \(\sum_i c_i=0\). The remaining sum
+is the relation on \(J_j(D_i)\). Lemma~\ref{descent}
+therefore excludes such a relation when the rooted \(D_i\)
+are distinct. We call this the fixed attachment deduction.
+
+\section{Comparing the largest factors}\label{algebra}
+
+Fix \(b\le m\). For each underlying tree \(D\) of order \(b\)
+write \(y_D=Y(D)\), \(r_{D,x}=R(D,x)\), with \(x\) running
+over its root orbits. In this section work in the variables
+of weight \(b\) over the field of all smaller variables.
+For a multiset \(M\) of \(k\) rooted order-\(b\) trees put
+\[
+ \begin{aligned}
+ Q_M&=\prod_{D,x}(y_D+r_{D,x})^{m_{D,x}},&
+ U_M&=\prod_D y_D^{m_D},\qquad m_D=\sum_x m_{D,x},\\
+ S_D(M)&=\sum_x m_{D,x} r_{D,x}. &&
+ \end{aligned}                                               \tag{5}\label{notation}
+\]
+Here \(m_{D,x}\) are the multiplicities. For two different
+multisets \(M_1,M_2\) with the same \(U\), write
+\(\Delta S_D=S_D(M_1)-S_D(M_2)\).
+The part of degree \(k-1\) of \(Q_{M_1}-Q_{M_2}\) is
+\[
+            U\sum_D\frac{\Delta S_D}{y_D}.                \tag{6}\label{poles}
+\]
+The nonzero coefficients correspond precisely to the
+underlying types whose rootings differ, by Lemma~\ref{orbit}.
+The expression is nonzero, by reducing after clearing a
+single simple pole. We will use the same observation with
+\(\sum_x m_{D,x}\xi(D,x)\) in place of \(S_D\).
+
+\begin{lemma}[One list of unrooted factors]\label{common}
+For fixed \(U\), the polynomials \(Q_M\) of~\eqref{notation}
+are four-wise independent over the rational constants.
+\end{lemma}
+\begin{proof}
+Write \(V_M=\sum_D S_D(M)/y_D\). The next two coefficients
+of \(Q_M/U\), obtained by putting a formal parameter on
+each \(r_{D,x}\), are \(V_M\) and
+\[
+          \tfrac12\left(V_M^2-
+             \sum_{D,x}m_{D,x}r_{D,x}^2/y_D^2\right).
+\]
+A relation on these products has coefficients summing to
+zero. The first coefficient, simple poles and
+Lemma~\ref{orbit} give the same relation on every
+multiplicity. The second coefficient thus gives the
+relation on the squares \(V_M^2\), also when \(k=1\).
+The numbers \(V_M\) in the rational function field are
+distinct by~\eqref{poles}. Hence one, two or three terms
+are impossible by the Vandermonde determinant.
+
+For four terms a one-against-three equality of normalized
+positive mixtures would force the three values to coincide
+by zero variance. The field can be evaluated on real points
+avoiding all poles and pairwise coincidences. In a two-against-two
+equality use weights \(\alpha,1-\alpha\) and
+\(\beta,1-\beta\). Equality of means and variances gives
+\[
+             \alpha(1-\alpha)(V_1-V_2)^2
+             =\beta(1-\beta)(V_3-V_4)^2 .
+\]
+The two differences are therefore proportional by a real
+constant. With the mean identity all four values lie on
+one affine line over the real constants. The linear map from
+multiplicity arrays to \(V\) is injective also over real
+constants by the same pole and orbit argument. Thus the
+four integer arrays lie on a line. They are integer translates
+of one of them by distinct multiples of a primitive integer
+direction. Their products are a common factor times distinct
+integer powers of one nonconstant rational function, by
+unique factorization. Such powers cannot satisfy a scalar
+relation, since the rational function takes infinitely many
+values. This proves the claim.
+\end{proof}
+
+\begin{lemma}[Two different lists]\label{different}
+Suppose \(U_{M_1}=U_{M_2}=U\) and
+\(U_{M_3}=U_{M_4}=U'\ne U\), with \(k\) factors throughout.
+If the two nonzero differences
+\[
+                   Q_{M_1}-Q_{M_2},\qquad Q_{M_3}-Q_{M_4}
+\]
+are proportional over the smaller field, there is a single
+rooted multiset of \(k-1\) factors common to all four.
+Each remaining factor has the same underlying type as its
+partner, and these two underlying types differ.
+\end{lemma}
+\begin{proof}
+For each pair write \(I\) for the nonempty support of its
+\(\Delta S_D\), adding primes for the second pair. In the
+expression~\eqref{poles} the exact multiplicity of \(y_D\)
+is \(m_D-\mathbf1_{D\in I}\) for every underlying type.
+For \(D\in I\) this follows from its pole. For \(D\notin I\)
+the sum of fractions remains nonzero on \(y_D=0\), since
+the denominators there are nonzero and pairwise
+nonproportional by three-wise independence. The multiplicities
+agree for the two pairs, so
+\[
+       \frac{U}{\prod_{D\in I}y_D}=
+       \frac{U'}{\prod_{D\in I'}y_D},\qquad |I|=|I'|.
+\]
+If \(|I|\ge2\), the remaining numerator
+\[
+               \sum_{D\in I}\Delta S_D
+                         \prod_{E\in I\setminus\{D\}}y_E
+\]
+determines \(I\) even up to a nonzero scalar. On the intersection
+\(y_A=y_B=0\) for distinct labels it vanishes identically
+exactly when both are in \(I\). If just one is in \(I\)
+its term survives. If neither is present, use the simple
+poles on the intersection. The other forms restrict there
+to nonzero pairwise nonproportional forms by~\eqref{IH}.
+The vanishing intersections recover \(I\), which would
+force \(U=U'\).
+
+Thus \(I=\{D\}\), \(I'=\{D'\}\), with \(D\ne D'\).
+The lists differ by exchanging one underlying \(D\) for
+one \(D'\). Factor out from the first difference all forms
+of types other than \(D\). The remaining nonzero difference
+depends only on \(u=y_D\), with degree \(m_D-1\).
+In the second difference there are \(m_D-1\) fixed
+affine factors of type \(D\). They divide the first difference
+and cannot divide the factors of any other type.
+By Lemma~\ref{chord} their full multiplicities occur in
+both products of the first pair. The argument at \(D'\)
+is identical. At all other types the fixed rooted factors
+must agree by unique factorization, since a nonzero
+polynomial in one form cannot have an affine factor whose
+linear part is independent of that form. This gives the
+common rooted list.
+\end{proof}
+
+\section{The induction on tree order}\label{induction}
+
+\subsection{Data at the centre}
+
+Assume a relation on at most four distinct trees \(T_i\) of
+the same order \(n\), with all coefficients nonzero. We can
+assume \(n\ge3\) and use~\eqref{IH} with \(m=n-1\). The
+coefficients sum to zero, by normalization. The following
+single polynomial \(P^*(T)\) is available linearly in \(E_T\).
+At a strict centroid \(c\) put \(P^*(T)=R(T,c)\).
+At a balanced edge with rooted halves \(D,D'\) put
+\(P^*(T)=L(D)L(D')\).
+Indeed in \(F(T)\) suppress individual variables of weight
+greater than \(n/2\). A surviving set contains the strict
+centroid or, in the balanced case, meets at least one cut
+endpoint. The latter polynomial is
+\[
+            R(D)R(D')+Y(D)R(D')+Y(D')R(D).
+\]
+The equal split of the unmarked word into two connected
+blocks, lowering the second and dividing the symmetric
+product by two, adds \(Y(D)Y(D')\) in the balanced case
+and zero otherwise.
+
+Call the rooted centroid branches, or the two rooted halves,
+the arms of \(T\). Let \(b\) be the maximum arm order over
+the relation, and \(k_i\) the number of order-\(b\) arms of
+\(T_i\). Write \(k=\max_i k_i\). The coefficients sum to
+zero in each group with the same multiset of unrooted arms.
+To see this, take the highest total weight, assigning weight
+\(|w|\) to \(Y_w\). Balanced trees have leading weight \(n\),
+strict trees \(n-1\). In weight \(n\) the products of
+unrooted forms for distinct balanced pairs are four-wise
+independent by~\eqref{IH} and the monomial fact in
+Lemma~\ref{fourP}. For strict trees one must also separate
+the balanced contributions at weight \(n-1\). At that
+weight a balanced product necessarily retains a whole
+half as a factor, since losing both highest parts costs at
+least two. Suppressing half-size variables removes these
+terms without changing any strict product. Apply the same
+monomial fact in weight \(n-1\). In particular each nonempty
+group by \(k_i\) has at least two terms.
+
+Write \(M_i\) for the rooted list of the \(k_i\) largest
+arms of order \(b\), \(U_i=U_{M_i}\). In a strict tree
+let \(S_i\) be the rooted tree left at the centroid after
+removing those arms. Put \(A_i=R(S_i)\). In the balanced
+case when \(b=n/2\) take \(S_i\) empty and \(A_i=1\).
+We have
+\[
+                    P^*(T_i)=A_i Q_{M_i}.                \tag{7}\label{center}
+\]
+The smaller trees at a strict centre have all their
+remaining child orders below \(b\).
+
+For every \(j\le b\) the oriented cut observation gives
+the sum of \(\xi\) of all sides of order \(j\). For \(j=b\)
+this gives in particular
+\[
+             \sum_i c_i\sum_{D\in M_i}\xi(D)=0 .           \tag{8}\label{total}
+\]
+Every side of this maximum order is a whole arm. The
+description includes both orientations in a balanced tree.
+
+\begin{lemma}\label{peels}
+Suppose \(b<n/2\). For \(1\le t\le k\) we have the relation
+\[
+ \sum_i c_i\!\!
+   \sum_{\substack{I\subseteq M_i\\ |I|=t}}
+        \left(\prod_{D\in I}Y(D)\right)
+       \otimes q_t(T_i-I,c_i^*)=0.                         \tag{9}\label{multi}
+\]
+Here \(c_i^*\) denotes the centroid vertex, \(I\) selects
+occurrences, and \(T_i-I\) deletes their vertices.
+For \(t\ge2\) the last class can be replaced by the full
+shuffle product \(P(T_i-I,c_i^*)\).
+\end{lemma}
+\begin{proof}
+Use consecutive blocks of sizes \(b,\ldots,b,n-tb\), taking
+connected projections. Require zero incoming total in
+each of the first \(t\) blocks, which prevents any edges
+between them. As the remainder is connected, each has just
+one edge to it. They are therefore whole order-\(b\) arms.
+The \(t\) incoming units on the remainder all land at the
+centroid. Read the unrooted forms on the first blocks and
+divide their product by \(t!\) to forget their order.
+Lemma~\ref{repeat} proves the last assertion.
+\end{proof}
+
+When \(k\ge2\), within the indices with \(k_i=k\) the
+coefficients sum to zero by the pair \((U_i,S_i)\).
+For strict trees take \(t=k\) in~\eqref{multi}, use the
+monomial fact and then Lemma~\ref{fourP} on the remaining
+rooted tree. In the balanced case the earlier grouping by
+arms already gives this. Recall that a selection of just
+one contribution to such a group is impossible.
+
+\subsection{A unique largest arm}
+
+Suppose \(k=1\), and denote the largest arm by \(B_i\)
+for each index reaching \(b\). The two directions of the
+cut give, on these indices,
+\[
+    \sum c_iY(B_i)\otimes\xi(S_i)=0,\qquad
+    \sum c_i\xi(B_i)\otimes Y(S_i)=0 .                     \tag{10}\label{one}
+\]
+If there are fewer than four such indices, or at least
+two underlying types of \(B_i\), the first equality and
+Lemma~\ref{orbit} give cancellation within each group of
+one unrooted \(B_i\) and one rooted \(S_i\).
+A single group cannot cancel in~\eqref{total}, by orbit
+independence on \(B_i\), since its rootings must be different.
+Hence all four indices occur in two pairs. In each pair
+the two rooted \(B_i\) are distinct and the same calculation
+as in Lemma~\ref{descent}, using~\eqref{center} and
+\eqref{total}, forces a common rooted \(S_i\). Indeed the
+two pair differences of \(R(B_i)\), including their
+coefficients, cancel, and so do their multiples by the
+respective \(A_i\). We now have four distinct rooted \(B_i\)
+with a common attachment of order \(n-b>b\).
+The fixed attachment deduction gives a contradiction.
+
+It remains that all four largest arms have the same underlying
+type. Equation~\eqref{total} and Lemma~\ref{orbit} group
+the coefficients by the rooted \(B_i\). If this rooting
+is common, use the first equation of~\eqref{one} and the
+fixed attachment deduction with \(D_i=S_i\). Their largest
+child order is strictly below the order \(b\) of the fixed
+attachment. Otherwise there are two pairs of rootings.
+The first equation of~\eqref{one} gives \(\sum c_iA_i=0\).
+Equation~\eqref{center} gives \(\sum c_i A_i L(B_i)=0\).
+The two distinct values of \(L(B_i)\) force cancellation
+of \(\sum c_i A_i\) separately within each pair. Thus the
+two \(S_i\) in a pair coincide, giving identical trees,
+a contradiction.
+
+\subsection{A pair with more largest arms than the other pair}
+
+From now on \(k\ge2\). First suppose that just two participants
+reach \(k\). Label them \(1,2\), so \(U_1=U_2=U\) and
+\(S_1=S_2=S\). Their rooted lists differ. The remaining
+indices are \(3,4\) with a common \(k'<k\) and a common
+unrooted list at size \(b\). We use
+\[
+          P^*(T_1)-P^*(T_2)
+            =\lambda\big(P^*(T_3)-P^*(T_4)\big)
+                                                               \tag{11}\label{pairs}
+\]
+and the same convention for all linear observations.
+By~\eqref{poles} the left side has degree \(k-1\)
+in the weight-\(b\) variables. Thus \(k'=k-1\).
+In particular the balanced case \(b=n/2\), for which
+\(k=2\) and \(k'=0\), is excluded.
+
+If \(k\ge3\), take \(t=k-1\) in~\eqref{multi} and use
+the full shuffle product on the right of the tensor sign.
+Keep the part linear in the shuffle variables of length
+\(b\), over the shorter variables. The terms from \(3,4\)
+give zero since no order-\(b\) arm remains. The contribution
+of \(1,2\) is
+\[
+   \sum_D \frac{U}{y_D}\otimes P(S)
+          \sum_x(m_{1,D,x}-m_{2,D,x})\,\xi(D,x),            \tag{12}\label{markedpole}
+\]
+up to its common scalar. The multiplication in the second
+slot is in shuffle coordinates, where \(\xi\) is linear.
+Some inner difference is nonzero by Lemma~\ref{orbit}.
+The forms \(U/y_D\) are independent by simple poles, so
+this is impossible.
+
+For \(k=2\) write \(y_B\) for the single order-\(b\)
+form on the other pair. By~\eqref{poles} the nonzero
+linear term on the left of~\eqref{pairs} is proportional
+to \(y_B\) over the smaller field. Since \(U\) has degree
+two, three-wise independence forces just one varying
+underlying type \(D\), with \(U/y_D=y_B\).
+If \(D=B\), this means only that both largest arms have
+underlying type \(B\). We treat this possibility separately.
+
+Write \(r_x=R(B,x)\), and \(v,w\) for the rootings on
+\(3,4\). For \(D=B\), equation~\eqref{total} and orbit
+independence give an equality of the signed multiplicity
+differences of the roots,
+\[
+           m_1-m_2=\lambda(\mathbf e_v-\mathbf e_w).
+\]
+In particular \(v\ne w\). If the first pair has no common
+rooted factor, the two lists must be \(vv,ww\) after
+possibly interchanging \(3,4\) and changing the sign of
+\(\lambda\). In this case \(\lambda=2\). Comparing both
+coefficients of~\eqref{pairs}, with \(A=R(S)\), gives
+\[
+      A_3-A_4=A(r_v-r_w),\qquad
+      A_3 r_v-A_4 r_w=\tfrac12 A(r_v-r_w)(r_v+r_w).
+\]
+It follows that \(A_3=\tfrac12 A(r_v-r_w)\), impossible
+at the origin.
+
+In all remaining cases \(1,2\) have a common rooted
+factor of type \(B\), with rooting \(u\). Indeed for
+\(D\ne B\) that type does not vary. Let \(\Delta\) be
+the difference of the two rooted polynomials for the
+remaining arm. Equation~\eqref{total} gives
+\(\Delta=\lambda(r_v-r_w)\ne0\). Thus
+\eqref{pairs} reads
+\[
+        A(y_B+r_u)(r_v-r_w)
+           =(y_B+r_v)A_3-(y_B+r_w)A_4 .
+\]
+Substitution of \(y_B=-r_w\) gives \(A_3=A(r_u-r_w)\).
+The two sides have constant terms one and zero. This
+excludes the last possibility.
+
+\subsection{All participants have the same maximum multiplicity}
+
+If all \((U_i,S_i)\) are the same, cancel \(A_i\) and use
+Lemma~\ref{common}. Otherwise there are exactly two groups
+of two, again written as in~\eqref{pairs}. Use \(U,S,A\)
+on the first and \(U',S',A'\) on the second. Each pair
+has different rooted lists.
+
+Suppose first that \(U\ne U'\). Lemma~\ref{different}
+gives \(k-1\) common rooted arms. Denote the single varying
+one by \(B_i\). The rooted polynomial differences within
+the two pairs are nonzero and, by~\eqref{total}, satisfy
+\[
+                   R(B_1)-R(B_2)
+                   =\lambda\big(R(B_3)-R(B_4)\big).
+\]
+After cancelling the common arms, \eqref{pairs} gives
+the same equality with the respective multipliers \(A,A'\).
+Thus \(A=A'\). In the strict case \(S=S'\) by factorization.
+In either case there is now just one varying arm beside a
+fixed rooted tree of order \(n-b\ge b\). The four \(B_i\)
+are distinct rooted types and their \(\xi\)'s satisfy
+the relation by~\eqref{total}. The fixed attachment
+deduction excludes this case, also for two balanced halves.
+
+Now suppose \(U=U'\) and \(S\ne S'\). Both trees of
+the first pair have smaller rooted tree \(S\), both of the
+second have \(S'\). Necessarily the trees have strict
+centroids. If \(k\ge3\), the two expressions
+\eqref{markedpole} for the respective pairs must be
+proportional. Compare the coefficients of \(U/y_D\).
+At a varying type we obtain
+\[
+                 P(S)\,v=\lambda P(S')\,v'
+\]
+with \(v,v'\) nonzero linear forms in the length-\(b\)
+shuffle variables, with rational coefficients. Comparing
+one of their nonzero coordinates makes \(P(S),P(S')\)
+proportional. This contradicts Lemma~\ref{fourP}, as
+their rooted child multisets are distinct.
+
+\subsection{Two largest arms and different smaller trees}
+
+It remains to consider \(k=2\), \(U=U'\), \(S\ne S'\).
+Write \(s=n-2b\). In degree one of~\eqref{pairs}, for
+every type \(D\) occurring in \(U\),
+\[
+                    A\Delta S_D=\lambda A'\Delta S'_D .
+                                                               \tag{13}\label{linear}
+\]
+If just one type varies, or if there is only one type,
+\eqref{total} gives the same equality without \(A,A'\)
+at the varying type. This is impossible since \(A\ne A'\).
+Consequently there are two distinct underlying arm types
+\(B,C\), and both rootings change within each pair.
+
+Write \(B_i,C_i\) for the rooted versions, and write
+\(H_i^B\) for \(S_i\) joined by a single edge at its root
+to the root of \(B_i\), retaining the root in \(S_i\).
+Define \(H_i^C\) likewise. At each of the two labels
+\(X=B,C\), the four rooted \(H_i^X\) are distinct. Their
+single largest child recovers \(X_i\), and removing it
+recovers \(S_i\). Taking \(t=1\) in~\eqref{multi} and
+separating \(y_B,y_C\) gives
+\[
+                  \sum_{i=1}^4 c_i\xi(H_i^X)=0
+                            \quad(X=B,C).                 \tag{14}\label{twoX}
+\]
+Lower to \(Y\) and use~\eqref{IH}. All four cannot share
+one underlying tree by Lemma~\ref{orbit}. Thus in each
+list there are exactly two underlying types, each twice.
+
+The two lists of underlying types are disjoint. For \(s>b\)
+the retained root is a strict centroid in \(H_i^X\), so
+even a repeated underlying type within a list is impossible.
+For \(s=b\) there are just two orientations of the balanced
+edge in any such tree. For \(s<b\), a common underlying
+tree would have two inequivalent pendant \(s\)-pieces
+whose removal leaves \(B\), and two others whose removal
+leaves \(C\). Indeed the root in \(S_i\) is the endpoint
+of the cut on the \(s\)-side, so equivalent oriented cuts
+would give identical rooted \(H_i^X\). These four orbits
+are impossible by Lemma~\ref{two}, and the same orbit
+count excludes the balanced-edge case \(s=b\).
+
+Finally take the reverse orientation of the cut in
+\eqref{twoX}. This gives
+\[
+ \sum_i c_i \big(\xi(B_i)\otimes Y(H_i^C)
+                  +\xi(C_i)\otimes Y(H_i^B)\big)=0.
+\]
+The four distinct underlying forms are independent by
+\eqref{IH}. Apply a functional equal to one on the first
+list of second factors and zero on the other. This yields
+\(\sum_i c_i\xi(B_i)=0\). With Lemma~\ref{prune} the
+result is~\eqref{linear} for \(B\) without \(A,A'\),
+the final contradiction. This completes the induction
+and the proof of Theorem~\ref{main}.
+
+\subsection{A consequence for rooted products}
+
+The induction has established Theorem~\ref{main} at all orders.
+It is worth separating a consequence for a different observable.
+In this statement the products are ordinary commutative products.
+
+\begin{corollary}\label{rootedtriple}
+The products \(\prod_{D\in M}L(D)\), indexed by finite
+multisets of rooted trees, are three-wise independent. So
+are their reciprocals. In particular, the polynomials \(R(T,x)\)
+indexed by rooted trees are three-wise independent.
+\end{corollary}
+\begin{proof}
+Induct on the largest allowed order \(b\) of a factor. At
+zero the only product is one. Distinct products are
+nonproportional by unique factorization and the constant
+term. Consider a relation with three nonzero coefficients.
+For each product write \(A_iQ_{M_i}\), where \(A_i\) uses
+orders below \(b\) and \(M_i\) contains the order-\(b\)
+factors. If none has order \(b\), apply induction.
+
+Take the largest degree \(k\) in the variables of weight
+\(b\). A term of that degree has leading part \(A_iU_{M_i}\).
+The distinct monomials in the forms \(Y(D)\) here are
+independent over the smaller field by Theorem~\ref{main} and
+the monomial argument in Lemma~\ref{fourP}. Two terms at
+the top with the same \(U\) would have proportional \(A_i\).
+To rule out a third term of lower degree, first apply the
+specialization \(Y_w=p_{|w|}/|w|!\) with independent
+\(p_j\). In the highest total weight of each product the
+only monomial is the product of the corresponding \(p_j\)'s,
+one per factor, with coefficient one. If only two terms
+attain that weight they must cancel, so their coefficients
+are opposite. This contradicts the vanishing sum of all
+three coefficients at constant term. The same argument
+forces the same leading monomial in all three terms.
+
+Thus all three have the same degree \(k\) in weight \(b\),
+and the top-degree identity forces a common \(U\). It
+gives the original scalar relation on the \(A_i\). By
+induction these must all be equal, since two equal terms
+and a third distinct term would contradict pairwise
+independence. Cancel them and apply Lemma~\ref{common}.
+For reciprocals, multiply by a common product with the
+largest multiplicity of each factor. The resulting three
+multisets are still distinct. The rooted assertion follows
+from~\eqref{prod}.
+\end{proof}
+
+\section{The first dependence}\label{finite}
+
+Here is a construction of the relation in Theorem~\ref{first}.
+Take four rooted trees. The black vertex in each picture is
+its root.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.7pt,
+   node/.style={circle,draw,minimum size=5mm,inner sep=0pt},
+   root/.style={node,fill=black!85}]
+ \node[root] (a) at (0,0) {};
+ \node[root] (b) at (2.3,0) {};
+ \node[node] (b1) at (2.3,.85) {};
+ \node[root] (c) at (4.6,0) {};
+ \node[node] (c1) at (4.6,.85) {};
+ \node[node] (c2) at (4.6,1.7) {};
+ \node[root] (d) at (7,0) {};
+ \node[node] (d1) at (6.47,.8) {};
+ \node[node] (d2) at (7.53,.8) {};
+ \draw (b)--(b1) (c)--(c1)--(c2) (d1)--(d)--(d2);
+ \node at (0,-.6) {\(A\)};
+ \node at (2.3,-.6) {\(B\)};
+ \node at (4.6,-.6) {\(C\)};
+ \node at (7,-.6) {\(D\)};
+\end{tikzpicture}
+\end{center}
+Join their roots in a path in the indicated sequence.
+Reading a sequence backwards gives the same tree. The
+following two rows have the same sum of records.
+\begin{center}
+\begin{tabular}{cllllll}
+\toprule
+Even&\(ABCD\)&\(ACDB\)&\(ADBC\)&\(BADC\)&\(BCAD\)&\(CABD\)\\
+Odd &\(ABDC\)&\(ACBD\)&\(ADCB\)&\(BACD\)&\(BDAC\)&\(CBAD\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+Hold the rooted trees and the vertex order fixed, and vary
+only the path on their roots. Transpose the names of the
+first two exposed roots in the path assignment. This reverses
+the sign of the assignment. No prefix with at most one root
+contains a path edge, and every later prefix contains both
+transposed roots. Thus all prefix edge numbers, hence the
+word, are the same. Reversal of four positions is even, so
+the signed sum over all permutations is twice the difference
+displayed in the table. The involution works for
+arbitrary decorations on the four roots. Distinctness
+of the twelve resulting trees will matter in obtaining
+the claimed support.
+
+For the first order and uniqueness assertions the following
+are the finite ranks. The third row counts words with a
+nonzero coefficient in at least one tree.
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Order &1&2&3&4&5&6&7&8&9\\
+\midrule
+Trees &1&1&1&2&3&6&11&23&47\\
+Words &1&1&2&5&14&42&132&429&1430\\
+Rank modulo \(10007\)&1&1&1&2&3&6&11&23&46\\
+\bottomrule
+\end{tabular}
+\end{center}
+Generate all trees by adding one leaf at a time in every
+position. For deduplication encode a rooted tree by its sorted
+child codes in parentheses, and take the minimum over all
+root positions. This is complete by recursion on the children.
+The twelve codes for the assignments in the two rows are
+distinct. For a forest \(F\) compute each word column by
+last-vertex deletion,
+\[
+             [wj]E_F=\sum_{\deg_F v=j}[w]E_{F-v},
+             \qquad [\varnothing]E_\varnothing=1.
+\]
+Use the sorted list of component codes to reuse results.
+Reduce each column by previous leading entries, choosing
+the least word as pivot. The ranks modulo the stated prime
+give rational lower bounds. The relation just proved gives
+the missing upper bound at nine. This proves the claim
+about all linear relations through order nine.
+\end{proof}
+
+The standard-library program \texttt{checks/check.py}
+performs the finite computation and checks the relation also
+on integer word counts. The data file \texttt{relation9.csv}
+contains the individual edge lists and signs. A separate
+program enumerates all \(4\,354\,560\) orders on these twelve
+edge lists. Each side has total coefficient \(2\,177\,280\)
+and the two sums have the same support of \(1\,205\) words.
+The auxiliary checks of the repeated-mark formula and of
+the pendant-piece lemma are illustrations. The proof of
+Theorem~\ref{main} uses no finite ranks or estimates from
+the programs.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{wang} Y.~Wang.
+\href{https://doi.org/10.5281/zenodo.23002990}{Vertex-exposure
+words distinguish all trees}. Zenodo, 2026.
+\bibitem{kras} I.~Krasikov. Interchanging branches and
+similarity in a tree. \emph{Graphs and Combinatorics}
+\textbf{7} (1991), 165--175.
+\bibitem{reut} C.~Reutenauer. \href{https://doi.org/10.1093/oso/9780198536796.001.0001}{\emph{Free Lie Algebras}}.
+London Mathematical Society Monographs, New Series 7.
+Clarendon Press, Oxford, 1993.
+\end{thebibliography}
+\end{document}

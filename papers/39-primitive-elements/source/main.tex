@@ -1,0 +1,1082 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{11T06, 11T24, 05C65}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Primitive elements with prescribed cubic coefficients or Frobenius differences}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Primitive elements with prescribed cubic coefficients or Frobenius differences},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study two completion problems for primitive elements of
+finite fields. In degree three we classify all possible trace
+and subtrace pairs. Four structural exclusions are followed by
+$254$ further exceptions in $17$ fields, the largest of order
+$121$. We deduce the primitive normal version, and the exact
+criterion when both middle coefficients and the order of the
+constant are prescribed as in Sharma's cubic questions.
+For an odd prime $p$, $Q=p^n$ and $n\ge5$, every nonzero
+$a\in\FF_Q$ occurs as $\alpha^Q-\alpha$ for a primitive
+$\alpha\in\FF_{Q^p}$. This gives the alternating sum application
+for even $n\ge6$. The two proofs use character estimates and
+prime sieves, with separate finite certificates for conics
+and lines.
+\end{abstract}
+\section{Trace and subtrace of a primitive cubic}
+
+\label{sec:acbmain}
+Let $Q=p^d$ be a prime power, $K=\FF_{Q^3}$, $M=Q^3-1$ and $L=Q^2+Q+1$. For $\alpha\in K$ write $x,y,z$ for $\alpha,\alpha^Q,\alpha^{Q^2}$, and let
+\[
+              t=x+y+z,\qquad u=xy+yz+zx,\qquad n=xyz.
+\]
+We ask when some generator of $K^\times$ has a prescribed pair $(t,u)\in\FF_Q^2$. Equivalently we ask for a primitive cubic
+\[
+                       X^3-t X^2+u X-n
+\]
+with the two indicated coefficients. In the main classification it is the root that must be primitive. The order of the constant $-n$ is addressed separately.
+
+\begin{theorem}\label{thm:acbmain}
+A pair occurs if and only if it survives the following exclusions and is absent from the finite exception list of Section~\ref{sec:acblist}.
+\begin{enumerate}
+\item Exclude $(0,0)$.
+\item If $p\ne3$ and $Q\equiv2\bmod3$, exclude $t^2=3u$.
+\item If $p=3$ and $t=0$, exclude nonzero $u$ for which $-u$ is a nonsquare.
+\item If $p=3$, $t\ne0$ and $u\in\{0,t^2\}$, exclude those pairs for which $-t$ is a square.
+\end{enumerate}
+The finite list has $254$ further pairs in $17$ fields. Its largest field has size $121$.
+\end{theorem}
+
+In particular $121$ is the largest field size needing an additional exception. The theorem gives an existence test, without asserting uniqueness or an efficient search for a particular primitive element in a large field.
+
+There are two uses of the primitive element condition in this paper. Here the conjugates lie on a conic determined by $t,u$. In Section~\ref{sec:aslmain} a specified Frobenius difference places them on a line. In both problems the character estimates leave a finite range, but what must be counted there differs. For the cubic we list the failed pairs. For the line we construct witnesses that survive the possible scalings.
+
+\subsection{Symmetry, normality and previous work}
+
+\label{sec:acbprior}
+Primitive polynomials with prescribed coefficients have a long history. Cohen~\cite{AcTrace} treated the first coefficient. Cohen and Mills~\cite{AcCM} considered simultaneous prescriptions in higher degrees over odd fields. Related work on primitive normal polynomials includes~\cite{AcPN}. At degree three only one coefficient remains free, and a uniform affirmative answer is impossible. The problem here is to classify the missing pairs. The fixed choice $t=-1,u=1$ in~\cite{CuSh} motivated the present investigation.
+
+Both observations are invariant under permutations of three labels. The additional orbit condition relates the three labels by Frobenius. This is where the field structure enters a completion problem for symmetric data.
+
+\begin{corollary}\label{cor:acbnormal}
+A primitive normal element with the prescribed pair exists precisely when the pair occurs in Theorem~\ref{thm:acbmain} and
+\[
+                               t(t^2-3u)\ne0 .
+\]
+Of the $254$ exceptional pairs, $225$ satisfy this nonvanishing condition.
+\end{corollary}
+\begin{proof}
+An element is normal when its three conjugates form an $\FF_Q$-basis. Apply the three embeddings of $K$ to the conjugates and arrange the resulting rows in circulant order. The determinant up to sign is
+\[
+       x^3+y^3+z^3-3xyz
+           =(x+y+z)(x^2+y^2+z^2-xy-yz-zx).
+\]
+The embedding matrix of any basis is invertible by separability. Thus this determinant is nonzero exactly for a basis, in every characteristic. The displayed expression is $t(t^2-3u)$. The count follows by applying this test to the exception list.
+\end{proof}
+
+If one separately requires $-n$ primitive, a further condition in odd characteristic is $Q\equiv1\bmod4$. Indeed $n$ is always primitive as the norm of a primitive element. Negating it adds $(Q-1)/2$ to the exponent, preserving coprimality precisely under this condition.
+
+\subsection{Four structural obstructions}
+
+\label{sec:acbnecessary}
+For $(t,u)=(0,0)$ the relation $\alpha^3=n$ makes the order at most $3(Q-1)<M$.
+
+In characteristic different from three, $t^2=3u$ gives
+\[
+             X^3-tX^2+uX=(X-t/3)^3+(t/3)^3.
+\]
+If $Q\equiv2\bmod3$, cubing permutes the base field, so every completion has a base-field root. In characteristic three the corresponding singular case is $t=0$. The map $X\mapsto X^3+uX$ is additive. For $u\ne0$ it permutes the base field exactly when $-u$ is a nonsquare.
+
+Finally let $p=3$, $t\ne0$, $u\in\{0,t^2\}$. The discriminant of $X^3-tX^2+uX-n$ reduces to
+\[
+                       u^2(t^2-u)-t^3n=-t^3 n.
+\]
+An irreducible cubic over a finite field of odd characteristic has nonzero square discriminant. The Frobenius fixes the Vandermonde product, since it permutes the roots as a three-cycle. A primitive $\alpha$ must have primitive norm $n$, hence nonsquare norm. This requires $-t$ to be a nonsquare.
+
+\begin{lemma}\label{lem:acbauto}
+In this last case with $-t$ a nonsquare, every element with the prescribed pair is nonzero and passes the prime $2$ test for primitivity.
+\end{lemma}
+\begin{proof}
+A base-field element has trace zero in characteristic three. Thus an element with trace $t\ne0$ has degree three. By the discriminant computation its norm is a nonsquare. A square in $K^\times$ would have square norm.
+\end{proof}
+This automatic test matters because the quadratic character can have constant value on the full set of candidates.
+
+\section{Character estimates on the coefficient conic}
+
+\label{sec:acbline}
+Assume from now on that the pair passes all four structural tests. We seek a list $S$ of nonzero elements of $K$ with this pair, of size at least $Q-2$, for which
+\begin{equation}\label{eq:acbgoal}
+                 \left|\sum_{\alpha\in S}\chi(\alpha)\right|
+                          \le 7\sqrt Q
+\end{equation}
+for every nonprincipal character of $K^\times$. In Lemma~\ref{lem:acbauto} we require~\eqref{eq:acbgoal} only for nonprincipal characters of odd order.
+
+We use the degree-one Dirichlet estimate over $\FF_Q$, as in~\cite{PCKR}, equation (3.33). For a nonprincipal character $\psi$ modulo a polynomial of degree $m$, extended by zero off the units, it states
+\begin{equation}\label{eq:acbweil}
+                  \left|\sum_{a\in\FF_Q}\psi(T-a)\right|
+                                \le (m-1)\sqrt Q.
+\end{equation}
+This includes imprimitive characters. In particular the list $A+B a$, $a\in\FF_Q$, with $B\ne0$ and $A/B$ of degree three over $\FF_Q$, has character sums bounded by $2\sqrt Q$. Indeed evaluate $T-a$ at $-A/B$ modulo its minimal polynomial and multiply by $-B$.
+
+Suppose $t^2=3u$. When $p\ne3$, one has $t\ne0$ and $Q\equiv1\bmod3$. Choose $\beta$ with $\beta^3$ a noncube in $\FF_Q^\times$. This gives a degree-three element of $K$. The list $t/3+\beta a$ has the desired pair, by expanding $(X-t/3)^3-\beta^3a^3$. The term for $a=0$ is a base-field element, whose three conjugates with multiplicity have the desired symmetric functions as well.
+
+When $p=3$, one has $t=0$ and $-u$ is a nonzero square. The additive map $X^3+uX$ has a three-element kernel. Take $n$ outside its image in $\FF_Q$, and take a root $\beta$ of $X^3+uX-n$. This cubic is irreducible. The list $\beta+a$ has the desired pair because the map is additive. Both lists meet~\eqref{eq:acbgoal}.
+
+\subsection{Parametrization in every characteristic}
+
+\label{sec:acbconic}
+Now let $t^2\ne3u$. Regard $K$ as a three-dimensional space over $\FF_Q$ and let $s_1,s_2$ denote its trace and subtrace forms. In projective space on $K\oplus\FF_Q$, impose
+\[
+                  s_1(A)=tw,\qquad s_2(A)=u w^2 .
+\]
+The field embeddings give independent coordinates $x,y,z$ after extending scalars. The Frobenius in the forms is the $\FF_Q$-linear operator on $K$ extended linearly. Eliminating $z$ gives the conic
+\begin{equation}\label{eq:acbconic}
+            x^2+xy+y^2-tw(x+y)+u w^2=0.
+\end{equation}
+A singular point with $w=1$ would have $2x+y=x+2y=t$, so $x=y$ and $3x=t$. Substitution implies $t^2=3u$. At $w=0$ the first two derivatives can vanish together only in characteristic three with $x=y\ne0$. Then the derivative in $w$ is nonzero because $t\ne0$. Thus the conic is smooth.
+
+It has a rational point. To see this directly, take a homogeneous quadratic $H$ in three base-field coordinates defining the conic. Its number of affine zeros is given modulo $p$ by summing $1-H^{Q-1}$ over all triples. Each monomial has some exponent less than $Q-1$, so summation on that coordinate gives zero, also for exponent zero. The zero triple alone cannot account for all solutions.
+
+Projection from a rational point parametrizes the conic by $\mathbb P^1$ over $\FF_Q$. In coordinates with that point at $[0:0:1]$ the equation is $W L_1(U,V)+H_2(U,V)=0$, with coprime forms of degrees one and two. The map
+\[
+        [U:V]\longmapsto[U L_1:V L_1:-H_2]
+\]
+is a bijection on geometric points, with the direction $L_1=0$ giving the chosen point. In embedding coordinates the three numerators are coefficient conjugates over $\FF_Q$, while $w$ is defined over the base field.
+
+\subsection{The character at a zero of a coordinate}
+
+\label{sec:acbzeros}
+At a point with $w=0$ none of $x,y,z$ vanishes. Indeed their sum and second symmetric function would force all three to vanish if one did. At a rational parameter, $x=0$ would force $y=z=0$ by conjugacy, giving the excluded pair $(0,0)$. Thus no rational parameter is a zero of $x$. Dehomogenize using any rational parameter as infinity. Write $F(T)$ for the numerator $x$ and $G(T)$ for $w$. We have
+\[
+      F\in K[T],\quad \deg F=2,\qquad
+      G\in\FF_Q[T],\quad\deg G\le2.
+\]
+Their zero sets are disjoint, also after conjugating $F$. The required list is $F(a)/G(a)$ for $a\in\FF_Q$ with $G(a)\ne0$. Each such point has the prescribed trace and subtrace.
+
+First suppose $u\ne0$ and $t^2\ne4u$. The two points with $x=0$ and $w=1$ have $y,z$ equal in either order to the roots of $Z^2-tZ+u$. These are distinct and nonzero. Hence the three conjugates of $F$ have six distinct roots. Write $D$ for their product made monic. The map
+\[
+               \FF_Q[T]/D\longrightarrow K[T]/F
+\]
+is an isomorphism, since any base-field polynomial divisible by $F$ is divisible by its three conjugates and both sides have dimension six. Compose the norm to $K$ on the right with $\chi$. The resulting character modulo $D$ is nonprincipal, since the algebra is a product of fields and the norm is onto on units. Its value at $T-a$ is $\chi(F(a))$ up to a fixed phase.
+
+This construction reduces the numerator to one character modulo a polynomial of degree six. The next section checks the two ways in which the six zeros can merge.
+
+\subsection{What happens when zeros coincide}
+
+\label{sec:acbmerge}
+If $u\ne0$ and $t^2=4u$, the quadratic $Z^2-tZ+u$ has a double root, also in characteristic two. The single point where $x=0$ is a double zero, whose orbit has size three. Indeed the double root of $F$ belongs to $K$, which is perfect, and it is not rational. Write $F(T)=c(T-\eta)^2$. The character of the numerator on $T-a$ is now $\chi^2$ evaluated at $\eta$, up to a fixed phase, modulo the degree-three minimal polynomial of $\eta$.
+
+If $u=0$ and $t\ne0$, the points with $x=0$ are $(0,0,t)$ and $(0,t,0)$ at $w=1$. The three permutations of $(0,0,t)$ are one orbit. In fact Frobenius cycles the three embedding coordinates when acting on these base-field entries. Thus for $i=1$ or $2$,
+\[
+                      F(T)=c(T-\eta)(T-\eta^{Q^i})
+\]
+with $\eta$ of degree three. The numerator character is $\chi^{1+Q^i}$ at $\eta$ up to a phase. Since $\gcd(Q^3-1,1+Q^i)$ divides two, this is nonprincipal except possibly for the quadratic character. The same exception applies to the double zero case.
+
+For the denominator use the inverse of $\chi|_{\FF_Q^\times}$ applied to the norm on $\FF_Q[T]/G$. Its value at $T-a$ contributes $\chi(G(a))^{-1}$ up to a phase, and extension by zero omits poles. Omit this factor for constant $G$. Even a principal factor on the numerator is kept if needed, and all moduli for numerator and denominator are coprime.
+
+For a quadratic character, $Q$ is odd and its restriction is quadratic, since $[K:\FF_Q]=3$. If $p\ne3$, $w=0$ has two distinct geometric points by~\eqref{eq:acbconic}. At most one is omitted at infinity. Thus $G$ is nonconstant and squarefree, and its norm is onto on units. This supplies a nonprincipal character even if the numerator character is principal. In characteristic three with merged zeros, Lemma~\ref{lem:acbauto} allows the quadratic test to be dropped.
+
+In every required case the combined character is nonprincipal with modulus degree at most eight. Estimate~\eqref{eq:acbweil} proves~\eqref{eq:acbgoal}.
+
+\section{A uniform sieve and the remaining fields}
+
+\label{sec:acbsift}
+We give the sieve details for all coefficient pairs at once. The method is a standard prime sieve, cf.~\cite{CuBP}. Let $l_1<\cdots<l_s$ be the prime divisors of $M$ to be tested, omitting $2$ only in Lemma~\ref{lem:acbauto}. Choose $k$ initial primes as a core, let $r=s-k$ and set
+\[
+   \delta=1-\sum_{j>k}1/l_j,\qquad
+   B_k=2^k\left(2+\frac{r-1}{\delta}\right)-1
+                    \quad(\delta>0).
+\]
+For $k=s$ use $B_s=2^s-1$.
+
+\begin{lemma}\label{lem:acbsift}
+There is a primitive element in the list if $Q-2>7 B_k\sqrt Q$.
+\end{lemma}
+\begin{proof}
+For a prime $l\mid M$, the indicator that a group exponent is nonzero modulo $l$ equals
+\[
+          (1-1/l)\left(1-\frac1{l-1}
+                                  \sum_{\ord\chi=l}\chi\right).
+\]
+Write $A=|S|$, $E=7\sqrt Q$ and $\theta=\prod_{j\le k}(1-1/l_j)$. Multiplying the core indicators and using~\eqref{eq:acbgoal}, the number $N$ passing the core satisfies
+$|N-\theta A|\le\theta(2^k-1)E$. Indeed each nonempty selection of primes gives nonprincipal characters with total absolute coefficient $\theta$.
+
+If $N_j$ also imposes $l_j$ for $j>k$, the terms without that prime cancel to give
+\[
+              |N_j-(1-1/l_j)N|\le\theta(1-1/l_j)2^k E .
+\]
+The union bound leaves at least
+\[
+  N-\sum_{j>k}(N-N_j)
+   \ge \delta N-\theta(r-1+\delta)2^k E
+   \ge \theta\delta(A-B_k E)
+\]
+successful entries. When $2$ is omitted they already pass that test as well.
+\end{proof}
+
+\subsection{Reduction to 1932 finite fields}
+
+\label{sec:acbcut}
+For an upper bound one may use the full prime list, even if $2$ is automatic. Indeed, decreasing a tail prime or appending more primes can only increase $B_k$ for positive $\delta$. This also holds from $r=0$ to $r=1$. If the proposed $k$ exceeds the true list length, using all the true primes in the core costs less. Consequently, for this section take $s$ to count all distinct prime divisors of $M$.
+
+Here are reproducible cutoff details. Write $p_i$ for the $i$th prime and $P_s=\prod_{i\le s}p_i$. In place of $l_i$ use $p_i$, round each reciprocal up to the nearest multiple of $10^{-6}$, and minimize $B_k$ over the choices with $\delta>0$. Put $U_s=\lfloor(7\min B_k+2)^2\rfloor$. If $Q>U_s$ then Lemma~\ref{lem:acbsift} applies. The function \pkg{cutoff} in \pkg{checks/cubics.py} checks
+\[
+ \begin{array}{ll}
+ 1\le s\le16:& U_s\le4\,200\,000,\\
+ 17\le s\le64:& U_s^3\le P_s<Q^3 .
+ \end{array}
+\]
+For $s\ge64$, $P_s>(7\cdot2^s+2)^6$ by checking $s=64$ and noting the next prime exceeds $64$. This uses $k=s$ thereafter.
+
+For $Q\le4\,200\,000$ the program considers every prime power. It first divides out the prime factors of $M$ up to $97$. For the remaining integer append the longest initial segment of primes starting at $101$ whose product does not exceed it. This gives a componentwise lower bound on the prime list with possibly extra terms. Minimize $B_k$ as above. If this fails, factor $Q-1$ and $L$ by trial division and repeat with the exact prime list. For $B_k=a/b$ the test is
+\[
+                         (Q-2)^2 b^2>49Qa^2.
+\]
+The first pass covers $292820$ of the $296714$ fields. The second adds $1962$, leaving $1932$ fields, the largest of order $326041$. These counts include every characteristic.
+
+\section{Certifying entire classes of coefficient pairs}
+
+\label{sec:acbproj}
+Set $h=Q-1$ and choose a generator $\omega$ of $K^\times$. Then $\nu=\omega^L$ generates $\FF_Q^\times$. Every nonzero element has a unique form
+\[
+                  \omega^i\nu^k,\qquad 0\le i<L,\quad 0\le k<h .
+\]
+Its image in $K^\times/\FF_Q^\times$ generates exactly when $\gcd(i,L)=1$. Write $(A_i,B_i)$ for the trace and subtrace of $\omega^i$. Scaling by $\nu^k$ changes the pair to $(\nu^k A_i,\nu^{2k} B_i)$.
+
+For $A_i\ne0$ there is a unique $k$ modulo $h$ normalizing the pair to
+\[
+                     (1,j),\qquad j=B_i/A_i^2 .
+\]
+For $A_i=0$, $B_i\ne0$, use $(0,\nu^a)$ with $a=0$ if $Q$ is even, and $a\in\{0,1\}$ equal to the parity of $\log_\nu B_i$ if $Q$ is odd. Use every solution of $2k=a-\log_\nu B_i\bmod h$ for this normalization. Thus at most $Q+2$ classes suffice. The logarithm table here is only for the base field, with $Q$ bounded as in Section~\ref{sec:acbcut}.
+
+For every normalized representative in a class record
+\[
+                             e=i+3k\bmod h .
+\]
+This is its norm exponent because $L\equiv3\bmod h$. All pairs in the class are obtained by a further scaling $\nu^r$. The corresponding element is primitive if and only if
+\begin{equation}\label{eq:acbgcd}
+                     \gcd(i,L)=1,\qquad \gcd(e+3r,h)=1.
+\end{equation}
+Indeed the full exponent is $i+L(k+r)$. Coprimality to $L$ and to $h$ separately is equivalent to coprimality to $Lh=M$, regardless of a common factor. In particular the prime three in $h$ is already handled by the projective test.
+
+\subsection{From missing scales to a finite covering problem}
+
+\label{sec:acbhit}
+Keep a list of exponents $e$ in one normalized class with the projective test already passed. Let $\mathcal P$ be the primes in $h$ other than three. In the special case of Lemma~\ref{lem:acbauto} retain only the scales giving $-t$ nonsquare and remove two from $\mathcal P$. Indeed $t=1$ before scaling, so the admissible exponents $r$ have one specified parity. All retained scales pass the prime two test. This parity restriction leaves every residue combination at odd primes available.
+
+\begin{lemma}\label{lem:acbhit}
+The list fails to cover some admissible scale if and only if one can choose one residue $b_l$ modulo each $l\in\mathcal P$ so that every recorded $e$ satisfies $e\equiv b_l\bmod l$ for at least one $l$.
+\end{lemma}
+\begin{proof}
+An uncovered scale $r$ gives residues $-3r\bmod l$ by~\eqref{eq:acbgcd}. Conversely all residue choices are realized by the Chinese remainder theorem, since three is invertible at each remaining prime and any separate parity requirement can be imposed at the same time.
+\end{proof}
+
+This is a transversal problem for the sets $\{(l,e\bmod l):l\in\mathcal P\}$, with the restriction of using at most one point above each prime. A direct recursion picks an unhit entry $e$ and tries each unused prime $l$ as its witness. It deletes all congruent entries and removes $l$ from the available primes. With no entries left it succeeds, and with no primes and a nonempty list it fails. If the number of entries is at most the number of available primes, distinct primes can be assigned immediately. When two is present, trying its two possible residues first leaves the even and the odd sublists as the two branches.
+
+An unsuccessful transversal search certifies all intended scales. Discarding some entries before this test is safe for this implication. A successful transversal for a partial list gives no nonexistence conclusion.
+
+\subsection{A pair of short recurrences}
+
+\label{sec:acbseq}
+For each of the $1932$ fields the file \pkg{checks/expected/cubic_seeds.csv} gives a primitive cubic defining $\omega$,
+\[
+                      X^3-aX^2+bX-\nu ,
+\]
+and the prime lists for $h$ and $L$. The verification constructs the base field using the encoding in Section~\ref{sec:acblist}. It checks the lists by factoring $h,L$ by trial division. It verifies $\omega^M=1$ and $\omega^{M/l}\ne1$ for every prime $l\mid M$ in the quotient algebra. Thus $\omega$ has order $M$, and all nonzero elements of the $Q^3$-element algebra are units. This verifies both field constructions, since the coefficient algebra embeds by monicity.
+
+For a triple with elementary symmetric functions $a,b,c$ its power sums $s_i$ satisfy
+\[
+\begin{split}
+ s_0&=3,\qquad s_1=a,\qquad s_2=a^2-2b,\\
+ s_{i+3}&=a s_{i+2}-b s_{i+1}+c s_i .
+\end{split}
+\]
+Use $(a,b,\nu)$ for $A_i$ and $(b,a\nu,\nu^2)$ for $B_i$. The second identity follows by applying the same recurrence to the three pairwise products of the conjugates of $\omega$.
+
+The program \pkg{checks/CubicCoverage.java} computes these sequences in the base field. It discards indices with a prime divisor in common with $L$. It applies Lemma~\ref{lem:acbhit} at list lengths $4,8,16,32$, and at the end. An unresolved block of length $32$ is discarded before starting another. The search stops after $\min(L,600Q)$ indices or when all required classes have passed. Only a positive coverage test removes a class. This is a time bound for the computation, with a separate check for all remaining classes.
+
+\subsection{Eight trace-zero classes above order 121}
+
+\label{sec:acbzero}
+Across $1932$ fields we test $37\,614\,390$ normalized classes. The recurrences use $4\,749\,838\,397$ steps. It leaves $61$ classes unresolved. Of these, $53$ are in fields of order at most $121$ and are handled in the next section. The other eight have trace zero.
+
+For each such class $(0,\nu^j)$ use cubics
+\[
+                        X^3+\nu^j X-\nu^e .
+\]
+In each quotient verify $X^M=1$ and $X^Q\ne X$. The first condition implies that the cubic divides $X^{Q^3}-X$, and hence is squarefree with factor degrees one or three. The second excludes a product of linear factors. Verify $X^L=\nu^e$ and $X^{M/l}\ne1$ for every prime $l\mid L$. The latter tests prove projective generation. It remains to cover each scale $0\le r<h$ by at least one retained $e$ for which $\gcd(e+3r,h)=1$. This last test is a direct loop over all scales.
+
+The bases $\nu$ are encoded by the norm column in \pkg{checks/expected/cubic_seeds.csv}. The exponents below are sufficient.
+\begin{center}
+\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$Q$&$j$&$e$\\
+\midrule
+20021&1&1, 7, 13, 18, 20, 21, 23, 26, 35, 36, 47, 48, 52, 54, 57, 59\\
+120121&0&7, 13, 20, 23, 26, 31, 46, 49, 52, 53, 55, 68, 76, 82, 88, 91, 95\\
+120121&1&1, 4, 13, 19, 20, 25, 26, 43, 46, 47, 49, 50, 52, 53, 76, 92\\
+135661&0&5, 7, 10, 22, 23, 25, 26, 34, 41, 49, 50, 52, 83\\
+175561&0&2, 5, 10, 11, 16, 22, 23, 34, 38, 46, 47, 97, 101, 107\\
+185641&0&1, 4, 10, 13, 16, 17, 28, 34, 40, 41, 55, 59, 65, 77\\
+185641&1&1, 4, 5, 7, 10, 13, 16, 17, 19, 20, 22, 31, 32, 82\\
+197341&1&1, 2, 8, 16, 20, 25, 26, 31, 43, 44, 65, 73, 83\\
+\bottomrule
+\end{tabular}
+\end{center}
+This separate test does not need the transversal recursion.
+
+\section{The exceptional list and the prescribed constant}
+
+\label{sec:acbexact}
+For each of the $41$ fields of order at most $121$, disregard all conclusions of the projective pass and enumerate every primitive element directly. Start at $1$ and repeatedly multiply by $\omega$ up to exponent $M-1$. Keep precisely the powers with exponent coprime to $M$. In the basis $1,\omega,\omega^2$ the update for a column is
+\[
+             (a_0,a_1,a_2)\longmapsto
+               (\nu a_2,\ a_0-b a_2,\ a_1+a a_2)
+\]
+for the defining cubic of Section~\ref{sec:acbseq}.
+
+For a retained element $\gamma$ the columns of its multiplication matrix are the vectors of $\gamma,\omega\gamma,\omega^2\gamma$. The embeddings diagonalize this matrix over $K$ with eigenvalues the three conjugates of $\gamma$. Its trace and the sum of its three principal two-by-two minors are therefore the two required records. Count the pairs on these matrices, without using the projective criterion or the power sum recurrences. The counts sum to $\varphi(M)$ and are all multiples of three. Dividing by three counts the distinct primitive cubics at each pair.
+
+
+Subtracting the structural exclusions from the set of missing pairs gives the finite exceptions below. In these $41$ fields the resulting exceptional normalized classes agree exactly with the $53$ unresolved classes from the projective computation. The direct enumeration suffices on this range, whether or not one uses that agreement as a check.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:acbmain}]
+Section~\ref{sec:acbnecessary} proves the exclusions. Sections~\ref{sec:acbline}--\ref{sec:acbcut} prove existence for the remaining pairs in all fields passing the sieve. In the $1932$ fields left over, Sections~\ref{sec:acbproj}--\ref{sec:acbzero} prove coverage for $Q>121$. The complete enumeration here gives necessity and sufficiency at every smaller size, including $121$.
+\end{proof}
+
+\subsection{The complete finite exception list}
+
+\label{sec:acblist}
+Write an integer $a<Q$ in base $p$ and read its digits as coefficients of $[a]_p(T)$, with the units digit constant. For $d>1$ use $\FF_p[T]/(T^d+[B]_p(T))$, and for $d=1$ use the ordinary prime field. The $B$ values are in the seed file. Thus the pair $(11,18)$ at $Q=121$ stands for $(T,T+7)$ with $T^2+T+7=0$.
+
+For a compact list let $b_0=\prod_{l\mid h,\,l\text{ prime},\,l\ne3} l$. Start from the representatives below and close under
+\[
+ (t,u)\mapsto(t^p,u^p),\qquad
+ (t,u)\mapsto(c t,c^2 u)
+        \quad\big(c\in(\FF_Q^\times)^{b_0}\big).
+\]
+These operations preserve occurrence in both directions. Indeed, the first applies field Frobenius. The second shifts the group exponent by a multiple of $Lb_0$, divisible by every prime in $M$ since $3\mid h$ implies $3\mid L$. The quantities $E,N$ are the full number of exceptions and the number passing the normality test, respectively.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$Q$&$B$&$E$&$N$&Representatives $(t,u)$\\
+\midrule
+3&--&1&1&$(1,2)$\\
+4&3&6&3&$(0,1), (1,0)$\\
+5&--&4&2&$(0,1), (0,2), (1,3)$\\
+7&--&18&15&$(0,1), (1,2), (3,0), (3,1), (3,5), (3,6)$\\
+9&5&6&4&$(0,5), (3,5)$\\
+11&--&14&14&$(1,2), (1,8), (2,2), (2,3), (2,10), (3,7)$\\
+&&&&$(4,6), (4,10), (5,6), (5,10), (6,8), (8,1)$\\
+&&&&$(9,4), (9,8)$\\
+13&--&21&18&$(0,4), (1,6), (2,3), (2,8)$\\
+16&3&30&30&$(1,6), (2,11), (2,15)$\\
+19&--&9&9&$(1,6)$\\
+23&--&6&6&$(3,21), (5,4), (8,14), (19,2), (21,10), (22,18)$\\
+25&7&24&12&$(0,2), (0,5), (5,14)$\\
+31&--&12&12&$(6,14), (8,13), (8,21), (17,19)$\\
+37&--&72&72&$(1,18), (1,36), (2,10), (2,29)$\\
+43&--&9&9&$(1,18), (3,35), (19,11)$\\
+53&--&1&0&$(0,26)$\\
+61&--&9&6&$(0,6), (8,32)$\\
+121&18&12&12&$(11,18)$\\
+\midrule
+&&254&225&60 representatives\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program checks equality between this closure and the full list obtained by enumeration. There are no further exceptional fields.
+
+\subsection{Fixed middle coefficients and a primitive constant}
+We now require that the constant also generate the multiplicative
+group of the base field. The two orders need to be distinguished,
+since replacing a norm by its negative can change its order.
+
+\begin{corollary}\label{cor:middle}
+A primitive $\lambda\in\FF_Q^\times$ for which
+$X^3+X^2+X+\lambda$ is primitive exists exactly when $Q$ is a
+positive power of four, or $Q$ is odd, congruent to $1$ modulo
+$4$ and prime to three.
+\end{corollary}
+\begin{proof}
+The pair in Theorem~\ref{thm:acbmain} is $(-1,1)$. In characteristic
+three the last structural exclusion applies since $-t=1$.
+In characteristic two $t^2=3u$ and the second exclusion applies
+exactly when the extension degree over the prime field is odd.
+In the other characteristics none applies. The extra exception
+list in Section~\ref{sec:acblist} contains no $(-1,1)$, as is
+also verified directly from the expanded list in the accompanying
+program. The norm of a generator generates $\FF_Q^\times$.
+Its negative is again a generator in characteristic two. For
+odd $Q$, negation adds $(Q-1)/2$ to an exponent coprime to
+$Q-1$. This preserves coprimality exactly for $4\mid Q-1$,
+since no odd prime divisor can change its divisibility test.
+The required constant is the negative of the norm.
+\end{proof}
+In the notation $Q=q^n$, this gives the cases in Conjectures
+3.1 and 3.2 of the third version of Sharma~\cite{CuSh}.
+
+\subsection{Prescribing the nonconstant part over a subfield}
+
+\label{sec:acbsharma}
+For comparison with~\cite{CuSh}, write $Q=q^n=p^d$ and require the nonconstant part to have coefficients in $\FF_q$, while the constant $\lambda$ must generate $\FF_Q^\times$.
+\begin{corollary}\label{cor:acbsharma}
+Conjectures 2.1 and 2.2 of~\cite{CuSh} hold in degrees $m\le3$. Conjecture 4.1 there holds for $p=3$ and every even $n$.
+\end{corollary}
+\begin{proof}
+In degree one use the sign argument of Section~\ref{sec:acbprior}. In degree two a primitive element of trace one exists by Cohen's theorem~\cite{AcTrace}. Its norm is primitive, giving $X^2-X+\lambda$.
+
+In degree three, in odd characteristic require $Q\equiv1\bmod4$ as in the question. The following nonconstant parts have coefficients even in the prime field.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Case}&g(X)&(t,u)\\
+\midrule
+p\ne2,3&X^3+X^2+X&(-1,1)\\
+p=3,\ d\text{ even}&X^3+X&(0,1)\\
+p=2,\ d\text{ even}&X^3+X^2+X&(1,1)\\
+p=2,\ d\text{ odd}&X^3+X^2&(1,0)\\
+\bottomrule
+\end{array}
+\]
+These pairs pass the structural tests and are absent from the finite exception list. In the second row $-1$ is a square. Thus a suitable primitive $\lambda$ exists in each case by Theorem~\ref{thm:acbmain} and the norm sign test.
+
+
+For $p=3$ and $d=n$ even, write $F(z)=z^3$ on $\FF_{3^n}$ and $\Delta=\sum_{j=0}^{n-1}(-1)^j F^j$. Then $\Delta(1+F)=0$. The map $1+F$ has kernel of size three, because $-1$ is a square. Also $\Delta$ is nonzero, as its defining polynomial is nonzero of degree $3^{n-1}<3^n$. The image of $1+F$ therefore equals the kernel of $\Delta$ by dimension. The primitive polynomial $X^3+X+\lambda$ has no base-field root, forcing $\Delta(\lambda)\ne0$ as required in Conjecture 4.1.
+\end{proof}
+
+This completes the cubic application. We return to the alternating
+sum in degree $p$ in Section~\ref{sec:aslmain} and the sections
+following it.
+
+\subsection{Reproducing the finite proof}
+
+\label{sec:acbrep}
+Use Python 3 with assertions enabled and a Java runtime supporting source-file execution. The development run used JDK 25. From the paper directory run
+\begin{quote}
+\pkg{python -B checks/all_cubics.py}
+\end{quote}
+The entry point calls \pkg{checks/CubicCoverage.java} on one active processor with a maximum Java heap of $420$ MiB. In the default run the reference data are only read. The option \pkg{--python-only} skips the Java coverage calculation, so this option alone is insufficient to reproduce the proof.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File in \pkg{checks/expected} & Contents\\
+\midrule
+\pkg{cubic_seeds.csv}&Fields, cubics, and two prime lists\\
+\pkg{cubic_coverage.csv}&Class counts, stopping indices, unresolved classes\\
+\pkg{all_cubics.json}&Exceptions, small counts and supplementary tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+A class in the second file is indexed by the integer for $j$ in $(1,j)$, or by $Q+a$ for $(0,\nu^a)$. The first and second prime lists in the seed file give the distinct divisors of $Q-1$ and $Q^2+Q+1$, respectively. The two columns for the initial coefficients record the trace and subtrace, so the actual coefficient of $X^2$ is the negative of the first one.
+
+The Python program also imports \pkg{checks/cubics.py} for finite-field arithmetic, primality tables and the $64$ cutoff tests. It verifies every seed, recomputes the small exceptions, checks the closure of the representatives and verifies the extra trace-zero classes. For $Q\le37$ the JSON file includes the number of primitive polynomials at every pair. The row-major index is $Qt+u$ using the integer encodings.
+
+The finite computation is part of the proof. The logarithms used by the program are base-field table lookups for the explicitly bounded cases. The analysis for unbounded $Q$ uses no logarithm computation.
+
+\section{Prescribing a Frobenius difference}
+
+\label{sec:aslmain}
+In the cubic case the conjugates were constrained through two
+symmetric coefficients. In characteristic $p$ we can instead
+prescribe the displacement between consecutive conjugates.
+We restart the notation, so $n$ now denotes the degree of the
+base field over its prime field. The sieve below treats prime
+divisors of $Q-1$ separately from those of $(Q^p-1)/(Q-1)$.
+
+Let $p$ be an odd prime, $Q=p^n$, $K=\FF_{Q^p}$, $F=\FF_Q$, and put
+\[
+   H=Q-1,\qquad M=Q^p-1,\qquad L=M/H.
+\]
+An element of a finite field is \emph{primitive} if it generates the multiplicative group. A polynomial over $F$ is primitive if it is monic and irreducible and one of its roots is primitive in the field of its degree.
+
+\begin{theorem}\label{thm:aslmain}
+Suppose $n\ge5$. For every $a\in F^\times$ there is a primitive $\alpha\in K$ with
+\[
+                         \alpha^Q-\alpha=a .
+\]
+More generally, for $(p,n)\ne(5,6)$ in this range, every set $b(\theta+F)$ with $b\in K^\times$ and $\theta\in K\setminus F$ contains a primitive element.
+\end{theorem}
+
+The second assertion is the line property for degree $p$ over $F$ in the terminology of Cohen and Kapetanakis~\cite{AsCK}. The degree of $\theta$ is automatically $p$. In the first assertion the set of solutions is one affine line. Indeed, over an algebraic closure a solution satisfies $\alpha^{Q^j}=\alpha+ja$ by induction. Thus it belongs to $K$, and all solutions are obtained by adding $F$. The exceptional pair only limits the second assertion.
+
+These lines have a direct interpretation in terms of anonymous records. All conjugates have the form $\alpha+ja$, $j\in\FF_p$. If we keep their unordered multiset, the polynomial of its roots retains the direction $\FF_p a$ and a constant. We ask for generators in each fibre of the coarser observation that forgets the constant. The Frobenius difference further specifies which step in this direction acts on the roots.
+
+\subsection{A trace value for every step}
+
+\label{sec:asltrace}
+Write $\mathrm{Tr}$ for the trace $F\to\FF_p$ and $\mathrm N$ for the norm $K\to F$.
+
+\begin{corollary}\label{cor:asltrace}
+For $n\ge5$, $a\in F^\times$ and $u\in\FF_p^\times$, some $\lambda\in F$ satisfies
+\[
+   X^p-a^{p-1}X+\lambda\ \text{is primitive},\qquad
+                   \mathrm{Tr}(-\lambda/a^p)=u .
+\]
+For every such polynomial, $-\lambda$ is primitive in $F$. The constant $\lambda$ itself is primitive precisely when $Q\equiv1\bmod4$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:aslmain} to $ua$. The conjugate multiset consists of all $p$ distinct elements $\alpha+ja$ for $j\in\FF_p$. Its monic polynomial is
+\[
+ (X-\alpha)^p-a^{p-1}(X-\alpha)=X^p-a^{p-1}X+\lambda,\qquad
+                  \lambda=a^{p-1}\alpha-\alpha^p .
+\]
+Put $\beta=\alpha/a$. Since $\beta^p-\beta=-\lambda/a^p\in F$, its trace telescopes to $\beta^Q-\beta=u$. Conversely this trace computes the Frobenius step of any root. Thus the step zero, which would put all roots in $F$, is excluded.
+
+The product of the roots is $-\lambda=\alpha^L$ and has order $H$ for a primitive $\alpha$. Multiplication of a generator of $F^\times$ by $-1$ adds $H/2$ to its exponent. The odd prime tests are unchanged, and its parity is preserved exactly when $4\mid H$.
+\end{proof}
+
+For fixed $a,u$ the map from primitive roots in the corresponding line to admissible constants is exactly $p$ to one. The $p$ conjugates have the same norm. Conversely the monic polynomial is determined once the constant and $a$ have been specified.
+
+\subsection{Application to the alternating sum conjecture}
+
+\label{sec:asldelta}
+Suppose now that $n$ is even. Define
+\[
+           D_-=\{a\in F:a^p=-a\},\qquad
+           \Delta(z)=\sum_{i=0}^{n-1}(-1)^i z^{p^i}.
+\]
+The line $D_-$ has order $p$. It lies in $\FF_{p^2}$, where it is the kernel of the trace to $\FF_p$. For any nonzero $a\in D_-$ we have $a^{p^i}=(-1)^ia$ and
+\[
+                    \Delta(z)=a\,\mathrm{Tr}(z/a).
+\]
+In particular the image is exactly $D_-$, since the trace onto the prime field is surjective. Equivalently the trace is a nonzero linear map, as its defining polynomial has degree $p^{n-1}<Q$.
+
+\begin{corollary}\label{cor:asldelta}
+Let $p$ be odd and let $n$ be even and at least six. For every $a\in D_-\setminus\{0\}$ there exists a primitive $\lambda\in F$ with $\Delta(\lambda)=a$ for which $X^p+X+\lambda$ is primitive over $F$.
+\end{corollary}
+\begin{proof}
+In Corollary~\ref{cor:asltrace} set $u=1$. Now $a^{p-1}=-1$, $-\lambda/a^p=\lambda/a$, and $Q\equiv1\bmod4$.
+\end{proof}
+This proves the indicated range of Sharma's Conjecture 4.1 in the third version of~\cite{CuSh}, which asks for existence with nonzero alternating sum. The assertion here allows each of the $p-1$ possible nonzero sums to be fixed in advance. It does not assert that every primitive constant of a given sum works.
+
+The proof leaves $n=2,4$ outside its scope. Corollary~\ref{cor:acbsharma} deals separately with the existence problem when $p=3$. For odd $n$ the map $z\mapsto z^p+z$ on $F$ has trivial kernel and is bijective, so $X^p+X+\lambda$ always has a root in $F$.
+
+\section{A line estimate and a sieve by prime orders}
+
+\label{sec:aslchars}
+Let $S=b(\theta+F)$ with $\theta\in K\setminus F$ and $b\in K^\times$. For a multiplicative character $\chi$ of $K^\times$ write $S(\chi)=\sum_{x\in S}\chi(x)$.
+\begin{lemma}\label{lem:aslchar}
+Every nonprincipal $\chi$ satisfies
+\[
+  |S(\chi)|\le E=(p-1)\sqrt Q .
+\]
+If its restriction to $F^\times$ is trivial, one may use
+$D=(p-2)\sqrt Q+1$.
+\end{lemma}
+\begin{proof}
+Let $P(T)$ be the degree $p$ minimal polynomial of $\theta$. Evaluation at $\theta$ converts $\chi$ into a nonprincipal Dirichlet character modulo $P$. It is primitive as a Dirichlet character because $P$ is irreducible. The degree-one coefficient of its $L$-function is the sum over the monic polynomials $T+t$, $t\in F$. It is $S(\chi)/\chi(b)$.
+By the function-field Riemann hypothesis for Dirichlet characters, in the odd case this coefficient is minus the sum of $p-1$ inverse roots of modulus $\sqrt Q$. In the even case the factor $1-z$ contributes $-1$, and the remaining $p-2$ inverse roots have modulus $\sqrt Q$. Here even means trivial on $F^\times$. See Keating and Rudnick~\cite[eqs.~(3.30)--(3.37)]{PCKR}.
+\end{proof}
+
+We split the distinct prime divisors of $M$ into those of $H$ and of $L$. These sets are disjoint because
+\[
+           L=1+Q+\cdots+Q^{p-1}\equiv p\pmod H,\qquad p\nmid H .
+\]
+The characters of order dividing $L$ are exactly those trivial on $F^\times$. Indeed if $g$ generates $K^\times$, then $g^L$ generates $F^\times$. For a prime dividing $L$ this distinction reduces the error in counting a single forbidden residue.
+
+\subsection{Testing for a generator by prime divisors}
+
+\label{sec:aslsift}
+For a list of nonzero elements of length $Q$ with character bound $E$, let $N(C)$ be the number of entries whose exponents pass every prime test in a set $C$ of primes dividing $M$. Passing a prime means having exponent nonzero modulo that prime with respect to a generator. Write $k=|C|$, $w=2^k$ and $\rho=\prod_{l\in C}(1-1/l)$. For a single prime $l$ the passing indicator is
+\[
+ P_l=(1-1/l)\left(1-\frac1{l-1}\sum_{\ord\chi=l}\chi\right).
+\]
+This follows from the character sum over the $l$ residue classes. Multiplying the indicators over $C$, every nonempty subset of chosen nonprincipal factors has total absolute coefficient $\rho$, with no principal character. Consequently
+\begin{align}
+ |N(C)-\rho Q|&\le\rho(w-1)E,\label{eq:aslC}\\
+ |N(C\cup\{l\})-(1-1/l)N(C)|&\le\rho(1-1/l)wE\quad(l\notin C).\label{eq:aslplus}
+\end{align}
+
+Let $R$ denote the remaining primes and put $r=|R|$, $\delta=1-\sum_{l\in R}1/l$.
+\begin{lemma}\label{lem:aslsift}
+For $\delta>0$ the list contains a generator if
+\[
+         \frac{Q}{E}> B(C,R):=2^k\left(2+\frac{r-1}{\delta}\right)-1 .
+\]
+\end{lemma}
+\begin{proof}
+Every entry passing $C$ is counted except for the union of the failures at primes in $R$. By~\eqref{eq:aslplus} the resulting lower bound is
+$\delta N(C)-\rho w E\sum_{l\in R}(1-1/l)$. Substituting~\eqref{eq:aslC} and $\sum_{l\in R}(1-1/l)=r-1+\delta$ gives $\rho\delta(Q-EB(C,R))$.
+\end{proof}
+
+The sieve is standard. We give both this version and a refinement for the last few fields, in the spirit of the modified prime sieve of Bagger and Punch~\cite{CuBP}.
+
+\subsection{How the order of a prime controls the sieve}
+
+\label{sec:aslprimes}
+Let $b_1<\cdots<b_s$ and $l_1<\cdots<l_m$ be the distinct prime divisors of $H$ and $L$, respectively.
+\begin{lemma}\label{lem:aslsizes}
+For $n\ge5$,
+\[
+ s\le 6+\tfrac n4\log_2 p,\qquad
+ m\le\lfloor np/2\rfloor,\qquad
+ l_i\ge2pi+1 .
+\]
+\end{lemma}
+\begin{proof}
+After the first six primes, each additional prime is at least $17>2^4$. This gives the first bound. The order of $Q$ modulo each $l_i$ is $p$ since $l_i\nmid Q-1$. Hence $l_i\equiv1\bmod 2p$, giving the third bound. If $m\ge np/2$, then
+\[
+      L\ \ge\ \prod_i l_i\ >\ (2p)^m m!
+      \ \ge\ (2pm/\mathrm e)^m
+      \ \ge\ (np^2/\mathrm e)^{np/2}
+      \ >\ p^{np},
+\]
+a contradiction. The factorial bound follows by integrating $\log x$ from $1$ to $m$.
+\end{proof}
+
+Take as the first part of the core the first $k_1=\min(s,\lfloor s/4\rfloor+2)$ base primes. For $j\ge3$ we have $b_j\ge3j-5$ by counting the residues $1,5$ modulo six after $2,3$. If $k_1<s$, convexity and integration over unit intervals with integer midpoints give
+\[
+  \sum_{j>k_1}\frac1{b_j}\le
+  \int_{k_1+1/2}^{s+1/2}\frac{dx}{3x-5}
+    =\frac13\log\frac{s-7/6}{k_1-7/6}<\frac13\log4 .
+\]
+Here $k_1\ge s/4+5/4$ when the tail is nonempty.
+
+After taking the first $k_2$ primes of $L$ into the core, the remaining reciprocal sum is zero when $k_2=m$, and otherwise it is at most
+\[
+           \frac{1+\log(m/(k_2+1))}{2p}.
+\]
+This follows by isolating the first term and bounding the remaining harmonic sum by an integral. The two choices of $k_2$ below keep both costs bounded.
+
+\subsection{Uniform ranges without factoring}
+
+\label{sec:asllarge}
+In both ranges $k_1\le7/2+n\log_2(p)/16$.
+
+\paragraph{Primes at least seventeen.}
+Set $k_2=\min(m,\lfloor n/12\rfloor)$. The tail bounds give
+\[
+  \delta\ge1-\frac{\log4}{3}-\frac{1+\log(6p)}{2p}>\tfrac13 .
+\]
+The last fraction decreases for $p\ge17$. One can use $\log4<1.39$ and $\log102<4.7$.
+Since $\log_2 p\le p/4$ in this range, $s\le6+np/16$ and $r\le np$. With $k=k_1+k_2$ we get $B(C,R)\le4np\,2^k$, also for $r=0$. It therefore suffices that
+\[
+                  p^{7n/16-2}>4n\,2^{7/2+n/12}.                 \tag{A}
+\]
+Indeed this gives $\sqrt Q/(p-1)>B(C,R)$. The ratio of the two sides increases with $p$ and with each unit step in $n\ge5$, since $17^{7/16}2^{-1/12}\cdot5/6>1$. We check (A) at $(n,p)=(5,2^{48}),(6,2^{14}),(10,17)$ by raising to the power $48$.
+
+\paragraph{Smaller odd primes.}
+Suppose $n\ge48$. Put $k_2=\min(m,\lfloor n/4\rfloor)$. Then
+\[
+ \delta\ge 1-\frac{\log4}{3}-\frac{1+\log(2p)}{2p}>\tfrac1{16}
+\]
+using $\log6<1.80$ at $p=3$ and monotonicity. The three logarithm bounds used here and above also follow by retaining terms through degree $14$ in the exponential series at the stated upper endpoints. Since $s\le np$ and $m\le np/2$, we have $B(C,R)\le32np\,2^k$. It suffices that
+\[
+                    p^{7n/16-2}>32n\,2^{7/2+n/4}.               \tag{B}
+\]
+At $n=48$ and $p=3$ we have $3^{19}>32\cdot48\cdot2^{16}$. The ratio increases thereafter, since $3^{7/16}2^{-1/4}\cdot48/49>1$.
+
+\subsection{Using lower bounds for a list of primes}
+
+\label{sec:aslproxy}
+We describe the finite comparisons in sufficient detail to reproduce them with integer arithmetic. A lower list for an increasing list of distinct primes has at least its length and is no larger in any of the true positions. A lower list may include composite integers.
+
+For an integer $N$ and a trial limit $u$, divide out all primes at most $u$, retaining each actual divisor once. For the residual integer $N'$ append the shortest-prime choices above $u$ as follows. Starting at the smallest prime $l>u$, append $l$ whenever $N'\ge l$, replace $N'$ by $\lfloor N'/l\rfloor$ and advance to the next prime. Stop at the first failure. If the true residual has $j$ distinct prime divisors, their product is at least the product of the first $j$ trial choices. Thus all of those choices get appended and we have a lower list. For $L$ we can alternatively restrict the trials and the appended choices to $1\bmod 2p$. When testing every integer in this progression in increasing order, a composite cannot divide the residual after removal of its smaller prime factors.
+
+In Lemma~\ref{lem:aslsift}, take an initial segment of the list as the core. A lower list increases the possible tail length and its reciprocal sum. If the indicated core is longer than the actual list, take the entire true list with empty tail. These replacements are valid because for a nonempty tail $B$ is nondecreasing in its length and nonincreasing in $\delta$. An empty tail gives $2^k-1$, which is also bounded by the expression for any longer tail.
+
+When the two lists are handled separately we take a core only in the base list. For the other list we may use $d=\lfloor np/2\rfloor$ entries in the tail and the reciprocal allowance
+\[
+                         \frac{1+\lceil\log_2 d\rceil}{2p}
+\]
+by Lemma~\ref{lem:aslsizes}. All reciprocal charges are rounded up to multiples of $10^{-9}$. With the resulting lower bound $\delta_0>0$, write
+$A=2^k(2\delta_0+r-1)-\delta_0$. The comparison is
+\[
+                         p^n\delta_0^2>(p-1)^2 A^2 .
+\]
+For an empty tail take $\delta_0=1$. The finite comparison uses no floating-point approximations.
+
+\section{The finite boundary of the line estimate}
+
+\label{sec:aslfinite}
+For $n=5$ there is a gap between the analytic estimate and the small primes. For $14\le t<48$, cover $2^t\le p<2^{t+1}$ in one step. Use a lower list for $2^{5(t+1)}$ with trial limit one to bound the base primes, since their product is smaller than this number. Use $5\cdot2^t$ as the tail length for $L$ and $(t+4)/2^{t+1}$ as its reciprocal allowance. In Lemma~\ref{lem:aslsift} we may compare $B$ to $2^{3t/2}$ since $\sqrt Q/(p-1)>p^{3/2}$. Each of the $34$ intervals passes, as recorded by the successful core sizes in the verification file.
+
+It remains to test odd primes $p<2^{14}$ for $5\le n\le9$, and $p\in\{3,5,7,11,13\}$ for $10\le n\le47$. The program makes the following passes, stopping at the first success.
+\begin{enumerate}
+\item Use the base list from $H$ with trial limit one and the length and reciprocal bounds for $L$.
+\item Repeat using trial limit $3000$ on $H$.
+\item Use a single lower list for $M$ with trial limit $3000$.
+\item Use the mixed estimate in Section~\ref{sec:aslmixed}.
+\end{enumerate}
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Range & First & Second & Third & Mixed & Direct\\
+\midrule
+$n=5$ &1519&359&4&17&0\\
+$n=6$ &1884&7&5&2&1\\
+$n\ge7$ &5831&12&44&0&0\\
+\midrule
+Total &9234&378&53&19&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $9\,685$ pairs in this table and the dyadic comparisons exhaust the ranges left by Section~\ref{sec:asllarge}. Only the final column needs a construction for the special lines.
+
+\subsection{A separate loss for each prime}
+
+\label{sec:aslmixed}
+For the remaining pairs let the core consist of the first $k$ base primes. In the notation of Section~\ref{sec:aslsift}, set $E_l=D$ for $l\mid L$ and $E_l=E$ for $l\mid H$.
+\begin{lemma}\label{lem:aslmix}
+The number of primitive elements in $S$ is bounded below by
+\[
+     \rho\bigl(Q-(w-1)E\bigr)-
+     \sum_{l\in R}\min\left\{
+       \rho\left(\frac{Q}{l}+E\left(w-\frac1l\right)\right),
+       \frac Ql+E_l\left(1-\frac1l\right)\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Among the entries passing the core, count those failing $l$. The indicator is $(1-P_l)\prod_{a\in C}P_a$. Its constant coefficient is $\rho/l$, and the remaining absolute coefficients sum to $\rho(w-1/l)$. This gives the first upper bound. Ignoring the core and using character orthogonality with Lemma~\ref{lem:aslchar} gives the second. Subtract the union bound from~\eqref{eq:aslC}.
+\end{proof}
+
+A positive result for lower lists is sufficient here too. Retain the choices of which costs to use. Both costs decrease as the tested prime increases with the other parameters fixed. Delete surplus entries. Group the core term and all first-type costs together, factoring out $\rho$. The bracket must be positive for a successful test. Reducing the core size decreases $w$ and replacing its primes by larger ones increases $\rho$. Hence positivity persists. We round $\sqrt Q$ upwards to multiples of $10^{-6}$.
+
+For $n=5$ use limit $3000$ on $H$ and $2\,000\,000$ on $L$ with the restricted progression from Section~\ref{sec:aslproxy}. For $n=6$ use limit $3000$ on $H$ and the complete prime lists of Section~\ref{sec:aslfactors} on $L$. The floors of two illustrative lower bounds, at $(p,n)=(31,5)$ and $(11,6)$, are $755277$ and $31823$. For $(5,6)$ the best bound among these choices is negative. This proves the assertion about general lines in Theorem~\ref{thm:aslmain} in all claimed cases.
+
+\section{Certificates for all scaled lines}
+
+\label{sec:aslscale}
+We now prove the remaining assertion of Theorem~\ref{thm:aslmain}. For this step $p=5$ and $n=6$, but the following observation is general. Fix a generator $\nu$ of $F^\times$. Call an exponent $e$ eligible when
+\[
+      c=\nu^e,\qquad \mathrm{Tr}(c)=1,\qquad
+      \beta^{M/l}\ne1\quad(l\mid L,\ l\text{ prime}),
+      \qquad \beta^p-\beta=c .
+\]
+Here we use any root $\beta$. In fact $\beta^Q-\beta=\mathrm{Tr}(c)=1$, so $X^p-X-c$ has the distinct conjugates $\beta+j$, $j\in\FF_p$, and is irreducible over $F$. Thus the tests hold for all its roots if they hold for one. Their product gives $\mathrm N\beta=c$.
+
+\begin{lemma}\label{lem:aslcover}
+If a set $I$ of eligible exponents satisfies
+\[
+      \forall i\pmod H\quad\exists e\in I:\quad
+                              \gcd(e+pi,H)=1 ,
+\]
+then every nonzero $a\in F$ occurs as the Frobenius difference of a primitive element.
+\end{lemma}
+\begin{proof}
+Write $a=\nu^i$. Choose the indicated $e$ and set $\alpha=a\beta$. Its difference is $a$. Every prime $l\mid L$ passes, since $M/l$ is a multiple of $H$ and $\alpha^{M/l}=\beta^{M/l}$. For $l\mid H$ the test on $\alpha$ is equivalent to the test on $\mathrm N\alpha=\alpha^L$ in $F^\times$. This norm is $\nu^{e+pi}$. The gcd condition gives all these tests simultaneously.
+\end{proof}
+
+Each exponent removes a collection of possible obstructions on the same cyclic group. Only the set of removed residues matters. We do not need a labelled choice of root for every individual scale.
+
+\subsection{Ten exponents and the prime lists}
+
+\label{sec:aslfactors}
+Take $p=5$, $F=\FF_5[Y]/(Y^6+Y+2)$, and let $\nu$ be the class of $Y$. Here $Q=15625$, $H=15624$. The following eligible exponents suffice for Lemma~\ref{lem:aslcover}. Each second row counts the new residues $i$ covered after applying earlier columns in reading order.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$e$ &24&37&72&74&118\\
+New &4320&4320&840&2184&444\\
+\midrule
+$e$ &124&133&143&179&201\\
+New &24&840&2184&420&48\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total is $15624$. For reproducibility we give all distinct prime divisors of $L$ used at $n=6$ in the last sieve and the construction.
+\begin{align*}
+ p=3:\ &19,37,757,\\
+ p=5:\ &11,61,71,181,521,1741,7621,\\
+ p=11:\ &23,67,89,199,661,1453,9439,15797,58367,\\
+         &991651,1806113,1169382127,637265428480297.
+\end{align*}
+Complete division by the indicated primes leaves one. The prime checks, arithmetic tests and coverage counts are included in the accompanying computation described below. This finishes the computer-assisted proof of Theorem~\ref{thm:aslmain}.
+
+\paragraph{Why multiple witnesses are useful.}
+The exponent $24$ passes every test for the quotient of order $L$, even though $\nu^{24}$ is not primitive. At scale $i=1$, $\gcd(29,15624)=1$. At scale $i=0$ the same choice fails, but $e=37$ works. Requiring a primitive norm before choosing the scale would discard useful witnesses. The same method gives redundant checks for $p=3,11$ at $n=6$, with six and eighteen witnesses respectively.
+
+\subsection{Sharp sizes of the three scale certificates}
+
+\label{sec:asloptimal}
+Call a list \emph{universal} if it satisfies the gcd test of Lemma~\ref{lem:aslcover}. With eligibility ignored, the minimum size is the total domination number of the unitary Cayley graph on $\ZZ/H\ZZ$~\cite{AsVe}. Its vertices are joined when their difference is a unit, and the targets $-pi$ run through all vertices. The condition is unchanged if one keeps just the residues at the distinct primes. By the Chinese remainder theorem a list fails exactly when one may choose one residue per prime to cover all rows. We give the small minimum arguments explicitly because these particular certificates must also satisfy the field tests.
+
+\begin{proposition}\label{prop:aslopt}
+For $p=3,5,11$ at $n=6$ the least numbers of eligible exponents in universal lists are $6,10,18$, respectively.
+\end{proposition}
+\begin{proof}
+The test at two leaves one parity of rows, and either parity may be left. For $p=3$ the remaining primes are $7,13$, so at least three rows of each parity are necessary. For $p=5$ the remaining primes are $3,7,31$. In at most four rows a most frequent residue at three leaves at most two rows, which the other primes can cover. This forces at least five of each parity. In the displayed list each parity has five rows. At most two agree modulo three, and no pair agrees modulo seven or modulo thirty-one.
+
+For $p=11$ the remaining primes are $3,5,7,19,37$. Suppose eight rows of one parity suffice, padding shorter lists by repetitions. The sizes at three must be $3,3,2$, since removing a class of size at least four leaves at most four rows. Write the classes as $A,B,C$ with $|C|=2$. After deleting $A$ or $B$, each other column must be injective on the five rows left. A repeated pair would allow a cover by four choices. Thus any repetition in the other columns joins $A$ to $B$. In the column at five these pairs form a perfect matching between $A$ and $B$. At seven some pair must repeat. It misses at least one edge of the matching. Delete $C$ at three, use the two disjoint pairs at five and seven and cover the last two rows at nineteen and thirty-seven. This contradicts universality.
+
+The files verify eligible lists of the required sizes. In the eighteen-row list each parity uses the following nine triples at $3,5,7$.
+\[
+ (0,0,0),(0,1,1),(0,2,2),(1,0,1),(1,3,0),
+ (1,4,3),(2,0,4),(2,1,5),(2,3,6).
+\]
+The last two columns are injective within each parity. After deleting one class at three, the columns at five and seven can cover at most three of the six rows left. Indeed a repeated pair at seven can survive only when the third class was deleted, and then it meets the sole repeated pair at five. Thus at least one row survives all choices.
+\end{proof}
+
+\subsection{Independent verification and scope}
+
+\label{sec:aslrep}
+Run the following from the data root with ordinary Python 3 and assertions enabled.
+\begin{quote}
+\pkg{python -B checks/artin_lines.py}\\
+\pkg{python -B checks/artin_audit.py}
+\end{quote}
+The first computation checks the integer cutoffs, the dyadic intervals, the sieve comparisons and the witnesses, and compares the output with \pkg{checks/expected/artin_lines.json}. For each sextic ground field it checks a full multiplicative cycle of $Y$, establishing that the quotient is a field. It tests the trace and the powers of $X$ in $F[X]/(X^p-X-c)$, using logarithms for multiplication in $F$. For large primes the program exhibits an element of order $r-1$ modulo $r$ via recursive factor tests. The order forces primality by the bound $\varphi(r)\le r-1$, with equality only for primes when $r>1$.
+
+The second program reads only the three sextic certificates. It uses direct trial division for all their prime lists. The test on a sextic generator checks $Y^H=1$ and $Y^{H/l}\ne1$ for each prime $l\mid H$. Its powers give $H$ distinct units, hence every nonzero class is a unit.
+
+For each listed $c$ the second check multiplies the six distinct linear factors belonging to the prime-field conjugates of $c$ to form $g_c$. Since $c=\beta^p-\beta$ generates $F$ and $[F(\beta):F]=p$, the polynomial $g_c(X^p-X)$ is the prime-field minimal polynomial of $\beta$, of degree $6p$. The tests are repeated in this one polynomial quotient. The coefficients are packed in base $2^{16}$ for multiplication. Reducing high coefficients modulo $p$ before adding reduced monomials bounds every limb by $12p(p-1)^2<2^{16}$ for the three primes used. The final residue tests use the individual prime divisors of $H$.
+
+These checks concern the stated finite computations. They do not establish the analytic inputs independently. In particular a failure of a sufficient estimate at $(5,6)$ gives no counterexample to the general line property.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AcTrace}
+S. D. Cohen.
+\href{https://doi.org/10.1016/0012-365X(90)90215-4}{Primitive elements and polynomials with arbitrary trace}.
+Discrete Mathematics 83 (1990), 1--7.
+\bibitem{AcCM}
+S. D. Cohen and D. Mills.
+\href{https://doi.org/10.1016/S1071-5797(03)00009-1}{Primitive polynomials with first and second coefficients prescribed}.
+Finite Fields and Their Applications 9 (2003), 334--350.
+\bibitem{AcPN}
+S. Fan, W. Han, K. Feng and X. Zhang.
+\href{https://doi.org/10.1016/j.ffa.2005.10.006}{Primitive normal polynomials with the first two coefficients prescribed: a revised $p$-adic method}.
+Finite Fields and Their Applications 13 (2007), 577--604.
+\bibitem{AsVe}
+H. Vemuri.
+\href{https://arxiv.org/abs/1908.02445}{Domination in direct products of complete graphs}.
+arXiv:1908.02445.
+\bibitem{AsCK}
+S. D. Cohen and G. Kapetanakis.
+\href{https://arxiv.org/abs/1906.08046}{Finite field extensions with the line or translate property for $r$-primitive elements}.
+arXiv:1906.08046.
+\bibitem{CuSh}
+A. K. Sharma.
+\href{https://arxiv.org/abs/2608.07262v3}{Primitive polynomials of the form $g(x)+\lambda$ over finite fields: non-existence results and conjectures}.
+arXiv:2608.07262v3 (18 October 2026), Conjectures 2.1, 2.2, 3.1, 3.2 and 4.1.
+\bibitem{CuBP}
+G. Kj{\ae}rbye Bagger and J. Punch.
+\href{https://arxiv.org/abs/2507.21515}{The modified prime sieve for primitive elements in finite fields}.
+arXiv:2507.21515.
+\bibitem{PCKR}
+J. P. Keating and Z. Rudnick.
+\href{https://arxiv.org/abs/1204.0708}{The variance of the number of prime polynomials in short intervals and in residue classes}.
+See equations (3.30)--(3.37) for the Weil estimate for Dirichlet characters.
+\end{thebibliography}
+\end{document}

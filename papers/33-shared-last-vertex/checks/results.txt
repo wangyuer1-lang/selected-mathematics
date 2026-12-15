@@ -1,0 +1,14 @@
+-- switch.py
+Python 3.13.14
+parity 1 V E 183 4993 min auxiliary degree 88
+parity -1 V E 183 4993 min auxiliary degree 88
+24 involutions off the active path, 96 full words and all order-two frequency pairs passed
+role bounds and local response matrix ((2, 0, 0), (0, 2, 0), (2, 0, 2))
+decoded 2916 root-Q incidences, contracted L3 3/61
+raw joint event numerator 1536 denominator 183*((182)_10)^3
+role bounds and local response matrix ((2, 0, 0), (0, 2, 0), (2, 0, 2))
+decoded 2916 root-Q incidences, contracted L3 0
+raw joint event numerator 0 denominator 183*((182)_10)^3
+All checks passed.
+-- padding.py
+Verified isolate and clique-join updates for 1590 conditional count tables.

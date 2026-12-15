@@ -1,0 +1,1252 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Contr}{\operatorname{Contr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\calC}{\mathcal C}
+\DeclareMathOperator{\diag}{diag}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C31, 05C60, 05C15}
+% End of shared layout definitions.
+
+\newcommand{\Pq}{\mathcal P}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\An}{\mathfrak A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\mad}{\operatorname{mad}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\title{Strict State Hierarchies for Graph Homomorphism Polynomials}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Strict State Hierarchies for Graph Homomorphism Polynomials},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the distinguishing power of the full graph homomorphism
+polynomial increases strictly at every state number. For each $q\ge1$,
+we construct arbitrarily large finite families of graphs with the same
+$q$-state polynomial and the same Tutte polynomial, but pairwise distinct
+$(q+1)$-state polynomials even when all vertex activities are set to one.
+The graphs can simultaneously be chosen bipartite and $2$-connected,
+with arbitrarily large girth, treewidth exactly $q+1$, and maximum
+average degree arbitrarily close to two. The construction uses even and
+odd permutation gadgets whose conditional partition functions agree
+whenever two terminal states coincide. A diagonal specialization proves
+that their difference is nonzero at the next state number. Gluing several
+copies yields an explicit nonnegative factorization of successive
+partition-function differences. These results establish Markstr\"om's
+fixed-state collision conjecture and give unbounded refinement within
+Tutte equivalence classes. We also construct witnesses of any prescribed
+vertex connectivity at least two.
+\end{abstract}
+
+\noindent\textbf{Keywords:} graph homomorphism polynomial; spin model;
+Tutte polynomial; graph invariant; state hierarchy.
+
+\section{Introduction}\label{sec:introduction}
+
+A spin partition function records how the vertices of a graph can be
+assigned a fixed number of states. Allowing every vertex-state weight and
+every symmetric edge-state weight to vary retains the entire distribution
+of state occupancies and edge-type counts. How much information is lost
+solely because the number of states is fixed?
+
+For a finite simple graph $G$, a vector $h=(h_1,\ldots,h_q)$, and a symmetric
+$q\times q$ matrix $A=(A_{ij})$, write
+\begin{equation}\label{eq:partition}
+ \Pq_q(G;h,A)=
+ \sum_{\sigma:V(G)\to[q]}
+ \prod_{v\in V(G)}h_{\sigma(v)}
+ \prod_{uv\in E(G)}A_{\sigma(u),\sigma(v)}.
+\end{equation}
+The variables $h_i$ and $A_{ij}$, $1\le i\le j\le q$, are independent.
+In particular, diagonal edge-state weights are included even though $G$
+has no loops.
+\begin{samepage}
+For unit activities, define
+\begin{equation}\label{eq:unit}
+ \Qq_q(G;A)=\Pq_q(G;\one,A).
+\end{equation}
+These polynomials describe right homomorphism profiles against weighted
+targets of a fixed order.
+\end{samepage}
+
+Markstr\"om~\cite{Markstrom} introduced the full polynomial in this form
+and conjectured that, for every fixed $q$, nonisomorphic graphs with the
+same $\Pq_q$ exist. Setting the last vertex activity to zero shows that
+$\Pq_{q+1}$ determines $\Pq_q$. The converse would fail at level $q$ if
+one could find a collision for $\Pq_q$ separated by $\Pq_{q+1}$.
+We construct such witnesses at every level and show that the amount of
+refinement is unbounded, even after the entire Tutte polynomial is fixed.
+
+\begin{maintheorem}\label{thm:main}
+Let $q\ge1$, $N\ge2$, and $g\ge3$ be integers, and let $\varepsilon>0$.
+There exist simple graphs $G_0,\ldots,G_{N-1}$ of the same order such that:
+\begin{enumerate}
+\item every $G_i$ is bipartite and $2$-connected, with girth at least $g$;
+\item all $\Pq_q(G_i;h,A)$ are equal, and all Tutte polynomials
+      $T_{G_i}(x,y)$ are equal;
+\item for every fixed $\eta\in(0,\infty)^{q+1}$, the polynomials
+      $\Pq_{q+1}(G_i;\eta,A)$ in the entries of $A$ are pairwise distinct;
+\item every $G_i$ has treewidth $q+1$, degeneracy $2$, and maximum
+      average degree less than $2+\varepsilon$.
+\end{enumerate}
+In particular, the graphs are pairwise nonisomorphic and their
+unit-activity polynomials $\Qq_{q+1}$ are pairwise distinct.
+\end{maintheorem}
+
+The quantifier over $\eta$ applies to one and the same family of graphs.
+A numerical matrix $A$ separating the family may depend on $\eta$.
+Thus the gain in information from an additional state persists even when
+the vertex activities are prescribed in advance. For fixed $q$, no finite
+bound depending only on $q$ controls the number of $(q+1)$-state classes
+inside a joint $\Pq_q$ and Tutte class.
+
+The structural conditions locate this loss of information within sparse
+graphs. Two-connectivity excludes a decomposition at a cut vertex, and
+arbitrarily large girth shows that the separation persists after every
+fixed length of cycle has been excluded. The bound on maximum average
+degree controls every subgraph, so the witnesses can be sparse throughout.
+At fixed $q$, their treewidth remains $q+1$ as the family size and girth
+increase. Together with Tutte equality, these properties show that an
+additional state reveals information even within a sparse, structurally
+restricted class on which the Tutte polynomial is constant.
+
+The witnesses have an explicit size. Put
+\begin{equation}\label{eq:parameters}
+ r=q+1,\qquad S=\frac{r(r+1)}2,\qquad t=N-1.
+\end{equation}
+Before subdivision, each graph has
+\begin{equation}\label{eq:size-intro}
+ n_0=r+t r!(1+S),\qquad m_0=2t r!S.
+\end{equation}
+Replacing each edge by a path of length $L$ gives order
+$n_0+(L-1)m_0$, size $Lm_0$, and girth $4L$. Any $L\ge2$ with
+$4L\ge g$ and $2/(L-1)<\varepsilon$ suffices.
+
+We also obtain a separate connectivity extension.
+\begin{maintheorem}\label{thm:connectivity-main}
+For every $q\ge1$ and $\kappa\ge2$, there are bipartite simple graphs
+$G,H$ with vertex connectivity exactly $\kappa$ such that
+\[
+ \Pq_q(G;h,A)=\Pq_q(H;h,A),\qquad
+ \Pq_{q+1}(G;h,A)\ne\Pq_{q+1}(H;h,A).
+\]
+If $q\ge2\kappa-3$, the graphs can also be chosen to have the same
+Tutte polynomial.
+\end{maintheorem}
+
+\subsection{The construction and its place among related invariants}
+
+The construction has $r$ terminals. One gadget contains a center for
+each even permutation of the terminals, and the other contains a center
+for each odd permutation. Distinct path multiplicities encode the
+positions of a permutation. Swapping two equally colored terminals
+exchanges the gadgets without changing the weight of a coloring. Hence
+their conditional partition functions agree below $r$ states.
+
+At $r$ states, a bijective terminal coloring exposes the parity
+difference. Its nonvanishing reduces to a product comparison of the
+polynomials
+\[
+ \sum_{c=1}^r \eta_c x_c^{\pi^{-1}(c)}.
+\]
+Each has a variable occurring linearly with a nonzero constant
+coefficient, and distinct permutations give nonassociate irreducible
+factors. This supplies a short nonvanishing proof for every fixed
+positive activity vector. Gluing even and odd gadgets in different
+proportions then produces the family in Theorem~\ref{thm:main}.
+
+The square identity underlying this gluing belongs to the
+connection-matrix and reflection-positivity framework of
+Freedman, Lov\'asz, and Schrijver~\cite{FLS}. For a fixed weighted target,
+terminal gluing gives a Gram matrix of conditional homomorphism counts.
+Lov\'asz~\cite{LovaszRank} determines its rank in terms of automorphism
+orbits when the target is twin-free. Schrijver~\cite{Schrijver} studies
+the invariant-polynomial span of spin-model graph invariants and the
+identification of weighted targets. These results describe the algebra
+of graph evaluations and its linear relations.
+
+Our construction supplies a particular relation with a uniform state
+threshold: the same two parity gadgets have identical conditional
+functions for every choice of fewer than $r$ states and all target
+weights, whereas at $r$ states their difference is a nonzero polynomial
+in the edge weights for every fixed positive activity vector.
+Terminal symmetry converts the square
+of this formal difference into twice the difference of two ordinary
+simple-graph evaluations. Repeated gluing gives arbitrarily many
+next-state classes in one joint $\Pq_{r-1}$ and Tutte class, and the
+subdivision argument preserves separation while imposing the structural
+conditions of Theorem~\ref{thm:main}.
+Section~\ref{sec:connection} gives the precise connection-matrix
+formulation. Homomorphism-profile comparisons in a broader logical
+setting are studied by Atserias, Kolaitis, and Wu~\cite{AKW}.
+
+The distinction between full edge weights and Potts weights is essential.
+Garijo, Goodall, and Ne\v{s}et\v{r}il~\cite{GGN} study fixed-state Potts
+uniqueness, where the interaction matrix has one diagonal value and one
+off-diagonal value. They relate the profiles obtained by varying the
+state number and these weights to Tutte uniqueness. Our graphs agree
+for all such Potts targets, of every order. They become distinguishable
+when the full symmetric interaction matrix of order $q+1$ is allowed.
+The gain therefore occurs within, rather than between, Tutte classes.
+For the random-cluster description of the Potts specialization we use
+the standard formulation reviewed by Sokal~\cite{Sokal}.
+
+Section~\ref{sec:cores} constructs the gadgets and proves nonvanishing.
+Section~\ref{sec:gluing} gives the successive-difference formula and
+Tutte equivalence. Section~\ref{sec:subdivision} proves
+Theorem~\ref{thm:main}, and Section~\ref{sec:connectivity} proves
+Theorem~\ref{thm:connectivity-main}. The final section discusses the
+remaining size and degree questions. The appendices give an explicit
+positive separating target and reproducible finite checks.
+
+\section{Permutation gadgets and their conditional functions}\label{sec:cores}
+
+All source graphs are finite, undirected, and simple. We write
+$[r]=\{1,\ldots,r\}$, and let $\Sn_r$ and $\An_r$ denote the symmetric
+and alternating groups. A graph with terminals has an ordered list of
+distinct vertices $(t_1,\ldots,t_r)$. When several such graphs are glued,
+only equally indexed terminals are identified.
+
+\subsection{Two parity gadgets}
+
+Fix $r\ge2$ and put $S=r(r+1)/2$ and $k=r!/2$.
+For $\epsilon\in\{+,-\}$, construct $C_r^\epsilon$ as follows.
+Start with the terminals $t_1,\ldots,t_r$. For every permutation $\pi$
+of sign $\epsilon$, add a center $c_\pi$. For each $i\in[r]$, add
+$i$ new vertices
+\[
+ w_{\pi,i,1},\ldots,w_{\pi,i,i}
+\]
+and join each to both $c_\pi$ and $t_{\pi(i)}$.
+Thus $c_\pi$ and $t_{\pi(i)}$ are joined by $i$ internally disjoint
+paths of length two. Each internal vertex belongs to exactly one path.
+There are no direct edges between centers and terminals.
+
+The two graphs are bipartite, with terminals and centers on one side
+and the internal vertices on the other. Each has $r+k(1+S)$ vertices
+and $2kS$ edges. We use the terminals only during construction;
+the final graphs have no labels or prescribed vertex colors.
+
+For $s$ states and a terminal assignment $a=(a_1,\ldots,a_r)\in[s]^r$,
+let $U_s(a;h,A)$ and $V_s(a;h,A)$ be the conditional partition functions
+of $C_r^+$ and $C_r^-$, respectively. They contain the activities of
+all nonterminal vertices, but omit the terminal activities. Write
+\begin{equation}\label{eq:terminal-weight}
+ w_h(a)=\prod_{j=1}^r h_{a_j}.
+\end{equation}
+The dependence on $r$ is suppressed throughout.
+
+\begin{lemma}\label{lem:parity}
+An even permutation of the coordinates of $a$ preserves $U_s$ and
+$V_s$, and an odd permutation exchanges them. Consequently,
+\begin{equation}\label{eq:repeat-zero}
+ U_s(a;h,A)=V_s(a;h,A)
+ \quad\text{whenever two coordinates of $a$ coincide}.
+\end{equation}
+In particular, this equality holds for every $a\in[s]^r$ when $s<r$.
+\end{lemma}
+
+\begin{proof}
+For $\tau\in\Sn_r$, map $t_j$ to $t_{\tau(j)}$, $c_\pi$ to
+$c_{\tau\pi}$, and $w_{\pi,i,l}$ to $w_{\tau\pi,i,l}$.
+This preserves every edge and maps $C_r^\epsilon$ to
+$C_r^{\epsilon\sgn(\tau)}$. Transporting a coloring along this
+isomorphism preserves every vertex-state and edge-state count.
+The induced permutation of the terminal coordinates has the stated
+effect. If $a_j=a_l$ for $j\ne l$, use $\tau=(j\ l)$; the terminal
+assignment is then unchanged. The final assertion follows by the
+pigeonhole principle.
+\end{proof}
+
+\subsection{The difference at the first possible state number}
+
+Let $M=(m_{ab})$ be an independent symmetric $r\times r$ matrix.
+For $\pi\in\Sn_r$, define
+\begin{align}
+ e_b(\pi)&=\pi^{-1}(b),\notag\\
+ L_\pi(M;h)&=\sum_{c=1}^r h_c\prod_{b=1}^r m_{cb}^{e_b(\pi)},
+                                                        \label{eq:L}\\
+ D_r(M;h)&=\prod_{\pi\in\An_r}L_\pi(M;h)
+             -\prod_{\pi\notin\An_r}L_\pi(M;h).          \label{eq:D}
+\end{align}
+For $H=\diag(h_1,\ldots,h_r)$, put
+\begin{equation}\label{eq:Dhat}
+ \widehat D_r(A;h)=D_r(AHA;h).
+\end{equation}
+Summing over the state of one internal vertex replaces its two incident
+edges by the effective interaction $(AHA)_{cb}$. Summing next over a
+center state gives $L_\pi$. Hence, for $\iota=(1,\ldots,r)$,
+\begin{equation}\label{eq:UVproduct}
+ U_r(\iota;h,A)=\prod_{\pi\in\An_r}L_\pi(AHA;h),\qquad
+ V_r(\iota;h,A)=\prod_{\pi\notin\An_r}L_\pi(AHA;h).
+\end{equation}
+In particular, $\widehat D_r$ is their difference.
+
+\begin{lemma}\label{lem:nonzero}
+For every $r\ge2$ and every fixed vector
+$\eta\in(\mathbb R\setminus\{0\})^r$, the polynomial $D_r(M;\eta)$
+is nonzero.
+\end{lemma}
+
+\begin{proof}
+Set $m_{cc}=x_c$ and $m_{cb}=1$ for $c\ne b$. Under this specialization,
+$L_\pi$ becomes
+\begin{equation}\label{eq:diagonal-specialization}
+ F_\pi(x)=\sum_{c=1}^r\eta_c x_c^{e_c(\pi)}.
+\end{equation}
+There is a unique $a$ with $e_a(\pi)=1$. As a polynomial in $x_a$,
+$F_\pi$ has the nonzero constant leading coefficient $\eta_a$.
+The quotient of $\mathbb R[x_1,\ldots,x_r]$ by $(F_\pi)$ is isomorphic
+to $\mathbb R[x_c:c\ne a]$, by solving for $x_a$. Thus $F_\pi$ is prime
+and in particular irreducible. Its degree in $x_c$ is $e_c(\pi)$.
+Distinct permutations have different degree vectors, so the polynomials
+$F_\pi$ are pairwise nonassociate. Unique factorization now gives
+\[
+ \prod_{\pi\in\An_r}F_\pi\ne\prod_{\pi\notin\An_r}F_\pi.
+\]
+The specialization of $D_r$ is nonzero, so $D_r$ itself is nonzero.
+\end{proof}
+
+\begin{lemma}\label{lem:matrix-substitution}
+Fix $\eta\in(0,\infty)^s$ and $H=\diag(\eta)$.
+For every integer $L\ge1$, substitution of
+\begin{equation}\label{eq:K}
+ K_L(A)=A(HA)^{L-1}
+\end{equation}
+for an independent symmetric matrix induces an injective map on real
+polynomial rings. In particular, substitution $M=AHA$ is injective.
+\end{lemma}
+
+\begin{proof}
+If $B=H^{1/2}AH^{1/2}$, then
+\[
+ K_L(A)=H^{-1/2}B^L H^{-1/2}.
+\]
+For any positive definite symmetric matrix $K$, the choice
+\[
+ B=(H^{1/2}KH^{1/2})^{1/L},\qquad A=H^{-1/2}BH^{-1/2}
+\]
+is real and symmetric and satisfies $K_L(A)=K$. The image therefore
+contains the open set of all positive definite symmetric matrices.
+A polynomial that vanishes on the image vanishes on this open set and
+is identically zero. Take $L=2$ for the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:positive-nonzero}
+For every $r\ge2$ and every fixed $\eta\in(0,\infty)^r$,
+$\widehat D_r(A;\eta)$ is nonzero. Its nonzero set is open and dense
+among symmetric matrices with strictly positive entries.
+\end{corollary}
+
+\begin{proof}
+Combine Lemmas~\ref{lem:nonzero} and~\ref{lem:matrix-substitution}.
+The zero set of a nonzero real polynomial has empty interior. Its
+complement is open, and remains dense on the open cone of entrywise
+positive symmetric matrices.
+\end{proof}
+
+The proof of Lemma~\ref{lem:matrix-substitution} uses positive
+definiteness to establish polynomial injectivity. Corollary~\ref{cor:positive-nonzero}
+then supplies entrywise positive parameters, which are the parameters
+needed for the inequalities below.
+
+\section{Gluing, ordering, and Tutte equivalence}\label{sec:gluing}
+
+Fix $r\ge2$ and $t\ge1$. For $0\le d\le t$, let $F_{r,t,d}$ be the
+graph obtained by gluing $t+d$ copies of $C_r^+$ and $t-d$ copies of
+$C_r^-$ at their equally indexed terminals. All other vertices are
+distinct. Each graph has the order and size in~\eqref{eq:size-intro}.
+When $r,t$ are fixed, write $F_d=F_{r,t,d}$.
+
+\subsection{An exact successive-difference formula}
+
+\begin{proposition}\label{prop:gap}
+For $s\ge1$ and $0\le d<t$, write $U(a)=U_s(a;h,A)$ and
+$V(a)=V_s(a;h,A)$. Then
+\begin{align}
+ &\Pq_s(F_{d+1};h,A)-\Pq_s(F_d;h,A)\notag\\
+ &\quad=\frac12\sum_{a\in[s]^r}w_h(a)
+       [U(a)V(a)]^{t-d-1}[U(a)-V(a)]^2
+       \sum_{j=0}^{2d}U(a)^{2d-j}V(a)^j.                \label{eq:gap}
+\end{align}
+This identity holds as a polynomial identity. Its right-hand side is
+nonnegative when all activities and all matrix entries are positive.
+\end{proposition}
+
+\begin{proof}
+Condition on the terminal states. Independence of the interiors gives
+\begin{equation}\label{eq:raw-gluing}
+ \Pq_s(F_d;h,A)=\sum_a w_h(a)U(a)^{t+d}V(a)^{t-d}.
+\end{equation}
+Reindexing by a fixed odd terminal permutation preserves $w_h(a)$
+and exchanges $U(a),V(a)$, by Lemma~\ref{lem:parity}. Thus the same sum
+has $U,V$ interchanged. Averaging the two expressions and subtracting
+the average for $d$ from that for $d+1$ reduces the assertion to
+\begin{align*}
+ &(UV)^{t-d-1}
+    \bigl[U^{2d+2}+V^{2d+2}-UV(U^{2d}+V^{2d})\bigr]\\
+ &\qquad=(UV)^{t-d-1}(U-V)^2
+                    \sum_{j=0}^{2d}U^{2d-j}V^j.
+\end{align*}
+This follows by factoring the bracket as
+$(U-V)(U^{2d+1}-V^{2d+1})$. All exponents are nonnegative.
+\end{proof}
+
+\begin{corollary}\label{cor:strict-family}
+The polynomials $\Pq_s(F_d;h,A)$ are independent of $d$ for $s<r$.
+For every fixed $\eta\in(0,\infty)^r$, there is an open dense set of
+entrywise positive symmetric matrices $A$ on which
+\begin{equation}\label{eq:strict-chain}
+ \Pq_r(F_0;\eta,A)<\Pq_r(F_1;\eta,A)<\cdots<\Pq_r(F_t;\eta,A).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+When $s<r$, Lemma~\ref{lem:parity} makes every term of~\eqref{eq:gap}
+zero. When $s=r$, only bijective terminal assignments can contribute.
+There are $r!$ of them, and their pairs $(U(a),V(a))$ are all either
+$(U,V)$ or $(V,U)$, where $(U,V)$ denotes the pair at $\iota$.
+The remaining expression is symmetric in this pair. Consequently,
+\begin{align}
+ &\Pq_r(F_{d+1};h,A)-\Pq_r(F_d;h,A)\notag\\
+ &\quad=\frac{r!}{2}\left(\prod_{c=1}^rh_c\right)
+       (UV)^{t-d-1}\widehat D_r(A;h)^2
+       \sum_{j=0}^{2d}U^{2d-j}V^j.                    \label{eq:bijective-gap}
+\end{align}
+At positive parameters, $U,V>0$. Hence every successive difference
+is positive whenever $\widehat D_r(A;\eta)\ne0$. Apply
+Corollary~\ref{cor:positive-nonzero}.
+\end{proof}
+
+The smallest gluing pair will be useful later. Set
+\begin{equation}\label{eq:XY}
+ X_r=F_{r,1,1},\qquad Y_r=F_{r,1,0}.
+\end{equation}
+The conditional functions of $X_r,Y_r$ are $U^2,UV$, respectively,
+and~\eqref{eq:gap} reduces to the square identity
+\begin{equation}\label{eq:square}
+ \Pq_s(X_r;h,A)-\Pq_s(Y_r;h,A)
+  =\frac12\sum_{a\in[s]^r}w_h(a)[U_s(a)-V_s(a)]^2.
+\end{equation}
+At $s=r$ this is $(r!/2)(\prod_c h_c)\widehat D_r(A;h)^2$.
+Formula~\eqref{eq:gap} extends this comparison to all mixtures with a
+fixed number of copies.
+
+\subsection{Connection matrices and the parity relation}\label{sec:connection}
+
+Fix $s$, positive activities $h$, and a real symmetric matrix $A$.
+For a graph $H$ with $r$ independent terminals, let $\Phi_H(a)$ be its
+conditional partition function, with terminal activities omitted.
+Write $H\star K$ for terminal gluing followed by forgetting the labels.
+The corresponding restriction of the connection matrix is
+\begin{equation}\label{eq:connection-gram}
+ \mathsf M(H,K)=\Pq_s(H\star K;h,A)
+ =\sum_{a\in[s]^r}w_h(a)\Phi_H(a)\Phi_K(a).
+\end{equation}
+Thus $\mathsf M=\mathsf N^{\mathsf T}\mathsf W\mathsf N$, where
+$\mathsf N_{a,H}=\Phi_H(a)$ and
+$\mathsf W=\diag(w_h(a):a\in[s]^r)$.
+This is the usual Gram factorization~\cite{FLS,LovaszRank}; in
+particular, the matrix is positive semidefinite and has rank at most
+$s^r$. Independent terminals ensure that gluing the simple graphs used
+here introduces no multiple edges.
+
+Extend $\Phi$ and graph evaluation linearly, and gluing bilinearly, to
+formal differences, and put $\mathfrak d_r=C_r^+-C_r^-$.
+Its conditional vector is $U_s-V_s$.
+For $s<r$, Lemma~\ref{lem:parity} places $\mathfrak d_r$ in the kernel of
+the conditional map for every target of order $s$, uniformly in its
+weights. At $s=r$, Corollary~\ref{cor:positive-nonzero} shows that this
+vector is nonzero for a generic entrywise positive $A$, for each fixed
+positive activity vector. This identifies exactly where this particular
+relation ceases to vanish.
+
+There is also a concrete graph realization of its square. An odd
+terminal permutation identifies $C_r^-\star C_r^-$ with
+$C_r^+\star C_r^+=X_r$, whereas $C_r^+\star C_r^-=Y_r$.
+Consequently,
+\begin{equation}\label{eq:quantum-square}
+ \Pq_s(\mathfrak d_r\star\mathfrak d_r;h,A)
+ =2\bigl(\Pq_s(X_r;h,A)-\Pq_s(Y_r;h,A)\bigr).
+\end{equation}
+Combining~\eqref{eq:connection-gram} and~\eqref{eq:quantum-square}
+recovers~\eqref{eq:square}. The Gram factorization explains positivity;
+the parity construction and its nonvanishing proof supply the uniform
+kernel relation and the adjacent-state separation. The same terminal
+symmetry is what allows Proposition~\ref{prop:gap} to order an entire
+family of ordinary graphs.
+
+\subsection{All Potts targets give the same value}
+
+Let $J_s$ be the all-ones matrix of order $s$.
+\begin{lemma}\label{lem:potts-conditional}
+For every $s\ge1$, every $a\in[s]^r$, and every $v$,
+\[
+ U_s(a;\one,J_s+vI_s)=V_s(a;\one,J_s+vI_s).
+\]
+\end{lemma}
+
+\begin{proof}
+If $a$ has a repeated entry, use Lemma~\ref{lem:parity}.
+Otherwise its entries are distinct. A transposition of two terminal
+positions exchanges $U_s$ and $V_s$. Exchanging the corresponding two
+target states produces the same change to $a$ and preserves all
+weights, since the activities are one and the interaction depends
+only on equality of states. The two values are therefore equal.
+\end{proof}
+
+\begin{proposition}\label{prop:tutte}
+For fixed $r,t$, all graphs $F_{r,t,d}$ have the same Tutte polynomial.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:potts-conditional} and~\eqref{eq:raw-gluing} show that
+$\Qq_s(F_d;J_s+vI_s)$ is independent of $d$, for every positive integer
+$s$. Expanding the edge factors gives the random-cluster expression
+\begin{equation}\label{eq:random-cluster}
+ \Qq_s(G;J_s+vI_s)=Z_G(s,v),\qquad
+ Z_G(z,v)=\sum_{B\subseteq E(G)}z^{k_G(B)}v^{|B|},
+\end{equation}
+where $k_G(B)$ counts the components of the spanning subgraph
+$(V(G),B)$; see~\cite{Sokal}. Since $Z_G$ is a polynomial in $z,v$,
+equality for all positive integer $s$ implies equality identically.
+Every $F_d$ is connected and has the same order $n_0$. The relation
+\begin{equation}\label{eq:tutte-substitution}
+ Z_G((x-1)(y-1),y-1)=(x-1)(y-1)^{|V(G)|}T_G(x,y)
+\end{equation}
+for a connected graph now proves the assertion.
+\end{proof}
+
+\section{Graph structure and subdivision}\label{sec:subdivision}
+
+\begin{lemma}\label{lem:structure}
+For $r\ge2$, $t\ge1$, and $0\le d\le t$, the graph $F_{r,t,d}$ is
+simple, bipartite, and $2$-connected. Its girth is four and its treewidth
+is exactly $r$.
+\end{lemma}
+
+\begin{proof}
+Simplicity and bipartiteness follow from the construction. There are
+$t r!$ centers, and every center is joined to every terminal by at
+least one two-edge path. Keeping one path for each center--terminal
+pair and suppressing its internal vertex gives the complete bipartite
+graph $K_{r,t r!}$.
+
+Both parts of this graph have at least two vertices. Deleting a center
+or terminal leaves a connected underlying complete bipartite graph;
+the internal vertices incident to the deleted vertex attach to their
+other endpoint. If an internal vertex is deleted, either another path
+in its bundle survives, or the corresponding complete bipartite edge
+can be bypassed around a cycle. All remaining vertices are connected.
+Hence $F_{r,t,d}$ has no cut vertex. Every center has a bundle of at
+least two two-edge paths, giving a four-cycle. Bipartiteness and
+simplicity exclude shorter cycles.
+
+For the treewidth lower bound, $K_{r,t r!}$ is a minor and $t r!\ge r$.
+The graph $K_{r,r}$ has a $K_{r+1}$ minor: pair and contract $r-1$
+vertices from opposite sides, and keep the two remaining vertices
+as singleton branch sets. Thus the treewidth is at least $r$.
+For the upper bound, take a root bag containing all $r$ terminals.
+For each center $c$, attach a bag consisting of all terminals and $c$.
+For each internal vertex $w$ on a path from $c$ to $t_j$, attach the
+bag $\{c,t_j,w\}$ to the bag for $c$. This is a tree decomposition
+of width $r$.
+\end{proof}
+
+For a graph $G$ and an integer $L\ge1$, write $\Sub_L(G)$ for the graph
+obtained by replacing every edge by a path of length $L$, using new
+internal vertices for every edge.
+
+\begin{lemma}\label{lem:subdivision}
+For $H=\diag(h)$ and $K_L=A(HA)^{L-1}$,
+\begin{equation}\label{eq:subdivision-identity}
+ \Pq_s(\Sub_L(G);h,A)=\Pq_s(G;h,K_L).
+\end{equation}
+Consequently, subdivision preserves polynomial equality. For every
+fixed positive activity vector it also preserves polynomial inequality.
+\end{lemma}
+
+\begin{proof}
+Fix the states at the original vertices. Summing over the $L-1$
+internal states of a replacement path gives the corresponding entry
+of $A(HA)^{L-1}$. Different paths have disjoint interiors, so these
+contributions multiply. This proves~\eqref{eq:subdivision-identity}.
+For a fixed positive vector, nonzero differences remain nonzero by
+Lemma~\ref{lem:matrix-substitution}.
+\end{proof}
+
+\begin{lemma}\label{lem:subdivision-tutte}
+For fixed $r,t,L$, the graphs $\Sub_L(F_{r,t,d})$ have the same Tutte
+polynomial for all $d$.
+\end{lemma}
+
+\begin{proof}
+Fix a state number $s$. The span of $I_s,J_s$ is closed under matrix
+multiplication, so $(J_s+vI_s)^L=\alpha I_s+\beta J_s$ for suitable
+polynomials $\alpha,\beta$ in $v$. Lemma~\ref{lem:potts-conditional}
+also holds for $\alpha I_s+\beta J_s$: when $\beta\ne0$, factor
+$\beta$ from each edge and apply the lemma to $J_s+(\alpha/\beta)I_s$;
+then extend to all parameters by polynomial identity. The gadgets on
+the two sides have the same number of edges. Thus the partition
+functions of the subdivided graphs agree for every Potts target,
+by~\eqref{eq:subdivision-identity}. They are connected and have the
+same order, so~\eqref{eq:tutte-substitution} gives the conclusion.
+\end{proof}
+
+Recall that $\mad(G)=\max_{\varnothing\ne H\subseteq G}2|E(H)|/|V(H)|$.
+The degeneracy of $G$ is the maximum of the minimum degrees of its
+nonempty subgraphs.
+
+\begin{lemma}\label{lem:sparse}
+If $F=F_{r,t,d}$ and $L\ge2$, then $\Sub_L(F)$ is bipartite and
+$2$-connected, has girth $4L$ and treewidth $r$, and satisfies
+\[
+ \mad(\Sub_L(F))<2+\frac{2}{L-1}.
+\]
+Its degeneracy is exactly two.
+\end{lemma}
+
+\begin{proof}
+Subdivision preserves $2$-connectivity: deletion of a new vertex removes
+one original edge, which lies on a cycle, while deletion of an original
+vertex is handled by $2$-connectivity of $F$. Cycles in the subdivided
+graph correspond to cycles in $F$ and have $L$ times their lengths.
+Since the original cycles all have even length, bipartiteness is
+preserved, and the girth is $4L$.
+
+Contraction gives $F$ as a minor, so treewidth is at least $r$.
+Subdividing an edge $uv$ in a tree decomposition adds bags of size
+three along its replacement path, attached at a bag containing $u,v$.
+For example, for the path $u,z_1,\ldots,z_{L-1},v$, use the successive
+bags $\{u,z_1,v\}$, $\{z_1,z_2,v\}$, and so on. Thus treewidth
+does not exceed $\max\{r,2\}=r$.
+
+Consider any subgraph of average degree greater than two. Repeatedly
+deleting vertices of degree zero or one does not decrease its average
+degree, and yields a nonempty subgraph of minimum degree at least two.
+Such a subgraph contains either all or none of the internal vertices
+and edges of each replacement path. If it contains $b$ original
+vertices and $e$ complete paths, its average degree is
+\[
+ \frac{2Le}{b+(L-1)e}<\frac{2L}{L-1}=2+\frac{2}{L-1}.
+\]
+Here $b>0$. Subgraphs of average degree at most two satisfy the same
+bound. Finally, any subgraph with an edge has an internal vertex of
+degree at most two; the whole graph has minimum degree two. This proves
+the assertion about degeneracy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $r=q+1$, $t=N-1$, and choose $L\ge2$ with $4L\ge g$ and
+$2/(L-1)<\varepsilon$. Set $G_d=\Sub_L(F_{r,t,d})$.
+Corollary~\ref{cor:strict-family} gives full $q$-state equality and
+pairwise distinction at $r$ states for each fixed positive activity
+vector. Lemma~\ref{lem:subdivision} preserves both assertions.
+Lemma~\ref{lem:subdivision-tutte} gives Tutte equality, and
+Lemma~\ref{lem:sparse} supplies the structural properties.
+All graphs have order $n_0+(L-1)m_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:markstrom}
+For every fixed $q\ge1$, there exist nonisomorphic finite simple graphs
+with the same full $q$-state homomorphism polynomial. Moreover, the
+equivalence relations defined by these polynomials form a strict
+hierarchy at every successive state number.
+\end{corollary}
+
+\begin{proof}
+Take $N=2$ in Theorem~\ref{thm:main}. Equality at state number $q+1$
+always implies equality at state number $q$, by setting $h_{q+1}=0$.
+The constructed pair disproves the reverse implication for every $q$.
+\end{proof}
+
+This establishes Conjecture~5.2 of~\cite{Markstrom}. If $f(q)$ denotes
+the least order of a nonisomorphic $\Pq_q$-collision pair, the
+unsubdivided construction gives
+\begin{equation}\label{eq:size-bound}
+ f(q)\le(q+1)+(q+1)!\left(1+\frac{(q+1)(q+2)}2\right).
+\end{equation}
+The growth rate of $f(q)$ and the strict inequality $f(q)<f(q+1)$ are
+the separate Problem~5.3 and Conjecture~5.4 in~\cite{Markstrom}.
+The bound~\eqref{eq:size-bound} is an explicit construction bound;
+no minimality is asserted.
+
+\section{Witnesses with prescribed connectivity}\label{sec:connectivity}
+
+The large-girth construction has degree-two vertices. We now use a
+different operation to prescribe vertex connectivity.
+
+Let $F$ be $X_r$ or $Y_r$, with the natural bipartition $L_0\cup R_0$:
+the terminals and centers lie in $L_0$, and the internal vertices lie
+in $R_0$. For an integer $a\ge0$, form $B_a(F)$ by adding sets $U_0,V_0$
+of $a$ new vertices each. Add all edges from $U_0$ to $R_0$, from $V_0$
+to $L_0$, and from $U_0$ to $V_0$. The new bipartition is
+$(L_0\cup U_0)\cup(R_0\cup V_0)$.
+
+\begin{lemma}\label{lem:vertex-connectivity}
+The vertex connectivity of $B_a(F)$ is exactly $a+2$.
+\end{lemma}
+
+\begin{proof}
+The case $a=0$ follows from Lemma~\ref{lem:structure} and the presence
+of a degree-two vertex. Suppose $a\ge1$ and delete at most $a+1$
+vertices. If both new sets retain a vertex, their surviving vertices
+form a connected complete bipartite graph, and every remaining old
+vertex is adjacent to it. If one new set is deleted entirely, at most
+one old vertex was deleted. The surviving old graph is connected by
+$2$-connectivity, and every surviving new vertex has an old neighbor.
+This also covers deletion of both new sets, which within this budget
+can occur only for $a=1$. Thus the vertex connectivity is at least
+$a+2$. An old internal vertex has degree exactly $a+2$, giving the
+matching upper bound.
+\end{proof}
+
+For a bipartite graph with its specified sides, write
+$\Pq_s^{L_0,R_0}(F;p,b,A)$ for the partition function using activities
+$p_i$ on the left and $b_i$ on the right. The bijection in
+Lemma~\ref{lem:parity} preserves the two sides, so it remains valid
+with these separate activities. The same gluing calculation gives
+\begin{align}
+ \Delta_s(p,b,A)
+  &:=\Pq_s^{L_0,R_0}(X_r;p,b,A)
+       -\Pq_s^{L_0,R_0}(Y_r;p,b,A)\notag\\
+  &=\frac12\sum_{z\in[s]^r}\left(\prod_{j=1}^r p_{z_j}\right)
+              [U_s(z;p,b,A)-V_s(z;p,b,A)]^2.           \label{eq:split-square}
+\end{align}
+Here the conditional functions omit the terminal activities and use
+$p$ at centers and $b$ at internal vertices. In particular,
+$\Delta_s=0$ for $s<r$, and $\Delta_s\ge0$ when $p,b,A$ are positive.
+
+\begin{proposition}\label{prop:augmented-separation}
+For every $r\ge2$ and $a\ge0$, the graphs $B_a(X_r),B_a(Y_r)$ have
+equal full $s$-state polynomials for $s<r$, and different full
+$r$-state polynomials.
+\end{proposition}
+
+\begin{proof}
+For $a=0$, use Corollary~\ref{cor:strict-family}.
+For general $a$, fix the new vertex states
+$u=(u_1,\ldots,u_a)$ on $U_0$ and $v=(v_1,\ldots,v_a)$ on $V_0$.
+Their effect on the old activities is
+\begin{equation}\label{eq:effective-activities}
+ p_i=h_i\prod_{j=1}^a A_{i,v_j},\qquad
+ b_i=h_i\prod_{j=1}^a A_{i,u_j}.
+\end{equation}
+The new vertices and the edges between them contribute
+\begin{equation}\label{eq:new-weight}
+ W(u,v)=\left(\prod_{j=1}^a h_{u_j}h_{v_j}\right)
+                           \prod_{i,j=1}^a A_{u_i,v_j}.
+\end{equation}
+The difference of the two augmented partition functions is therefore
+\begin{equation}\label{eq:augmented-difference}
+ \sum_{u,v\in[s]^a}W(u,v)\Delta_s(p,b,A).
+\end{equation}
+It vanishes identically for $s<r$ by~\eqref{eq:split-square}.
+
+To prove nonvanishing for $s=r$, take positive $h,A$, so every summand
+of~\eqref{eq:augmented-difference} is nonnegative. Fix a state $c$ and
+consider the summand with $u=v=(c,\ldots,c)$. Then $p=b=d$, where
+$d_i=h_iA_{ic}^a$. The polynomial
+\[
+ R(h,A)=\Delta_r(h,h,A)
+      =\frac{r!}{2}\left(\prod_i h_i\right)\widehat D_r(A;h)^2
+\]
+is nonzero by Corollary~\ref{cor:positive-nonzero}.
+The map $h_i\mapsto h_iA_{ic}^a$, with $A$ fixed, is an automorphism
+of the polynomial ring in $h$ over the field of rational functions
+in the entries of $A$. Consequently, $R(d,A)$ is still a nonzero
+polynomial. It cannot vanish throughout the positive parameter cone.
+At some positive point it is nonzero, and then it is strictly positive
+by~\eqref{eq:split-square}. The selected summand has positive weight;
+the remaining summands are nonnegative. Thus the total difference is
+nonzero.
+\end{proof}
+
+\begin{proposition}\label{prop:augmented-tutte}
+If $r\ge2a+2$, then $B_a(X_r)$ and $B_a(Y_r)$ have the same Tutte
+polynomial.
+\end{proposition}
+
+\begin{proof}
+Fix any state number $s$ and a Potts target with $h=\one$ and
+$A=J_s+vI_s$. Also fix the states on the $2a$ new vertices.
+They use at most $2a$ distinct states. In the conditional core
+functions with the activities~\eqref{eq:effective-activities}, a
+repeated terminal state again gives $U_s=V_s$.
+If the terminal states are all distinct, at least two of them are
+absent from all new vertices, since $r\ge2a+2$.
+Transposing these two target states preserves $A$ and both activity
+vectors $p,b$: neither state agrees with any fixed new vertex state.
+Combine this target transposition with the corresponding odd terminal
+permutation, as in Lemma~\ref{lem:potts-conditional}, to obtain
+$U_s=V_s$ also in this case. Every conditional difference vanishes.
+Summing over the new vertex states gives equal Potts partition
+functions for all $s,v$.
+The augmented graphs are connected and have the same order, so the
+random-cluster argument in Proposition~\ref{prop:tutte} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:connectivity-main}]
+Take $r=q+1$ and $a=\kappa-2$. Apply
+Lemma~\ref{lem:vertex-connectivity} and
+Proposition~\ref{prop:augmented-separation} to $B_a(X_r),B_a(Y_r)$.
+The condition $r\ge2a+2$ in Proposition~\ref{prop:augmented-tutte}
+is equivalent to $q\ge2\kappa-3$.
+\end{proof}
+
+The condition in Proposition~\ref{prop:augmented-tutte} cannot simply
+be omitted. For $r=3$ and $a=1$, the two augmented graphs have
+$47$ vertices and $118$ edges. With three states, $h=\one$, and
+$A=J_3+4I_3$, their partition functions satisfy
+\begin{equation}\label{eq:potts-counterexample}
+ \Qq_3(B_1(X_3);A)\equiv306859,\qquad
+ \Qq_3(B_1(Y_3);A)\equiv448852\pmod{1000003}.
+\end{equation}
+Thus their Tutte polynomials differ. The edge lists and two evaluation
+procedures for~\eqref{eq:potts-counterexample} are included in the
+supplement described in Appendix~\ref{app:computation}. The bound
+$r\ge2a+2$ is sufficient; its optimality for all $a$ is not asserted.
+
+\section{Further questions}\label{sec:questions}
+
+The factorial size in~\eqref{eq:size-bound} comes from one center for
+each permutation of a given parity. A smaller realization of the same
+conditional parity difference would improve the construction bound.
+The more general problem of determining the growth of $f(q)$ remains
+open within this approach.
+
+Another question is whether successive state levels can be separated
+on graphs of uniformly bounded maximum degree. Uniform subdivision
+makes the maximum average degree small, but it leaves all original
+vertex degrees unchanged. The following elementary obstruction
+explains why preserving the full terminal symmetry restricts such
+modifications.
+
+\begin{proposition}\label{prop:degree-obstruction}
+Let $r\ge6$. Suppose a connected graph $F$ admits an action of $\An_r$
+by automorphisms whose action on $r$ specified vertices is the natural
+permutation action. Then $\Delta(F)\ge r-1$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\Delta(F)\le r-2$. The stabilizer $K$ of one specified vertex
+is isomorphic to the nonabelian simple group $\An_{r-1}$.
+At any vertex fixed by $K$, the induced action on its neighbors is
+a homomorphism to $\Sn_d$ with $d\le r-2$. Since
+\[
+ |K|=\frac{(r-1)!}{2}>(r-2)!\ge d!,
+\]
+this homomorphism cannot be injective. Simplicity forces it to be
+trivial, so every neighbor is fixed as well. Connectedness propagates
+this conclusion from the initial specified vertex to all of $F$.
+This contradicts the nontrivial action of $K$ on the other specified
+vertices.
+\end{proof}
+
+Both parity gadgets carry the action in
+Proposition~\ref{prop:degree-obstruction}, via left multiplication
+on their permutation indices. A construction with bounded maximum
+degree for all $q$ would therefore need to avoid this symmetry
+requirement. The proposition assumes an actual group action on the
+whole graph; an induced action on a quotient alone does not suffice.
+
+There are also natural restrictions on the target parameters.
+Corollary~\ref{cor:positive-nonzero} allows all symmetric edge weights,
+including the diagonal. For $r\ge3$, it is of interest whether
+$\widehat D_r(A;\one)$ remains nonzero after setting every diagonal
+entry of $A$ to zero. At $r=2$, such a statement fails for the present
+bipartite graphs: a two-state loopless target with edge weight $a$
+gives $2a^{|E(G)|}$ on every connected bipartite graph $G$.
+For the connectivity extension, a related question is whether
+Proposition~\ref{prop:augmented-separation} remains true with all
+activities fixed to one. Its proof currently uses the freedom to vary
+the activities after augmentation.
+
+Finally, Theorem~\ref{thm:main} gives a number of distinguishable
+next-state classes linear in the order of its witnesses, for fixed
+$q$ and subdivision length. Whether one can obtain exponentially many
+such classes at the same order, while retaining Tutte equality and
+$2$-connectivity, is a further quantitative question.
+
+\appendix
+\section{An explicit positive separating target}\label{app:explicit}
+
+The nonzero-polynomial argument in Section~\ref{sec:cores} already
+provides positive separating parameters. For unit activities, an
+explicit algebraic choice can also be made.
+
+\begin{proposition}\label{prop:explicit}
+Fix $r\ge2$, put $k=r!/2$, $B=rk+1$, and $T=r^k+2$, and set
+\begin{equation}\label{eq:explicit-target}
+ x_c=T^{B^{c-1}},\qquad
+ M=\diag(x_1-1,\ldots,x_r-1)+J_r,\qquad A=M^{1/2},
+\end{equation}
+where the positive definite square root is used. Every entry of $A$
+is a positive real algebraic number, and $\widehat D_r(A;\one)\ne0$.
+For every $t\ge1$, this one target strictly orders all graphs
+$F_{r,t,0},\ldots,F_{r,t,t}$ as in~\eqref{eq:strict-chain}.
+\end{proposition}
+
+\begin{proof}
+Let $d_r(x)$ be the nonzero specialization of $D_r(M;\one)$ obtained
+in Lemma~\ref{lem:nonzero}. Each variable has degree at most $rk<B$.
+Thus the substitution $x_c=z^{B^{c-1}}$ sends distinct monomials to
+distinct powers of $z$, and gives a nonzero integer polynomial $p(z)$.
+Each of the two products defining $d_r$ expands into $r^k$ monomial
+terms, counted with multiplicity. Every coefficient of $p$ therefore
+has absolute value at most $r^k$. Its leading coefficient has absolute
+value at least one. The elementary Cauchy bound gives
+$|z|\le1+r^k$ for every root of $p$. Hence $p(T)\ne0$.
+
+All $x_c>1$, so $M$ in~\eqref{eq:explicit-target} is positive definite.
+For $s>0$, write $D_s=\diag(x_c-1+s)$ and $d_c=x_c-1+s$.
+The rank-one inverse formula gives, for $i\ne j$,
+\[
+ (M+sI)^{-1}_{ij}
+  =-\frac{1}{d_i d_j\left(1+\sum_c d_c^{-1}\right)}<0.
+\]
+The square-root integral, obtained by diagonalizing $M$ and integrating
+each positive eigenvalue, is
+\[
+ M^{1/2}=\frac1\pi\int_0^\infty
+                       M(M+sI)^{-1}s^{-1/2}\,ds.
+\]
+Its off-diagonal integrand equals
+$-s(M+sI)^{-1}_{ij}s^{-1/2}>0$, so $A_{ij}>0$ for $i\ne j$.
+Its diagonal entries are positive because $A$ is positive definite.
+They are algebraic: the positive eigenvalues of the rational matrix
+$M$ are algebraic, and interpolation expresses its square root as a
+polynomial in $M$ with algebraic coefficients.
+Finally, $A^2=M$, so $\widehat D_r(A;\one)=d_r(x)=p(T)\ne0$.
+Apply~\eqref{eq:bijective-gap}.
+\end{proof}
+
+The parameters in~\eqref{eq:explicit-target} grow rapidly. They provide
+a deterministic algebraic certificate of separation.
+
+\section{Finite checks and reproducibility}\label{app:computation}
+
+The computational supplement is publicly available as
+\href{https://github.com/wangyuer1-lang/markstrom-state-hierarchy-certificates/releases/tag/v1.0.1}{\emph{State-hierarchy certificates}, version 1.0.1}.
+The release asset \texttt{state\_hierarchy\_certificates.zip}
+contains a self-contained Python implementation, explicit edge lists,
+parameter matrices, exact integer values for a small family, and a
+SHA-256 manifest. The release also provides the archive's SHA-256 checksum.
+Its source repository is
+\begin{center}
+\small\url{https://github.com/wangyuer1-lang/markstrom-state-hierarchy-certificates}.
+\end{center}
+The cited release fixes the version used for Table~\ref{tab:checks}.
+The main theorems are proved above; the finite checks
+verify the construction and its formulas at the stated inputs.
+
+The two numerical procedures are:
+\begin{enumerate}
+\item \emph{Graph evaluation.} Generate the ordinary source graph and
+      eliminate vertex states from its vertex and edge factors. All
+      operations take place in the finite field of order $1000003$.
+\item \emph{Conditional evaluation.} First sum over the internal vertices
+      and centers to compute $U_s,V_s$, then sum over terminal states
+      using~\eqref{eq:raw-gluing}. For augmented graphs, additionally
+      sum over the new vertex states using~\eqref{eq:augmented-difference}.
+\end{enumerate}
+The first procedure uses only the generated adjacency lists and target
+parameters; it does not use the parity-difference formula. The second
+procedure evaluates the conditional expressions directly. Both use
+exact arithmetic. Nonzero modular differences certify unequal integer
+evaluations; equal modular values are consistency checks, not proofs of
+polynomial equality.
+
+For the non-Potts examples in Table~\ref{tab:checks}, the activity vector
+is one and the matrix, indexed by $i,j\in\{0,\ldots,s-1\}$, is
+\begin{equation}\label{eq:check-matrix}
+ A_{ij}=(\min\{i,j\}+2)(\max\{i,j\}+3)
+                              +3\mathbf1_{i=j}+1.
+\end{equation}
+All Potts examples use $A=J_s+4I_s$ and unit activities.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected evaluations, modulo $1000003$. For a listed family,
+entries follow increasing $d$; for a listed pair they follow $X,Y$.}
+\label{tab:checks}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Graphs & Target & Order & Values\\
+\midrule
+$X_2,Y_2$ & $s=1$, \eqref{eq:check-matrix} & 10 & $9,\ 9$\\
+$X_2,Y_2$ & $s=2$, \eqref{eq:check-matrix} & 10 & $282210,\ 871275$\\
+$F_{3,2,d}$, $0\le d\le2$ & $s=2$, \eqref{eq:check-matrix} & 87 & $517318,\ 517318,\ 517318$\\
+$F_{3,2,d}$, $0\le d\le2$ & $s=3$, \eqref{eq:check-matrix} & 87 & $768220,\ 428372,\ 555660$\\
+$F_{3,2,d}$, $0\le d\le2$ & $s=4$, Potts & 87 & $230154,\ 230154,\ 230154$\\
+$B_1(X_3),B_1(Y_3)$ & $s=3$, Potts & 47 & $306859,\ 448852$\\
+$B_1(X_4),B_1(Y_4)$ & $s=4$, Potts & 270 & $297009,\ 297009$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $s=3$ evaluations of $F_{3,2,d}$ were also computed as unrestricted
+integers. They each have $216$ decimal digits and are strictly
+increasing with $d$. Their successive differences agree exactly with
+\eqref{eq:bijective-gap}; no ordering is inferred from the residues
+in the table. The full decimal values appear in
+\texttt{exact\_values.json}.
+For $r=2$, the explicit specialization in Appendix~\ref{app:explicit}
+gives $d_2(4,64)=4020$. For $r=3$, it gives a nonzero $776$-digit integer.
+
+\begin{samepage}
+The archive contains the following files:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Contents\\
+\midrule
+\texttt{verify.py} & Construction and both evaluation procedures\\
+\texttt{results.json} & Finite-check results\\
+\texttt{graphs.json} & Vertex labels, edges, and bipartitions\\
+\texttt{exact\_values.json} & Parameters and full integer evaluations\\
+\texttt{README.txt} & Scope and reproduction instructions\\
+\texttt{SHA256SUMS.txt} & Checksums of the archived files\\
+\texttt{verify\_manifest.py} & Integrity checker\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+After extraction, run the following commands with Python 3.9 or later:
+\begin{lstlisting}
+python verify_manifest.py
+python verify.py
+python verify_manifest.py
+\end{lstlisting}
+Only the Python standard library is required. Run Python without the
+\texttt{-O} or \texttt{-OO} flags, since the verifier uses assertions.
+The first command checks the downloaded files. The second regenerates
+\texttt{results.json} using deterministic inputs; the final command
+checks that the regenerated results match the archived hashes.
+The stored edge lists and target parameters can also be used as inputs
+to an independently implemented partition-function evaluator.
+
+\section*{Acknowledgements}
+The author acknowledges OpenAI's GPT-6-astra for assistance with the proofs
+and Codex for manuscript preparation. The author takes full responsibility
+for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{AKW}
+A.~Atserias, P.~G.~Kolaitis, and W.-L.~Wu.
+On the expressive power of homomorphism counts.
+In \emph{Proceedings of the 36th Annual ACM/IEEE Symposium on Logic in
+Computer Science (LICS)}, pages 1--13, 2021.
+\href{https://doi.org/10.1109/LICS52264.2021.9470543}{doi:10.1109/LICS52264.2021.9470543}.
+
+\bibitem{FLS}
+M.~Freedman, L.~Lov\'asz, and A.~Schrijver.
+Reflection positivity, rank connectivity, and homomorphism of graphs.
+\emph{Journal of the American Mathematical Society}, 20(1):37--51, 2007.
+\href{https://doi.org/10.1090/S0894-0347-06-00529-7}{doi:10.1090/S0894-0347-06-00529-7}.
+
+\bibitem{GGN}
+D.~Garijo, A.~J.~Goodall, and J.~Ne\v{s}et\v{r}il.
+Distinguishing graphs by their left and right homomorphism profiles.
+\emph{European Journal of Combinatorics}, 32(7):1025--1053, 2011.
+\href{https://doi.org/10.1016/j.ejc.2011.03.012}{doi:10.1016/j.ejc.2011.03.012}.
+
+\bibitem{LovaszRank}
+L.~Lov\'asz.
+The rank of connection matrices and the dimension of graph algebras.
+\emph{European Journal of Combinatorics}, 27(6):962--970, 2006.
+\href{https://doi.org/10.1016/j.ejc.2005.04.012}{doi:10.1016/j.ejc.2005.04.012}.
+
+\bibitem{Markstrom}
+K.~Markstr\"om.
+From the Ising and Potts models to the general graph homomorphism polynomial.
+\href{https://arxiv.org/abs/1401.6335v2}{arXiv:1401.6335v2}, 2015.
+
+\bibitem{Schrijver}
+A.~Schrijver.
+Graph invariants in the spin model.
+\emph{Journal of Combinatorial Theory, Series B}, 99(2):502--511, 2009.
+\href{https://doi.org/10.1016/j.jctb.2008.10.003}{doi:10.1016/j.jctb.2008.10.003}.
+
+\bibitem{Sokal}
+A.~D.~Sokal.
+The multivariate Tutte polynomial (alias Potts model) for graphs and matroids.
+In B.~S.~Webb, editor, \emph{Surveys in Combinatorics, 2005},
+London Mathematical Society Lecture Note Series 327, pages 173--226.
+Cambridge University Press, 2005.
+\href{https://doi.org/10.1017/CBO9780511734885.009}{doi:10.1017/CBO9780511734885.009}.
+
+\end{thebibliography}
+\end{document}

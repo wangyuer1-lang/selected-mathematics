@@ -1,0 +1,4 @@
+-- weyl.py
+PASS 24 pure states; 18 binary fibre runs; 4 odd-prime runs; 2033 interval identities
+-- shears.py
+PASS {'coefficient': '129/7', 'constant_real': '631/56', 'constant_integer': '279/28', 'positive_margins': ['73/875', '869/7000', '13/3500']} 1197 triangular maps and 8 array sizes

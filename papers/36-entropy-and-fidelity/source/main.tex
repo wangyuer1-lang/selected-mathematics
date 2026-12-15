@@ -1,0 +1,979 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{11B30, 94A17, 81P45, 20K01}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\title{Additive entropy, Weyl coefficients and stabilizer fidelity}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Additive entropy, Weyl coefficients and stabilizer fidelity},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A translation-invariant entropy penalty with two-sided
+conditioning admits a subgroup approximation on a finite abelian
+group killed by $m$, with coefficient $52\log_2 m+32$ for either
+sign. We use sixteen linear forms in a projection and shear
+argument. We then obtain an inverse theorem for pure states.
+For normalized rank-one Weyl coefficients in dimension $D$, the
+entropy of $k$ independent labels conditioned on any particular
+sum of positive probability is at least $(k-1)\log_2 D$.
+For qubits a distribution on additive triples and Liao's lemma
+bound stabilizer fidelity from below by the $26$th power of
+stabilizer purity. In general the best exponent has logarithmic
+order in $m$. For the converse comparison with the entropic
+Freiman--Ruzsa theorem, uniform superpositions on type classes
+suffice.
+\end{abstract}
+\section{A uniform coefficient for the two signs}
+
+\label{sec:shintro}
+Let $G$ be a finite abelian group written additively, $mG=0$, $m\ge2$. Entropies use base two. For laws $P,Q$ let
+\[
+       D(P,Q)=H(X+Y)-\tfrac12(H(X)+H(Y)),
+       \qquad d(P,Q)=D(P,-Q)
+\]
+using independent $X,Y$ of these laws. When laws are conditional, use independence separately in each fibre and average the resulting numbers. We write a variable in place of its law where convenient.
+
+Let $\tau$ be a real-valued translation-invariant function of a law subject to
+\begin{equation}\label{eq:shpen}
+            |2\tau(X\mid C)-2\tau(X)|\le I(X;C),
+ \qquad \tau(X\mid C)=\sum_c\Pr(C=c)\tau(X\mid C=c)
+\end{equation}
+for every finite joint law. For a subgroup $H$ write $U_H$ for the uniform law. Set
+\[
+       M=\min_{H\le G}2\tau(U_H),\qquad
+       B_m=\min\{52\log_2 m+32,\ 52\lceil\log_2 m\rceil+28\}.
+\]
+
+\begin{theorem}\label{thm:shmain}
+For every such penalty and any two laws $P,Q$,
+\[
+    M\le \tau(P)+\tau(Q)+B_m\min\{d(P,Q),D(P,Q)\}.
+\]
+In particular one may take $Q=P$.
+\end{theorem}
+
+We also obtain the following explicit covering version. For a nonempty finite subset $A$ of an abelian group killed by $m$, if $|A+A|\le K|A|$ or $|A-A|\le K|A|$, then $A$ can be covered by at most
+\[
+                 p_{\max}(m)\,K^{B_m+1}
+\]
+cosets of a single subgroup of size at most $|A|$. Here $p_{\max}(m)$ is the greatest prime divisor of $m$. For an infinite ambient group one works in the finite subgroup generated by $A$.
+
+\paragraph{Prior work.}
+We use the entropic approach of Gowers, Green, Manners and Tao~\cite{GGMTbinaryP,GGMTtorsP}, Liao's penalty method~\cite{LiaoP} and two-sided conditioning as in Song and Yue~\cite{SYpauli}. The starting point for the quantitative argument is the manuscript of Correia dated 12 December 2026~\cite{CorP}. It gives the order $\log m$, with coefficient $188\lceil\log_2m\rceil-73$ in the two diagonal inequalities. We use his single-row projection estimate, his idea of smoothing digit sums and his shear symmetry. We include derivations to specify all dependencies. In particular the projection estimate below only uses a coefficient equal to one. No invariance of a penalty under multiplication by general units is assumed.
+
+Here the two changes are to follow a sequence of conditional entropies of many forms, and to charge the entropy of the weighted sum by a triangular transformation. They give a smaller general coefficient. For particular groups, in particular in exponent two, much smaller bounds are known. No claim about the best possible coefficient is intended.
+
+\subsection{An extremizing pair}
+Put
+\[
+ g(P)=\max_{\epsilon=\pm1}\{M-2\tau(\epsilon P)\}.
+\]
+Then $g$ is even and translation invariant. Averaged after conditioning, $g$ cannot fall by more than the mutual information, by retaining a sign attaining the maximum before conditioning. Under independent addition, $g(X+Y)\ge g(X)-(H(X+Y)-H(X))$ by \eqref{eq:shpen} applied to the sum conditional on $Y$, with the maximizing sign of $X$. We need only these two directions of change.
+
+For completeness, $2\tau$ is continuous. Its difference from its value at a point mass is bounded by $\log_2|G|$ by conditioning a variable on itself. Two laws at total variation distance $z$ in $(0,1)$ have decompositions with a common part of mass $1-z$. Conditioning on the mixture label bounds the difference of their penalties $2\tau$ by $2H_{\rm bin}(z)+2z\log_2|G|$, which tends to zero. Here $H_{\rm bin}$ is the binary entropy.
+
+Fix $b=B_m$. Suppose the maximum of
+\[
+                     \tfrac12(g(P)+g(Q))-bD(P,Q)
+\]
+is positive and take a maximizing pair $X,Y$. This suffices for contradiction since $g$ is even. The distance $D(X,Y)$ is positive. In fact if it is zero, each of $X,Y$ has the same entropy as its independent sum, which is independent of each summand. The law of $X$ is then invariant under differences of support elements of $Y$, and conversely. The two subgroups generated by the respective differences contain each other, and both laws are uniform on cosets of this common subgroup. Their gaps are nonpositive.
+
+Divide all entropies, mutual informations and gaps in the next three sections by the original $D(X,Y)$. Write
+\[
+ h=\tfrac12(H(X)+H(Y)),\qquad H(X+Y)=h+1,\qquad
+ g_*=\tfrac12(g(X)+g(Y)).
+\]
+The maximizing property gives a useful test for a candidate pair $U,V$, also on averaging over an external label $C$:
+\begin{equation}\label{eq:shopt}
+ \tfrac12\big(g(U\mid C)+g(V\mid C)\big)\ge g_*-q
+                 \quad\Longrightarrow\quad D(U,V\mid C)\ge1-q/b .
+\end{equation}
+One may exchange the two original laws or negate both without changing their optimality.
+
+\section{Two estimates for a conditional observation}
+
+\label{sec:shproj}
+\subsection{The projection estimate}
+Take $n$ independent pairs $(X_j,Y_j)$ with independent coordinates. Each is the maximizing pair, possibly interchanged or simultaneously negated. Set $Q_j=X_j+Y_j$, $\mathbf Q=(Q_1,\dots,Q_n)$. Let
+\[
+      P=\sum_j a_j X_j,\qquad P'=\sum_j a_j Y_j,\qquad
+      t=\tfrac12\big(H(P)+H(P')\big)-h
+\]
+for integer coefficients with $a_n=1$. In particular $t\ge0$.
+\begin{lemma}[One projection, following Correia]\label{lem:shproj}
+One has
+\begin{equation}\label{eq:shproj}
+ H(P+P')\le h+t+1+t/b,\qquad
+ H(P\mid\mathbf Q)\ge h+t-1-t/b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j<n$ condition on $C_j=(P,P',X_{<j},Y_{<j})$. The two rows remain independent given their separate observations. By the pivot coefficient the original first row is recovered from $P,X_{<n}$, and likewise for the second. Thus
+\[
+ \sum_{j<n}\frac{H(X_j\mid C_j)+H(Y_j\mid C_j)}2=(n-1)h-t .
+\]
+The associated mean losses of entropy sum to $t$. Conditioning the optimizing pair costs at most this much in mean gap. Apply \eqref{eq:shopt} at each position. Since the two conditioned variables there are independent,
+\[
+  H(\mathbf Q\mid P,P')\ \ge\ \sum_{j<n}H(Q_j\mid C_j)
+                       \ \ge\ (n-1)(h+1)-t-t/b.
+\]
+The first inequality follows by revealing $Q_{<j}$ in the chain rule and then conditioning further. Hence
+\[
+                   I(P,P';\mathbf Q)\le h+1+t+t/b .
+\]
+The sum $P+P'$ is read from each side, so its entropy is bounded above by this mutual information. Conversely $H(P,P')=2(h+t)$ and given $\mathbf Q$, $P$ determines $P'$. Subtracting the upper bound proves the second inequality.
+\end{proof}
+
+\subsection{The cost of a shear}
+Suppose that, conditionally on an external variable $C$, the joint law of $U,V$ is invariant under interchanging them and under replacing $V$ by $V+U$. No independence of these two variables is assumed. Write
+\[
+       a=H(U\mid C),\quad j=I(U;V\mid C),\quad S=U+V .
+\]
+All three variables have the same conditional distribution. Also $H(U\mid C,S)=H(V\mid C,S)=a-j$, and these two posterior laws agree. Each is the reflection of the other about the sum.
+
+\begin{lemma}\label{lem:shjump}
+If $g(U\mid C,S)\ge g_*-q$, then $3j\ge1-q/b$.
+\end{lemma}
+\begin{proof}
+Here is the conditional entropy estimate in the form of~\cite[Lemma A.2]{GGMTbinaryP}. Take two independent copies $(U_1,V_1),(U_2,V_2)$ given $C,S$. For $R=U_1-V_2=U_2-V_1$,
+\[
+ \begin{split}
+ H(R\mid C)+H(R,U_1,V_1\mid C)
+      &\le H(R,U_1\mid C)+H(R,V_1\mid C)\\
+      &= H(U_1,V_2\mid C)+H(U_2,V_1\mid C)\le4a .
+ \end{split}
+\]
+The second entropy on the left is $a+2(a-j)$ since these variables determine both copies. Therefore $H(R\mid C,S)\le a+2j$. The distance $D(U,-V\mid C,S)$ is exactly $H(R\mid C,S)-(a-j)$, so is at most $3j$. The two candidate gaps in \eqref{eq:shopt} coincide by invariance under reflection and translation. This gives the result.
+\end{proof}
+
+\section{A triangular bound for the weighted sum}
+
+\label{sec:shweight}
+Let $r=16$ and use one of $L=\log_2 m$ or $L=\lceil\log_2 m\rceil$. Index independent copies $X_a$ of $X$ by $a\in(\ZZ/m\ZZ)^r$, and define
+\[
+             P_i=\sum_a a_iX_a,\qquad 1\le i\le r.
+\]
+Take an independent array $Y_a$ of copies of $Y$ giving $P'_i$. The quantity
+\[
+                   t=\tfrac12(H(P_i)+H(P'_i))-h
+\]
+is independent of $i$. In this section $\ln$ denotes the natural logarithm. We will show, with $u=1+1/b$,
+\begin{equation}\label{eq:shweight}
+        1+t/b\le u^{j_0+2}\left(1+\frac{17(k-1)}{8b}\right),
+        \qquad j_0=\lceil16 L\rceil+4,\quad
+                k=1+\left\lceil\frac{8L}{7}\right\rceil .
+\end{equation}
+
+\subsection{An unweighted symmetric sum}
+For $j\ge2$, let $N_j$ be the sum of $2^{j-2}$ independent copies of each of $X,Y,-X,-Y$, all independent. Write $a_j=H(N_j)-h$. For $R$ the independent sum of $X,Y$ and $R'$ an independent copy, the two rows in Lemma~\ref{lem:shproj} can be chosen with laws $(X,Y)$ across the first row and $(Y,X)$ across the second. Thus $H(R+R')-H(R)\le1+1/b$.
+
+If $R''$ is a third independent copy, $R+R''$ and $R'+R''$ together determine $R-R'$, and their residual entropy is at least $H(R'')$ by conditioning further on $R,R'$. This gives
+\[
+                a_2=H(R-R')-h\le3+2/b .
+\]
+For $j\ge2$ both independent rows can have law $N_j$ after summing, by using the four kinds of optimizing pairs equally often. Applying Lemma~\ref{lem:shproj} again,
+\[
+   a_{j+1}-a_j\le1+a_j/b,\qquad
+   1+a_j/b\le u^{j+1}.
+\]
+The second assertion follows by induction from $1+(3+2/b)/b\le u^3$.
+
+\subsection{Encoding the weights}
+Use $w_0=1$ and, for $l\ge1$, set $w_l$ to the sum of at most three immediately preceding weights, using all that exist if there are fewer than three. Thus the sequence starts $1,1,2,4,7,13$. Every integer from zero through $\sum_{l<k}w_l$ is a sum of a subset of these $k$ weights, by induction since the next weight is at most one plus the preceding total. The sum is at least $m-1$. In fact for $\alpha=2^{7/8}$ one has $\alpha^3\le\alpha^2+\alpha+1$ (already true at $1.835>\alpha$), so $w_l\ge\alpha^{l-1}$ for $l\ge1$ by induction from the first three such terms. The total is at least $\alpha^{k-1}\ge2^L$.
+
+Express each representative $0\le a_i<m$ by one such subset, and collect the variables carrying each digit:
+\[
+                         P_i=\sum_{l=0}^{k-1} w_l V_l.
+\]
+Each $V_l$ is a sum of at most $m^{16}$ independent $X$ variables. The different $V_l$ can be highly dependent. To deal with this, let $R_0,\dots,R_{k-1}$ be independent with law $N_{j_0}$, independent also of the $X$ array. Put $R_l=0$ for $l\ge k$ and set
+\[
+          T_l=V_l+R_l-R_{l+1}-R_{l+2}-R_{l+3},\qquad
+          \mathbf T=(T_0,\dots,T_{k-1}).
+\]
+The triangular map in the noises has diagonal one. It is invertible even when $m$ is composite. The weights make all terms except the first noise cancel:
+\[
+     \sum_{l<k} w_l T_l=P_i+R_0,\qquad
+     H(\mathbf T\mid (X_a)_a)=k H(N_{j_0}).
+\]
+Consequently
+\begin{equation}\label{eq:shnoise}
+ H(P_i)\le H(N_{j_0})+
+          \sum_{l<k}\big(H(T_l)-H(N_{j_0})\big).
+\end{equation}
+Indeed the first term bounds $H(P_i\mid\mathbf T)$ by the cancellation relation. The sum bounds the mutual information with $\mathbf T$ by data processing and subadditivity.
+
+\subsection{Paying for the digits}
+Write $N=N_{j_0}$ and $K=u^{j_0+2}$. Independent additions cannot decrease entropy. Each $V_l$ can be completed with independent summands to a copy of $N_{j_0-2}$, since the latter contains $2^{j_0-4}\ge m^{16}$ positive copies of $X$. Regard this smaller law as one block. Four blocks give $N$, and doubling either four or eight blocks increases entropy by at most $K$.
+
+The increments in entropy as independent identically distributed blocks are added are nonincreasing. Each is the information the new summand gives about the new sum, which can only decrease when other independent terms are added to that sum. In particular, the increment from sixteen to seventeen blocks is at most $K/8$, by averaging the previous eight increments. From eight to nine it is at most $K/4$.
+
+By symmetry of $N$, each of the first $k-3$ coordinates of $\mathbf T$ uses four independent copies of $N$ and a digit. Thus its excess over $H(N)$ is at most $(2+1/8)K$. The last three coordinates use three, two, one copies respectively, and after completion use thirteen, nine, five blocks. Their excesses are at most $2K,5K/4,K$, respectively. Since $k\ge3$, the sum in \eqref{eq:shnoise} is at most
+\[
+             \big((k-3)17/8+2+5/4+1\big)K=17(k-1)K/8 .
+\]
+The same estimates apply to $P'_i$. Using $1+a_{j_0}/b\le K$ proves \eqref{eq:shweight}.
+
+\section{Successive decreases in conditional entropy}
+
+\label{sec:shdec}
+Keep the arrays just constructed. For $1\le i\le16$ put
+\[
+       W_i=P_i+P'_i,\quad \mathbf Q=(X_a+Y_a)_a,\quad
+       H(W_i)=h+t+d_0,\quad x=t/b .
+\]
+Use the letter $d_0$ here for the entropy increase $D(P_i,P'_i)$. The coefficient of the unit vector in the $i$th direction is one, so Lemma~\ref{lem:shproj} gives
+\begin{equation}\label{eq:shfibre}
+       d_0\le1+x,\qquad H(P_i\mid\mathbf Q)\ge h+t-1-x .
+\end{equation}
+Define the nondecreasing sequence
+\[
+ J_l=H(W_1)-H(W_{l+1}\mid W_1,\ldots,W_l),\qquad 0\le l\le15,
+\]
+with $J_0=0$. The equality of all one-coordinate entropies and monotonicity follow by permutations of the coordinates.
+
+\begin{lemma}[One projection bounds the entire decrease]\label{lem:shup}
+One has $J_{15}\le d_0+1+x\le2(1+x)$.
+\end{lemma}
+\begin{proof}
+In the $X$ array alone, permute indices by adding the first coordinate to the last, leaving the other coordinates unchanged. This is an invertible shear even over $\ZZ/m\ZZ$. The first fifteen $W_i$ are fixed and $W_{16}$ becomes $W_{16}+P_1$. Hence
+\[
+ \begin{split}
+ H(W_{16}\mid W_1,\ldots,W_{15})
+   &=H(W_{16}+P_1\mid W_1,\ldots,W_{15})\\
+   &\ge H(W_{16}+P_1\mid\mathbf Q)
+     =H(P_1\mid\mathbf Q).
+ \end{split}
+\]
+The inequality uses that all $W_i$ are functions of the original $\mathbf Q$. The permutation is used only for the first equality. Apply \eqref{eq:shfibre}.
+\end{proof}
+
+\begin{lemma}[Two new coordinates at a time]\label{lem:shlow}
+For $0\le l<15$,
+\[
+              3(J_{l+1}-J_l)\ \ge\
+                1-\frac{t+d_0+J_{l+1}}{b}.
+\]
+\end{lemma}
+\begin{proof}
+Here permute the indices of \emph{both} arrays, fixing the first $l$ coordinates. Given $C=(W_1,\dots,W_l)$, the next two $U=W_{l+1}, V=W_{l+2}$ have the symmetries of Lemma~\ref{lem:shjump}. In particular $I(U;V\mid C)=J_{l+1}-J_l$, and conditioning $U$ on $(C,U+V)$ has information cost $J_{l+1}$, because $(U,U+V)$ has the same conditional law as $(U,V)$.
+
+In forming $U$ one can start at either of the two independent entries $X_a,Y_a$ at the unit vector $a$ for coordinate $l+1$. Convolution starting from the first loses at most $H(U)-H(X)$ in gap, and from the other at most $H(U)-H(Y)$. Average these two bounds to obtain $g(U)\ge g_*-t-d_0$. The further loss in conditioning is at most $J_{l+1}$. Apply Lemma~\ref{lem:shjump}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:shmain}]
+Sum the fifteen lower bounds and use $J_{l+1}\le J_{15}$. With the upper bound on $J_{15}$ this gives
+\[
+        6(1+x)\ge15\left(1-x-\frac{3(1+x)}b\right),
+        \qquad (1+x)\left(\frac75+\frac3b\right)\ge2.
+\]
+This is incompatible with \eqref{eq:shweight}. Indeed, using $\ln(1+y)\le y$ and multiplying by $b$ implies
+\begin{equation}\label{eq:shfinal}
+       b\ln(10/7)\le \lceil16 L\rceil+6
+             +\frac{17}{8}\left\lceil\frac{8L}{7}\right\rceil+\frac{15}7.
+\end{equation}
+For $L=\log_2m$ the right side is at most $(129/7)L+631/56$. For $L=\lceil\log_2m\rceil$ it is at most $(129/7)L+279/28$, since the first rounding is then exact and the second adds at most $6/7$. Also
+\[
+             \ln(10/7)>2\left(\frac3{17}+\frac13\left(\frac3{17}\right)^3\right)
+                             >\frac{356}{1000}.
+\]
+The two choices give a contradiction for $b=52\log_2m+32$ and $b=52\lceil\log_2m\rceil+28$, respectively. Use the choice giving the smaller coefficient. The assumed positive maximum is therefore impossible, which proves the theorem.
+\end{proof}
+
+\paragraph{Why several coordinates help.}
+A single projection suffices for the upper bound even though the conditional entropy can be observed fifteen times. The lower bound charges the fall at every step to the same extremal comparison. The price of extra coordinates enters through the number $m^{16}$ of summands in the weighted sum, which affects the estimate only through its logarithm. These coordinates are a proof device. The argument does not enumerate an array of that size.
+
+\section{From the estimate to a covering}
+
+\label{sec:shcover}
+We return to ordinary, unscaled entropies. We give the covering deduction to make explicit the normalization of the new coefficient. The smoothing method is due to Liao~\cite{LiaoP}. The transfer with a largest prime factor is also used in~\cite{CorP}.
+
+\begin{corollary}\label{cor:shsm}
+Let $G$ be as above. For any law $P$ there is a subgroup $H$ with
+\[
+       \max_y \frac{P(y+H)^2}{|H|}
+              \ge 2^{-H(P)-B_m\min\{D(P,P),d(P,P)\}} .
+\]
+\end{corollary}
+\begin{proof}
+Take the penalty $\tau(Q)=\min_\mu D_{\rm KL}(Q\Vert P*\mu)+(H(Q)-H(P))/2$ where $\mu$ ranges over all laws on $G$. The divergence term has a minimum by compactness and lower semicontinuity. It is finite by smoothing uniformly and convex in $Q$ by joint convexity of divergence. On conditioning, its average increases by between zero and the mutual information, the latter by using the original optimizer throughout. Thus the two-sided inequality holds. Translation invariance follows from the class of smoothings. Also $\tau(P)=0$. On the uniform law on $H$, average the optimizer over $H$ by convexity. A competing law constant on the coset $H$ gives divergence minus the logarithm of its mass there. The largest possible mass is $\max_yP(y+H)$, attained by a uniform coset smoothing. Hence
+\[
+                 2\tau(U_H)=\log_2 |H|-2\log_2\max_y P(y+H)-H(P).
+\]
+Apply Theorem~\ref{thm:shmain}.
+\end{proof}
+
+\begin{corollary}\label{cor:shcov}
+If $\varnothing\ne A\subseteq G$ and $\min\{|A+A|,|A-A|\}\le K|A|$, then $A$ is contained in the union of at most $p_{\max}(m)K^{B_m+1}$ cosets of a subgroup of size at most $|A|$.
+\end{corollary}
+\begin{proof}
+Apply the preceding corollary to $P=U_A$. The smaller of the two distances is at most $\log_2 K$. Thus there are $H,y$ with
+\[
+                 B=A\cap(y+H),\qquad |B|^2\ge |A|\,|H|K^{-B_m}.
+\]
+Selecting one member of $A$ from each occupied coset of $H$ gives disjoint translates of $B$ or $-B$ inside the smaller sum or difference set. Thus at most $K|A|/|B|$ cosets are occupied. If $|H|\le |A|$, use $|B|\le |H|$ to bound this by $K^{B_m+1}$. Otherwise choose a subgroup $H'\le H$ with $|A|/p_{\max}(m)<|H'|\le |A|$ by a chain of prime indices. Subdivide each coset into $[H:H']$ cosets. The number needed is at most
+\[
+                  p_{\max}(m) K\,|H|/|B|\le p_{\max}(m)K^{B_m+1},
+\]
+now using $|B|\le|A|$.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The script \pkg{checks/shears.py} verifies the final rational estimates, all digit patterns through a small cutoff, the triangular cancellation over several composite moduli, and the two uses of the permutations in small arrays. All main inequalities above hold for arbitrary finite laws and require no finite search.
+
+\section{From subgroup approximation to a quantum state}
+The rest of the paper constructs a penalty from a probability
+law on a phase space. There are three steps. A rank-one identity
+gives an entropy estimate separately on each sum fibre. A choice
+of weighting turns the diagonal case of Theorem~\ref{thm:shmain}
+into a lower bound on a subgroup score. Passing to a commuting
+subgroup then gives an overlap with a stabilizer state. When
+$m=2$ we use the sharper diagonal coefficient from Liao.
+The notation below starts afresh, with $D$ denoting dimension.
+
+
+\label{sec:weyl}
+Let $A$ be a finite abelian group of order $D$ and $\widehat A$ its group of unitary characters. Write both group laws additively. Put $V=A\times\widehat A$. On $\CC^A$ with its standard orthonormal basis let
+\[
+       P_{(a,\alpha)}e_t=\alpha(t)e_{t+a}.
+\]
+These are Weyl matrices. A phase factor of modulus one may be attached to each matrix, with $P_0=I$. Up to such factors their multiplication adds the labels. Define $\chi_z(x)$ by $P_zP_xP_z^\dagger=\chi_z(x)P_x$, where $\dagger$ denotes conjugate transpose. For $z=(b,\beta)$ and $x=(a,\alpha)$ this character equals $\beta(a)\overline{\alpha(b)}$. It gives a nondegenerate alternating pairing on $V$. In particular, every character occurs once. All logarithms in this part are to base two.
+
+For unit vectors $u,v$ put
+\[
+ M=uv^\dagger,\quad a_x=\tr(MP_x),\quad
+ p(x)=\frac{|a_x|^2}{D},\quad S=\{x:a_x\ne0\}.
+\]
+The trace of any nonidentity label is zero by conjugation. Thus $P_x/\sqrt D$ is an orthonormal basis of matrices in the Hilbert--Schmidt inner product, and $p$ is a probability distribution. The operation of retaining just $x_1+\cdots+x_k$ forgets the individual labels and their order. How much is lost even given a specific outcome?
+
+\begin{theorem}[Every nonempty sum fibre]\label{thm:weyl}
+Let $X_1,\ldots,X_k$ be independent with law $p$, where $k\ge2$. For each $\eta\in V$ of positive sum probability,
+\begin{align}
+ H(X_1,\ldots,X_k\mid X_1+\cdots+X_k=\eta)
+                      &\ge(k-1)\log D,\label{eq:weylsum}\\
+ \#\{(x_1,\ldots,x_k)\in S^k:\textstyle\sum_i x_i=\eta\}
+                      &\ge D^{k-1}.\label{eq:weylcard}
+\end{align}
+In particular,
+\[
+ H(X_1+\cdots+X_k)\le kH(p)-(k-1)\log D,\qquad
+                       |kS|\le |S|^k/D^{k-1}.
+\]
+These inequalities are sharp, for instance for $u=v=e_0$.
+\end{theorem}
+
+\begin{proof}
+Set $l=k-1$. Define a function on $V^l$ by
+\[
+ g(x_1,\dots,x_l)=\left(\prod_{j=1}^l a_{x_j}\right)
+       \tr(P_{x_1}^\dagger\cdots P_{x_l}^\dagger P_\eta M).
+\]
+The squared modulus is the product of $|a|^2$ over the tuple completed with $\eta-\sum_j x_j$. After normalization this is the conditional law in the theorem, with the forced last letter omitted.
+
+Use the unitary Fourier matrix on $V^l$ with entries $D^{-l}\prod_j\chi_{z_j}(x_j)$. Expanding $M$ in the adjoint Weyl basis gives
+\[
+ \sum_x\chi_z(x)a_xP_x^\dagger=D P_z^\dagger M P_z.
+\]
+Consequently
+\[
+   \widehat g(z)=\tr\big((P_{z_1}^\dagger M P_{z_1})
+           \cdots(P_{z_l}^\dagger M P_{z_l}) P_\eta M\big).
+\]
+Since $M=uv^\dagger$, this factors into $l+1$ matrix elements. Up to phase they are the coefficients at
+\[
+       -z_1,\ z_1-z_2,\ \ldots,\ z_{l-1}-z_l,\ z_l+\eta .
+\]
+This list ranges bijectively over the ordered sum fibre in $V^k$. The normalized squared moduli of $g$ and $\widehat g$ thus have the same multiset of values.
+
+For completeness, normalize $g$ to have Euclidean norm one. If $N=D^{2l}$, interpolation between the $\ell^1\to\ell^\infty$ norm $N^{-1/2}$ and the $\ell^2\to\ell^2$ norm one gives, for $1<t<2$ and $t'=t/(t-1)$,
+\[
+           \|g\|_{t'}=\|\widehat g\|_{t'}
+                    \le N^{1/2-1/t}\|g\|_t .
+\]
+The derivative of $\log\|g\|_t$ at two is $-H(|g|^2)/4$, including the convention $0\log 0=0$. Take logarithms and the left derivative at two, where equality holds. This gives $H(|g|^2)\ge(\log N)/2$, as claimed. Entropy is at most the logarithm of the support size. Average the entropy inequality, or add the cardinality inequalities, to obtain the last two assertions. In the point-mass example $p$ is uniform on a subgroup of size $D$.
+\end{proof}
+
+\paragraph{Pure states.}
+Now set $u=v$, write $f=Dp$ and $s=\log D$. The function $f$ is even, $f(0)=1$ and $0\le f\le1$. It is the unnormalized Fourier transform of $p$:
+\begin{equation}\label{eq:weylself}
+      \sum_x p(x)\chi_z(x)=\tr(MP_z M P_z^\dagger)=f(z).
+\end{equation}
+Indeed, use the same adjoint expansion and evenness. This special identity is standard in Bell sampling. Theorem~\ref{thm:weyl} did not assume $u=v$.
+
+We use the quantities
+\[
+ m_1=H(p)-s,\qquad
+ \gamma=\frac1D\sum_x f(x)^2,\qquad T=\frac1D\sum_x f(x)^3.
+\]
+The first is the Shannon stabilizer entropy, and $\gamma$ is the stabilizer purity in our convention. Here $T$ is the average squared Pauli expectation at the difference of two independently sampled labels. Indeed, Fourier inversion in \eqref{eq:weylself} gives
+\begin{equation}\label{eq:triplepauli}
+       T=\sum_{x,y} p(x)p(y)f(-x-y).
+\end{equation}
+Also $\gamma=\E_p f$ and $T=\E_p f^2$, so $\gamma^2\le T\le\gamma\le1$. The distinction between $T$ and $\gamma$ affects the exponents below.
+
+\section{A weighted inverse bound from triples}
+
+\label{sec:paulipen}
+We record a distributional argument on an arbitrary finite abelian group $V$. The two quantum inputs used later will be \eqref{eq:weylself} and a bound on the mass of a subgroup. The present section needs neither.
+
+Let $p$ be a probability distribution and $D>0$ a scale with $f=Dp\le1$. Set $s=\log D$. For a law $R$ on $V$, write
+\[
+ \tau(R)=\min_\mu D_{\rm KL}(R\Vert p*\mu)+\frac{H(R)-s}{2},
+ \qquad
+ \Lambda=\min_{W\le V}2\tau(U_W),
+\]
+where $\mu$ ranges over all laws, $*$ denotes convolution, and $U_W$ is uniform on $W$. The divergence is $\sum_x R(x)\log(R(x)/Q(x))$ against a law $Q$, infinite when a positive mass has zero denominator. This is Liao's smoothed relative-entropy penalty~\cite{LiaoP} with a distribution in place of a uniform set and a change of additive constant. A law and a variable with that law may be used interchangeably. The notation $\tau(X\mid Y)$ means the average of the penalties of the conditional laws.
+
+\begin{lemma}\label{lem:ptau}
+The penalty is continuous, translation invariant and satisfies
+\[
+ \tau(X+Y)\le\tau(X)+\tfrac12(H(X+Y)-H(X)),\qquad
+ |\tau(X\mid Z)-\tau(X)|\le \tfrac12 I(X;Z)
+\]
+for independent $X,Y$ and arbitrary $Z$ jointly distributed with $X$. For a subgroup,
+\begin{equation}\label{eq:lambda}
+        2\tau(U_W)=\log\frac{|W|}{D\,\max_g p(W+g)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The minimum of the divergence exists by lower semicontinuity on the compact simplex, and is finite by using uniform smoothing. This also gives lower semicontinuity of the minimum in $R$ by extracting convergent minimizing subsequences. Mixing any optimizer with an arbitrarily small uniform part gives continuous upper bounds approaching the minimum at $R$. Translation acts on the allowed smoothings, and adding independent noise to both laws can only decrease divergence, by the log-sum inequality. The minimized divergence is convex by joint convexity and linearity of smoothing. Its average after conditioning thus increases by at least zero and by at most $I(X;Z)$, the latter by using the original optimizer for all conditional laws. The entropy term subtracts half that mutual information. Finally, for $U_W$ one can average the competing smoothing over translations in $W$ by convexity. The largest mass it can put on $W$ is $\max_g p(W+g)$, attained by smoothing uniformly on a suitable coset. This proves the formula.
+\end{proof}
+
+Use the entropic Ruzsa distance $d[R;Q]=H(X-Y)-(H(R)+H(Q))/2$ for \emph{independent} $X\sim R$, $Y\sim Q$. We will need a constant $B$ for which
+\begin{equation}\label{eq:diagpauli}
+                      \Lambda\le 2\tau(R)+B\,d[R;R]
+                             \quad\text{for all }R.
+\end{equation}
+For a group killed by $m$, Theorem~\ref{thm:shmain} with
+$P=Q=R$ and Lemma~\ref{lem:ptau} give $B=B_m$. Indeed the
+subgroup minimum there is $\Lambda$ here, and the minimum of
+the two distances is at most $d[R;R]$. In exponent two one can use $B=8$ by Liao~\cite[Lemma 7]{LiaoP} with identical penalties, by Lemma~\ref{lem:ptau}. More generally let $b_m$ be the least constant for which every law $R$ on every finite abelian group killed by $m$ admits a subgroup $W$ with
+\begin{equation}\label{eq:bm}
+                     d[R;U_W]\le b_m\, d[R;R] .
+\end{equation}
+For integers $m\ge2$ this constant is finite, with $b_m=O(m^3)$ by Gowers, Green, Manners and Tao~\cite[Theorem 1.3]{GGMTtorsP}. Then $B=2b_m$ works in \eqref{eq:diagpauli}. Indeed, add an independent $U_W$ to $R$, then condition the resulting sum on the original summand. The two inequalities in Lemma~\ref{lem:ptau} give
+\[
+                 \tau(U_W)\le\tau(R)+d[R;U_W].
+\]
+
+\begin{theorem}[Weighted triples]\label{thm:ptriples}
+Set $\gamma=\sum_x p(x)f(x)$ and $T=\sum_{x,y}p(x)p(y)f(-x-y)>0$. For any $B\ge0$ satisfying \eqref{eq:diagpauli},
+\begin{equation}\label{eq:pweighted}
+               \max_{W,g}\frac{D\,p(W+g)^2}{|W|}
+                    \ge T\,(T/\gamma)^{3B}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Give the zero-sum triples $(x,y,z)$ probability $p(x)p(y)f(z)/T$. This joint law of $X,Y,Z$ is exchangeable. With $R$ its one-coordinate marginal put
+\[
+ a=D_{\rm KL}(R\Vert p),\quad b=\E_R[-\log f],\quad i=I(X;Y),
+ \quad u=-\log T,\quad v=-\log\gamma.
+\]
+The joint law of $(X,Y)$ has divergence $u-b$ from $p\otimes p$. Split off the two marginal divergences to obtain
+\[
+       u=2a+b+i,\qquad H(R)=s+b-a,\qquad a+b\ge v .
+\]
+The last inequality is nonnegativity of divergence from the law $pf/\gamma$. In particular $i\le u-v-a$. Testing with zero smoothing gives $2\tau(R)\le a+b$.
+
+The entropic Balog--Szemer\'edi--Gowers inequality of~\cite[Lemma A.2]{GGMTbinaryP} gives
+\begin{equation}\label{eq:pbsge}
+ \sum_z\Pr(Z=z)\,d[(X\mid Z=z);(X\mid Z=z)]\le 3i .
+\end{equation}
+Here is the calculation for these exchangeable triples. Write $h=H(R)$. Take two conditionally independent copies $(X_j,Y_j)$ given the same $Z$ and set $U=X_1-Y_2=X_2-Y_1$. Then
+\[
+ H(U)+H(U,X_1,Y_1)
+      \le H(U,X_1)+H(U,Y_1)
+      = H(X_1,Y_2)+H(X_2,Y_1)\le4h.
+\]
+The second term on the left is the entropy of both copies, equal to $h+2(h-i)$. Thus $H(U\mid Z)\le h+2i$. Since the two posterior laws coincide and have average entropy $h-i$, subtraction proves \eqref{eq:pbsge}.
+
+Apply \eqref{eq:diagpauli} to each posterior law and average. Using the penalty under conditioning gives
+\[
+ \Lambda\le 2\tau(X\mid Z)+3Bi
+       \le a+b+i+3Bi
+       \le u+3B(u-v)-(1+3B)a .
+\]
+Drop the nonpositive last term and use \eqref{eq:lambda}. This proves the claim.
+\end{proof}
+
+\paragraph{How the two inputs differ.}
+The proof above controls the penalty by the weighted count of triangles. For a pure state one may alternatively apply \eqref{eq:diagpauli} directly to $p$. In that case $2\tau(p)=m_1$, and by Theorem~\ref{thm:weyl}, evenness gives $d[p;p]\le m_1$. Thus $\Lambda\le(1+B)m_1$. No conversion from Shannon entropy to a lower-order entropy is needed.
+
+\section{From a subgroup to a single stabilizer state}
+
+\label{sec:paulistab}
+Return to the pure state $v\in\CC^A$ of norm one. A subgroup of $V$ is isotropic if its matrices commute, equivalently if the alternating pairing is trivial there. A maximal isotropic subgroup $L$ equals its annihilator. Indeed any other element in the annihilator could be adjoined. The nondegenerate pairing therefore gives $|L|=D$. We call a unit common eigenvector of such an $L$ a stabilizer state, and use the squared-overlap convention
+\[
+                         F(v)=\max_{w\ \mathrm{stabilizer}}
+                                      |w^\dagger v|^2 .
+\]
+For $A=\FF_2^s$ this is the usual stabilizer fidelity of a pure $s$-qubit state. The notation $s=\log D$ is consistent in this case.
+
+\begin{lemma}[No loss in the subgroup score]\label{lem:paulimass}
+For every subgroup $W\le V$ and every maximal isotropic subgroup $L_0$ \emph{inside} $W$, one has
+\[
+     p(W)=\max_g p(W+g),\qquad p(W)\le |L_0|/D,\qquad
+     p(L_0)\ge\frac{D\,p(W)^2}{|W|}.
+\]
+For any maximal isotropic extension $L$ of $L_0$ in $V$, there is a stabilizer eigenvector for $L$ with squared overlap at least $p(L_0)$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:weylself} the Fourier coefficients of $p$ are nonnegative. Summing the Fourier inversion formula over a coset gives the first claim by the triangle inequality.
+
+Normalize the phases on $L_0$ to make the operators a representation of $L_0$. This is possible by dividing each by its eigenvalue on one common eigenvector. Decompose $v=\sum_\alpha v_\alpha$ by the character spaces for this representation. For representatives $z$ of $W/L_0$, the matrix $P_z$ shifts the characters by $\delta_z$, the restriction of the commutator pairing in the appropriate order. These shifts are distinct, since any element of $W$ commuting with $L_0$ already lies in $L_0$. Orthogonality of characters now gives
+\[
+ D p(W)
+    =|L_0|\sum_{z,\alpha} |v_{\alpha+\delta_z}^\dagger P_z v_\alpha|^2
+    \le |L_0|\sum_\alpha\|v_\alpha\|^2
+                            \sum_z\|v_{\alpha+\delta_z}\|^2
+    \le |L_0|.
+\]
+At least the average mass per coset of $L_0$ in $W$ occurs at $L_0$. Thus $p(L_0)\ge p(W)|L_0|/|W|$, proving the asserted bound.
+
+For $L$ of size $D$, the character spaces are lines: the trace is $D$ at zero and zero elsewhere, so each character appears once. In the resulting basis the same calculation with $W=L$ gives $p(L)=\sum_\alpha\|v_\alpha\|^4\le\max_\alpha\|v_\alpha\|^2$. Finally $p(L)\ge p(L_0)$.
+\end{proof}
+
+\begin{theorem}[Two quantitative inverse estimates]\label{thm:presult}
+For every pure state on a finite abelian $A$ and any $B\ge0$ as in \eqref{eq:diagpauli} on its phase space,
+\[
+  \max_{L\ \mathrm{maximal\ isotropic}}p(L)
+    \ge \max\{2^{-(1+B)m_1},\ T(T/\gamma)^{3B}\}.
+\]
+Consequently
+\[
+  F(v)\ge 2^{-(1+B)m_1},\qquad
+  F(v)\ge\max\{T^{1+3B/2},\ \gamma^{2+3B}\}.
+\]
+In particular, for every pure qubit state, regardless of dimension,
+\begin{equation}\label{eq:pfinal}
+     F(v)\ge \max\{2^{-9m_1},\ T^{25}/\gamma^{24}\}
+            \ \ge\ \max\{2^{-9m_1},\,T^{13},\,\gamma^{26}\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:paulimass} for a subgroup attaining the score $2^{-\Lambda}$. The first two bounds follow from Theorem~\ref{thm:ptriples}, \eqref{eq:triplepauli} and the direct Shannon estimate. Use $T\ge\gamma^2$ either to replace $T$ from below or to replace $\gamma$ from above by $\sqrt T$. Finally take $B=8$ in the qubit case.
+\end{proof}
+
+\paragraph{Normalization and comparison.}
+For $g:A\to\CC$ with $\E|g|^2=1$ and $v(x)=g(x)/\sqrt D$, one has
+\[
+ \|g\|_{U^3}^8
+    =\E_{a,b}\left|\E_t\,g(t)\overline{g(t+a)}\,
+                     \overline{g(t+b)}g(t+a+b)\right|^2
+    =\gamma .
+\]
+The last equality follows by taking Fourier transforms in $t$ of $g(t)\overline{g(t+a)}$ with normalized counting measure and using Parseval for its autocorrelation as a function of $b$. The Fourier coefficients have moduli $|a_{(a,\alpha)}|$, up to indexing by opposite characters. The first expression is the ordinary normalized cube average after expanding the square. In particular it is the eighth power of the norm.
+
+The existence of a polynomial bound for qubits is known. See~\cite{MTpauli,ABDpauli,ACQPauli} and the references there. In Theorem 1.1 and Section 1.3 of~\cite{MTpauli}, the exponent reported for the \emph{absolute overlap} in terms of $\gamma$ is $266$. Equation~\eqref{eq:pfinal} gives $\sqrt{F(v)}\ge\gamma^{13}$ under the same normalization. This comparison is with that stated exponent. It does not assert optimality. In particular the entropy estimate and the fourth-moment estimate have different hypotheses when stated in terms of one observed statistic. The proof of the fourth-moment estimate uses the triple law and does not require the pointwise entropy theorem.
+
+\paragraph{A refinement using a further input.}
+If one adopts the cyclic estimate of Song and Yue~\cite[Corollary 4.15]{SYpauli}, one can replace $3B$ in \eqref{eq:pweighted} by $56/5$ in exponent two. Their two-sided penalty hypotheses are exactly those verified in Lemma~\ref{lem:ptau}. For the exchangeable triple in the proof, their $x=I(X;Y)$ is $i$ and their second parameter $I(X;Z)+I(Y;Z)$ is $2i$. Thus the estimate gives $\Lambda\le2\tau(X\mid Z)+(4+36/5)i$. Repeating the last step yields $F(v)\ge\gamma^{66/5}$ and $F(v)\ge T^{33/5}$. This refinement depends on their additional finite inequalities. We have not rechecked those certificates. The displayed bounds in Theorem~\ref{thm:presult} are independent of this refinement.
+
+\section{An inverse theorem in the other direction}
+
+\label{sec:paulitype}
+For each integer $m\ge2$ let $q_m$ be the least nonnegative exponent such that
+\[
+                           F(v)\ge\gamma(v)^{q_m}
+\]
+for all unit vectors on all finite abelian groups killed by $m$. Define $q_m^{\rm type}$ by testing only normalized indicators of classes of words on such groups with prescribed letter counts. The positions of a word of length $N$ range over $A^N$ under componentwise addition. Its type is the multiset of its letters, so all words of the same type give the same anonymous record.
+
+\begin{theorem}[Comparison of exponents]\label{thm:paulidual}
+With $b_m$ as in \eqref{eq:bm},
+\[
+         \frac25(b_m-1)\ \le\ q_m^{\rm type}\ \le\ q_m
+                       \ \le\ 2+6b_m .
+\]
+A more precise form on the left is $b_m\le1+\frac52 q_m^{\rm type}$. The bounds compare families of exponents. They do not identify optimal constants.
+\end{theorem}
+
+The relation between inverse sumset and inverse $U^3$ theorems has a well-established history, including Green and Tao~\cite{GTpauli}. Here the reverse comparison uses only positive amplitudes, and the test vectors have the specific form of a single type. No quadratic phases have to be identified in this direction.
+
+\begin{lemma}[Positive vectors]\label{lem:pospauli}
+Let $X$ have law $P$ on $A$ and put $v(x)=\sqrt{P(x)}$. Then
+\[
+ \gamma(v)\ge 2^{-5d[P;P]},\qquad
+ F(v)=\max_{H\le A,\ t\in A}
+          \frac1{|H|}\left(\sum_{x\in t+H}\sqrt{P(x)}\right)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $h=H(P)$, $d=d[P;P]$. Let $Y$ be an independent copy of $X$. Put $C=Y-X$, with law $q$, and let $R_a$ be the law of $X$ given $C=a$ whenever $q(a)>0$. Define
+\[
+ K_a(b)=\sum_x\sqrt{R_a(x)R_a(x+b)} .
+\]
+Since $q(a)R_a(x)=P(x)P(x+a)$, the cube average just proved gives
+\begin{equation}\label{eq:postpauli}
+                    \gamma(v)=\sum_a q(a)^2\sum_b K_a(b)^2 .
+\end{equation}
+Draw $X'$ independently of $X$ given $C$, with the same conditional law. Put $B=X'-X$. Conditional on $C=a$ the pair $(X,X')$ consists of independent $R_a$ samples. For each possible $b$ the log-sum inequality applied to $K_a(b)$ against the law of $X$ given $C=a,B=b$ yields
+\[
+ \E[\log K_a(B)\mid C=a]\ge H(X\mid B,C=a)-H(R_a)
+                          =H(R_a)-H(B\mid C=a).
+\]
+Indeed the logarithm of the summand averages to $-H(R_a)$ after averaging over $b$, and the conditional entropy comes from dividing by the conditional weights. Applying the log-sum inequality again to the inner and outer sums of \eqref{eq:postpauli} gives
+\[
+          \log\gamma(v)\ge-H(C)+2H(X\mid C)-H(B\mid C).
+\]
+Here $H(C)=h+d$ and $H(X\mid C)=h-d$. Take $Z$ independent of everything with law $P$. Although $X,X'$ need not be independent, both have marginal $P$. Thus
+\[
+ H(B)+h\le H(X'-Z,Z-X)\le 2(h+d).
+\]
+For the first inequality, the pair determines $B$ and the conditional entropy of $X'-Z$ given $B$ is at least its entropy given $(X,X')$. This proves the lower bound.
+
+For the fidelity formula, let a maximal isotropic subgroup $L$ project to $H$ on the translation coordinate. Its kernel in the character coordinate equals $H^\perp$ by inclusion and counting. The diagonal eigenvector relations therefore confine any common eigenvector to one coset of $H$. The translations act transitively on it, so all nonzero coordinates have modulus $1/\sqrt{|H|}$. The triangle inequality gives the upper bound in the formula. Conversely a constant unit vector on that coset is a common eigenvector for $H\times H^\perp$, giving equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:paulidual}]
+The upper bound is Theorem~\ref{thm:presult} with $B=2b_m$, since $A\times\widehat A$ is also killed by $m$. The middle inequality is immediate.
+
+Fix a law $P$ of rational probabilities on $A$, with $h=H(P)$ and $d=d[P;P]$. For each sufficiently large common multiple $N$ of the denominators, let $\mathcal T\subset A^N$ be the words with exactly $NP(a)$ occurrences of each $a$. Uniform $Y$ on $\mathcal T$ has marginal $P$ at every position. The multinomial formula gives
+\[
+                   \log|\mathcal T|=Nh-O_A(\log(N+1)).
+\]
+Let $\Delta=Nh-\log|\mathcal T|\ge0$. For an independent copy $Y'$ subadditivity gives $H(Y-Y')\le N(h+d)$, so $d[Y;Y]\le Nd+\Delta$. Apply Lemma~\ref{lem:pospauli} and the type inequality to the normalized indicator of $\mathcal T$. There exist a subgroup $W\le A^N$ and a translate meeting $\mathcal T$ in a set $\mathcal I$ with
+\begin{equation}\label{eq:typegain}
+        \log\frac{|\mathcal T|\,|W|}{|\mathcal I|^2}
+                      \le 5q_m^{\rm type}(Nd+\Delta).
+\end{equation}
+
+Write $R$ for a random word uniform on $\mathcal I$. Let $W_j$ be the subgroup of possible $j$th coordinates of members of $W$ whose earlier coordinates vanish. Then $\sum_j\log|W_j|=\log|W|$ by successive kernels. Given any prefix of $R$ of length $j-1$ having positive probability, the next letter has law $Q$ on one coset of $W_j$. For such $Q$, using independent variables, one has
+\[
+ H(P+U_{W_j})\le H(P-Q)+\log|W_j|-H(Q).
+\]
+Indeed, $P+U_{W_j}$ has entropy equal to the entropy of $P$ modulo $W_j$ plus $\log|W_j|$. The same quotient entropy occurs for $P-Q$, whose entropy inside the cosets is at least $H(Q)$ by conditioning further on the input of law $P$.
+
+Average over prefixes and sum over $j$. The conditional laws $Q$, mixed over a uniform position and its prefix, average to $P$ because \emph{every} word of $\mathcal I$ has type $P$. By concavity the sum of the averaged $H(P-Q)$ is at most $N(h+d)$. The averaged $H(Q)$ sum to $\log|\mathcal I|$ by the chain rule. It follows that
+\[
+ \sum_{j=1}^N d[P;U_{W_j}]
+   \le Nd+\tfrac12\big(Nh+\log|W|-2\log|\mathcal I|\big)
+   \le Nd+\tfrac12\big(\Delta+5q_m^{\rm type}(Nd+\Delta)\big).
+\]
+Take the least term, let $N$ increase and use $\Delta/N\to0$. For a fixed finite group the minimum of $d[P;U_H]$ over its finitely many subgroups is continuous in $P$. Approximation by rational laws therefore completes the argument, including $d=0$.
+\end{proof}
+
+\section{What the group exponent costs}
+
+\label{sec:pauliq}
+The dependence on $m$ cannot be removed. The same one-dimensional example works for all large integers $m$, without choosing a large prime divisor.
+
+\begin{proposition}[A discrete Gaussian]\label{prop:pg}
+As $m\to\infty$, with logarithms to base two, one has
+\[
+                   q_m\ge \tfrac12\log m-1-o(1).
+\]
+\end{proposition}
+\begin{proof}
+On $A=\ZZ/m\ZZ$ take centered integer representatives $-m/2\le x<m/2$ and amplitudes
+\[
+        v(x)=Z^{-1/2}e^{-\pi x^2/(2m)},\qquad
+             Z=\sum_{x\in A}e^{-\pi x^2/m}=\sqrt m+O(1).
+\]
+The last estimate follows by comparing the decreasing half sums with the Gaussian integral. Every coset of a subgroup of size $h$ has spacing $m/h$. Its sum of unnormalized amplitudes is at most $1+\sqrt{2m}\,h/m$. To see this, at each height between zero and one, the number of points under the graph is at most one plus the interval length divided by the spacing. Integrate in the height. Hence Lemma~\ref{lem:pospauli} gives
+\[
+           F(v)\le\frac1Z \max_{1\le h\le m}
+              \left(\frac1h+2\sqrt{2/m}+\frac{2h}{m}\right)
+                 \le\frac{2+o(1)}{\sqrt m}
+\]
+by convexity in $h$.
+
+All terms in the cube expression for $\gamma$ are positive. Retain just the integer cubes with $|x|,|h_1|,|h_2|,|h_3|<m/10$, avoiding any wrap. After rescaling by $\sqrt m$ the resulting sum is, up to an error $O(m^{-1/2})$,
+\[
+ \int_{\RR^4}\exp\left(-\frac{\pi}{2}\!
+        \sum_{\omega\in\{0,1\}^3}(x+\omega\cdot h)^2\right)\,dx\,dh
+       =\frac12 .
+\]
+Indeed the sum of squares is $8(x+\frac12\sum_j h_j)^2+2\sum_j h_j^2$. The discarded tails for this integral and its Euclidean mesh sum are exponentially small. On mesh cubes of side $m^{-1/2}$ the first-derivative error is bounded by a constant times the mesh size times an integrable Gaussian with a smaller exponent, since the quadratic form is positive definite. The normalizing multiplier $m^2/Z^4$ is $1+O(m^{-1/2})$. Thus $\gamma\ge 1/2-O(m^{-1/2})$. Combining $\gamma^{q_m}\le F(v)$ with these estimates proves the proposition.
+\end{proof}
+
+\paragraph{A second example using integer counts.}
+For $m\ge16$ put $N=\lfloor\sqrt m\rfloor$ and take the normalized indicator of $0,\ldots,N-1$ in $\ZZ/m\ZZ$. There is no wrap in the interval-difference counts. For the overlap with a shift $a$ of centered size less than $N$ the intersection is an interval of length $N-|a|$. By the square of its pair counts,
+\[
+ \gamma=\frac{N^2+4\sum_{j=1}^{N-1}j(N-j)^2}{N^4}
+       =\frac{N^2+2}{3N^2},\qquad F(v)=\frac1N .
+\]
+For the fidelity, a singleton attains $1/N$ and the whole group gives $N/m\le1/N$. In a coset of a proper subgroup of order $h$, the number $j$ of occupied points is at most $\lceil N/2\rceil$. For $j\ge2$ the spacing gives $h\ge N(j-1)$ and $j^2\le N(j-1)$ for $N\ge4$ in this range. Thus $j^2/(hN)\le1/N$. This example is related to the interval test for classical bounded-torsion exponents~\cite{CorP}.
+
+\subsection{An ordinary inverse estimate on odd prime vector spaces}
+Let $A=\FF_p^n$ with $p$ odd and let $g:A\to\CC$ satisfy $|g|\le1$ and $\|g\|_{U^3}\ge\epsilon>0$. Then there is a quadratic polynomial $Q:A\to\FF_p$ of degree at most two with
+\[
+          \left|\E_x g(x)e^{-2\pi\ii Q(x)/p}\right|
+                                \ge \epsilon^{8q}
+      \qquad\big(q\ge\max\{q_p,1/4\}\big).
+\]
+Indeed, put $a=(\E |g|^2)^{1/2}$ and apply the quantum inequality to $v=g/(a\sqrt D)$. There is squared overlap $F\ge(\epsilon/a)^{8q}$ with a stabilizer supported on a coset of density $\delta$. Its phase there is quadratic up to a constant. To verify this, for each translation in the underlying subspace choose a linear lift of its translation label to the stabilizer subgroup. In coordinates based at a coset point, the ratios along $h$ have the form $c_h e^{2\pi\ii B(h,x)/p}$ with a symmetric bilinear $B$, by commutation. Removing $B(x,x)/2$ makes the ratios constant in $x$, leaving a character times a constant. Extend the resulting quadratic to the ambient space by choosing a linear complement.
+
+The correlation with that extended phase, restricted to the coset but divided by $D$, has modulus $a\sqrt{F\delta}$. This is at most $\delta$, so it is at least $a^2 F$. Expand the coset indicator in characters, whose Fourier coefficients here have absolute sum one. Some linear adjustment of the phase has full-group correlation at least $a^2F\ge\epsilon^{8q}$. This deduction uses the inverse result for arbitrary unit vectors.
+
+\paragraph{Separating the dependencies.}
+Using the bounded-torsion theorem of~\cite{GGMTtorsP} alone, we get $q_m=O(m^3)$. Correia~\cite{CorP} gives a logarithmic penalty bound. We obtain a different explicit coefficient in
+Theorem~\ref{thm:shmain}.
+
+Theorem~\ref{thm:presult} therefore gives
+\[
+              q_m\le\min\{156\log_2 m+98,\ 156\lceil\log_2 m\rceil+86\}.
+\]
+Together with Proposition~\ref{prop:pg} this establishes $q_m=\Theta(\log m)$. By Theorem~\ref{thm:paulidual}, even $q_m^{\rm type}=\Theta(\log m)$: first use $q_m\le2+6b_m$ for a lower bound on $b_m$ and then the bound on the left for the type exponent. The comparison also gives $b_m=O(\log m)$, alternatively by applying the penalty theorem to $Q\mapsto d[P;Q]$ and using the data-processing inequality for conditioning. To see the latter directly, $2d[P;Q]$ changes on conditioning by $I(Q;C)-2I(Q-X;C)$ for an independent $X$ of law $P$, whose absolute value is at most $I(Q;C)$.
+
+At three the separate ternary estimate $B=747/50$ in~\cite{CorP}, if used, gives $q_3\le2341/50$ and the classical correlation exponent $9364/25$ above. We have not independently replayed that finite certificate. This ternary substitution and the optional refinement for qubits are independent of the general logarithmic comparison.
+
+\paragraph{Checks.}
+The program \pkg{checks/weyl.py} verifies finite examples of the fibre identity, the subgroup score and fidelity inequalities, the interval formula and the weighted triple calculation. It uses exact arithmetic for support and polynomial assertions. Entropy evaluations are additional numerical checks. No exhaustive enumeration is required for the theorems.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{LiaoP}
+J.-J. Liao.
+\href{https://arxiv.org/pdf/2404.09639\#page=3}{Improved exponent for Marton's conjecture in $\FF_2^n$}.
+2024. Lemma 7 and the smoothed divergence construction.
+\bibitem{GGMTbinaryP}
+W. T. Gowers, B. Green, F. Manners and T. Tao.
+\href{https://arxiv.org/pdf/2311.05762\#page=28}{On a conjecture of Marton}.
+\emph{Annals of Mathematics} 201 (2025). Lemma A.2.
+\bibitem{GGMTtorsP}
+W. T. Gowers, B. Green, F. Manners and T. Tao.
+\href{https://afst.centre-mersenne.org/articles/10.5802/afst.1839/}{Marton's conjecture in abelian groups with bounded torsion}.
+\emph{Ann. Fac. Sci. Toulouse Math.} 35 (2026).
+\href{https://arxiv.org/pdf/2404.02244\#page=4}{Theorem 1.3 in the preprint}.
+\bibitem{MTpauli}
+S. Mehraban and M. Tahmasbi.
+\href{https://arxiv.org/pdf/2410.24202\#page=3}{Improved bounds for testing low stabilizer complexity states}.
+Version 2, 2024. Theorem 1.1 and Section 1.3.
+\bibitem{ABDpauli}
+S. Arunachalam, S. Bravyi and A. Dutt.
+\href{https://arxiv.org/pdf/2410.22220\#page=2}{A note on polynomial-time tolerant testing stabilizer states}.
+2024. Theorem 1.3.
+\bibitem{ACQPauli}
+J. Bri\"et, D. Castro-Silva, A. Dutt and T. Gur.
+\href{https://arxiv.org/pdf/2612.18993\#page=5}{Additive combinatorics and quantum information theory}.
+2026. Sections 2.2 and 3.
+\bibitem{SYpauli}
+Z. Song and S. Yue.
+\href{https://arxiv.org/pdf/2608.30336\#page=20}{An improvement to the upper bound for Marton's covering conjecture}.
+Version 2, 2026. Corollary 4.15, used only for a separate refinement.
+\bibitem{GTpauli}
+B. Green and T. Tao.
+\href{https://arxiv.org/abs/0906.3100}{An equivalence between inverse sumset theorems and inverse conjectures for the $U^3$ norm}.
+2009 preprint.
+\bibitem{CorP}
+T. Correia.
+\href{https://www.tomdco.com/research/pfr-optimal-log-torsion}{Optimal logarithmic exponents for the bounded-torsion polynomial Freiman--Ruzsa conjecture, the $U^3(\FF_p^n)$ inverse theorem, and a six-variable ternary bound}.
+\href{https://github.com/Toolbloxindex/solved-problems/blob/main/research/pfr-optimal-log-torsion/paper.tex}{Manuscript of 12 December 2026}, Sections 2, 3 and 6. Also available as \href{https://doi.org/10.5281/zenodo.25110264}{Zenodo 25110264}.
+\end{thebibliography}
+\end{document}

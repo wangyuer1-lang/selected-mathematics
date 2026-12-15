@@ -1,0 +1,888 @@
+{
+  "eight": [
+    [
+      0,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      11,
+      13,
+      14
+    ]
+  ],
+  "missing": 4,
+  "n": 27,
+  "s": 6,
+  "stages": [
+    {
+      "checked": 13,
+      "different": 0,
+      "different_linear": 0,
+      "different_raw": 0,
+      "kept_orders": {
+        "FW": [
+          4
+        ],
+        "HU": [
+          4
+        ],
+        "JS": [
+          4
+        ],
+        "LQ": [
+          4
+        ],
+        "NO": [
+          4
+        ],
+        "PM": [
+          4
+        ],
+        "RK": [
+          4
+        ],
+        "TI": [
+          4
+        ],
+        "VG": [
+          4
+        ],
+        "XE": [
+          4
+        ]
+      },
+      "kept_pairs": [],
+      "modulus": 2,
+      "same": 10,
+      "same_rank": 10
+    },
+    {
+      "checked": 885,
+      "different": 0,
+      "different_linear": 1,
+      "different_raw": 6,
+      "kept_orders": {
+        "BGOG": [
+          3
+        ],
+        "DJGJ": [
+          2
+        ],
+        "EEFO": [
+          4
+        ],
+        "EEJK": [
+          4
+        ],
+        "EENG": [
+          4
+        ],
+        "EFHL": [
+          4
+        ],
+        "EFLH": [
+          4
+        ],
+        "EGFM": [
+          4
+        ],
+        "EGJI": [
+          4
+        ],
+        "EHHJ": [
+          4
+        ],
+        "EIFK": [
+          4
+        ],
+        "FEGM": [
+          4
+        ],
+        "FEKI": [
+          4
+        ],
+        "FEOE": [
+          4
+        ],
+        "FFEN": [
+          4
+        ],
+        "FFIJ": [
+          4
+        ],
+        "FFMF": [
+          4
+        ],
+        "FGGK": [
+          4
+        ],
+        "FGKG": [
+          4
+        ],
+        "FHEL": [
+          4
+        ],
+        "FHIH": [
+          1,
+          4
+        ],
+        "FIGI": [
+          4
+        ],
+        "FJEJ": [
+          4
+        ],
+        "GEHK": [
+          4
+        ],
+        "GELG": [
+          4
+        ],
+        "GFFL": [
+          4
+        ],
+        "GFJH": [
+          4
+        ],
+        "GGHI": [
+          4
+        ],
+        "GHFJ": [
+          4
+        ],
+        "HEEM": [
+          4
+        ],
+        "HEII": [
+          4
+        ],
+        "HEME": [
+          4
+        ],
+        "HFGJ": [
+          4
+        ],
+        "HFKF": [
+          4
+        ],
+        "HGEK": [
+          4
+        ],
+        "HGIG": [
+          4
+        ],
+        "HHGH": [
+          4
+        ],
+        "HIEI": [
+          1,
+          4
+        ],
+        "IEFK": [
+          4
+        ],
+        "IEJG": [
+          4
+        ],
+        "IFHH": [
+          4
+        ],
+        "IGFI": [
+          4
+        ],
+        "JEGI": [
+          4
+        ],
+        "JEKE": [
+          4
+        ],
+        "JFIF": [
+          4
+        ],
+        "JGGG": [
+          2,
+          4
+        ],
+        "JHEH": [
+          4
+        ],
+        "KEHG": [
+          4
+        ],
+        "KFFH": [
+          4
+        ],
+        "LEEI": [
+          4
+        ],
+        "LEIE": [
+          4
+        ],
+        "LFGF": [
+          4
+        ],
+        "LGEG": [
+          4
+        ],
+        "MEFG": [
+          4
+        ],
+        "NEGE": [
+          4
+        ],
+        "NFEF": [
+          4
+        ],
+        "PEEE": [
+          4
+        ]
+      },
+      "kept_pairs": [],
+      "modulus": 4,
+      "same": 57,
+      "same_rank": 58
+    },
+    {
+      "checked": 84503,
+      "different": 2,
+      "different_linear": 11,
+      "different_raw": 106,
+      "kept_orders": {
+        "BBCBGHCH": [
+          1
+        ],
+        "BBCFGHCD": [
+          1
+        ],
+        "BCCCGGCG": [
+          1
+        ],
+        "BCCDEFGE": [
+          1
+        ],
+        "BCCEGGCE": [
+          1
+        ],
+        "BCCGGGCC": [
+          1
+        ],
+        "BCEFEFEC": [
+          1
+        ],
+        "BDCDGFCF": [
+          1
+        ],
+        "BDCFGFCD": [
+          1
+        ],
+        "BDEEEEED": [
+          1
+        ],
+        "BECEGECE": [
+          1
+        ],
+        "CCBCFGDG": [
+          1
+        ],
+        "CCBEFGDE": [
+          1
+        ],
+        "CCBGFGDC": [
+          1
+        ],
+        "CCCCDFGF": [
+          1
+        ],
+        "CCCDFGCF": [
+          1
+        ],
+        "CCCEDFGD": [
+          1
+        ],
+        "CCCFFGCD": [
+          1
+        ],
+        "CCDDDFFE": [
+          1
+        ],
+        "CCDEFGBE": [
+          1
+        ],
+        "CCDFCCGF": [
+          1
+        ],
+        "CCDFDFFC": [
+          1
+        ],
+        "CCECDFEF": [
+          1
+        ],
+        "CCEEDFED": [
+          1
+        ],
+        "CCFDDFDE": [
+          1
+        ],
+        "CCGEDFCD": [
+          1
+        ],
+        "CCIDCCFD": [
+          1
+        ],
+        "CCKDCCDD": [
+          1
+        ],
+        "CDBDFFDF": [
+          1
+        ],
+        "CDBFFFDD": [
+          1
+        ],
+        "CDCDDEGE": [
+          1
+        ],
+        "CDCEFFCE": [
+          1
+        ],
+        "CDDEDEFD": [
+          1
+        ],
+        "CDDFDDDF": [
+          1
+        ],
+        "CDDGCDCG": [
+          1
+        ],
+        "CDEDDEEE": [
+          1
+        ],
+        "CDEECDFE": [
+          1
+        ],
+        "CEBEFEDE": [
+          1
+        ],
+        "CECFCEDF": [
+          1
+        ],
+        "DBCBEHCH": [
+          1
+        ],
+        "DBCDEHCF": [
+          1
+        ],
+        "DBCFEHCD": [
+          1
+        ],
+        "DBCHEHCB": [
+          1
+        ],
+        "DCCCEGCG": [
+          1
+        ],
+        "DCCDCFGE": [
+          1
+        ],
+        "DCCDGEED": [
+          2
+        ],
+        "DCCEEGCE": [
+          1
+        ],
+        "DCCFCFGC": [
+          1
+        ],
+        "DCCGEGCC": [
+          1
+        ],
+        "DCDCCFFF": [
+          1
+        ],
+        "DCDCGEDE": [
+          2
+        ],
+        "DCDECFFD": [
+          1
+        ],
+        "DCEDCFEE": [
+          1
+        ],
+        "DCEDGECD": [
+          2
+        ],
+        "DCEDHCDD": [
+          1
+        ],
+        "DCEFCFEC": [
+          1
+        ],
+        "DCFECFDD": [
+          1
+        ],
+        "DCGCECGC": [
+          1,
+          3
+        ],
+        "DCGDCFCE": [
+          1
+        ],
+        "DCGDDCFD": [
+          1
+        ],
+        "DDCDEFCF": [
+          1
+        ],
+        "DDCECEGD": [
+          1
+        ],
+        "DDCFEFCD": [
+          1
+        ],
+        "DDDDCDHD": [
+          1
+        ],
+        "DDDDCEFE": [
+          1
+        ],
+        "DDDDGDDD": [
+          2
+        ],
+        "DDEDEDED": [
+          1
+        ],
+        "DDEECEED": [
+          1
+        ],
+        "DDEEDDDE": [
+          1
+        ],
+        "DDFDCDFD": [
+          1
+        ],
+        "DECEEECE": [
+          1,
+          2
+        ],
+        "DEDECEDE": [
+          2
+        ],
+        "EBCCDHCG": [
+          1
+        ],
+        "ECBCDGDG": [
+          1
+        ],
+        "ECBEDGDE": [
+          1
+        ],
+        "ECBGDGDC": [
+          1
+        ],
+        "ECCDDGCF": [
+          1
+        ],
+        "ECCFDGCD": [
+          1
+        ],
+        "ECDDFEDD": [
+          2
+        ],
+        "ECDEDGBE": [
+          1
+        ],
+        "ECDEFCDE": [
+          1
+        ],
+        "ECEDECFD": [
+          1
+        ],
+        "ECEEDCEE": [
+          1
+        ],
+        "ECGEBFCD": [
+          1
+        ],
+        "EDBDDFDF": [
+          1
+        ],
+        "EDBFDFDD": [
+          1
+        ],
+        "EDCEDFCE": [
+          1
+        ],
+        "EDCEEDDE": [
+          1
+        ],
+        "EDCFDDCF": [
+          1
+        ],
+        "EEBEDEDE": [
+          1
+        ],
+        "FBCBCHCH": [
+          1
+        ],
+        "FBCDCHCF": [
+          1
+        ],
+        "FBCFCHCD": [
+          1
+        ],
+        "FBCHCHCB": [
+          1
+        ],
+        "FCCCCGCG": [
+          1
+        ],
+        "FCCDEEED": [
+          2
+        ],
+        "FCCECGCE": [
+          1
+        ],
+        "FCCGCGCC": [
+          1
+        ],
+        "FCDCICDC": [
+          1
+        ],
+        "FCECGCEC": [
+          1,
+          2
+        ],
+        "FCEDEECD": [
+          2
+        ],
+        "FCEDFCDD": [
+          1
+        ],
+        "FCFCECFC": [
+          2
+        ],
+        "FDCDCFCF": [
+          1
+        ],
+        "FDCDGDCD": [
+          1,
+          2
+        ],
+        "FDCFCFCD": [
+          1
+        ],
+        "FDDDEDDD": [
+          1,
+          2
+        ],
+        "FECECECE": [
+          1
+        ],
+        "GCDDDEDD": [
+          2
+        ],
+        "HBCBAHCH": [
+          1
+        ],
+        "HCCCAGCG": [
+          1
+        ],
+        "HCCCICCC": [
+          2,
+          4
+        ],
+        "HCCGAGCC": [
+          1
+        ],
+        "HCDCGCDC": [
+          1
+        ],
+        "HDCDAFCF": [
+          1
+        ],
+        "HDCFAFCD": [
+          1
+        ],
+        "HDDDCDDD": [
+          2
+        ],
+        "HDEDADED": [
+          2
+        ],
+        "HECEAECE": [
+          1
+        ],
+        "JCCCGCCC": [
+          1
+        ],
+        "JDCDCDCD": [
+          1
+        ]
+      },
+      "kept_pairs": [
+        [
+          "DCCGEGCC",
+          "DGCCECCG"
+        ],
+        [
+          "DDCFEFCD",
+          "DFCDEDCF"
+        ]
+      ],
+      "modulus": 8,
+      "same": 121,
+      "same_rank": 336
+    },
+    {
+      "checked": 5347728,
+      "different": 10,
+      "different_linear": 10,
+      "different_raw": 125,
+      "kept_orders": {
+        "BBACCCCDCDCCCCAB": [
+          1
+        ],
+        "BBBBBBBBDEBCCEBC": [
+          1
+        ],
+        "BBBBBDBBDEBCCCBC": [
+          1
+        ],
+        "BBBBCBBDDCBEBCBC": [
+          1
+        ],
+        "BBBBCBBFCFBBCBBB": [
+          1
+        ],
+        "BBBBCDBDCDBDCBBB": [
+          1
+        ],
+        "BBBCCCBDCDBCCCBB": [
+          1
+        ],
+        "BBBCCCBDDCBDBBBC": [
+          1
+        ],
+        "BBBDCDBBCBBDCDBB": [
+          1
+        ],
+        "BBDBCBDBCBDBCBDB": [
+          1
+        ],
+        "BCBCCCBCCCBCCCBC": [
+          1
+        ],
+        "CBABBCBCCECCCDBB": [
+          1
+        ],
+        "CBABCCBECCCEBBBB": [
+          1
+        ],
+        "CBADCCBCCCCCBBBD": [
+          1
+        ],
+        "CBBBBBBBCCBECCBE": [
+          1
+        ],
+        "CBBBBCBCCCBECBBD": [
+          1
+        ],
+        "CBBBBCBECCBECBBB": [
+          1
+        ],
+        "CBBBCCBCCEBCBDBB": [
+          1
+        ],
+        "CBBBCCCCCCBEBBAD": [
+          1
+        ],
+        "CBBCBBBCCCBDCCBD": [
+          1
+        ],
+        "CBBCBCBDCCBDCBBC": [
+          1
+        ],
+        "CBBCCBCCCBDCBBCC": [
+          1
+        ],
+        "CBCBBBCBCBCDCBCD": [
+          1
+        ],
+        "DABCCBBBBDBDBCBE": [
+          1
+        ],
+        "DBBBBBBBBEBCCEBC": [
+          1
+        ],
+        "DBBBBDBBBEBCCCBC": [
+          1
+        ],
+        "DBBBCBBDBCBEBCBC": [
+          1
+        ],
+        "DBBCCBBCBCBDBCBD": [
+          1
+        ],
+        "DBBCCCBDADBCCCBB": [
+          1
+        ],
+        "DBBCCCBDBCBDBBBC": [
+          1
+        ],
+        "DBCBDBCBCBCBDBCB": [
+          1
+        ],
+        "DCBCBCBCCCBCBCBC": [
+          1
+        ],
+        "DCBCCCBCACBCCCBC": [
+          1
+        ]
+      },
+      "kept_pairs": [
+        [
+          "BBBBCBBBCBFBCBFB",
+          "DBDBCBDBABDBCBDB"
+        ],
+        [
+          "BCACCCCCCCCCCCAC",
+          "BCCCCCACCCACCCCC"
+        ],
+        [
+          "BCBCACBCGCBCACBC",
+          "FCBCACBCCCBCACBC"
+        ],
+        [
+          "BCBCBCBCECBCBCBC",
+          "DCBCBCBCCCBCBCBC"
+        ],
+        [
+          "DBBBBBBFCFBBBBBB",
+          "DFBBBBBBCBBBBBBF"
+        ],
+        [
+          "DBBBBDBDCDBDBBBB",
+          "DDBDBBBBCBBBBDBD"
+        ],
+        [
+          "DBBBDBBBGBBBDBBB",
+          "HBBBDBBBCBBBDBBB"
+        ],
+        [
+          "DBBBDBDBCBDBDBBB",
+          "DBDBDBBBCBBBDBDB"
+        ],
+        [
+          "DBBCBCBDCDBCBCBB",
+          "DDBCBCBBCBBCBCBD"
+        ],
+        [
+          "DBBCBEBBCBBEBCBB",
+          "DBBEBCBBCBBCBEBB"
+        ]
+      ],
+      "modulus": 16,
+      "same": 33,
+      "same_rank": 7342
+    },
+    {
+      "checked": 86907446,
+      "different": 0,
+      "different_linear": 1,
+      "different_raw": 17,
+      "kept_orders": {},
+      "kept_pairs": [],
+      "modulus": 32,
+      "rank_cases": [
+        "BBABABABBBABBBABCBBBBBBBBBBBABBB",
+        "BBABABABBBABCBABABBBCBBBBBBBABBB",
+        "BBABABBBBBBBBBABCBBBBBABBBABABBB",
+        "BBABABBBBBBBCBABABBBCBABBBABABBB",
+        "BBABBBABBBABBBABABBBBBBBBBBBBBBB",
+        "BBABBBABBBBBBBBBABBBBBBBBBABBBAB"
+      ],
+      "reply_pairs": [
+        [
+          "ABABBBABBBABBBBBBBBBBBBBBBBBBBAB",
+          "BBBBBBBBCBBBBBABABABBBABABABBBBB"
+        ],
+        [
+          "ABABBBBBBBBBABABBBABBBBBBBBBCBAB",
+          "BBABBBBBCBBBCBABABABBBBBABBBABAB"
+        ],
+        [
+          "BBABABABABBBCBBBCBBBCBBBABABABAB",
+          "BBBBCBBBABABABABCBABABABABBBCBBB"
+        ],
+        [
+          "BBABABABBBABABABABABCBCBBBCBCBAB",
+          "BBABCBCBBBCBCBABABABABABBBABABAB"
+        ],
+        [
+          "BBABABABBBABABABABBBABBBFBBBABBB",
+          "BBBBABBBFBBBABBBABABABABBBABABAB"
+        ],
+        [
+          "BBABABABBBABABABABBBBBBBDBBBBBBB",
+          "BBBBBBBBDBBBBBBBABABABABBBABABAB"
+        ],
+        [
+          "BBABABABBBABABABABBBCBBBBBBBCBBB",
+          "BBBBCBBBBBBBCBBBABABABABBBABABAB"
+        ],
+        [
+          "BBABABABBBBBBBBBCBBBBBBBBBABABAB",
+          "BBBBBBBBBBABABABCBABABABBBBBBBBB"
+        ],
+        [
+          "BBABABABCBABBBABABBBBBBBCBBBABBB",
+          "BBBBABABBBABBBBBCBABBBBBBBBBABAB"
+        ],
+        [
+          "BBABABABDBABABABABBBABBBDBBBABBB",
+          "BBBBABBBDBBBABBBABABABABDBABABAB"
+        ],
+        [
+          "BBABABABDBABABABABBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBABABABABDBABABAB"
+        ],
+        [
+          "BBABABBBBBBBABABABABCBBBBBBBCBAB",
+          "BBABCBBBBBBBCBABABABABBBBBBBABAB"
+        ],
+        [
+          "BBABABBBBBBBCBABABABCBBBBBBBABAB",
+          "BBABBBABBBABBBABABCBBBABBBABBBCB"
+        ],
+        [
+          "BBABBBABABBBBBBBCBBBBBBBABABBBAB",
+          "BBBBBBBBABABBBABCBABBBABABBBBBBB"
+        ],
+        [
+          "BBABBBABBBABBBABABABBBCBBBCBBBAB",
+          "BBABBBCBBBCBBBABABABBBABBBABBBAB"
+        ],
+        [
+          "BBABBBABBBABBBABABBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBABABBBABBBABBBAB"
+        ],
+        [
+          "CBABABABBBABABABBBBBBBBBBBBBBBBB",
+          "CBBBBBBBBBBBBBBBBBABABABBBABABAB"
+        ]
+      ],
+      "same": 0,
+      "same_rank": 6
+    }
+  ]
+}

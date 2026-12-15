@@ -1,0 +1,501 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C05, 05C31, 05C60, 05E05}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\cls}{\mathcal I}
+\newcommand{\dg}{\operatorname{deg}}
+\newcommand{\lca}{\operatorname{lca}}
+\title{Cut profiles of chains of trees: reversal and the first distinguishing partition}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Cut profiles of chains of trees: reversal and the first distinguishing partition},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Join copies of a fixed tree in a chain, using two prescribed and distinct vertex orbits for the entrance and exit of each copy. The simultaneous orbit of the two sites is a letter. Partitions obtained by cutting one or two edges determine the word of letters up to reversal. We identify when a reversal survives and give the exact number of cuts at which it first becomes visible. As an application, two parameters can be prescribed independently. For $r\ge2$ and $k\ge1$ we give nonisomorphic trees with the same generalized degree polynomial, the same partitions through $k+1$ cuts and the same ordered two-component counts whenever the second component has fewer than $r$ vertices. At $k+2$ cuts, with a largest possible differing part marked first and an $r$-vertex part marked second, the counts differ by one.
+\end{abstract}
+
+\section{The observations and the model}
+Let $T$ be a tree on $n$ vertices. Write
+\[
+ U_T=\sum_{D\subseteq E(T)}\ \prod_{C\text{ component of }T-D} h_{|C|}.
+\]
+Each edge set is counted once. We call the part of total degree $e+1$ the $e$-cut profile. Ordinary degree counts factors. Weight gives $h_i$ weight $i$. A marked part is extracted by differentiation. Thus $\partial_{h_p}\partial_{h_q}$ selects two distinct parts in order, with multiplicities even for $p=q$. Keeping their sizes and the total number of components amounts to setting all remaining $h_i$ to one common variable.
+
+The power-sum expansion of the chromatic symmetric function~\cite{stanley} gives the same information as $U_T$. Indeed inclusion-exclusion on the uncut edges gives the sign $(-1)^{n-\ell}$ on a partition of length $\ell$. The restricted and rooted versions were studied by Aliste-Prieto, de Mier and Zamora~\cite{rooted}. For the generalized degree polynomial, which counts vertex sets by size, internal edges and boundary edges, see Aliste-Prieto, Martin, Wagner and Zamora~\cite{apmwz}. Our question is how much of the partition data is needed to orient a sequence of local choices. The underlying tree is always observed without labels.
+
+Fix a tree $H$ of order $d$, with distinct vertex orbits $A,B$ under its automorphism group. A letter is an orbit of an ordered pair $(a,b)\in A\times B$ under simultaneous automorphisms. Join $m+2$ copies in a chain by an edge from the exit in $B$ of each copy to the entrance in $A$ of its successor. The internal copies use a word $W$ of length $m$. The outer copies each use only one site. The result $T(W)$ has $n=(m+2)d$ vertices. We work throughout with fixed $H,A,B$. We can assume at least two letters are possible.
+
+The joining edges are exactly those giving two parts divisible by $d$. An isomorphism must preserve their chain, and reversal of the chain would require an automorphism taking $A$ to $B$ at an end. Hence different words give nonisomorphic trees. Reversing the \emph{word} leaves the roles of entrance and exit unchanged.
+
+Root $H$ at its center. If there are two central vertices, use their midpoint only for comparing depths. Distances between the two sites index letters in increasing order $E_0,\ldots,E_s$, as proved below. For $E_0$ let $c_0$ be the last common ancestor of the two sites. On each arm from $c_0$ to a site, record at every step the size of the descendant tree just entered. The two strictly decreasing lists will be called the arm lists. One may be empty.
+
+\begin{theorem}\label{th:order}
+Within this model, the profiles for one and two cuts determine $W$ if the arm lists differ. If they agree, the profiles determine exactly the unordered pair $\{W,W^\rev\}$. In the latter case, for every nonpalindromic word the first difference from its reversal occurs at $k+2$ cuts, where the positive integer $k$ defined in Section~\ref{sec:delay} depends only on $H,A,B$.
+\end{theorem}
+
+The proof first recovers unordered mirror pairs. It compares the largest possible part at a first disagreement, then uses the three-part data to align the choices in different mirror pairs. Section~\ref{sec:delay} proves that the surviving ambiguity is real and computes its duration. Section~\ref{sec:construction} uses it to prescribe a second threshold for marked parts.
+
+\section{Single cuts and large parts}
+\subsection{A nested family of cut positions}
+For a letter $E_i$, cut each edge on the path between its sites in $H$ and record the size on the entrance side. These sizes increase along the path. Write $S_i$ for their set.
+
+\begin{lemma}\label{lem:nested}
+Distance determines a letter. The sets $S_i$ are strictly nested. For $i<j$, $S_j\setminus S_i$ is symmetric under $v\mapsto d-v$ and has minimum $h$, the order of the descendant tree $J$ at the common ancestor $c$ of the sites of $E_i$. In particular $h\le d/2$.
+\end{lemma}
+\begin{proof}
+The depth of either site is fixed, so distance determines the depth of the common ancestor. To align two pairs with the same depth, align their entrances by an automorphism. The common ancestors now agree. Individual orbit equivalence of the exits gives an automorphism fixing this ancestor and sending one exit to the other. If the exits are below the ancestor and the entrances are also below it, use an isomorphism on the relevant child trees, permuting those two trees if needed and fixing the child tree of the entrance. If one site is the ancestor there is only one other site to align. This argument also works with the temporary midpoint.
+
+For the more distant pair the two ancestors at the depth of $c$ are distinct copies of $c$. They are in the same orbit by the individual site conditions. Their descendant trees are disjoint and are exchanged by an automorphism, using inverse rooted isomorphisms at their common ancestor. The two original arms still contribute their old coordinates. The extra path between the copies contributes a symmetric set, starting with $|J|$ on leaving the first copy. A central edge contributes a single cut, even when compared using its midpoint. In particular an ancestor for a closer pair is a real vertex and $2|J|\le d$.
+\end{proof}
+
+For $1\le i\le\lfloor m/2\rfloor$, take the smaller part of each single cut strictly between $id$ and $(i+1)d$ and subtract $id$. We obtain
+\[
+ S_{W_i}\uplus(d-S_{W_{m+1-i}}),
+\]
+where a letter subscript denotes its index. Edges outside the path linking the two outer copies shed fewer than $d$ vertices, and joining edges give multiples of $d$. Subtract the common multiset $S_0\uplus(d-S_0)$. Each successive increment is symmetric, nonempty and disjoint from the others. Its multiplicity counts how many of the two letters reach that level. Thus each mirror pair is recovered as an unordered pair. For odd $m$, the number of cuts with smaller part strictly larger than $(m+1)d/2$ gives the path length of the middle letter, counting a bisection once.
+
+\subsection{A cancellation identity at the first unequal position}
+Assume two words with equal single-cut data first differ at position $t$. They also first differ from the right at $t$ and interchange a closer and a farther letter. Use $c,J,h$ from Lemma~\ref{lem:nested} for the closer one. Set $w=td+h<n/2$. Form $X$ from the $t$ whole copies on the left, joining the last exit to the entrance in $J$. Form $Y$ from the $t$ copies on the right, joining the first entrance to the exit in $J$. The sites in $J$ are those of the closer letter.
+
+\begin{lemma}\label{lem:first}
+For a suitable choice of the overall sign of $\Delta U$, the difference of the two full profiles,
+\[
+  \partial_{h_{n-j}}\Delta U =
+   \begin{cases}
+    0 & 0\le j<w,\\
+    U_X-U_Y& j=w.
+   \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For a rooted tree $R$, let $P_R$ record cuts with the component of the root omitted. Put $Q_R=P_R+U_R$. If $C$ runs through the rooted children, $P_R=\prod_C Q_C$. Both $P_R$ and $Q_R$ have constant term one. As formal series graded by weight,
+\[
+ g_R=\log Q_R-\log P_R=\log(1+U_R/P_R)
+\]
+starts in weight $|R|$ with $U_R$. Root the full tree at a centroid, a vertex whose removal leaves no component larger than $n/2$. With $R_v$ the descendant tree at $v$, telescoping gives $\log P_T=\sum_{v\ne\text{root}}g_{R_v}$. In weight $j<n/2$, $P_T$ gives $\partial_{h_{n-j}}U_T$, as every part larger than half contains the centroid. The descendant trees of orders below half are precisely the smaller sides of single cuts rooted at the cut.
+
+Below $w$ these rooted sides agree as multisets. Off the path their inventory depends only on the letter multiset and the two fixed ends. Joining edges cut off the same prefixes and suffixes below $w$. Inside the first unequal copies the cuts with local coordinate below $h$ lie strictly below the copies of $c$ and give the same rooted pieces by individual site equivalence. At $h$ there is one additional cut from the farther letter on each side of the comparison. Its rooted side, with root $c$, is $X$ or $Y$. Hence the first possible difference of logarithms is $U_X-U_Y$ in weight $w$. Exponentiating leaves that weight unchanged.
+\end{proof}
+
+\section{What two cuts recover}
+
+\subsection{Unequal lists}
+Write $\delta_u$ for the indicator of $u$ in the entrance list minus that in the exit list. Choose $u$ with $\delta_u\ne0$. If $h_0$ is the order of the tree at $c_0$, then $1\le u<h_0$. At the common ancestor of any other letter the lists gain identical initial segments, since the ancestors at the depth of $c_0$ are equivalent. Their indicator difference is still $\delta$.
+
+Use Lemma~\ref{lem:first} and put $j=h-u$. Compare the cuts of $X,Y$ with a side of size $j<h\le d/2$. No such side crosses a joining edge. In a whole copy of $H$ we must discount a $j$-side if it contains an attachment site. For an individual site there is at most one such side, and its existence depends only on the orbit. Indeed each site lies inside a descendant tree of size $h$ equivalent to $J$, so a smaller side containing it is a descendant tree strictly inside that copy.
+
+A $j$-side never contains both sites of any letter. When the closer letter is $E_0$, this would put both sites below a common ancestor deeper than $c_0$. Otherwise $J$ contains two disjoint descendants of order $h_0$ and their common ancestor, so $j=h-u>h/2$. In the closer placement, $j$-sides containing the two sites would have to be disjoint inside $J$, since the sites separate at $c$. This is impossible. Individual site equivalence now excludes simultaneous membership for every placement.
+
+Consequently the $t-1$ copies with two attachments on either side contribute equally. The end copy in $X$ loses an exit side and that in $Y$ an entrance side, when present. Their difference is $\delta_j$. In $J$, rooting at the attachment site instead of $c$ changes a size $v$ to $h-v$ on precisely the path to that site. The difference from $J$ is $-\delta_j+\delta_{h-j}$. The net difference is $\delta_u$. Thus the partition $(j,w-j,n-w)$ occurs with counts differing by one.
+
+\subsection{Equal lists}
+Now every $S_i$ is symmetric. For $d\le p\le n-d$, let $F(p)$ indicate a path cut with left side of size $p$. Along the path these sizes strictly increase. We have $F(id)=1$ in range and $F(id+u)=\mathbf1_{\{u\in S_{W_i}\}}$ for $1\le u<d$. Set
+\[
+ L(p)=F(p)+F(n-p),\qquad D(p)=F(p)-F(n-p).
+\]
+Single cuts give $L$, doubling the count at an exact half, and thus $|D|$. For three sizes $p_1,p_2,p_3\ge d$ of sum $n$, both cuts must be on the path. The number of cuts with left and right sizes $p_i,p_j$ in that order is $F(p_i)F(n-p_j)$. Sum over the six formal orders, multiplying the unordered count by the factorial of each size multiplicity. This gives
+\[
+ \frac12\sum_{i<j}\big(L(p_i)L(p_j)-D(p_i)D(p_j)\big).
+\]
+In particular if one $D$ is zero the product of the other two is determined.
+
+Consider positions $i\le\lfloor m/2\rfloor$ where the two mirror letters differ. All nonzero $D(id+u)$ for such an $i$ have one sign, by nesting. Their support in $u$ is the symmetric difference of the two letter sets. If positions $i,j$ share a support coordinate $u$, take parts $id+u,jd+d-u$ and the remainder. The remainder is a positive multiple of $d$, so the relative sign is determined.
+
+Suppose two choices of orientations agree in all the observations but flip only a proper nonempty subset. The two classes of positions then have disjoint support unions. Let $s'<t'$ be their two minima, both at most $d/2$. The number $t'$ is the size of the tree under the common ancestor of some closer letter. Its two arms start with equal descendant sizes, strictly less than $t'/2$. All coordinates of this letter at most $d/2$ are therefore below $t'/2$, and all newly added coordinates in later letters are at least $t'$. Consequently
+\[
+ s'<t'/2,\qquad S_i\cap[t'/2,t')=\varnothing\quad\text{for all }i.
+\]
+Choose positions $a<b$ using the two minima. If the smaller comes first set $p=ad+s', q=bd+t'$. Otherwise set $p=ad+d-t', q=bd+d-s'$. In both cases $q-p=(b-a)d+t'-s'\ge d$ and the gap just proved gives $D(q-p)=0$. The three sizes $p,n-q,q-p$ therefore determine $D(p)D(n-q)$, though just one factor changed sign. This contradiction leaves only a simultaneous reversal.
+
+\section{The first difference from a reversal}\label{sec:delay}
+Continue with equal lists of length $L\ge1$. Write their entries as $m_1>\cdots>m_L$, with $m_{L+1}=0$. Removing the arm edges leaves at step $j$ a rooted unit consisting of that vertex and its side branches, of size $s_j=m_j-m_{j+1}$. Record the root component of a unit by $X^{\text{size}}$ and each other component by $h_{\text{size}}$. Write $A_j(X),B_j(X)$ for these polynomials on the entrance and exit arms. Only the $h$'s count toward degree. Define
+\[
+ k=\min\{q:[\dg=q](A_j-B_j)\ne0\text{ for some }j\}.
+\]
+The constant terms in the $h$'s agree, so $k\ge1$. It is finite. Indeed a rooted cut polynomial determines the rooted tree~\cite{rooted}. For a short proof, substituting $h_i=z(1-z)^{i-1}$ gives the enumerator $S_R(X,z)$ of connected vertex sets containing the root by order and boundary. Each excluded branch contributes $z$, by summing over its internal cuts. For the root children $C$,
+\[
+ S_R=X\prod_C(z+S_C).
+\]
+Every factor is monic in $X$, reduces modulo $z$ to a power of $X$ and has constant term $z$. Eisenstein and unique factorization recover the children recursively. Equal unit polynomials would allow an exchange of the arms fixing $c_0$, impossible for different vertex orbits.
+
+\subsection{A common underlying tree}
+The copies of $c_0$ in its vertex orbit have disjoint descendant trees. In each fix the same two arms by rooted isomorphism. Every placement can be realized with the relevant sites at the two fixed tips in one copy for $E_0$, or in separate copies for a farther letter. This follows by moving the individual sites inside their copies, or moving the whole closest pair together. Align the chain for $W^\rev$ in reverse spatial order with that for $W$. In the latter chain exchange corresponding units between each pair of arms, keeping the external joining edges in place. This realizes the aligned reversed word. Indeed the switched sites have the required orbits and the same mutual distance at each position. The same construction works at an end with just one site.
+
+Contract each unit to a vertex and treat all other vertices as one-vertex units. Call the remaining edges base edges. Fix which base edges are cut. For a resulting component multiply its unit polynomials and close the product by the linear map $\cls(X^i)=h_i$ fixing the other variables as coefficients. With no base cut the exchange preserves the product. With at least two base cuts a difference has degree at least $k+3$, since closing adds one factor for every base component.
+
+For one base cut only a cut on an arm can separate matched units. Put
+\[
+ F_l=\sum_{j=l}^L X^{m_l-s_j}[\dg=k](A_j-B_j).
+\]
+For a tree of order $N$ with $z$ vertices attached externally at the entrance tip, cutting into that arm at step $l$ gives the degree $k+2$ difference
+\[
+ E_l(z;N)=h_{N-m_l-z}\cls(X^z F_l)
+       -h_{m_l+z}\cls(X^{N-2m_l-z}F_l).
+\]
+To see this, telescope the difference of the products. A term of degree $k$ before closing can use only one degree-$k$ difference and all remaining factors in degree zero. Contributions from paired units in the same component cancel. Differences in the separated suffix give the first term and differences at the opposite units give the second. An exit cut gives the negative expression with its own external size.
+
+In the full chain the positive external sizes at entrance tips are $d,2d,\ldots,(m+1)d$, and at exit tips they are the same in reverse order. Unused tips of the two kinds occur equally often. Hence all contributions cancel through $k+1$ cuts.
+
+\subsection{A coefficient that survives}
+Take the first position $t$ where a nonpalindromic word differs from its reversal. Apply Lemma~\ref{lem:first}. The two smaller trees $X_0,Y_0$ of order $N=td+h$ in that lemma also align by unit exchanges, since the preceding letters agree with their mirror letters and $J$ contains complete copies of the relevant descendant trees. The nonzero external sizes are now $id$ at one kind of tip and $N-id$ at the other, $1\le i\le t$. Thus up to sign their degree $k+2$ difference is
+\begin{equation}\label{eq:sum}
+ \sum_{l=1}^L\sum_{i=1}^t\big(E_l(id;N)-E_l(N-id;N)\big).
+\end{equation}
+Choose the largest $l$ with nonzero unit difference in degree $k$, so $F_j=0$ for $j>l$. Put $m_*=m_l$ and select any nonzero term $c_\lambda X^{m_*-u}h_\lambda$ of $F_l$, where $h_\lambda$ is a monomial of weight $u$. Then $1\le u<m_*$ and $2m_1<h\le d/2$. The target monomial is
+\[
+ h_{td+m_*-u}\ h_{h-m_*}\ h_\lambda.
+\]
+Its first index exceeds $td$, its second exceeds $m_1$ and the others are at most $m_1$. Neither $E_j(N-id;N)$ nor $E_j(id;N)$ for $i<t$ has a part exceeding $td$. In the first summand of $E_j(td;N)$, matching the second large index forces $m_j=m_*$. In the second summand, matching the largest index forces $m_j=m_*-u$, hence $j>l$ and $F_j=0$. The coefficient in~\eqref{eq:sum} is therefore $c_\lambda$. Reintroducing the unique part $n-N$ proves Theorem~\ref{th:order}. It also shows that $n-N$ is the largest part of any partition with unequal counts.
+
+\section{Two independent thresholds in one pair}\label{sec:construction}
+
+Let $B_j(T)$ record, for every $p,e$, the number of ways to cut $e$ edges and choose a first part of size $p$ and a different second part of size $j$, in order. For a fixed $r$ the family of all $B_j$ with $j<r$ can involve arbitrarily many cuts.
+
+\begin{theorem}\label{th:two}
+For arbitrary integers $r\ge2$ and $k\ge1$ set
+\[
+ u=3\cdot2^{k-1},\quad d=4r-6+4u,\quad
+ n=4d,\quad M=5d/2,\quad N=3d/2.
+\]
+There are two nonisomorphic trees of order $n$ that agree in the generalized degree polynomial, all cut profiles through $k+1$ cuts and all $B_j$ for $1\le j<r$. The largest part in any differing partition has order $M$. With an appropriate order of subtraction, the differences $D_e$ in the entries $(M,e)$ of $B_r$ satisfy
+\[
+ \sum_e D_e t^e=t^{k+2}(1+t)^{N-r-k-4}.
+\]
+In particular the first nonzero difference has absolute value one.
+\end{theorem}
+
+\subsection{Building the material}
+Start with the path on three vertices rooted at the middle and at an end. Join the two roots by one edge and use its two ends in turn as new roots of the combined tree. Repeat this operation $k-1$ times, following the rooted construction of~\cite{rooted}. The final rooted trees $A_*,B_*$ have the same underlying tree, order $u$ and root degrees $k+1,k$. The initial rooted polynomial difference is $X(h_1X-h_2)$. In each step the terms retaining the joining edge cancel, leaving the old difference multiplied by the common unrooted polynomial. Its least degree is therefore exactly $k$ after the specified steps.
+
+From a vertex $c$ take two paths of length $r-1$, identifying their tips with the roots of $A_*,B_*$, now denoted $a,b$. This gives $J$ of order $1+2(r-2+u)$. Join $c$ to the corresponding $c'$ of an identical copy $J'$ to make $H$. The two halves have equal height and are exchanged at the central edge. The two tips are in distinct orbits by degree. Use $P=(a,b)$ and $Q=(a',b)$ and the two words $PQ,QP$.
+
+To make the orbit condition explicit, an automorphism preserves the center and permutes the two halves. Inside a half it permutes the two branches of $c$ only if they are rooted isomorphic, which would make the final rooted units isomorphic. Along a branch the prescribed tip is the unique vertex at distance $r-1$ from $c$ in that branch. Thus these are the only two letters. The arm lists agree and all unit differences except at the tips vanish. Theorem~\ref{th:order} gives the cut threshold, and Lemma~\ref{lem:first} with $t=1$, $h=d/2$ gives the largest possible differing part $M$.
+
+\subsection{Two states and the generalized degree polynomial}
+For states $i$ and formal variables $q_i,x_i$, substitute $h_j=\sum_i q_i x_i^j$. A tree then gives
+\[
+ \sum_{\sigma:V\to\{\text{states}\}}
+ \prod_v q_{\sigma(v)}x_{\sigma(v)}
+ \prod_{vw\in E} K_{\sigma(v),\sigma(w)},\qquad
+ K_{ij}=1+\mathbf1_{\{i=j\}}/q_i.
+\]
+Indeed select the second term at the edges being retained. Each resulting component of order $j$ has $j-1$ retained edges. For two states the coefficient of $x_1^i x_2^{n-i}$ divided by $q_1^iq_2^{n-i}$ is
+\[
+ \sum_{|S|=i}(1+1/q_1)^{e(S)}(1+1/q_2)^{e(V\setminus S)}.
+\]
+Since the boundary has size $n-1-e(S)-e(V\setminus S)$, these coefficients recover the claimed vertex-set counts.
+
+Let $M_E$ denote the state matrix of $H$ with entrance and exit states as indices. Both choices of $E$ have the same row and column sums $\alpha,\beta$ and common total $L$, by individual orbit equivalence. Write $C_E=M_E-\alpha\beta^{\mathsf T}/L$. For the word $PQ$ the value is $\beta^{\mathsf T}K M_P K M_Q K\alpha$. The cross terms after substituting $M_E=C_E+\alpha\beta^{\mathsf T}/L$ cancel in the difference, giving
+\begin{equation}\label{eq:comm}
+ \beta^{\mathsf T}K(C_P K C_Q-C_Q K C_P)K\alpha .
+\end{equation}
+For two states the matrices with zero row and column sums form a line. The expression vanishes, proving equality of the generalized degree polynomials.
+
+\subsection{A local cancellation for small second parts}
+We prove the assertion on $B_j$ directly for the four-copy construction. Use three states $0,x,y$ with parameters
+\[
+ (q_0,x_0)=(z/s,s),\quad(q_x,x_x)=(\epsilon,x),\quad
+ (q_y,x_y)=(\eta,y),\qquad s=1-z.
+\]
+Then $h_i=zs^{i-1}+\epsilon x^i+\eta y^i$. In the coefficient of $\epsilon\eta x^p y^j$ the unmarked parts have combined size $n-p-j$. If there are $b$ of them, they give $z^b(1-z)^{n-p-j-b}$. These polynomials are independent in $b$ by their orders at zero. The coefficient therefore contains exactly the required counts at all cut numbers.
+
+For a set $R$ write $\partial R$ for its edge boundary in $H$. For a site $a$, write $S_a(x)$ for the enumerator of connected sets containing $a$ by size $x$ and boundary $z$. Let $D_E(x)$ be the same sum over sets containing both sites of $E$. Since row and column sums of $C_E$ vanish, retain just the $x,y$ submatrix. More explicitly, with $R$ the matrix of columns $e_x-e_0,e_y-e_0$ and $C_E^*$ that submatrix, we have $C_E=R C_E^*R^{\mathsf T}$ and
+\[
+ R^{\mathsf T} K R=\operatorname{diag}(\epsilon^{-1},\eta^{-1})
+                      +(s/z)\mathbf1\mathbf1^{\mathsf T}.
+\]
+Each monochromatic connected set gives one factor $q_i$ to lowest order in that state's parameter. The all-base value of $L$ is $z$. Thus the diagonal entries of $C_E^*$ begin with $\epsilon D_E(x),\eta D_E(y)$, respectively, and the off-diagonal entry $(x,y)$ begins with $\epsilon\eta B_E(x,y)$, where
+\begin{align*}
+ B_E(x,y)={}&\sum_{\substack{X\ni a,\ Y\ni b\\X,Y\ {\rm connected}\\ X\cap Y=\varnothing}}
+ x^{|X|}y^{|Y|}
+ z^{|\partial X|+|\partial Y|-1-\mathbf1_{\{X\sim Y\}}}
+ - S_a(x)S_b(y)/z .
+\end{align*}
+Here $X\sim Y$ means that an edge joins the sets. In this formula $a,b$ denote the sites actually used. The exponent of $z$ is the number of connected components left after removing $X,Y$, as can be seen by contracting the two sets and the remaining components. Interchanging $x,y$ gives the other entry. In these leading expressions all omitted terms are multiples of the displayed parameter factor and have higher total degree in $\epsilon,\eta$.
+
+We claim the coefficients through $y^{r-1}$ of $B_E(x,y)/D_E(x)$ are independent of $E$. Fix a connected $Y$ containing the exit with $|Y|<r$. It lies strictly inside its arm, in the component $L_b$ of $H-c$ containing $b$. In subtracting the product term, all $X$ disjoint from and nonadjacent to $Y$ cancel. The remaining terms require $X$ to contain $c$, whether $X$ meets $Y$ or is adjacent to it. For each such $X$, split the choice into a connected part outside $L_b$ containing $a,c$, and either the empty set or a connected part of $L_b$ containing the neighbor of $c$. Boundary contributions outside $L_b$ factor, with the edge entering $L_b$ assigned to the inside choice. The same outside sum factors from $D_E(x)$, where the inside choice must reach $b$. The quotient therefore depends only on the exit arm and $Y$. This works for the entrance in either half. Exchanging the two roles and aligning the entrance arms gives the same assertion for $B_E(y,x)/D_E(x)$.
+
+For clarity, in the reduced matrix product of~\eqref{eq:comm} there is no term of total parameter degree below two after subtraction. At degree one the products of diagonal leading terms commute. The exterior vectors $\beta^{\mathsf T} K R,R^{\mathsf T}K\alpha$ are regular in the two parameters since marginals with prescribed state are divisible by that state's parameter. In degree $\epsilon\eta$ the diagonal differences cancel. The $(x,y)$ entry is
+\[
+ \begin{split}
+ D_P(x)B_Q(x,y)+B_P(x,y)D_Q(y)+(s/z)D_P(x)D_Q(y)\\
+ {}-D_Q(x)B_P(x,y)-B_Q(x,y)D_P(y)-(s/z)D_Q(x)D_P(y).
+ \end{split}
+\]
+Both $D_E(y)$ start at degree at least $2r-1$. The other two terms cancel through $y^{r-1}$ by the quotient calculation. The $(y,x)$ entry follows by the corresponding entrance-arm calculation. The exterior vectors have no negative powers of $y$. This proves equality for all $B_j$ with $j<r$.
+
+\subsection{The two thresholds meet in a single entry}
+It remains to compute the difference at $M,r$. By Lemma~\ref{lem:first}, after marking $M$ the difference up to sign is $U_X-U_Y$, with $X$ obtained by joining $H$ at $b$ to $J$ at $a$, and $Y$ by joining $H$ at $a$ to $J$ at $b$. Write $C_T$ for all nonempty connected vertex sets counted by order $x$ and boundary $z$. With $s=1-z$ put
+\[
+ f_i=S_{H,i}-s,\qquad g_i=S_{J,i}-s,\qquad v=S_{J',c'}-s .
+\]
+For $i=a,b$, let $D_i$ count connected sets in $J$ containing $i,c$. Joining a tree at a vertex multiplies its contribution for a set reaching that vertex by $z+S$ from the attached side. Thus $f_i=g_i+D_iv$. Joining disjoint trees $U,V$ at $p,q$ also gives
+\[
+ C_{U_p-V_q}=C_U+C_V-s^2+(S_{U,p}-s)(S_{V,q}-s),
+\]
+by separating sets on just one side from sets crossing the edge. It follows that
+\[
+ C_X-C_Y=f_b g_a-f_a g_b=v(D_b g_a-D_a g_b).
+\]
+The three series $v,g_a,g_b$ start with $-s$. Both $D_i$ start in degree $r$ with the path from $c$ to $i$. Its boundary includes the other arm at $c$ and the root edges of the final unit, giving coefficients $z^{k+2},z^{k+1}$ for $a,b$. Hence
+\[
+ [x^r](C_X-C_Y)=z^{k+1}(1-z)^3.
+\]
+A connected $r$-set of boundary $b$ is a component precisely when its $b$ boundary edges are cut and its internal edges retained. The other $N-r-b$ edges are free. To count cuts, multiply the last display by $(1+t)^{N-r}$ and set $z=t/(1+t)$. Restoring the marked $M$-part adds one cut, giving the polynomial in Theorem~\ref{th:two}. This completes its proof.
+
+\section{Examples and verification}
+The two columns on the right give counts in the indicated entry for the words $PQ,QP$. Within a partition having more than one part of size $r$, each choice of the second part is counted.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $r$ & Cuts & $M$ & $PQ$ & $QP$\\
+\midrule
+56&2&3&35&122&123\\
+72&3&3&45&299&300\\
+104&2&4&65&9823&9824\\
+120&3&4&75&21362&21363\\
+200&2&5&125&1921027&1921028\\
+232&4&5&145&50752&50753\\
+392&2&6&245&1003796310&1003796311\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check starts from ordinary edges, without distinguished attachment sites in the observations. It tests $528$ selected comparisons with material orders from four through ten, then chains with up to four different letters. For the complete row at $M,r$, root at a centroid and keep the detached size, number of detached components, number of choices and sum of the numbers of detached $r$-parts. On combining two children the last count follows the product rule. Retaining detached sizes through $N$ suffices since the $M$-part contains the centroid. The script compares the entire difference polynomial, including the case $N-r-k-4=137$ in the last row.
+
+These examples concern equalities of restricted observations. Each pair has an explicit differing partition of the full profile, and the reconstruction theorem assumes the same material and site orbits on both sides.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{stanley} R.~P.~Stanley.
+\href{https://doi.org/10.1006/aima.1995.1020}{A symmetric
+function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} 111 (1995), 166--194.
+\bibitem{apmwz} J.~Aliste-Prieto, J.~L.~Martin, J.~D.~Wagner
+and J.~Zamora.
+\href{https://arxiv.org/abs/2402.10333}{Chromatic symmetric
+functions and polynomial invariants of trees}.
+arXiv:2402.10333.
+\bibitem{rooted}
+J.~Aliste-Prieto, A.~de Mier and J.~Zamora.
+\href{https://arxiv.org/abs/2002.08186}{On the smallest trees with the same restricted $U$-polynomial and the rooted $U$-polynomial}. arXiv:2002.08186.
+\end{thebibliography}
+\end{document}

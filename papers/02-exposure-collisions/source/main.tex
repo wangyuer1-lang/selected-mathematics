@@ -1,0 +1,995 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C31, 05C75, 05C10}
+% End of shared layout definitions.
+\newcommand{\Code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\title{Counterexamples to anonymous vertex-exposure reconstruction}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Counterexamples to anonymous vertex-exposure reconstruction},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two connected graphs on sixteen vertices differ by one edge
+replacement and have identical earlier-neighbour words, including
+multiplicities, over all vertex orders. The key is an order-dependent
+choice among the even permutations of four terminals. We prove
+that sixteen is the least order for a base realizing precisely
+this terminal action and show why the resulting path switch
+forces a $K_4$ minor. Planar examples of treewidth three achieve
+this width even with arbitrarily large girth. We also give
+connected regular examples with disjoint vertex and edge decks,
+a bipartite construction based on a vanishing determinant, and
+exponentially large families with the same observations.
+These constructions also preserve the chromatic symmetric
+function. Nevertheless, even arbitrary vertex connectivity
+cannot ensure a linear recovery of this function from the words.
+A separate finite calculation distinguishes all simple graphs
+through order ten.
+\end{abstract}
+
+\section{One observation, many possible matchings}
+If two graphs are isomorphic, a single matching of their vertices
+transports every ordering and every induced prefix. Can one
+reverse the implication when the orders are given without names?
+We separate two choices that are easy to conflate. The matching
+used for one order may be unavailable for another, even though
+all the prefix counts agree in both comparisons.
+
+For a finite simple graph $G$, put $e_G(S)=|E(G[S])|$. For an ordering $\pi=(v_1,\ldots,v_n)$ let $S_i=\{v_1,\ldots,v_i\}$ and $S_0=\varnothing$. Define
+\[
+ b_i^G(\pi)=e_G(S_i)-e_G(S_{i-1}),\qquad
+ E_G=\sum_{\pi}[b_1^G(\pi),\ldots,b_n^G(\pi)] .
+\]
+The brackets denote a basis vector indexed by an ordered word. Wang~\cite{W} proved completeness on trees and asked whether $E_G=E_H$ forces $G\cong H$ for all finite simple graphs. We call the latter assertion the anonymous vertex-exposure reconstruction conjecture. It is false even for connected graphs.
+
+\begin{lemma}[The first two terminals]\label{lem:switch}
+Let $T$ be an independent set of at least two vertices of a graph $B$. Suppose every even permutation of $T$ extends to an automorphism of $B$. For every simple graph $F$ on $T$ and every odd permutation $\rho$ of $T$,
+\[
+                        E_{B+F}=E_{B+\rho F}.
+\]
+Here $+$ adds the indicated edges, and $\rho F$ relabels both ends of each edge by $\rho$.
+\end{lemma}
+\begin{proof}
+Partition the orderings by the unordered pair $P$ of terminals appearing first among $T$. Let $\tau_P$ swap that pair. On this class apply to the entire ordering a fixed automorphism $\gamma_P$ of $B$ extending $\rho\tau_P$. This maps the class bijectively to the class indexed by $\rho(P)$. The class map is itself bijective.
+
+For each prefix $S$ in the class we have
+\[
+ e_{B+\rho F}(\gamma_P S)=e_B(S)+e_F(\tau_P(S\cap T))
+                        =e_{B+F}(S).
+\]
+Indeed $S\cap T$ has at most one vertex, in which case both terminal counts are zero, or it contains $P$ and is fixed setwise by the transposition. Taking consecutive differences proves the claim.
+\end{proof}
+
+\section{A pair on sixteen vertices}
+\begin{theorem}\label{thm:main}
+There are nonisomorphic connected simple graphs $G,H$ on $16$ vertices and $33$ edges with $E_G=E_H$. They can be obtained from one another by replacing one edge.
+\end{theorem}
+\begin{proof}
+Let $T=\{1,2,3,4\}$. Write $ij$ for an unordered pair, and list the three perfect matchings in a cyclic order, with subscripts read modulo three.
+\[
+ M_0=\{12,34\},\qquad M_1=\{13,24\},\qquad M_2=\{14,23\}.
+\]
+The vertex set of $B$ consists of $T$, the six vertices $x_{ij}$ indexed by pairs of terminals, and six more vertices $c_r,d_r$ for $r=0,1,2$. The following list specifies every edge of $B$.
+\begin{enumerate}
+\item For $ij\in M_r$, join $x_{ij}$ to $i,j,c_r,d_r$.
+\item Make $c_0,c_1,c_2$ a triangle and join $c_r$ to $d_{r+1}$ for every $r$.
+\end{enumerate}
+Thus $B$ is connected with 30 edges. Set
+\[
+ F=\{12,23,34\},\quad \rho=(1\,2),\qquad G=B+F,\quad H=B+\rho F.
+\]
+A transposition on $T$ fixes one matching and interchanges the other two. The action on matchings therefore has the same sign as the permutation on $T$. An even permutation acts on the three matchings by a cyclic shift. Carry each $x_{ij}$ to the image pair and shift the $c$ and $d$ indices accordingly. This preserves all base edges, so Lemma~\ref{lem:switch} gives $E_G=E_H$.
+
+For nonisomorphism, we identify the roles within each finished, uncoloured graph. The degree-three vertices are exactly the $d_r$. Among the remaining vertices, those with no degree-three neighbour are exactly $T$. The others have degree four for $x_{ij}$ and five for $c_r$. Each $x$ identifies its pair by its two terminal neighbours. Each $c$ is paired to the unique $d$ having the same two $x$ neighbours. The unique adjacent $d$ of a $c$ specifies the \emph{next} group. Thus the cyclic order is recoverable with its orientation.
+
+Count in each group the pairs that are edges among the terminals. Start at the unique group of count two and follow the recovered successor twice.
+\[
+\begin{array}{c|ccc}
+  &\text{start}&\text{next}&\text{next again}\\ \hline
+ G&2&0&1\\
+ H&2&1&0
+\end{array}
+\]
+An isomorphism would preserve this triple, a contradiction.
+\end{proof}
+
+The proof separates the two quantifiers. The relabelling in Lemma~\ref{lem:switch} can depend on the first terminal pair. A graph isomorphism would have to work for every ordering simultaneously. Section~\ref{sec:min} explains the limited sense in which 16 is sharp.
+
+\subsection{Making the ambiguity large}
+\begin{corollary}
+For every $n\ge16$ there are two nonisomorphic connected graphs of order $n$ with the same enumerator. For every $k\ge1$, at least $2^k$ pairwise nonisomorphic connected graphs on $17k+1$ vertices have a common enumerator.
+\end{corollary}
+\begin{proof}
+For the first assertion, add $n-16$ universal vertices to each graph of Theorem~\ref{thm:main}. Keeping their positions fixed, use the original bijection on the remaining ordering. Each new vertex contributes its position minus one, and each original vertex simply adds the number of earlier new vertices. The new vertices are exactly the universal vertices and can be removed canonically.
+
+For the second assertion, take a path of $k$ connector vertices and attach a single leaf to the first. At each connector, choose independently one copy of $G$ or $H$ and join the connector to every vertex of this copy. Connectors have degree at least 17 and all other vertices have degree at most six. The unique leaf distinguishes the first connector and thus identifies every path position. Removing the connectors recovers their attached copies, so distinct choices give nonisomorphic graphs. Use the bijections independently within the copies, preserving the positions of all connectors and the leaf, and preserving the set of positions of each copy. Cross-edge contributions are the same at every step.
+\end{proof}
+
+\section{The minimum order for the four-terminal action}\label{sec:min}
+
+Let $B$ be a finite simple graph with a distinguished set $T$ of four
+vertices. Write $\Gamma$ for the setwise stabilizer of $T$ in
+$\operatorname{Aut}(B)$ and $\Gamma^T$ for its permutation group on $T$.
+The pointwise stabilizer of $T$ may act nontrivially elsewhere.
+
+\begin{theorem}
+If $|V(B)|\le 15$ and $A_4\le \Gamma^T$, then $\Gamma^T=S_4$.
+Consequently the minimum order of a base graph inducing exactly $A_4$
+on four terminals is $16$.
+\end{theorem}
+
+This gives a sharp bound for the four-terminal construction. It leaves
+open the minimum order of an arbitrary pair of nonisomorphic graphs
+with equal exposure enumerators.
+
+\begin{proof}
+We work with the subgroup of $\Gamma$ inducing even permutations on $T$.
+Every even permutation has a lift to this subgroup. The graph on $T$ is
+empty or complete, since $A_4$ is transitive on pairs. For $v\notin T$
+put $L(v)=N_B(v)\cap T$. Every $j$-subset of $T$ occurs as $L(v)$ with
+the same multiplicity $m_j$. Put
+$Z=\{v\notin T: |L(v)|\in\{0,4\}\}$. We have
+\[
+       4(m_1+m_3)+6m_2+|Z|\le 11.
+\]
+We shall extend every permutation of $T$ to $B$.
+
+\medskip\noindent
+\textit{Uniquely indexed vertices.}
+First suppose $m_1,m_2,m_3\le 1$. The vertices outside $T\cup Z$
+consist of at most two sets, each indexed by points of $T$ (using the
+missing point for triples) or by pairs of $T$. On this part together
+with $T$, the natural $S_4$ action preserves all edges. Indeed $A_4$
+is doubly transitive on points, and on a point and a pair its orbits
+are determined by incidence. On two distinct unordered pairs, viewed
+as an unordered collection, its orbits are determined by intersection
+size. For instance, two intersecting pairs admit an odd permutation
+interchanging their two unshared points, and disjoint pairs admit a
+transposition within one pair.
+
+If there are no such sets, fix $Z$ pointwise. If there are two, then
+$|Z|\le 3$. The neighbourhood of each $z\in Z$ in each set is empty
+or full. In fact, a proper nonempty subset of a point set has at
+least four $A_4$ images. A pair set can occur here only if $|Z|\le 1$,
+when transitivity suffices. Thus we can again fix $Z$ pointwise.
+
+Suppose there is just one indexed set $U$. A vertex $z\in Z$ is
+assigned the subset $N_B(z)\cap U$.
+If $U$ is a point set, $|Z|\le 7$ and the nonempty proper subsets
+have orbit sizes $4,6,4$ according to size. If $U$ is a pair set,
+$|Z|\le 5$ and its subsets are graphs on $T$. The only nonempty
+proper ones with orbit size at most five are
+\[
+\begin{array}{c|c|c}
+ \text{graph} & \text{orbit size} & \text{index}\\ \hline
+ \text{perfect matching or its complement} & 3 & \text{matching}\\
+ \text{star or triangle with an isolated point} & 4 & \text{point}
+\end{array}
+\]
+Indeed a single pair has six images, two intersecting pairs have
+twelve, and a path on four points has six since its reversal is even.
+Taking complements exhausts the list.
+
+In either case, at most one orbit of nonempty proper subsets occurs,
+each of its members exactly once if it occurs. Denote the corresponding
+vertices by $W$. They have the same $L(v)$ and are naturally indexed by
+points, pairs or perfect matchings. The induced graph on $W$ admits
+the natural $S_4$ action by the preceding orbit argument (on three
+matchings the cyclic action is transitive on unordered pairs).
+The edges to $U$ respect this action by the subset description.
+If $W$ is nonempty, each vertex of $Z\setminus W$ sees all or none
+of $W$. Indeed, for $|W|=3,4,6$ there are at most $2,3,1$ remaining
+vertices, respectively. These numbers are smaller than the orbit
+size of any proper nonempty subset of $W$. Hence fixing
+$Z\setminus W$ pointwise gives the extension.
+
+\medskip\noindent
+\textit{Two vertices per point.}
+The only remaining possibility is $m_1=2$ or $m_3=2$. Thus there
+are four two-element sets $V_i$, indexed by $i\in T$, and $|Z|\le 3$.
+For each $z\in Z$ the four numbers $|N_B(z)\cap V_i|$ are equal.
+Otherwise a nonempty proper level set of these numbers would have
+at least four images under $A_4$, requiring at least four vertices
+in $Z$.
+
+Let $K$ be the pointwise stabilizer of $T$. By conjugacy, $K$ acts
+trivially on every $V_i$ or transitively on each. In the first case,
+the action on their union factors through $A_4$. A point stabilizer
+in $A_4$ has order three and acts trivially on the corresponding
+two-element set. The union therefore splits into two orbits, each
+naturally indexed by $T$. As in the first case of the proof,
+each $z\in Z$ sees all or none of each orbit and the natural $S_4$
+action extends.
+
+Assume now that $K$ acts transitively on each $V_i$. Call $z\in Z$
+a selector if it has exactly one neighbour in each $V_i$.
+For each $i$, the two members of $V_i$ are chosen by equally many
+selectors, by transitivity of $K$. Thus if there are any selectors,
+there are exactly two and they make complementary choices everywhere.
+Use one selector to label the chosen member of each $V_i$ by $0$
+and the other member by $1$. Every even permutation has a lift
+fixing both selectors. If necessary compose with an element of $K$
+interchanging them. These lifts preserve the labels, so double
+transitivity makes the inter-set adjacencies depend only on the
+labels. Consequently every permutation of $T$ extends by preserving
+the labels and fixing $Z$.
+
+Finally suppose there are no selectors. Every vertex of $Z$ sees
+all or none of the union of the $V_i$. Edges within the $V_i$ are
+uniform by transitivity. Between any distinct $V_i,V_j$, all four
+vertices have equal bipartite degree by the action of $K$ and equal
+part sizes. The common degree is independent of the pair. Degrees
+zero and two give the required symmetry immediately. For degree one
+label each $V_i$ arbitrarily by $\mathbb F_2$ and write its matching
+to $V_j$ as $a\mapsto a+s_{ij}$, with $s_{ij}=s_{ji}$. The quantity
+$s_{ij}+s_{jk}+s_{ki}$ is unchanged by relabelling within sets,
+so it has a common value $c$ on all triples by $A_4$ transitivity.
+Fix $r\in T$ and add $s_{ri}+c$ to the labels in each $V_i$ with
+$i\ne r$. All matching signs now equal $c$. Permuting the four sets
+while preserving the new labels extends every permutation of $T$.
+
+This proves the lower bound. The base with six pair vertices and
+two triples of matching vertices in the four-terminal construction
+attains it.
+\end{proof}
+
+
+\section{Why this switch needs a four-clique minor}
+\label{sec:fourminor}
+
+Consider a base $B_0$ with four independent terminals $T$ and the
+path $F$ of Theorem~\ref{thm:main}. Assume that the actions on $T$
+of automorphisms of the base preserving $T$ form exactly $A_4$.
+This is necessary for the switch of Lemma~\ref{lem:switch} to give
+different graphs, since even lifts together with a single odd lift
+would realize all of $S_4$.
+
+\begin{proposition}\label{short}
+The union of the base and a four-terminal path has a $K_4$ minor.
+\end{proposition}
+\begin{proof}
+The equivalence relation on terminals of lying in the same connected component is invariant under $A_4$, which is transitive on unordered pairs. Either all lie together or they lie in four separate, mutually isomorphic rooted components. The latter would allow every permutation. Restrict to the common component.
+
+Use the incidence tree whose nodes are blocks and vertices, with bridges treated as blocks. The distances between all terminal pairs are equal. Their four paths from their common midpoint split into different branches. The midpoint is fixed setwise. At a vertex midpoint the four marked branches would be isomorphic rooted graphs that could be permuted independently. Thus the midpoint is a block with four distinct entry vertices. It is 2-connected. Contract the disjoint paths from $T$ to its entries.
+
+A 2-connected graph with four designated vertices has a cycle minor on those four vertices. Indeed, a nondesignated vertex $v$ can be contracted into a neighbor that is not a cut vertex of the graph minus $v$. To find this neighbor, take a leaf block after deleting $v$. Its interior must have a neighbor of $v$, since its attachment point was not a cut vertex before deletion. If there is no cut vertex, any neighbor works. Deleting the merged vertex leaves a connected graph and deleting any other vertex also does, by contraction. Repeat to order four. Minimum degree two there gives a spanning cycle.
+
+The two end edges of the terminal path form a perfect matching. Even permutations act transitively on the three perfect matchings. Choose a lift carrying the missing diagonals of the cycle minor to these two edges. The cycle minor together with the two inserted edges gives the required $K_4$ minor.
+\end{proof}
+
+For a target of maximum degree three, a minor model of that target gives a subdivision by trimming each branch set to a tree joining its at most three contacts. Hence the obstruction also gives a subdivision of $K_4$. No completeness statement for all graphs of width two is inferred.
+
+
+\section{Planar realizations at the width bound}
+\label{sec:planar}
+A tetrahedron allows us to encode the parity of four terminals
+by the cyclic orders at its four faces, while keeping the width
+at three. We give five versions to separate the degree, girth
+and connectivity requirements.
+
+\begin{theorem}\label{main}
+Each row gives a pair of connected planar graphs of treewidth exactly three forming a collision. They differ by replacing one edge. The parameters are order, size, maximum degree, cycle rank $\beta=m-n+1$, girth $g$ and vertex connectivity $\kappa$.
+\end{theorem}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{c rrrrrr l}
+\toprule
+Pair&$n$&$m$&$\Delta$&$\beta$&$g$&$\kappa$&Feature\\
+\midrule
+A&32&51&8&20&4&2&Sparse face construction\\
+B&32&87&14&56&3&3&Three-connected\\
+C&40&63&5&24&3&2&Small maximum degree\\
+D&44&63&5&20&5&2&No triangles or squares\\
+E&52&63&5&12&6&1&Isomorphic 2-cores\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use the same independent terminals $T=\{1,2,3,4\}$, the path
+$F$ with edges $12,23,34$, and $\rho=(1\,2)$. For each base
+$B_0$ compare $G=B_0+F$ with $H=B_0+\rho F$. Only the edge
+$23$ is replaced, by $13$.
+\subsection*{Which symmetries survive?}
+Use the four directed cyclic triples
+\[
+                (123),\qquad (142),\qquad (134),\qquad (243).
+\]
+A triple $(i,j,k)$ occurs up to cyclic rotation precisely when the list $(i,j,k,d)$, ending with the missing terminal $d$, is even. The group preserving the four cycles is exactly $A_4$. An odd permutation reverses each facial orientation.
+
+Take one private component for each triple, adjoining it to exactly the three terminals of that triple. All even terminal permutations act by moving these components and their internal labels. In each construction one can identify $T$ in the finished graph and recover the cyclic order in every component. Therefore any isomorphism between $G$ and $H$ would induce an even permutation sending $F$ to $\rho F$. The only permutations fixing the path $F$ are the identity and $(1\,4)(2\,3)$, both even. Both maps to $\rho F$ are odd. This proves nonisomorphism once recognition is checked. The even lifts already give equality by Lemma~\ref{lem:switch}.
+
+\subsection{Rules for building and reading a face}\label{face}
+For each cyclic triple take its three successive steps $i\to j$, including the return step. Symbols from different faces denote different vertices except for $T$. Each step has private vertices $y_i,z_i$. In A and B put $p_i=i$. In C, D and E create three ports $p_i$ per face with edges $ip_i$. The letter $h$ denotes one common center per face when used. A chain specifies its successive undirected edges. Repeat the indicated rule for all three steps.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{cl}
+\toprule
+Pair & Edges inserted at step $i\to j$\\
+\midrule
+A & $i-y_i-z_i-j$ and $h y_i$\\
+B & As in A, plus $hi$, $y_i j$ and $h z_i$\\
+C & $p_i-y_i-p_j$ and $p_i-z_i-y_i$\\
+D & $p_i-y_i-z_i-p_j$ and $h y_i$\\
+E & $p_i-y_i-z_i-p_j$ and $y_i\ell_i$ with a new leaf $\ell_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In A and B the terminals have degree at least 7 and 13, respectively, exceeding every internal degree. In D and E they are precisely the vertices of degree at least four. In C they are the vertices of degree at least four having no degree-two neighbor. Remove them to find the four components.
+
+\paragraph{A and D.}
+In D the neighbors of the terminals in the component specify the ports. In A the ports are the terminals themselves. The center is the only internal degree-three vertex with no terminal or degree-two neighbor. Each neighbor of $h$ has one adjacent port and one port reached through a degree-two vertex. These are the tail and head of a step.
+
+\paragraph{B.}
+The center has degree nine. An internal degree-four vertex $y_i$ meets two terminals. Its unique degree-three neighbor $z_i$ meets exactly the head $j$ of that step. The other terminal is the tail.
+
+\paragraph{C and E.}
+In C the port sharing a triangle with $y_i,z_i$ is the tail. The other port adjacent to $y_i$ is the head. In E the leaf at $y_i$ identifies the tail as the closer of the two ports along a three-edge side. Erasing all leaves of E gives four unoriented nine-cycles, with equally spaced ports. Every terminal permutation now extends to the base. In particular the two resulting 2-cores are isomorphic. These checks complete the recognition required for the five pairs.
+
+\subsection{Planarity, exact width and stretching}\label{width}
+Draw the tetrahedron on a sphere, using its edges as temporary guides. In each face place a triangle of ports, joined to the boundary by three noncrossing spokes, or use the corners as ports. Insert the chains along its sides. Centers join their designated neighbors inside, and leaves or small triangles fit beside the corresponding side. In B one may first draw $h$ joined to the three corners, then insert $y_i$ inside the triangle $hij$ and $z_i$ inside $h y_i j$, each joined to its three corners. Erase the guide edges outside $F$ or $\rho F$. This yields a planar drawing.
+
+To bound treewidth, eliminate vertices by making their remaining neighbors a clique before deletion. The width of an order is the maximum number of such neighbors. Eliminate leaves, then all $z$, then all $y$, then centers, then the private ports, then $T$. A center has only its three ports left. Eliminating a port makes its terminal adjacent to the remaining ports in that face. Thus each step has at most three remaining neighbors. For the matching lower bound contract each face missing $d$ into its terminal $d+1$ modulo four. The four branch sets are connected, disjoint and pairwise adjacent. This exhibits a $K_4$ minor. For completeness, a tree decomposition covers vertices and edges by
+bags on a tree, with the bags containing each vertex forming a
+connected subtree. Its width is the largest bag order minus one.
+The elimination bound follows by adding back the eliminated
+vertices in reverse order with a bag consisting of the vertex
+and its remaining neighbours, attached to a bag containing the
+neighbour clique. Such a bag exists since pairwise intersecting
+subtrees have common intersection: root the bag tree and take a
+deepest nearest-to-root point among those subtrees. It lies in
+each of the others by their intersections and connectedness.
+Thus a four-clique needs a bag of size four. Edge contraction
+cannot increase width, since replacing its two ends by one vertex
+unites two intersecting subtrees. Deletions also cannot increase
+width. This proves the claimed lower bound.
+
+Direct counts give the table of the five pairs. Here are details for the last two columns.
+In A and D the shortest cycle in one face has length five:
+it can use the centre and the three-edge boundary path between
+consecutive $y$ vertices. Without the centre the boundary is
+a nine-cycle. In E, deleting leaves leaves the nine-cycle in
+each face. A path in one base face between distinct terminals
+has length at least three in A and at least five in D and E,
+attained for every pair. A cycle using two or more faces and no
+terminal edges uses at least two such paths. A cycle using terminal
+edges uses at least one such path and one terminal edge. These
+bounds, together with the triangles in B and C, give the girths.
+For A, C and D deleting a single vertex leaves the surviving
+terminals connected: every pair has routes in two faces.
+Inside a face its boundary cycle remains connected after at most
+one vertex deletion, and the surviving spokes, centre or triangle
+vertices still lead to a terminal. A degree-two vertex gives
+the upper bound. In E a leaf gives connectivity one. In B any two terminals have two distinct $y$-neighbors in common and two common face centers. Surviving terminals remain connected after any two deletions. Each surviving center reaches a terminal, each surviving $y_i$ reaches a center or a terminal, and each surviving $z_i$ reaches one of these earlier types. A degree-three vertex gives the reverse bound.
+
+\begin{corollary}\label{stretch}
+Replace every base edge of A or D by a path of length $s\ge1$ before inserting the three terminal edges. The resulting planar pairs have width three, equal enumerators and respective parameters
+\[
+ A:\ (n,m,g)=(48s-16,48s+3,3s+1),\qquad
+ D:\ (n,m,g)=(60s-16,60s+3,5s).
+\]
+\end{corollary}
+\begin{proof}
+The lifts extend over the chains. Identify the terminals by degree at least four, erase their mutual edges and divide every maximal degree-two chain length by $s$ to recover the base. Subdivision preserves the exhibited minor and the upper bound. A has base girth five and minimum terminal distance three, attained for every pair. D has base girth five and terminal distance five. A cycle using terminal edges traverses at least one base path between terminals. The direct count gives the formulas.
+\end{proof}
+
+
+\section{What the vertex and edge decks still distinguish}
+The four-terminal path has two endpoint degrees and two internal
+degrees. Using five terminals allows a regular terminal graph
+whose automorphisms are all even. This gives examples for which
+one deletion card suffices for ordinary reconstruction.
+\begin{theorem}\label{thm:reg}
+There are nonisomorphic connected $8$-regular graphs on $26$ vertices with equal vertex-exposure enumerators. Their vertex decks have no common card, and their edge decks have no common card.
+\end{theorem}
+\begin{proof}
+Use five terminals $T=\{1,2,3,4,5\}$. Let $F$ be the undirected cycle $(1,2,3,4,5)$, and $\mathcal C=\{\sigma F:\sigma\in A_5\}$. Its stabilizer in $S_5$ is dihedral of order ten. Every rotation is even and each reflection exchanges two pairs, so the stabilizer lies in $A_5$. Thus $\mathcal C$ has size six, and no odd permutation takes $F$ to a member of $\mathcal C$.
+
+Introduce ten vertices $X=\{x_{ij}:ij\in\binom{T}{2}\}$, six vertices $Y=\{y_C:C\in\mathcal C\}$, and two sets $L,R$ of sizes two and three. The base has the following edges.
+\begin{enumerate}
+\item Join $x_{ij}$ to $i$ and $j$. Join two $X$ vertices if their pairs are disjoint.
+\item Join $x_{ij}$ to $y_C$ if $ij$ is an edge of $C$.
+\item Join every vertex of $L$ to all of $T\cup R$, and every vertex of $R$ to all of $Y$.
+\end{enumerate}
+Add the edges of $F$ or of $(1\,2)F$. The resulting graphs are connected. Each pair occurs in three cycles in $\mathcal C$ by transitivity on pairs and $6\cdot5/10=3$. The counts of neighbours by type in both graphs are
+\[
+ \begin{array}{c|rrrrr}
+      &T&X&Y&L&R\\ \hline
+ T&2&4&0&2&0\\
+ X&2&3&3&0&0\\
+ Y&0&5&0&0&3\\
+ L&5&0&0&0&3\\
+ R&0&0&6&2&0
+ \end{array}
+\]
+Each row sums to eight. Every even permutation of $T$ lifts naturally to the base, fixing $L$ and $R$, so the two enumerators agree.
+
+Equal open neighbourhoods can only occur within one row of the table. Within $T,X,Y$ the incidences distinguish all vertices of each type. Thus the only nonsingleton classes of equal open neighbourhoods are $L$ and $R$, distinguishable by size. We recover $T=N(\ell)\setminus R$ for $\ell\in L$, and $Y=N(r)\setminus L$ for $r\in R$. This recovers $X$ as well. The incidences with $X$ now reconstruct $\mathcal C$. The induced terminal cycle belongs to this family in just one graph.
+
+Finally, a vertex-deleted card of an 8-regular graph determines the original graph by adjoining a vertex adjacent to all degree-seven vertices. An edge-deleted card determines it by joining its two degree-seven vertices. This proves both deck assertions.
+\end{proof}
+
+\section{A connected bipartite pair}
+
+\begin{theorem}
+There are two nonisomorphic connected simple bipartite graphs on
+$26$ vertices with the same vertex-exposure enumerator.
+\end{theorem}
+
+\begin{proof}
+For an ordering of a graph, write $r(v)$ for the position of $v$.
+The monomial for this ordering is
+\[
+       \prod_{uv\in E} X_{\max\{r(u),r(v)\}}.
+\]
+The enumerator is the sum of these monomials over all orderings.
+We shall separate the edges into two parts and multiply their
+contributions for each ordering.
+
+\medskip\noindent
+\textit{The base.}
+Take five terminals $T=\{1,\ldots,5\}$ and ten vertices $p_{ij}$
+indexed by unordered pairs of terminals. Join $p_{ij}$ to $i$ and
+$j$. Let $\mathcal C$ be the orbit of the undirected cycle
+$(1,2,3,4,5)$ under $A_5$. Add a vertex $z_C$ for each
+$C\in\mathcal C$ and join it to the five vertices $p_{ij}$ for
+$ij\in E(C)$. The stabilizer of the cycle consists of ten even
+permutations. A rotation is even and a reflection interchanges
+two pairs of points. Thus $|\mathcal C|=6$, and a permutation
+preserves $\mathcal C$ exactly when it is even. Each pair appears
+in three of the six cycles, by transitivity and double counting.
+
+\medskip\noindent
+\textit{The incidence graph.}
+Add a vertex $*$ and four vertices $Y=\{y_1,y_2,y_3,y_4\}$.
+Put $R=T\cup\{*\}$, and fix a bijection
+$b:R\longrightarrow\binom{Y}{2}$. For each $u\in R$ join $u$
+to the two members of $b(u)$. Call the graph so obtained $G$.
+For $H$ use $b\circ\rho$ instead, where $\rho$ is a transposition
+on $T$, extended to fix $*$. The two graphs are connected and have
+bipartition
+\[
+       R\cup\{z_C:C\in\mathcal C\}
+       \quad\text{and}\quad
+       Y\cup\{p_{ij}:1\le i<j\le 5\}.
+\]
+The terminals have degree six, $*$ has degree two, and the vertices
+of $Y$ have degree three. The other vertices have degree five, with
+the $p_{ij}$ distinguished from the $z_C$ by adjacency to terminals.
+Any isomorphism must therefore induce an even permutation of $T$
+by the base construction. But any permutation of $Y$ acts evenly on
+its six pairs, since a transposition interchanges two pairs of
+pairs. Hence an isomorphism between the two incidence graphs
+respecting $Y$ and $R$ would have to act oddly on $R$. As $*$ is
+fixed, this is impossible.
+
+\par
+The remaining task is to show why every ordered record has equal weight. The incidence edges meet the base only at its terminals. We will fix the positions of these terminals, sum the incidence contributions separately over even and odd labellings, and compare the two sums by a determinant. Throughout, we use the commuting variables $X_1,\ldots,X_{26}$, one per position. The exponent at position $i$ is precisely the letter $b_i$, so different words give distinct monomials.
+
+\medskip\noindent
+\textit{Cancellation on six vertices.}
+Fix the sets of positions occupied by $R$ and $Y$, with the six
+positions of $R$ listed in some order $r_1,\ldots,r_6$. For now
+assign the vertices of $Y$ to their four positions and index them
+in increasing position order $c_1<\cdots<c_4$. Set
+\[
+ h_i(r)=X_{\max\{c_i,r\}},\qquad
+ M_{\{i,j\},a}=h_i(r_a)h_j(r_a)\qquad(1\le i<j\le4,\ 1\le a\le6).
+\]
+For every $r=r_a$ we have
+\[
+ (h_1(r)-h_2(r))\,
+ (X_{c_4}h_3(r)-X_{c_3}h_4(r))=0.
+\]
+The first factor vanishes for $r>c_2$ and the second for $r<c_2$.
+Expanding gives a nontrivial linear relation on the four rows
+$13,14,23,24$ over the rational function field, so $\det M=0$.
+
+Choose any reference placement of the six vertices of $R$ and
+index all placements by permutations $\sigma$ of $R$ applied to
+the labels in that placement. For the incidence edges of $G$,
+let $I(\sigma)$ denote the sum of their monomials over the $4!$
+placements of $Y$ in its prescribed positions. For each such
+placement, the alternating sum over $\sigma$ is $\det M$ up to
+the sign of the row ordering. Consequently
+\[
+          \sum_{\sigma\in S_R}\operatorname{sgn}(\sigma)
+          I(\sigma)=0.
+\]
+
+\medskip\noindent
+\textit{Fixing the sixth vertex.}
+The incidence graph alone admits a group $L$ on $R$ conjugate
+via $b$ to the action of $S_Y$ on pairs. This group is transitive
+and every element is even. For $\ell\in L$ the corresponding
+permutation of $Y$ gives $I(\ell\sigma)=I(\sigma)$, using the sum
+over all placements of $Y$. Thus the sums restricted by
+$\sigma(*)=u$ are equal for all six $u\in R$. Taking $u=*$
+gives
+\[
+  \sum_{\sigma\in A_T} I(\sigma)
+    =\sum_{\sigma\in S_T\setminus A_T} I(\sigma),
+\]
+where permutations of $T$ fix $*$. The reference placement was
+arbitrary, so this holds for each fixed position of $*$.
+
+\medskip\noindent
+\textit{Combining the two parts.}
+Fix the sets of positions of $T$ and $Y$ and the position of $*$.
+Let $B(\sigma)$ be the sum of the base monomials over placements
+of the pair and cycle vertices in all remaining positions, with
+the terminal placement indexed by $\sigma\in S_T$. Every even
+permutation of $T$ extends to a base automorphism, so $B(\sigma)$
+depends only on parity. The contributions of these fixed position
+sets to the two enumerators are, respectively,
+\[
+       \sum_{\sigma\in S_T} B(\sigma)I(\sigma),
+       \qquad
+       \sum_{\sigma\in S_T} B(\sigma)I(\rho\sigma).
+\]
+These sums agree by the last identity, since $\rho$ interchanges
+the two parity classes. Summing over the position sets proves
+the theorem.
+\end{proof}
+
+
+\section{What remains equal under colourings}
+The examples separate exposure from isomorphism. To see how far the
+same argument goes for colourings, let $C$ be a finite palette and put
+\[
+ Z_G(\mathbf x,\mathbf z)=
+ \sum_{c:V(G)\to C}\prod_{v\in V(G)} x_{c(v)}
+ \prod_{\substack{ij\in E(G)\\c(i)=c(j)}} z_{c(i)}.
+\]
+Setting all $z$ variables to zero gives the chromatic symmetric
+function on this palette~\cite{stanley}. Keeping them records, in
+addition, the number of monochromatic edges of each colour.
+
+\begin{proposition}\label{prop:colour}
+All pairs obtained by Lemma~\ref{lem:switch} have identical $Z$
+for every palette. The same holds for the bipartite pair above.
+In particular the pairs constructed in this paper have identical
+chromatic symmetric functions.
+\end{proposition}
+\begin{proof}
+In Lemma~\ref{lem:switch} consider first the colourings with
+distinct terminal colours. Leave them unchanged. No inserted edge
+is monochromatic on either side. Otherwise fix the tuple of
+terminal colours and let $\tau$ exchange two terminals of the
+same colour. Transport the colouring along a base automorphism
+extending $\rho\tau$. The resulting terminal tuple is exactly
+the old tuple transported by $\rho$, so each inserted edge has the
+same endpoint colours as its image under $\rho$. The automorphism
+can be fixed once for this tuple. This gives a bijection to the
+colourings with the transported tuple, and different tuples have
+different images. All weights are preserved. This also works one
+switch at a time in the family with many copies, since each
+connector is adjacent to the entire copy.
+
+In the bipartite construction fix colours $c$ on $R$ and let
+$I_c(\sigma)$ sum the weights of colourings of $Y$ with incidence
+assignment $u\mapsto b(\sigma u)$. Include only the vertex factors
+on $Y$ and the monochromatic factors on incidence edges. First fix
+the colours on $Y$. Each $u\in R$ is of one of at most five types
+according to which colour used on $Y$ it has, or whether its
+colour is absent there. Two of the six vertices have the same
+type. Interchanging their assignments changes the sign of the
+permutation and leaves the incidence weight unchanged. Hence
+\[
+           \sum_{\sigma\in S_R}\operatorname{sgn}(\sigma)
+                        I_c(\sigma)=0.
+\]
+As in the preceding section, permutations of $Y$ give
+$I_c(\ell\sigma)=I_c(\sigma)$ for $\ell\in L$. They preserve the
+product of vertex factors when transporting the colours of $Y$.
+Since $L$ acts transitively and evenly on $R$, the alternating sum
+vanishes also with $*$ fixed. The averages over $A_T$ and its
+odd coset coincide for each $c$.
+
+Finally, sum over $c$ with the vertex weights on $R$ and the
+contributions from the base. This multiplier is unchanged by
+every even permutation of the terminal colours among the
+positions of $T$, using its lift to the base. Thus changing
+variables in the sum lets us replace $I_c(1)$ by the even average,
+and $I_c(\rho)$ by the odd average. This proves the assertion.
+\end{proof}
+
+The examples above leave open whether some function of $E_G$
+determines the chromatic symmetric function on all graphs. For
+linear maps the answer is already negative on six vertices
+by~\cite{W}. We give the relation and explain why increasing
+vertex connectivity cannot remove this obstruction.
+
+\begin{proposition}\label{prop:linear}
+For every $k\ge1$ there is no rational linear map taking $E_G$
+to the chromatic polynomial of $G$ on all $k$-vertex-connected
+graphs of order $k+6$. The same holds for the chromatic symmetric
+function. The graphs can even be restricted to one edge count.
+\end{proposition}
+\begin{proof}
+Use the following five graphs of~\cite{W} on $0,\ldots,5$,
+where $ij$ denotes the edge with endpoints $i,j$. Write $P_G(q)$
+for the number of proper colourings from a labelled palette of
+size $q$.
+\[
+\begin{array}{c|l|r|r}
+ i&E(G_i)&c_i&P_{G_i}(2)\\ \hline
+ 1&01,02,12,34,35,45&-1&0\\
+ 2&01,02,13,24,35,45&-1&2\\
+ 3&01,12,25,34,35,45& 6&0\\
+ 4&02,14,25,34,35,45&-6&0\\
+ 5&03,14,25,34,35,45& 2&0
+\end{array}
+\]
+Only the second graph is bipartite. It is a six-cycle. The
+other four contain triangles. The word calculation gives
+$\sum_i c_i E_{G_i}=0$. To check this finite identity, initialise
+a table to zero and, for each $i$ and each of the $720$ bijections
+$f$ from the vertices to the six positions, start with six zeros.
+For every edge $uv$ increment position $\max(f(u),f(v))$ by one.
+Add $c_i$ to the table entry indexed by the resulting word.
+All $45$ entries reached are zero at the end. The accompanying
+\texttt{checks/obstruction.py} also computes them by a subset
+recurrence.
+
+Form $H_i$ by adjoining a clique of $k$ new vertices complete
+to all six old vertices. Each graph has $6+6k+\binom{k}{2}$
+edges. After deleting fewer than $k$ vertices a universal vertex
+remains, so $H_i$ is $k$-vertex-connected.
+
+On words the operation is linear. Choose the $k$ new positions,
+put the letter $j-1$ at each new position $j$, and add to each
+old letter the number of new positions before it. Sum over all
+choices and multiply by $k!$ for the orders of the new vertices.
+This gives exactly $E_{H_i}$ from $E_{G_i}$. Hence
+$\sum_i c_iE_{H_i}=0$. On the other hand the clique needs $k$
+distinct colours, leaving two for the old vertices. Thus
+\[
+ \sum_i c_iP_{H_i}(k+2)
+ =\frac{(k+2)!}{2!}\sum_i c_iP_{G_i}(2)=-(k+2)!.
+\]
+This contradicts linearity even for this one evaluation.
+Specialising the first $k+2$ variables to one and the rest to
+zero is linear on the chromatic symmetric functions and gives
+the same contradiction.
+\end{proof}
+
+This argument compares a relation among five enumerators.
+It supplies no pair of equal enumerators with different chromatic
+symmetric functions.
+
+\section{A lower bound without a terminal hypothesis}
+\label{sec:small-orders}
+
+\begin{proposition}[Finite calculation]\label{prop:orders}
+The exposure enumerator distinguishes all finite simple graphs
+through order ten. In particular the least order of an arbitrary
+collision is between eleven and sixteen, inclusive.
+\end{proposition}
+\begin{proof}
+The computation through nine in~\cite{W} uses canonical forms.
+We give a different test that counts distinct values directly.
+Choose fixed integer weights $a_{i,j}$ and, for a subset $S$ of
+the vertices, compute
+\[
+ D(\varnothing)=1,\qquad
+ D(S)=\sum_{v\in S}a_{|S|,\deg_{G[S]}v}\,D(S\setminus\{v\})
+                      \pmod {2^{64}} .
+\]
+Grouping orders by their last vertex gives
+$D(V)=\sum_{\pi}\prod_i a_{i,b_i^G(\pi)}$. Different values
+certify different enumerators. The weights are the successive
+values of \texttt{nextLong()} for \texttt{java.util.Random}
+with seed $2390117$, in order of increasing $i=1,\dots,16$ and
+then increasing $j=0,\ldots,i-1$. Only their residues are used.
+
+For an independent upper bound, a permutation of cycle lengths
+$\lambda_1,\ldots,\lambda_s$ has
+\[
+ b(\lambda)=\sum_i\lfloor\lambda_i/2\rfloor+
+                         \sum_{i<j}\gcd(\lambda_i,\lambda_j)
+\]
+orbits on unordered pairs. Within a cycle use the circular
+distance. Between two cycles the orbit length is the least common
+multiple of their lengths. A fixed graph is a union of these
+orbits. Averaging the number of fixed graphs over permutations
+therefore gives the number of isomorphism classes
+\[
+ N_n=\sum_{\lambda\vdash n}
+        \frac{2^{b(\lambda)}}{\prod_j j^{m_j}m_j!},
+\]
+where $m_j$ is the multiplicity of $j$ in $\lambda$.
+
+Starting with the empty graph, extend each retained graph by a
+vertex having any neighbourhood for which that vertex has
+minimum degree in the extension. Retain one representative for
+each distinct value. There is no assumption that a repeated value
+means isomorphism. Through order nine the number of distinct
+values equals $N_n$ at each step. This certifies exhaustiveness and separation
+at once, since every value comes from a graph and is constant on
+an isomorphism class. Even a discarded candidate cannot introduce
+a missing class when the upper bound has been attained.
+\begin{center}
+\begin{tabular}{rrr}
+\hline
+Order & Evaluations & Distinct values\\
+\hline
+1 & 1 & 1\\
+2 & 2 & 2\\
+3 & 5 & 4\\
+4 & 16 & 11\\
+5 & 70 & 34\\
+6 & 348 & 156\\
+7 & 2690 & 1044\\
+8 & 29755 & 12346\\
+9 & 605107 & 274668\\
+10, at most 22 edges & 11380523 & 6002584\\
+\hline
+\end{tabular}
+\end{center}
+For the final row $\binom{10}{2}=45$, so exactly one member of
+every complementary pair has at most 22 edges. The recorded
+number of distinct values is $N_{10}/2$ with
+$N_{10}=12\,005\,168$. Complementation sends the $i$th letter
+$j$ to $i-1-j$. The sum of the letters is the edge count, so
+there can be no collision across the two halves. This proves the
+claim using the calculation in \texttt{checks/small\_orders.py}
+and \texttt{checks/WordAudit.java}. The table compares the full
+64-bit residues for equality. It uses no estimate for the
+probability of a repeated value.
+\end{proof}
+
+\section{Scope and verification}
+
+These examples answer the question about the multiset of words.
+They do not give a counterexample to reconstruction from a deck
+of vertex-deleted or edge-deleted graphs. The regular pair makes
+the distinction explicit. Likewise the four-clique minor in
+Section~\ref{sec:fourminor} is a consequence of a specified action
+and insertion. Completeness of the words at treewidth two is a
+separate question.
+
+There is also a direct interpretation in terms of the rank
+sequences used for polymatroids in \cite{D}. Let $\rho_G(S)$
+count edges with at least one endpoint in $S$. This is a sum
+of rank-one coverage functions. Along the reverse order the
+increments of $\rho_G$ are exactly the reversed letters of our
+word. An edge first meets the reverse order at its later endpoint
+in the forward order. Thus the pairs agree on the rank-sequence
+enumerator, although the full rank function would recover the
+graph by
+\[
+ \rho_G(\{i\})+\rho_G(\{j\})-\rho_G(\{i,j\})
+                  =\mathbf 1_{\{ij\in E(G)\}} .
+\]
+
+\paragraph{Scope of the rank-sequence specialization.}
+The proposed linear step in the proof of
+\cite[Proposition~2.5, p.~5]{earlier} needs correction.
+Derksen's specialization to the Billera--Jia--Reiner invariant
+is stated for the restriction to matroids
+\cite[Theorem~7.4 in the preprint]{D}.
+Here $\rho_G(\{v\})=\deg_G(v)$ can exceed one. Hence $\rho_G$
+need only be a polymatroid. Its base polytope is the sum of the
+edge segments $[e_u,e_v]$. An integer colouring minimizes at
+a unique point of this sum precisely when it gives different
+values at the ends of every edge. Indeed the minimizing face is
+the sum of the minimizing faces of the segments. This geometric
+description of proper colourings remains valid. The invalid step
+is recovering their enumerator by a linear operation on rank
+sequences. Reversal of words would give a linear operation on
+$E_G$, contradicting Proposition~\ref{prop:linear}.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{checks/verify.py} runs the switch,
+regular, incidence and planar checks. Its \texttt{switch}
+directory contains the edge lists and graph6 encodings of the
+six graphs of orders 16 and 26. The \texttt{planar/data}
+directory contains the ten planar graphs. The incidence check
+fixes the four positions of $Y$ and the position of $*$ among
+the other six, a total of $\binom{10}{4}\cdot6=1260$ classes.
+The program compares finite counts within those classes. The
+arguments above establish equality over every ordering, including
+all subdivisions in the infinite families.
+
+The same runner checks the colour argument for the two terminal
+sizes and the bipartite incidence assignment. For the latter, when
+the five terminal colours are distinct, record the sixth colour
+and the multiset of colours on $Y$, identifying the colours not
+used on $R$ with one extra symbol. Resolving this symbol into
+any fixed multiset of unused colours multiplies both counts by the
+same multinomial coefficient. All $840$ groups have zero parity
+difference for each vector of monochromatic edge counts. With
+a repeated terminal colour, a transposition of equal colours
+already cancels each term. The five-graph relation
+is checked directly and by recurrence before and after adjoining
+one or two universal vertices. The full run ends with the enumeration
+in Section~\ref{sec:small-orders}. The additional evaluations of
+the sixteen-vertex pair are only diagnostic.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{W} Y. Wang.
+\emph{Vertex-exposure words distinguish all trees}.
+Zenodo preprint (2026).
+\href{https://doi.org/10.5281/zenodo.23002990}{doi:10.5281/zenodo.23002990}.
+\bibitem{earlier} Y. Wang.
+\emph{Vertex-exposure words of graphs: shuffle factorization,
+polymatroids, and reconstruction}. Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.22024018}{doi:10.5281/zenodo.22024018}.
+\bibitem{D} H. Derksen.
+Symmetric and quasi-symmetric functions associated to polymatroids.
+\emph{J. Algebraic Combin.} \textbf{30} (2009), 43--86.
+\href{https://doi.org/10.1007/s10801-008-0151-2}{doi:10.1007/s10801-008-0151-2}.
+\href{https://arxiv.org/abs/0801.4393}{Preprint, arXiv:0801.4393}.
+\bibitem{stanley} R.~P.~Stanley.
+\href{https://doi.org/10.1006/aima.1995.1020}{A symmetric
+function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} 111 (1995), 166--194.
+\end{thebibliography}
+\end{document}

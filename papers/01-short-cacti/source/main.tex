@@ -1,0 +1,1416 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C60, 05C31, 05C05, 05C30}
+% End of shared layout definitions.
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cc}{\operatorname{comp}}
+\newcommand{\shuf}{\mathbin{\amalg}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\vv}{\mathbf p}
+\newcommand{\oo}{\mathbf 0}
+\newcommand{\Arc}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cnt}{\operatorname{cnt}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\first}{\operatorname{first}}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\setlength{\emergencystretch}{1.5em}
+\title{Vertex-exposure reconstruction of cacti with triangles and squares}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Vertex-exposure reconstruction of cacti with triangles and squares},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each order of the vertices of a graph, record the number of earlier
+neighbours of each successive vertex. We prove that the multiset of
+these words determines every cactus whose cycles have length three
+or four, among all finite simple graphs. There is no restriction on
+how the cycles are attached. A linear operation on words gives a
+polynomial for connected subsets of marked spanning trees. Its
+rooted factors determine all branches. At an unrooted square, cuts
+of equal size can hide several different intervals. We separate them
+by three-part counts modulo one and by keeping track of the positions
+of two blocks in a four-block cut. The proof includes disconnected
+graphs and uses no enumeration of candidate graphs.
+\end{abstract}
+
+\section{The reconstruction problem}
+
+In an order $v_1,\ldots,v_n$ of a finite simple graph $G$, let
+$w_i$ be the number of neighbours of $v_i$ among $v_1,\ldots,v_{i-1}$.
+The \emph{vertex-exposure enumerator} is the formal sum $E_G$ of
+the words $[w_1,\ldots,w_n]$ over the $n!$ orders. For example,
+on three vertices a path gives $4[0,1,1]+2[0,0,2]$, whereas a
+triangle gives $6[0,1,2]$. The entries have no vertex names and
+different orders may give the same word.
+
+A cactus is a graph in which an edge belongs to at most one simple
+cycle. We call it short in this paper if every cycle is a triangle
+or a square. Forests are allowed.
+\begin{maintheorem}\label{main}
+If $G$ is a short cactus and $H$ is any finite simple graph with
+$E_H=E_G$, then $H$ is isomorphic to $G$.
+\end{maintheorem}
+
+The tree problem and the word operations underlying it were studied
+in \cite{words,trees}. A new issue for cacti is that the same cut
+size may refer to an entire site on a cycle or to a chain of sites.
+For example the cyclic list of site orders $2,3,2,5$ has three
+intervals of mass five. Even the location of the centre is hidden.
+We give the word operations from first principles. A scalar
+spanning-tree count suffices throughout.
+
+The proof proceeds in three stages. First we recognize the class
+and extract a connected-set polynomial. Second we show that its
+rooted version has a unique inverse and locate the centre. Finally
+we recover the circular order at a central square. In the last stage we
+use three- and four-part measurements to resolve ties.
+
+\section{What a linear operation on words can recover}
+\label{sec:word}
+
+\subsection{Products, cuts and a tree count}
+
+Allow a weight $\lambda_v\in\mathbb Z_{\ge0}$ at each vertex,
+added to its letter in every order. Write $E_{G,\lambda}$ for the
+result and abbreviate $\sum_{v\in B}\lambda_v$ to $\lambda(B)$.
+The shuffle product $u\shuf v$ sums all interleavings, with
+multiplicity. A disjoint union gives a shuffle product. On the
+rational vector space of nonempty words let $q$ be the quotient
+by the span of products of two nonempty words. A disconnected
+weighted graph has zero class. The length and sum of entries grade
+this quotient.
+
+Cut a word into a nonempty prefix and suffix in all ways and add
+the corresponding tensors to form $\Delta$. With $\sigma$ swapping
+the two slots, set
+\[
+ \delta q=(q\otimes q)(1-\sigma)\Delta .
+\]
+This is well defined. In a cut of a shuffle, a side receiving letters
+from both factors vanishes after summation and projection on that
+side. The two remaining pure cuts cancel. Let $\partial$ lower each
+positive letter by one in turn, multiplying the term by the old
+letter, then sum. It is a shuffle derivation, so descends to the
+quotient. On graph words it deletes one edge or one unit of vertex
+weight, summed over the choices. Indeed each edge is counted at its
+later end. A cut of a graph word at a specified position sums over
+vertex subsets of that size. The induced graph in the second slot
+receives one extra unit for each edge from the first slot, at its
+endpoint in the second.
+
+We use a functional $\epsilon_n$ supported on length $n$ and letter
+sum $n-1$. Start with $\epsilon_1(q[0])=1$ and on the indicated
+bidegree define, for $n>1$,
+\begin{equation}\label{eps}
+ \epsilon_n=\frac{1}{2(n-1)}
+ \sum_{i=1}^{n-1}(\epsilon_i\otimes(\epsilon_{n-i}\partial))\delta.
+\end{equation}
+All other bidegrees are sent to zero. On an unweighted tree this
+functional is one. In fact a surviving bipartition must have two
+connected sides and hence cut a single edge. In the antisymmetric
+term with the weighted side first, the first factor has the wrong
+letter sum. In the other term the one weight may be deleted;
+deleting an internal edge leaves a disconnected graph. Induction
+therefore counts the two directions of each of the $n-1$ edges.
+
+For a nonempty word of length $b$ and letter sum $b-1+a$, put
+\[
+ N_x=x^a\epsilon_b\partial^a q/a! \quad(a\ge0),\qquad
+ N_x=0\quad(a<0).
+\]
+We freely apply this notation on the quotient, omitting $q$.
+Write $\tau(B)$ for the number of spanning trees of an induced
+graph on $B$, with $\tau=1$ on one vertex, and write
+$r(B)=|E(G[B])|-|B|+1$ when $B$ is connected. Then
+\begin{equation}\label{normal}
+ N_x(E_{G,\lambda})=\tau(G)x^{r(G)+\lambda(V(G))}
+\end{equation}
+for connected $G$, and the value is zero for disconnected $G$.
+Of the $a$ deletions only those removing every weight and leaving
+a spanning tree can contribute. Each choice occurs in $a!$ orders.
+We use $N_x$ separately on successive blocks as well. For connected
+blocks $B_1,\ldots,B_k$, the exponent in slot $i$ is
+\begin{equation}\label{excess}
+ r(B_i)+\lambda(B_i)+\sum_{j<i}e(B_j,B_i),
+\end{equation}
+where $e$ counts edges between sets.
+
+\subsection{Reduction to connected graphs}
+
+Here is a short factorization argument, included to make the
+disconnected case explicit. Let $L$ be the target space of $q$.
+In the polynomial algebra $\operatorname{Sym}(L)$ define
+\[
+ \Psi(w)=\sum_{w=w_1\cdots w_k}\frac1{k!}
+                      \prod_{j=1}^k q(w_j),
+\]
+over decompositions into nonempty consecutive blocks, with value
+one on the empty word. This is a shuffle homomorphism. Any mixed
+block gives zero after summing its internal shuffles, and the
+$\binom{i+j}{i}$ interleavings of $i$ and $j$ pure blocks supply
+the factorials. It is injective. Indeed choose homogeneous lifts
+of a basis of $L$. Their shuffle products span the word algebra by
+induction on length, using the definition of $q$. Their images
+are the corresponding monomials after replacing each basis variable
+by itself plus a polynomial in strictly shorter variables. This
+triangular substitution has a recursive inverse, proving linear
+independence.
+
+For connected $G$, the degree-one part $q(E_G)$ of $\Psi(E_G)$
+is nonzero by \eqref{normal}. One variable of length $|G|$ occurs
+linearly with nonzero scalar coefficient, and the other terms of
+higher polynomial degree use shorter variables. Thus this polynomial
+is irreducible. Unique factorization gives the component polynomials
+up to scalars; the word coefficient total $b!$ at length $b$ fixes
+each scalar after inversion. The empty graph has enumerator the
+empty word. It suffices from now on to treat connected nonempty graphs.
+
+\subsection{Recognizing the cycle lengths}
+
+\begin{proposition}\label{recognize}
+The words determine whether a graph is a cactus and, if so, the
+multiset of lengths of its cycles.
+\end{proposition}
+\begin{proof}
+The letter sum gives the number $m$ of edges. A linear test for
+a forest is to sum over all cuts into $k$ nonempty successive blocks,
+apply $\epsilon q$ in each slot with its own length, and divide
+by $k!$, summing over $k$. On graph words the value is one for a
+forest and zero otherwise. Every contributing block must be connected,
+with exactly its tree number of edges and no incoming edges from
+earlier blocks. Hence the blocks must be the tree components.
+
+Apply this test to $s^m\exp((1-s)\partial/s)E_G$. The result $P(s)$
+is the forest probability under independent edge retention with
+probability $s$, by the deletion rule. For $D\subseteq E(G)$ put
+\[
+ \mu(D)=\sum_{J\subseteq D}(-1)^{|D|-|J|}\ind_{\{J\text{ is a forest}\}}.
+\]
+Expanding gives $P(s)=\sum_D\mu(D)s^{|D|}$. A bridge of $D$
+pairs cancelling terms. The largest possible supporting set is
+therefore the set $C$ of all nonbridges of $G$, itself bridgeless.
+
+For any bridgeless edge set the coefficient is nonzero of sign
+$(-1)^{\text{nullity}}$, where nullity is edges minus vertices
+plus components. Allow parallel edges and loops in the induction.
+The empty set gives one. A loop negates the value on deletion. For
+a nonloop nonbridge $e$, splitting the sum gives
+$\mu(C)=\mu(C/e)-\mu(C-e)$. Contraction preserves bridgelessness
+and nullity; deletion gives either zero or the opposite sign.
+This proves the claim and also gives $|\mu(C)|\ge|\mu(C/e)|$.
+
+Two cycles sharing an edge yield three internally disjoint paths
+between the same two vertices. Indeed an excursion of the second
+cycle outside the first supplies a third path. Contract all but
+one edge on each path, keeping the two endpoints distinct. Deleting
+one of the three resulting parallel edges leaves a bridgeless graph,
+since the others still provide a replacement. Both terms in the
+recurrence are nonzero, giving $|\mu(C)|\ge2$ before contraction.
+For a cactus, disjointness of the cycle edge sets gives instead
+\[
+                       P(s)=\prod_C (1-s^{|C|}),
+\]
+the product over its cycles. Its leading coefficient has absolute
+value one. The least positive exponent, with its coefficient, gives
+the shortest length and its multiplicity. Divide these factors out
+and repeat.
+\end{proof}
+
+\section{A polynomial of marked spanning trees}
+\label{sec:poly}
+
+Fix a cyclic orientation on each cycle of a connected cactus. A
+uniform spanning tree $T$ is obtained by breaking one uniformly
+chosen edge per cycle, independently. Indeed the bridges must stay,
+and the edges of a cycle are the only routes between its vertices
+after all other cycle vertices have been excluded as intermediate
+vertices off the cycle. More explicitly, deleting the cycle edges
+leaves its vertices in distinct components, since an extra path
+outside the cycle would create overlapping cycles. Thus precisely
+one edge per cycle must go. Place one mark at the head of every
+broken edge, with $\nu_T(A)$ denoting the number of marks in $A$.
+
+Use variables $p_j$ of weight $j$ for $j\ge1$, and give $t$ weight
+zero. Define
+\begin{equation}\label{F}
+ F_{G,\lambda}=\E_T
+ \sum_{\substack{\varnothing\ne A\subseteq V(G)\\ T[A]\ {\rm connected}}}
+       t^{\lambda(A)+\nu_T(A)}
+       \prod_{J\in\cc(T-A)}p_{|J|}.
+\end{equation}
+Write $F_G=F_{G,0}$. For a specified vertex $v$ write $U(G,v)$
+for the sum in \eqref{F}, averaged with $\lambda=0$ and restricted
+to $v\in A$. These polynomials will be called rooted polynomials.
+
+\begin{proposition}\label{Flinear}
+There is a linear function of the word class which gives
+$\tau(G)F_{G,\lambda}$ on connected weighted cacti and zero on
+disconnected inputs. In particular the choices of orientation have
+no effect. The same independence holds for $U(G,v)$.
+\end{proposition}
+\begin{proof}
+Apply $\delta$ repeatedly to the last slot, $k$ times. Evaluate each
+of the first $k$ slots of length $b$ by $p_bN_1$ and the last by
+$N_t$. Divide by $k!(t-1)^k$, and sum over $k=0,\ldots,|G|-1$.
+For a final connected set $A$ and an ordered list of connected
+discarded parts $B$, the two orders in a step discarding $B$
+give the difference $t^{e(B,A)}-1$. Indeed only the final slot
+remembers incoming weights. Every part must consequently touch
+$A$. This also ensures connectivity of every intermediate remainder.
+The $k!$ orders cancel the factorial. With $[d]_t=(t^d-1)/(t-1)$
+the result is
+\begin{equation}\label{partition}
+ \sum_{A\ne\varnothing\ {\rm connected}}
+ \tau(A)t^{r(A)+\lambda(A)}
+ \sum_{\pi}\prod_{B\in\pi}\tau(B)[e(B,A)]_t p_{|B|},
+\end{equation}
+where $\pi$ partitions the complement into connected parts touching
+$A$. This construction has used no cactus assumption yet.
+
+For a cactus, consider one component of $G-A$. It is attached
+by a bridge or by two edges of a single cycle. To see this, join
+the ends of any two attaching edges on each side by simple paths,
+allowing a path of length zero. A third edge would put one of the
+first two on two cycles. In the two-edge case the outside portion
+of the cycle is a path with its attached subgraphs. A permissible
+partition there either keeps the component whole or splits it at
+one internal edge of this path. Indeed each part must contain one
+of the two attachments, and every off-path piece must stay with
+its point of attachment.
+
+Count spanning trees for which $A$ is connected. A cycle wholly
+inside $A$ has all its break choices and contributes one mark in
+$A$. Cycles wholly outside have all choices and no such mark.
+A cycle meeting both sides must be broken on its outside path or
+at one of the two attaching edges, since a break internal to $A$
+would disconnect $T[A]$. The two boundary choices give $1+t$ for
+one complementary part; an internal break gives two complementary
+parts and weight one. These are precisely the factors of
+\eqref{partition}. A bridge gives one unsplit part. This proves
+the assertion for $F$. Giving $v$ one unit and subtracting the
+unweighted answer gives $(t-1)U(G,v)$ after division by $\tau(G)$.
+\end{proof}
+
+\subsection{Branch formulas}
+
+At a vertex $v$ of a connected cactus, each component of $G-v$
+is an outward branch. It begins with a bridge or with a cycle
+through $v$. After removing the edges of this cycle the components
+rooted at its other vertices will be called sites. The mass of a
+site is its number of vertices including its root. Use $U_i$ for
+its rooted polynomial and $a_i$ for its mass. For an interval $I$
+of sites on a path put $|I|=\sum_{i\in I}a_i$ and
+\[
+ z=1+t,\qquad
+ L(I)=z p_{|I|}+\sum_{I=JK}p_{|J|}p_{|K|},
+\]
+the sum over splits into two consecutive nonempty intervals in order.
+The analogous notation on a cycle is used for proper intervals,
+with a fixed direction of traversal.
+
+The rooted polynomial at $v$ is a product of one factor per branch.
+A bridge leading to a rooted graph of order $s$ with polynomial $U$
+gives $p_s+U$. For a cycle of length $\ell$ with the other sites
+in order $1,\ldots,\ell-1$ the factor $H$ is
+\begin{equation}\label{cycle}
+ \ell H=\ell t\prod_i U_i+\sum_{I} L(I)\prod_{i\notin I}U_i ,
+\end{equation}
+where $I$ runs over the nonempty intervals of the list, including
+the whole list. These identities follow by retaining the entrance
+$v$. In a broken cycle the omitted sites form one interval with a
+boundary break or an internal break as in Proposition~\ref{Flinear}.
+The choices in separate branches are independent.
+
+For a rooted cactus of order $a$, $U$ has constant term in $\vv$
+equal to $t^{r(G)}$ and maximum weight $a-1$. Its top part is a
+product of $p_s$ from bridge branches and of
+$\ell^{-1}\sum_{I=JK}p_{|J|}p_{|K|}$ together with
+$z p_{|I|}/\ell$ from each cycle branch, using the full list $I$.
+At $t=-1$ the split terms remain, so the top part is nonzero with
+nonnegative coefficients, also at $t=0$. In particular sums of
+rooted polynomials of the same mass do not vanish at either value.
+These facts include the isolated root, with $U=1$.
+
+\section{Recovering the rooted graph}
+\label{sec:root}
+
+All factorizations below are in $\Q(t)[p_1,p_2,\ldots]$, with only
+finitely many variables in use. If $s$ is the number of vertices
+beyond the entrance in a branch, its factor is linear in $p_s$
+with nonzero scalar leading coefficient and no variable of larger
+index. It is irreducible. After making it monic in $p_s$, its value
+at $t=1,\vv=\oo$ is $1$ for a bridge and $\ell/2$ for a cycle.
+Thus the sizes and initial block types are known from the factorization,
+and the normalization in \eqref{cycle} is recovered.
+
+\begin{theorem}\label{rooted}
+The polynomial $U(G,v)$ determines the rooted short cactus $(G,v)$.
+\end{theorem}
+\begin{proof}
+Induct on the order, with the single vertex as base. Factor as just
+described. The bridge case is immediate. It remains to invert one
+factor $H$ of a triangle or a square, allowing reversal of the list.
+
+\paragraph{Two sites.}
+Write $U,V$ for their polynomials and $a\le b$ for their masses.
+Then
+\[
+ 3H=3tUV+z(p_aV+p_bU+p_{a+b})+p_a p_b.
+\]
+The top weight gives the unordered masses. Remove the top weight
+terms. For $a<b$, the coefficient of $p_b$ gives $zU$, and the
+constant part in $p_b$ gives $(3tU+z p_a)V$. For $a=b$ the two
+coefficients give the sum and product of $U,V$ up to known factors.
+
+\paragraph{Three sites.}
+Let $U,V,W$ have masses $a,b,c$ with $a\le c$ after reversal.
+Write $s=a+b+c$. The formula is
+\begin{align}
+ 4H={}&4tUVW+z(p_aVW+p_bUW+p_cUV+p_{a+b}W+p_{b+c}U+p_s)
+ \notag\\
+ &+p_a p_b W+p_b p_c U+p_a p_{b+c}+p_{a+b}p_c .\label{sqroot}
+\end{align}
+The two quadratic terms of weight $s$ record the unordered pairs
+$\{a,s-a\}$ and $\{c,s-c\}$, including multiplicity. The smaller
+of the two minima is $a$. Both minima are $a$ exactly when $c=a$,
+since $a+b>a$. Remove all weight-$s$ terms.
+
+If $a=c$, the coefficient at $p_{a+b}$ is $zS$ where $S=U+W$.
+Removing that term leaves, with $T=UW$,
+\begin{equation}\label{equalroot}
+          (4tV+z p_b)T+p_a(zV+p_b)S.
+\end{equation}
+When $b>a$, the coefficient of $p_b$ gives $zT+p_aS$.
+When $b<a$, the coefficient of $p_a$ gives $(zV+p_b)S$.
+In each case we obtain the other unknown by division. If $a=b$,
+the constant and linear coefficients give $VT$ and $T+VS$.
+The two possible roots for $V$ are $V$ and $T/S$; at
+$t=1,\vv=\oo$ these give $1$ and $1/2$. We recover $U,W$ from
+$S,T$.
+
+Suppose $a<c$. The coefficient of $p_{b+c}$ gives $zU$.
+The two candidates for $c$ are the two entries in the other
+unordered pair; the other entry is $a+b$. If unequal, put
+$x=\max(c,a+b)$. After removing $z p_{b+c}U$, the coefficient
+at $p_x$ is $zW$ if $x=a+b$, and $(zV+p_b)U$ if $x=c$.
+The former vanishes at $t=-1$ while the latter does not.
+This identifies $c$ and gives one of $V,W$; the remaining
+expression is linear with nonzero coefficient in the other.
+
+Finally let $c=a+b$. Remove $z p_{b+c}U$ as above. The coefficient
+of $p_c$ gives $z(W+UV)+p_b U$, and the part independent of
+$p_c$ is $(A V+B)W$ with
+\[
+ A=4tU+z p_a,\qquad B=p_b(zU+p_a).
+\]
+Eliminating $W$ gives the possible values $V$ and $W/U-B/A$.
+The second is not a polynomial. The irreducible linear polynomial
+$A$ is coprime to $U$, to $p_b$ (also if $a=b$), and to
+$zU+p_a$, since $4t-z^2$ is nonzero in $\Q(t)$. Thus the
+denominator factor $A$ cannot cancel. This finishes the inversion.
+Apply induction to all recovered sites.
+\end{proof}
+
+\section{Locating the centre}
+\label{sec:centre}
+
+Write $n=|V(G)|$, $M=n/2$. The following three possibilities
+are exhaustive and mutually exclusive.
+\begin{enumerate}
+\item A vertex has every outward branch of size strictly less than $M$.
+\item A bridge separates two sets of size $M$.
+\item A cycle has every site of mass at most $M$.
+\end{enumerate}
+Indeed form a tree with a node of weight one per vertex and a
+node of weight zero per bridge or cycle, joined by incidence.
+It is connected and acyclic, since a route around a block would
+bypass a bridge or provide an outside path between cycle vertices.
+Move towards a component of weight greater than $M$ as long as
+one exists. An edge cannot be traversed back, so a centroid is
+reached. At a vertex with a branch of weight $M$, use the
+neighbouring block as centroid. The two sides of an incidence
+edge can tie only between a vertex and such a block. In fact moving
+past any vertex towards another block loses the weight one of the
+vertex. Thus there is at most one centroid block, and a strict
+vertex excludes all others.
+
+For a polynomial $P$ let $P_{<x}$ and $P_{\le x}$ set to zero
+all $p_j$ with $j\ge x$ and $j>x$, respectively. Write
+$F=F_G$, and abbreviate $F_{<M}$ to $F_*$.
+In the strict vertex case $F_*$ is the corresponding rooted
+polynomial. A set avoiding that vertex lies in one branch and
+leaves a component larger than $M$. In the bridge case, with
+rooted halves $U,V$, one obtains
+\begin{equation}\label{bridgecentre}
+            F_*=UV,\qquad F_{\le M}=UV+p_M(U+V).
+\end{equation}
+Indeed a contributing set must meet at least one endpoint.
+
+For a central cycle of length $\ell$, any contributing set for
+$F_{\le M}$ must meet a cycle vertex. Otherwise it is inside a
+site minus its root and the component containing the cycle has
+more than $M$ vertices. Thus
+\begin{equation}\label{central}
+ \ell F_{\le M}=
+ \left(\ell t\prod_i U_i+\sum_I L(I)\prod_{i\notin I}U_i
+                                                   \right)_{\le M},
+\end{equation}
+where the sum runs over all nonempty proper circular intervals.
+An \emph{arc} is the union of the sites in such an interval;
+its mass is their total order. Each omitted site stays whole.
+The formula also holds with both bounds made strict.
+
+For even $n$ put $e$ equal to half the coefficient of the monomial
+$p_M$ alone in $F(1,\vv)$, and for odd $n$ put $e=0$. This is
+the probability that the spanning tree has an edge with equal
+sides, since such an edge is unique if present. The first two
+centre types give $0,1$, respectively. On a central cycle,
+\begin{equation}\label{bal}
+                     e=2d_0/\ell,
+\end{equation}
+where $d_0$ counts unordered pairs of gaps dividing the cycle
+into two arcs of mass $M$. Either of the two gaps can be the
+break. Edges internal to a site cut off strictly less than $M$
+on the side away from the root. Thus $e=2/3$ singles out a
+triangle and $e=1/2$ a square. For $e=1$ a cycle must be a
+square with alternating masses $a,b,a,b$, allowing $a=b$.
+Indeed all four gaps are then paired with their antipodes on
+the circle of circumference $n$.
+
+\begin{lemma}\label{separate}
+The data distinguish all three centre types and the length of a
+central cycle for short cacti.
+\end{lemma}
+\begin{proof}
+Only $e=0,1$ remain. Orders one and two are immediate. Let
+$h$ be the largest index occurring in $F_*$, let $d$ be its
+degree in $p_h$, and $K=[p_h^d]F_*$. For a strict vertex or a
+bridge this is a product of ordinary branch factors, in the
+latter case taken at the two half roots. Consequently either
+$K(-1,\vv)=0$ because a largest branch starts with a cycle,
+or all largest branches start with bridges, giving
+$K(1,\oo)=1$ and $K(-1,\oo)\ne0$.
+
+For a central cycle in these cases every site is strictly smaller
+than $M$. By \eqref{central}, $h$ is the greatest arc mass below
+$M$, at least the mass of every site. A site polynomial uses only
+smaller indices. We have $d\le2$ and the coefficient of $p_h$
+alone is a multiple of $z$, since the omission must be an unsplit
+arc. If $d=2$, the terms in $K$ are $1/\ell$ times products of
+the retained rooted polynomials, one per pair of adjacent disjoint
+mass-$h$ arcs. Such a pair leaves a nonempty interval. At $t=-1$
+their highest weight contributions cannot cancel; take the largest
+weight among the products and use the nonnegative top parts of
+the factors. In particular $K(-1,\vv)\ne0$.
+
+For $d=1$ we also have $K(-1,\vv)\ne0$. If $e=0$, break just
+before an arc of mass $h$ and retain the single vertex at the
+next site after the arc. Extending the arc by that site takes
+it above $M$, so the other side has mass strictly below $M$.
+Both sides are nonempty since no site reaches $M$. This singleton
+contributes weight $n-1$ to $F_*$. All surviving terms of that
+weight come from singletons internal to the broken path of sites;
+the break mark lies off the singleton, and the site top parts
+at $-1$ have nonnegative coefficients. For $e=1$ and $d=1$
+the masses are $h,b,h,b$ with $b<h$, and in this case
+\eqref{central} gives
+\[
+ 4[p_h]F_*=(U_1+U_3)\big(zU_2U_4+p_b(U_2+U_4)\big)
+\]
+with sites 1 and 3 of mass $h$. This is nonzero at $-1$.
+It follows that $d=1$ distinguishes a cycle from both alternatives.
+
+For $d=2$, a conflict requires $K(1,\oo)=1$. There is at most one
+pair of mass-$h$ sides for each break, so every gap must start an
+arc of mass $h$ in either direction. The gap set is invariant under
+translation by $h$. The orbit order divides $\ell$ and exceeds two
+since $0<h<M$. For $\ell=3,4$ it follows that the masses are all
+equal to $h$. Setting $t=p_h=0$ in \eqref{central} with strict
+bound now gives zero. A competing product has two largest bridge
+factors, each giving a nonzero rooted polynomial at this substitution,
+and all smaller factors also stay nonzero. This rules out the conflict.
+
+Finally at $e=0$ the coefficient of $p_h$ alone at $t=1$ is
+$2k/\ell$ for $k$ arcs of mass $h$. A triangle and square could
+agree only for $k=\ell$ on both. On a square this would again
+make every gap part of an orbit of order four and hence $e=1$.
+\end{proof}
+
+The strict vertex and bridge cases now follow from
+Theorem~\ref{rooted} and \eqref{bridgecentre}. We next deal with
+a cycle having a site of mass $M$, provisionally assuming we know
+whether such a site exists. We give a test for the square in
+Section~\ref{sec:halftest}; for a triangle the criterion is $e=2/3$.
+
+\section{A half-size site and the triangle cases}
+\label{sec:triangles}
+
+\begin{lemma}\label{halfsite}
+If a central triangle or square has a site of mass $M$, then
+its rooted sites in circular order are determined up to symmetry.
+\end{lemma}
+\begin{proof}
+Let $W$ be the polynomial of that site. Retaining its root is
+necessary in $F_*$. Denote the factor for the cycle at this
+entrance by $H$ and put $J=\ell H-zp_M$. Then
+\begin{equation}\label{halfprod}
+                  \ell F_*=WJ.
+\end{equation}
+We prove that $J$ is irreducible and is not associated to an
+ordinary branch factor. For a square let $u$ be the smaller
+end mass of the list of three remaining sites, and $b=M-u$.
+For a triangle with unequal remaining masses use the same notation.
+Then $b>M/2$ and $p_b$ is the largest variable of $J$. If $I_0$
+indexes the ends of mass $u$, its coefficient is
+\[
+                  A=z\sum_{i\in I_0}U_i+|I_0|p_u .
+\]
+Indeed one leaves an end of mass $u$ or splits off just that
+end in omitting the full list. All internal site variables have
+smaller index than $b$. The coefficient $A$ is irreducible by
+linearity in $p_u$. It cannot divide the constant term in $p_b$.
+To see this, set the remaining variables except $p_u$ to zero
+and substitute
+$p_u=-z\sum_{i\in I_0}t^{r_i}/|I_0|$, where $r_i$ counts
+cycles of site $i$. This kills $A$ identically, but at $t=-1$
+the constant term becomes $\ell(-1)^{1+\sum r_i}\ne0$, with
+the sum over all sites of the list. Primitivity gives
+irreducibility. The nonscalar leading coefficient rules out
+ordinary branches.
+
+For a triangle with equal remaining masses $a$, the polynomial
+is monic quadratic in $p_a$, with discriminant
+$z^2(U+V)^2-12tUV$. A square in the fraction field would be
+a polynomial square in the smaller variables over $\Q(t)$.
+Set them to zero and remove a square power of $t$. We would get
+a square
+\[
+                 (1+t)^2(1+t^d)^2-12t^{d+1},
+        \qquad d=|r(U)-r(V)|.
+\]
+Here and below $r(U)$ denotes the cycle count of the corresponding
+site. For $d=0$ this is $4(1-t+t^2)$, not a square.
+For $d>0$, writing $B=(1+t)(1+t^d)$ and the putative polynomial
+root as $C$ gives $(B-C)(B+C)=12t^{d+1}$. Both factors must be
+monomials, whereas $2B$ has at least three terms. This proves
+irreducibility, and the quadratic degree excludes an ordinary branch.
+
+Consequently $J$ is the unique exceptional factor in
+\eqref{halfprod}. This distinction can be made directly by the
+degree and leading coefficient in the largest variable. Its scalar
+is fixed by requiring the sum of coefficients at weight $M$ to be
+$\ell-2$, the number of splits of the full list. Restore $z p_M$
+and apply Theorem~\ref{rooted} to the cycle factor and to $W$.
+\end{proof}
+
+For a strict central triangle let the masses be $a\le b\le c<M$,
+with polynomials $U,V,W$. We have $h=c$, and the number of sites
+of mass $c$ is read from the single monomial $p_c$ at $t=1$.
+Only single omissions or split pairs occur in $F_*$. If $b<c$,
+\[
+              3[p_c]F_*=zUV+p_aV+p_bU .
+\]
+Its largest index is $b$. For $a<b$, taking $[p_b]$ gives $U$,
+then division gives $V$. For $a=b$ use the sum and product.
+The part independent of $p_c$ is $W$ times the known
+$3tUV+z(p_aV+p_bU)+p_a p_b$, giving $W$. If $a<b=c$,
+then $3[p_c^2]F_*=U$, and the linear and constant terms of
+$3F_*$ in $p_c$ are
+\[
+             (zU+p_a)(V+W),\qquad (3tU+z p_a)VW.
+\]
+If $a=b=c$, the three coefficients give all three elementary
+symmetric polynomials in $U,V,W$ up to known factors. Theorem
+\ref{rooted} applies and every permutation of three sites is
+dihedral.
+
+\section{Reading arcs at a central square}
+\label{sec:arc}
+
+We now know the centre is a square, with sites not yet known.
+Call a mass $s$ \emph{accessible} if every connected bipartition
+of sizes $s,n-s$ consists of two arcs of this square. It is enough
+that every component of every site with its root removed has
+size below $\min(s,n-s)$. Then both parts meet the square and
+each site stays with its root. In particular $M$ is accessible
+when integral. The use of accessibility below is by comparison
+of possible realizations: whenever a measurement is identified
+with an arc sum, the stated size condition will hold on both.
+
+\subsection{Reading a marked side}
+
+Write $\Arc_s$ for the set of arcs of mass $s$ and $k_s$ for
+its size, counting both sides of a balanced cut. For accessible
+$s$, two successive blocks of lengths $s,n-s$, normalized by
+$N_1$ in both, give $k_s$ after multiplication by $4/\tau(G)$.
+Each such cut opens just the central cycle, so the product of
+the two tree counts is $\tau(G)/4$.
+
+Use the functional of Proposition~\ref{Flinear} in the slot of
+length $s$ and $N_1$ in the other. Take the difference between
+putting the distinguished slot last and first, then multiply
+by $4/((t-1)\tau(G))$. The result is
+\begin{equation}\label{Ds}
+ D_s=\sum_{P\in\Arc_s}D(P),\qquad
+ D(P)=z\prod_{i\in P}U_i+
+ \sum_{J}p_{|J|}\prod_{i\in P\setminus J}U_i,
+\end{equation}
+where $J$ runs over all nonempty proper prefixes and suffixes
+of $P$. The two edges entering a last slot mark its two endpoints,
+twice at the same vertex for a singleton. A retained set that
+contains both endpoints receives $z$ after taking the difference
+and dividing; one containing just one endpoint receives one.
+Within the arc all joining edges are bridges. This proves
+\eqref{Ds}, including the equal-size case where the distinguished
+slot is chosen by position.
+
+In particular $D(P)|_{t=-1}=0$ exactly on a single site. Indeed
+for an arc of two or more sites the terms leaving just one end
+site have greatest weight $s-1$, with nonnegative nonzero top
+parts at $-1$. All other prefix and suffix terms have smaller
+weight. In that top part the largest index is
+$s-\min(a_{\rm left},a_{\rm right})$: internal indices of
+either end site are smaller than this number. These statements
+also give the largest such index for a sum over arcs of the
+same mass having at least two sites.
+
+\begin{lemma}\label{lin}
+Let $U,W$ be rooted polynomials of equal mass $a$, $S=U+W$,
+$T=UW$. The monic linear expression
+\[
+                       p_a+zT/S
+\]
+cannot be a monic ordinary branch factor in $p_a$.
+More precisely, the primitive linear factor of $p_a S+zT$
+in $p_a$ divides no product of ordinary branches.
+\end{lemma}
+\begin{proof}
+Clear the common content of the two coefficients in the ring
+of smaller variables. The primitive factor is irreducible, with
+largest index $a$. If it divides an ordinary product it must be
+associated to an individual branch of size $a$. At $t=1,\vv=\oo$
+the monic value is one, forcing a bridge. But $S(-1,\vv)\ne0$,
+so the constant coefficient $zT/S$ in $p_a$ vanishes as a rational
+function on setting $t=-1$. A bridge has a nonvanishing rooted
+polynomial there.
+\end{proof}
+
+\begin{lemma}\label{onearc}
+For an accessible $s$ with $k_s=1$, the data determine the
+square with its rooted sites.
+\end{lemma}
+\begin{proof}
+The complementary mass also gives one arc. The test at $-1$
+identifies the split as one and three sites or two and two sites.
+A singleton gives its polynomial by division by $z$.
+For a pair the observation $zUV+p_a V+p_b U$ determines the two
+masses and the unordered rooted sites, as in the triangle argument.
+
+For a triple with end masses $a\le c$ and middle mass $b$ write
+its polynomials as $U,V,W$. Its observation is
+\begin{equation}\label{triple}
+     (zUW+p_a W+p_c U)V+p_{a+b}W+p_{b+c}U.
+\end{equation}
+The largest index is $b+c$, giving $a$. Its coefficient is
+$U$ or $U+W$ according as $a<c$ or $a=c$, distinguished by
+evaluation at $t=1,\vv=\oo$. In the first case remove
+$p_{b+c}U$. The next largest index $x=\max(c,a+b)$ has
+coefficient
+\[
+ \begin{cases}
+ W & (a+b>c),\\
+ UV & (a+b<c),\\
+ W+UV & (a+b=c).
+ \end{cases}
+\]
+The third possibility evaluates to two, and the first two have
+maximum weights $s-x-1$ and $s-x-2$, respectively, for $s$ the
+mass of this triple. Thus both remaining masses are known.
+In the unequal cases substitution and division give the other
+polynomial. In the tie, removing the term in $p_c$ leaves
+$(zU+p_a)VW$; the sum and product of $W,UV$ are known, and
+$W$ has the higher weight.
+
+If $a=c$, we know $S=U+W$ and after the largest term is
+removed we have $V(zT+p_a S)$ with $T=UW$. By
+Lemma~\ref{lin} the primitive factor in $p_a$ associated with
+$zT+p_aS$ cannot divide any competing middle polynomial.
+Consequently in two realizations the monic expressions
+$p_a+zT/S$ must coincide, giving $T$ and hence $V$ and the
+unordered ends. In applying \eqref{triple} to the complement one
+uses its own mass in place of $s$. All steps allow reversal.
+
+For a singleton and a triple there is only one gluing up to
+dihedral symmetry. For two unordered pairs one must still decide
+which ends are joined. We give that last test next.
+\end{proof}
+
+\begin{lemma}\label{joining}
+Two specified neighbouring pairs of rooted sites can be joined
+to form a square in at most one way up to isomorphism with
+prescribed $F$.
+\end{lemma}
+\begin{proof}
+Compare the two ways to join the ends of the pairs. Sets
+avoiding all four roots contribute equally to the \emph{full}
+$F$ in either order: they lie inside one site and the complementary
+component containing its root acquires all three other sites.
+Sets meeting the square are given by \eqref{central} without
+truncation. The single omissions and unsplit omissions of three
+sites are independent of the order. For $x$ greater than every
+site mass, an altered adjacent pair of mass $x$ contributes to
+$[p_x]4F$ through the unsplit pair and the two extensions by
+one site with a split. With the remaining sites $K,L$ of masses
+$k,l$ its contribution is
+\[
+                  zKL+p_k L+p_l K,
+\]
+using capital letters also for their rooted polynomials.
+
+Choose $x$ to be the sum of the larger mass in each given pair.
+If both pairs have unequal masses, just one joining makes these
+two larger sites neighbours, and its extra contribution is nonzero.
+If only one pair, say $A,B$, has equal masses, the difference
+is up to sign $(A-B)(zL+p_l)$ with $L$ the smaller of the other
+pair. If both pairs $A,B$ and $C,D$ have equal masses within
+each pair, the difference is up to sign $z(A-B)(C-D)$.
+Vanishing in the last two cases makes an exchange immaterial by
+Theorem~\ref{rooted}.
+\end{proof}
+
+The gluing test completes Lemma~\ref{onearc}.
+
+\subsection{Splitting an arc into two}
+\label{sec:residue}
+
+For an accessible $s$, let $A_s(i)$ count a choice of an arc
+of mass $s$ and an internal gap in its complement dividing that
+complement into masses $i,j$ with $i+j=n-s$ and $i\le j$.
+An equal split counts once. We show how to read these integers
+modulo four. Besides distinguishing a half-size site, the counts
+will locate the smaller neighbours of tied arcs.
+
+\begin{lemma}\label{hist}
+The data determine $A_s(i)\bmod 4$ for accessible $s$ on a
+central square. For each $i$ there are at most $2k_s$ choices,
+at most $k_s$ if $i=j$.
+\end{lemma}
+\begin{proof}
+Fix an unordered triple of positive masses $\alpha$. Consider a
+partition $\pi$ into three connected parts of those masses. Let
+$K$ be the graph obtained by contracting each part and dropping
+loops, retaining multiplicities. Put $a_\pi=\prod_B\tau(B)$,
+$m=|E(K)|$, and let $u$ be one if $K$ has no bridge and zero
+otherwise. Each split cycle meets the parts in contiguous intervals
+by the outside-path property. It gives a triangle or a double edge.
+Each original bridge crossing parts remains a bridge. Hence the
+possibilities are a path with multiplicities $1,1$ or $1,2$ or
+$2,2$, and a triangle.
+
+From three consecutive blocks of the given masses we can sum
+$a_\pi$ and $m a_\pi$ over unordered partitions. Use all distinct
+orders of the lengths, and divide by six, since each actual
+partition occurs in all six orders even with repeated lengths.
+For $m$ use also $3/2$ times the last excess minus the first
+excess, with the difference taken before the multiplication.
+Indeed by \eqref{excess} the internal ranks cancel in the mean,
+and the mean degree of the last vertex of $K$ is $2m/3$.
+
+For clarity we prove the additional measurement of $\sum u a_\pi$.
+Assign independent variables $x_1,x_2,x_3$ to the three actual
+parts. For each order $\sigma$ use the excess $d_i(\sigma)$ at
+actual part $i$ and form
+\begin{equation}\label{rat}
+ \sum_{\sigma\in S_3}
+ \frac{\prod_i x_i^{d_i(\sigma)}}{
+ (1-x_{\sigma(2)}/x_{\sigma(1)})
+ (1-x_{\sigma(3)}/x_{\sigma(2)})}.
+\end{equation}
+This is zero in the presence of a bridge, and is a monomial
+with coefficient one otherwise. Here are details. Internal ranks
+are a common monomial. For a forest with an edge, insert a leaf
+of variable $x$ into a fixed order of the other vertices, its
+neighbour having variable $y$. The reciprocal denominator
+multipliers for insertions before and after the neighbour sum to
+$x/(x-y)$ and $y/(y-x)$ respectively. This follows by telescoping:
+insertion between $a,b$ has multiplier
+$x/(x-b)-x/(x-a)$, with the two end terms $x/(x-b)$ and
+$1-x/(x-a)$. The edge supplies $y$ in the first sum and $x$
+in the second, giving zero. For an isolated vertex the multipliers
+sum to one, so an edgeless graph gives one apart from the common
+monomial.
+
+Orient each cycle consistently, including both directions on
+a double edge. For each cycle expand by deleting a nonempty set
+$J$ of its edges with sign $(-1)^{|J|-1}$ and placing one weight
+at the head of each deleted edge. For every order this preserves
+the numerator after summation: toggling a forward edge cancels
+all paired terms, leaving its singleton deletion. Every resulting
+graph is a forest. Only deletion of all edges can contribute,
+requiring no bridge. The sign in this case is positive for a
+triangle and for two double edges. This proves the claim.
+
+To implement \eqref{rat} without names, assign the three variables
+to the three slots in all six ways and average. For a fixed
+partition, grouping by the assignments to the actual parts gives
+the average of \eqref{rat} over labellings. Take the limit
+$x_i\to1$ after summation, for example with $x_i=1+i\eta$.
+By \eqref{normal} the result, summed over partitions, is
+$\sum u a_\pi$.
+
+For the four types of $K$ in the order listed, $3-m+u$ takes
+the values $1,0,0,1$. Consequently
+\[
+ \frac{1}{\tau(G)}\sum_\pi(3-m+u)a_\pi
+       = b(\alpha)+\sum_C\frac{n_C(\alpha)}{|C|}.
+\]
+Here $b$ counts cuts at two bridges and $n_C$ counts choices
+of three gaps on a cycle $C$ giving masses $\alpha$. Indeed
+all tree factors cancel except the one split cycle in the
+triangle case. For $\alpha=\{s,i,j\}$ multiply by the multiplicity
+of $s$ in $\alpha$ to mark that part. In a triangle quotient
+the other two parts unite to a connected complement, so the
+cycle must be the central square by accessibility. The right
+side is now an integer plus $A_s(i)/4$. The bound follows by
+counting gaps at prescribed distances from the two ends.
+\end{proof}
+
+\section{Deciding whether a half is one site}
+\label{sec:halftest}
+
+If a square has a site of mass $M$, necessarily $e=1/2$.
+Suppose this square and a second square with no such site give
+the same data. We show that this is impossible. In the first
+square, let $u$ be the smaller end mass of the path of three
+sites opposite the half-size site, and put $b=M-u>M/2$.
+The largest individual index in the weight-$(M-1)$ part of
+$D_M(-1,\vv)$ is $b$ by \eqref{Ds}; the singleton contributes
+nothing. In the second square both halves consist of two sites,
+so its minimum site mass is $u$ and its maximum is $b$.
+
+Let $h$ be the largest index of $F_*$. In the first square
+$4F_*=WJ$ as in \eqref{halfprod}, and $J$ has largest index
+$b$, so $h\ge b$. In the second square $h$ is the largest arc
+mass below $M$, by \eqref{central}. There the coefficient of
+$p_h$ alone vanishes at $-1$. If $[p_h^2]F_*\ne0$ then it is
+nonzero at $-1$ as a polynomial in the other variables: it is
+a sum of retained rooted products for adjacent pairs of
+mass-$h$ arcs, with nonnegative nonzero highest parts.
+
+Suppose $h>b$. The first square must have a branch at the root
+of $W$ of outward size $h$, unique since $h>M/2$. It cannot
+start with a bridge, since that would give a nonzero coefficient
+of $p_h$ alone at $-1$. A cycle there makes the whole coefficient
+$[p_h]F_*$ vanish at $-1$. In the second square a mass-$h$ arc
+cannot start or end at a gap delimiting a half. The remainder
+in that half would have mass $M-h<u$. Thus extending such an
+arc by the next site crosses strictly above half, and retaining
+the next vertex after a break just before the arc gives a
+noncancelling top term at $-1$, as in Lemma~\ref{separate}.
+If a double occurrence were possible, it too would survive at
+$-1$ and is already impossible in the first square. This proves
+$h=b$.
+
+A branch of $W$ of size $b$ is likewise impossible. A bridge is
+excluded by the coefficient of $p_b$ alone, since this coefficient
+in $J$ is a multiple of $z$. A cycle would give a nonzero
+coefficient of $p_b^2$ in $WJ$ vanishing identically at $-1$,
+contrary to the second square. Therefore $b$ is accessible on
+both sides: the three sites of the path have mass at most $b$,
+and the components at $W$ have order below $b$.
+
+In the first square the $b$-arcs consist of the path with one
+end of mass $u$ removed. They number $k_b=1$ or $2$ and each
+complement has exactly two sites. Thus $\sum_i A_b(i)=k_b$.
+In the second square at least one $b$-arc is a singleton.
+Every complementary arc has at least two sites since $n-b>M$,
+and at least one has three sites. Hence
+\[
+             k_b<\sum_i A_b(i)\le2k_b .
+\]
+These totals disagree modulo four, contradicting Lemma~\ref{hist}.
+This proves the required recognition. Lemma~\ref{halfsite}
+settles the case of a half-size site.
+
+\section{Ties between arcs below half}
+\label{sec:ties}
+
+Assume from now on that every square site has mass strictly below
+$M$. For any $h<M$ at least the maximum site mass, \eqref{central}
+gives
+\begin{equation}\label{double}
+   4[p_h^2]F_*=\sum \prod_{i\ {\rm retained}}U_i,
+\end{equation}
+the sum over pairs of disjoint consecutive arcs of mass $h$
+with no gap of retained sites between them on one side. They
+are counted once, by the internal break. We use capitals $A,B,C,D$
+both for sites in cyclic order and for their rooted polynomials.
+
+\subsection{One site tied with a neighbouring pair}
+
+We first solve a configuration that occurs with or without an
+equal split. Suppose the masses are known in order as
+\[
+                   u,v,c,h,\qquad h=u+v,\quad
+                   0<c<h,\quad c\ne u.
+\]
+The only $h$-arcs are $AB,D$, and the complementary arcs are
+$CD,ABC$. Put $H=n-h$. Formula \eqref{double} gives $C$.
+By \eqref{Ds},
+\begin{align*}
+ D_h={}&z(D+AB)+p_u B+p_v A,\\
+ D_H={}&z(D+AB)C+2p_h C+p_c(D+AB)+p_u BC+p_{v+c}A.
+\end{align*}
+Thus the known difference
+\begin{equation}\label{elim}
+ \begin{aligned}
+ L&=D_H-CD_h-2p_h C-p_c D_h/z\\
+  &=\big(p_{v+c}-p_v(C+p_c/z)\big)A-(p_c p_u/z)B
+ \end{aligned}
+\end{equation}
+has eliminated $D$. If $u>v+c$, the coefficient of $p_u$
+gives $B$, then division gives $A$. If $u<v+c$, the coefficient
+of $p_{v+c}$ gives $A$ and then $B$. For $u=v+c$, suppress
+$p_u$ first to obtain $-p_v(C+p_c/z)A$, then use the coefficient
+of $p_u$ to find $B$. Finally $D_h$ gives $D$.
+
+\subsection{One site tied with two pairs}
+
+Here the masses are $a,b,a,h$ with $h=a+b$. The double coefficient
+in \eqref{double} gives $S=A+C$. Put $T=AC$. The observations are
+\begin{align}
+ D_h&=zD+(zS+2p_a)B+p_b S,\label{threed}\\
+ P:=4F_{<h}&=D(XB+p_bY),\qquad
+ X=4tT+z p_a S,\quad Y=zT+p_a S .\label{threep}
+\end{align}
+For \eqref{threep} the site $D$ must be retained at its root,
+and only individual omissions and split neighbouring pairs from
+$A,B,C$ survive.
+
+If $a\ge b$, let $L=[p_a]D$. The weight bound $h-1$ implies
+$D$ is at most linear in $p_a$ and $L$ has weight at most $b-1$.
+For $a>b$ one has
+\[
+     [p_a^2]P=L S(z B+p_b),\qquad [p_b]([p_a^2]P/S)=L.
+\]
+For $a=b$, $[p_a^3]P=LS$. In either case the coefficient of
+$p_a$ in \eqref{threed} is $zL+2B+\ind_{\{a=b\}}S$.
+This gives $B$ and then $D$. Divide \eqref{threep} by $D$,
+set $p_a=0$ and solve for $T$.
+
+Now assume $b>a$. Write $D=D_0+p_b L$, where $L$ has weight
+at most $a-1$ and is obtained from $[p_b]D_h=zL+S$. If $L\ne0$,
+$[p_b^2]P=LY$ gives $Y$, hence $T$ and $X$. Moreover
+\[
+  Y[p_b^0]D_h-z[p_b]P=\big((zS+2p_a)Y-zLX\big)B .
+\]
+The factor on the right has coefficient $2S$ at $p_a^2$.
+Thus we recover $B,D$. If $L=0$ we have $[p_b]P=DY$.
+Lemma~\ref{lin} forces the monic linear factor of $Y$ in $p_a$
+to be the same in every realization, since $D$ is an ordinary
+product. This gives $T$, then $D,B$. In all cases the unordered
+pair $A,C$ is recovered from $S,T$, and its exchange reflects
+the square.
+
+\subsection{Classifying ties in the absence of equal halves}
+
+Let $h$ be the largest arc mass below $M$, obtained from $F_*$.
+In particular $h$ is at least the maximum site mass, and both
+$h,H=n-h$ are accessible. If $k_h=1$, apply
+Lemma~\ref{onearc}. Otherwise the complete list up to symmetry is
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Masses & Restrictions & $k_h$ & $\sum_i A_h(i)$\\
+\midrule
+$x,y,x,w$ & $y<w<h=x+y$ & 2 & 2\\
+$u,v,c,h$ & $c<u,\ h=u+v$ & 2 & 3\\
+$a,b,a,h$ & $h=a+b$ & 3 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed a three-site arc has mass above half. The two divisions
+into pairs each have a smaller side, and their two smaller sides
+share a site. A site of mass $h$ must have each neighbour larger
+than $M-h$, by maximality and the absence of equal halves. Two
+such sites are impossible: for adjacent ones their two exterior
+neighbours violate the total mass, and for opposite ones the two
+intervening sites do so. Without such a site a tie therefore
+requires both smaller pairs to have mass $h$, giving the first
+row. With one such site and a tied pair, write the list as
+$u,v,c,h$. Since $v+c<H$, we have $v+c\le h$ and hence
+$c\le u$. Equality gives the last row.
+
+The rows are distinguished by $k_h$ and Lemma~\ref{hist}.
+For the last row $a=n-2h$ is known. For the middle row
+$c=n-2h$, and $A_H$ gives the unordered split $\{u,v\}$.
+The three gaps counted by $A_h$ give two copies of $\{h,c\}$
+and one of $\{u,v+c\}$. Since $c>0$, the latter singles out $u$
+in the first split, with no choice needed for $u=v$. These
+histograms have totals below four, so the residues suffice.
+The two preceding inversions finish both rows.
+
+In the first row $A_H,A_h$ give respectively two copies of
+$\{x,y\}$ and of $\{x,w\}$, determining their common entry and
+the list. If $w>x$, the mass $w$ is accessible and occurs on
+only one arc, since the smallest pair has mass $h>w$.
+Otherwise $x\ge w>y$. Put $S=A+C$. We have
+\[
+      D_h=(zB+p_y)S+2p_x B,\qquad
+      D_H=(zD+p_w)S+2p_x D.
+\]
+Taking $[p_x]$ in the first gives $2B$, then division gives $S$.
+The second gives $D$ by division, also when $w=x$. In $F_{<x}$
+the two roots of mass $x$ must be retained. The two opposite
+remaining sites cannot both be omitted. Hence
+\[
+ 4F_{<x}=AC\big(4tBD+z p_yD+
+                         \ind_{\{w<x\}}z p_w B\big).
+\]
+This recovers $AC$ and the unordered pair $A,C$.
+
+\section{Squares with equal halves}
+\label{sec:equal}
+
+\subsection{Exactly one division into halves}
+
+Suppose $e=1/2$. We have excluded a half-size site. The two
+halves each consist of a pair of sites. Their masses are known
+as unordered pairs from $A_M$, since the histogram has total
+two. Write the pairs as
+\[
+            \{u,s\},\quad\{v,w\},\qquad
+            u\le v\le M/2,\quad s=M-u,\quad w=M-v.
+\]
+In particular $s$ is accessible. If $u<v$, a unique site has
+mass $s$. A second arc of that mass would have to be a pair
+consisting of the $u$ site and its neighbour from the other
+half. Indeed the other half itself has mass $M$, and no triple
+is below half. Thus $k_s=1$ gives Lemma~\ref{onearc}, and
+$k_s=2$ determines the order $u,s-u,2u,s$ up to reflection
+and is solved by \eqref{elim}.
+
+Let $u=v$. Then $u<s$ and the order must be $s,s,u,u$, since
+alternation gives $e=1$. For $2u>s$ the arc of mass $2u$
+is unique and accessible. For $2u\le s$ write the sites
+$A,B,C,D$ in the indicated order. The half cuts give
+$[p_s]D_M=C+D$. If $2u<s$, then $4[p_s^2]F_*=CD$ by
+\eqref{double}, and $D_s=z(A+B)$. Also
+\begin{equation}\label{smalls}
+  4F_{<s}=AB\left(4tCD+z p_u(C+D)+p_u^2+
+                                      \ind_{\{2u<s\}}z p_{2u}\right).
+\end{equation}
+This gives $AB$ and hence both neighbouring pairs.
+
+For $2u=s$, the bracket in \eqref{smalls} is a monic quadratic
+in $p_u$. No irreducible factor of it is an ordinary branch.
+Indeed a nonconstant divisor independent of $p_u$ is impossible
+by monicity. An ordinary factor involving $p_u$ must be linear
+and monic after normalization, with coefficients regular at
+$t=1$. Monic division permits specialization at $1$, where
+the quadratic is
+\[
+           (p_u+2C(1,\vv))(p_u+2D(1,\vv)).
+\]
+Both monic factors have value two at $\vv=\oo$ and highest weight
+part $p_u$ alone. A bridge has value one, while a cycle has a
+nonzero quadratic contribution of highest weight even at $t=1$.
+Thus the bracket is identified as the product of the exceptional
+factors, made monic in $p_u$, and gives $CD$ by setting $p_u=0$.
+The remaining product is $AB$ and
+$D_s=z(A+B+CD)+p_u(C+D)$ gives $A+B$. Lemma~\ref{joining}
+settles the order for both versions of \eqref{smalls}.
+
+\subsection{Alternating unequal masses}
+
+For $e=1$ and masses $s,b,s,b$ with $s>b$, the largest individual
+index in $F_*$ is $s$ and its degree is one. If all masses are
+equal this degree is two, so the alternatives are distinguished.
+Put $S=A+C$, $T=AC$, $R=B+D$, $Q=BD$. Since every neighbouring
+pair has mass $M$,
+\[
+ D_s=zS,\qquad [p_s]D_M=2R,\qquad
+ 4F_*=4tTQ+z(p_s SQ+p_b RT)+p_s p_b SR .
+\]
+The coefficient of $p_s$ gives $Q$, and substitution gives $T$.
+The two opposite pairs are determined, as required.
+
+\subsection{Four equal masses}
+\label{sec:four}
+
+Let every mass be $a$. Write $U_1,\ldots,U_4$ for the rooted
+polynomials and $e_j$ for their elementary symmetric functions.
+We know $ze_1=D_a$, and
+\begin{equation}\label{equale}
+           4F_*=4t e_4+z p_a e_3+p_a^2
+                                    \sum_{i\ {\rm mod}\ 4} U_iU_{i+1}.
+\end{equation}
+Every $U_i$ is independent of $p_a$. The missing symmetric
+function is $e_2$. We recover it by keeping two positions in
+an ordered cut. This step avoids any assumption of linear
+independence of the site polynomials.
+
+Cut the words into four successive blocks of size $a$. For
+positions $r<s$ apply the functional of Proposition~\ref{Flinear}
+in these two slots, and $N_1$ in the others. Multiply the product
+of the slot outputs by $4/(24\tau(G))$ and call the result $M_{rs}$.
+Every connected block must contain a cycle vertex: a component
+inside a site minus its root has fewer than $a$ vertices. Thus
+the surviving blocks are precisely the four sites in a uniform
+random order. If $Z_i$ denotes the unrooted $F$ of site $i$,
+its selected output after tree normalization is
+\[
+                 Z_i+(t-1)[d_i]_t U_i ,
+\]
+where $d_i$ counts earlier neighbours on the square. This follows
+by adding $d_i$ to the root and separating sets through the root.
+
+Let $y=t-1$. Write $Z$ for the mean of $Z_iZ_j$ over the six
+unordered pairs. For a uniform ordered neighbouring pair define
+$P=\E Z_i U_j$ and $C=\E U_iU_j$; for an ordered opposite pair
+use $Q$ and $D$ respectively. In particular $C$ is known from
+\eqref{equale}. The opposite positions in a uniform order form
+one of the three matchings with equal probability. For the
+matching $12,34$ the four values $[d_i]_t$ in order are
+$(0,0,z,z)$. For $13,24$ and $14,23$ they are $(0,1,1,z)$.
+Conditional on the matching, any designated pair is uniform
+in its class by dihedral symmetry. Multiplying the two selected
+outputs gives
+\begin{align*}
+ 3M_{12}&=3Z+2yP,\\
+ 3M_{13}&=3Z+y((z+1)P+Q),\\
+ 3M_{14}&=3Z+yz(2P+Q),\\
+ 3M_{34}&=3Z+y(2(1+z)P+2zQ)+y^2(2zC+z^2D).
+\end{align*}
+Subtract the first equation from the next two and divide by $y$.
+The determinant for $P,Q$ is $(z-1)(z-2)$, nonzero in $\Q(t)$.
+We obtain $Z$, then $D$ from the last equation. Consequently
+$e_2=4C+2D$ is known. Factoring the monic polynomial with
+coefficients $e_j$ gives the unordered multiset of the four sites
+by Theorem~\ref{rooted}.
+
+Two circular arrangements of four named objects, up to dihedral
+symmetry, specify two matchings of opposite objects. If these
+differ, the third matching gives a common division into neighbouring
+pairs. Apply Lemma~\ref{joining}; repeated objects can be temporarily
+distinguished. This completes the equal-mass case.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The reduction in Section~\ref{sec:word} permits us to compare
+connected components. Proposition~\ref{recognize} restricts the
+competitor to the same short cycle lengths. Lemma~\ref{separate}
+identifies the centre type. The rooted inversion and the bridge
+formula handle noncyclic centres. Section~\ref{sec:triangles}
+settles triangles and, in conjunction with Section~\ref{sec:halftest},
+all half-size sites. The remaining squares are covered by
+Sections~\ref{sec:ties} and \ref{sec:equal}. In each case the
+rooted pieces are determined with their required incidence,
+so joining the recovered roots reconstructs the graph.
+\end{proof}
+
+\clearpage
+\section{Example and scope}
+
+For a concrete tie, start with a square and attach respectively
+$1,2,1,4$ leaves at the four vertices. Then $n=12$, $e=0$,
+and the greatest arc mass below six is $h=5$. In cyclic order
+the rooted polynomials are $(1+p_1)^j$ for $j=1,2,1,4$.
+The mass-five arcs are the fourth site and the two pairs through
+the second. Equation~\eqref{double} gives
+$4[p_5^2]F_*=2(1+p_1)$. With $a=2,b=3$ the $L$ of
+\eqref{threep} is zero. The term $[p_3]P$ still contains the
+primitive linear factor of
+$z(1+p_1)^2+2p_2(1+p_1)$ in $p_2$. Thus the zero coefficient
+case in that argument is needed even when all sites are stars.
+
+The class recognition, spanning-tree polynomial and counting
+identity for three gaps did not require a bound of four on
+the cycle lengths. The inversions do use this bound, both for
+recovering the list in a branch and for classifying coincident
+arc masses. No conclusion about arbitrary cacti or arbitrary
+graphs follows from this proof.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{words}
+Y.~Wang.
+\emph{Vertex-exposure words of graphs}.
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.22024018}{doi:10.5281/zenodo.22024018}.
+
+\bibitem{trees}
+Y.~Wang.
+\emph{Vertex-exposure words distinguish all trees}.
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23002990}{doi:10.5281/zenodo.23002990}.
+\end{thebibliography}
+\end{document}

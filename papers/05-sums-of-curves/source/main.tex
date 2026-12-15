@@ -1,0 +1,750 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{14L10, 14H45, 13P15, 05A19}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\title{Generic fibres of sums of curves in commutative algebraic groups}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Generic fibres of sums of curves in commutative algebraic groups},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $C_1,\ldots,C_n$ be irreducible curves in a connected commutative complex algebraic group. Suppose that for every nonempty set of indices the span of all translated tangents along the corresponding curves has dimension strictly greater than the number of indices. We prove that all decompositions of a generic sum arise by permuting translate-equivalent curves and adding constant translations of total sum zero. We count the decompositions, reduce the equality case to a quotient, and apply the result to mixed additive and multiplicative measurements. For power sums and for two families of cyclic resultants we show how to recover the lost coordinate order. We also give exceptional reciprocal polynomials for which the generic conclusion fails.
+\end{abstract}
+
+
+\section{Introduction}
+For generic complex numbers $x_1,\ldots,x_n$, a power sum is a coordinate of a sum of points on a curve in an additive group. A product of factors $1-x_j^m$ is a coordinate of the same kind in a torus. These two inverse problems ask which decompositions survive after the summands have been forgotten. By allowing the curves to differ we can also encode weights, omitted coordinates and mixtures of the two operations.
+
+The geometry of addition has a prior form for subvarieties of abelian
+varieties. Javanpeykar, Kr\"amer, Lehn and Maculan~\cite[Section 1.3]{JKLM}
+prove birationality of the sum map from a symmetric power of a smooth
+subvariety $X$ of an abelian variety of dimension $g$ when the normal
+bundle is ample, the Tannaka group is big, and $2\le r<g/\dim X$.
+For a repeated smooth curve with trivial translation stabilizer their
+conclusion and ours coincide where both sets of hypotheses hold.
+Their theorem also concerns varieties of higher dimension. Here each
+summand is a curve, but the curves can differ, the ambient group may
+have additive and multiplicative factors, and finite stabilizers enter
+the fibre count explicitly.
+
+Section~\ref{sec:cyc} compares the reciprocal case with Graham~\cite{Graham}.
+
+The argument separates a differential relation one tangent direction
+at a time. It does not require a birational tangent map. We first
+describe the fibre over a generic input, then compare different lists
+of curves, and finally explain the reduction available when an
+inequality becomes an equality. Genericity always refers to the
+original input. The competing decompositions are unrestricted.
+
+\section{The addition map and its generic fibre}
+\label{sec:curves}
+Work over $\CC$, in a connected commutative algebraic group $G$ with Lie algebra $V$. Take an ordered list of irreducible algebraic curves $C_1,\ldots,C_n\subset G$. A curve may be repeated. We consider
+\[
+                 \Sigma:\prod_{i=1}^n C_i\longrightarrow G,\qquad
+                 (P_1,\ldots,P_n)\longmapsto\sum_i P_i .
+\]
+We take the curves closed. The generic conclusions also hold after deleting finitely many points, by applying them to the closures and excluding the images of the omitted loci. All translation comparisons in this case refer to the closures. At a smooth point $P\in C_i$ translate its tangent line to the identity, obtaining a line $L_i(P)\subset V$. Let $V_i$ be the span of all these lines. Put
+\[
+       d(J)=\dim\sum_{i\in J}V_i,\qquad
+       d(\varnothing)=0 .
+\]
+The condition used first is
+\begin{equation}\label{eq:curveslack}
+              d(J)\ge |J|+1\qquad(\varnothing\ne J\subseteq[ n ]) .
+\end{equation}
+For example it holds for $n$ copies of one curve with tangent span of dimension at least $n+1$. For curves in coordinate subspaces it gives a Hall condition with one extra dimension for each nonempty subcollection.
+
+\begin{theorem}[Generic fibres of sums of curves]\label{thm:curves}
+Under~\eqref{eq:curveslack}, for a generic ordered input $P$, every tuple $Q$ with $\Sigma(Q)=\Sigma(P)$ is obtained by
+\[
+ Q_i=P_{\sigma(i)}+a_i,\qquad
+ C_{\sigma(i)}+a_i=C_i,\qquad \sum_i a_i=0 ,
+\]
+where $\sigma$ is a permutation and $a_i\in G(\CC)$. Conversely every such choice works.
+\end{theorem}
+Here generic means outside a proper Zariski closed subset of the input space. All competitors are allowed. No birationality assumption on any curve's tangent map is required. The proof uses an elementary projection on a finite permutation representation. To anticipate the role of the strict inequality, it lets a tangent hyperplane through a generic tuple vary through a dense family of all hyperplanes. Incidence then gives transitivity on pairs in distinct directions. The projection in Lemma~\ref{lem:curvebalance} turns this transitivity into a separation of the additive identity.
+
+\begin{corollary}[The number of ordered answers]\label{cor:curvecount}
+Group the slots into classes $\mathcal A$ of curves equal up to translation. Put $T_i=\{a\in G:C_i+a=C_i\}$. Then the degree in Theorem~\ref{thm:curves} is
+\[
+        \left(\prod_{A\in\mathcal A}|A|!\right)
+                    \frac{\prod_{i=1}^n |T_i|}{|\sum_i T_i|}.
+\]
+In particular, the unordered sum of $n$ generic points of a single curve with tangent span dimension $>n$ has exactly $|T_1|^{n-1}$ unordered preimages.
+\end{corollary}
+\begin{proof}
+A positive-dimensional stabilizer would make the curve a coset of a one-dimensional subgroup, contrary to $d(\{i\})\ge2$. Thus all $T_i$ are finite. Relative to fixed representatives of the translation classes, write the curves as their translates by $b_i$. For each permitted permutation choose $a_i=b_i-b_{\sigma(i)}+t_i$ with $t_i\in T_i$. This leaves exactly the kernel of the addition homomorphism on the finite groups. Distinct choices give distinct tuples generically by independence of the input points.
+\end{proof}
+
+\section{A generic hyperplane and its finite set of points}
+We recall the needed independence argument, in the form of the linear transversal theorem of Rado~\cite{RadoCurve}. A family of nonempty sets of vectors admits independent representatives if and only if the dimension of the span of every subfamily is at least its size. For sufficiency, if there is a proper nonempty subfamily with equality, first solve it and then solve the remainder in the quotient by its span. Otherwise choose a nonzero first representative and pass to the quotient by that vector. Induction works because each remaining nonempty subfamily had a spare dimension. Necessity is immediate. One applies this argument here to nonzero representatives of the tangent lines. Independence is open, so it holds for general choices whenever it is possible.
+
+In particular, the differential of $\Sigma$ has rank $n$ at a generic input. Its image after translation is the span $W$ of the $n$ chosen tangent lines. Thus the image closure has dimension $n$ and the map to it is generically finite, using characteristic zero. At a generic output every representation lies in the good locus, since the image of the exceptional locus has dimension $<n$. The same $W$ is obtained from every representation, as the translated tangent space of the image closure at its generic point.
+
+For a generic input, choose a generic hyperplane $H$ in $V$ containing $W$. It is a generic hyperplane of $V$ in the following precise sense. By~\eqref{eq:curveslack}, duplicating any one slot preserves the weak transversal inequalities. Thus no $V_i$ is contained in $W$ for a generic tuple. The incidence variety of independent input tuples and hyperplanes through their spans is irreducible of dimension $n+(\dim V-n-1)=\dim V-1$. A general member has $H$ containing no $V_i$. Such an $H$ meets the tangent-direction curve in $\mathbb P(V_i)$ in a finite set, and each direction has finitely many preimages on the curve. The projection to hyperplanes therefore has finite generic fibres on its image. In detail, each preimage is a tuple chosen from finitely many points in each slot. A translated tangent map cannot be constant, since the hypothesis for a singleton gives a span of dimension at least two. The dimension calculation proves dominance.
+
+Let $K$ be the complex function field of the space of hyperplanes and $\overline K$ an algebraic closure. For our generic $H$ write
+\[
+ \mathcal B_i=\{P\in C_i(\overline K):P\ \text{smooth},\ L_i(P)\subset H\},
+ \qquad \mathcal B=\coprod_i\mathcal B_i .
+\]
+The sets are finite. The disjoint union keeps identical curves in different slots distinct. A point of $\mathcal B$ is called a branch below. Partition the branches into blocks $B$ by equality of the actual tangent line in $V_{\overline K}$. A finite Galois extension of $K$ contains all the branches. Denote its group by $\Gamma$. Each branch is a generic point on its curve over $\CC$, since the incidence for a single slot is a projective bundle over its smooth locus. Generic hyperplanes avoid the finite exceptional directions on the normalized curves.
+
+\begin{lemma}[Pairs in distinct directions]\label{lem:curvepairs}
+The group $\Gamma$ acts transitively on each $\mathcal B_i$. For any two fixed slots $i,j$, possibly the same, it acts transitively on the ordered pairs in $\mathcal B_i\times\mathcal B_j$ in different blocks whenever this set is nonempty.
+\end{lemma}
+\begin{proof}
+The single-slot incidence is irreducible as just noted. For a pair, the base is the open set of the product of the two smooth loci where the tangent lines differ. Over this base the incidence of hyperplanes containing both lines is a projective bundle of fibre dimension $\dim V-3$. If the required generic pairs exist, this incidence dominates the hyperplane space and is irreducible. In either case the generic fibre of the dominant incidence is integral and finite over $K$. Its geometric points form a single Galois orbit, by the elementary finite separable extension correspondence~\cite{EtaleCurve}. If $\dim V=2$ there are no pairs in different blocks.
+\end{proof}
+
+\section{Separating an identity by tangent directions}
+Write $\omega(P)$ for the differential of the varying point $P$, translated to the identity. It belongs to $V\otimes_\CC \Omega^1_{\overline K/\CC}$. It is additive under the group operation. In affine additive coordinates it is $dP$, and in multiplicative coordinates it is $dP/P$. Its values for a branch lie in that branch's tangent line tensored with the differential space over $\overline K$. A varying point has zero differential exactly when it is constant over $\CC$, since we are in characteristic zero. For the group facts see for example~\cite{MilneCurve}. Define a complex linear map
+\[
+              F:\CC^{\mathcal B}\longrightarrow V\otimes_\CC
+                        \Omega^1_{\overline K/\CC},\qquad
+              e_P\longmapsto \omega(P).
+\]
+Its kernel is $\Gamma$-invariant. The Galois action on the target acts on coefficients and differentials and fixes complex scalars. For a vector $z$ write $z_B$ for its restriction to a block, extended by zero outside.
+
+\begin{lemma}[Separation of balanced identities]\label{lem:curvebalance}
+Suppose $Fz=0$ and $\sum_{P\in\mathcal B_i}z_P=0$ for every slot $i$. Then $Fz_B=0$ for every block $B$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the orthogonal projection onto $(\ker F)^\perp$ in the standard Hermitian space on the branches. It commutes with $\Gamma$, which acts by permutations. By Lemma~\ref{lem:curvepairs}, between distinct blocks its entries depend only on the two slot labels. Extend these constants to a matrix $N$ whose entries depend only on the two slot labels everywhere, choosing zero when there was no off-block pair. Then $M-N$ is block diagonal.
+
+Balance gives $Nz=0$, and $Fz=0$ gives $Mz=0$. Thus $(M-N)z_B=0$ separately for each block. In particular $Mz_B=Nz_B$ is fixed by $\Gamma$, being constant on every slot. Since $FM=F$, we have
+\[
+                       Fz_B=F(\sigma z_B)\qquad(\sigma\in\Gamma).
+\]
+If some $\sigma$ moves $B$ to a different direction, the left and right sides belong to distinct lines tensored with the same differential space. Those spaces have zero intersection, so $Fz_B=0$. If every $\sigma$ fixes $B$, the average of $\sigma z_B$ is the restriction to $B$ of the average of $\sigma z$. The latter is zero by transitivity on each slot and balance. Averaging the identity gives the same conclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:curves}]
+Take the generic input and hyperplane incidence above. It gives an input over $\overline K$. Every rival also lies over $\overline K$, by generic finiteness, with the same tangent span. Put one $+1$ at each input branch and one $-1$ at each rival branch, adding entries at coincidences. The resulting $z$ is balanced slot by slot. Equality of the sums gives $Fz=0$. Each tuple uses at most one branch of any block, by linear independence of its tangent lines. No individual branch has zero differential. Thus Lemma~\ref{lem:curvebalance} forces one point of each tuple in every used block, and the two differentials there are equal. The difference between the two points is a constant $a\in G(\CC)$. Since the points are generic on their respective curves, the curves themselves differ by this translation. Summing gives the claimed constraint.
+
+This describes the geometric generic fibre. It also holds on a dense open set of ordinary complex inputs. Indeed the coincidence variety has finitely many components. Every component dominating the input has just been put into one of the finitely many graphs of allowed transformations. The closures of the other projections are proper and can be discarded.
+\end{proof}
+
+\section{When the assignment or the list is unknown}
+We may build the branch space for any finite collection of curves with nonconstant tangent directions. The single and pair incidence arguments do not require~\eqref{eq:curveslack}. Its role was to ensure a generic hyperplane in the first place.
+
+\begin{lemma}[An unused direction]\label{lem:curveunused}
+Let $z$ be any vector with $Fz=0$. Then $Fz_{\sigma B}=\sigma(Fz_B)$ for every $\sigma\in\Gamma$. In particular, if one block in each orbit is unused by $z$, the identity separates by blocks without any balance hypothesis.
+\end{lemma}
+\begin{proof}
+The vector $z-\sigma z$ is balanced since $\Gamma$ preserves every slot. Apply Lemma~\ref{lem:curvebalance} to this vector and the block $\sigma B$.
+\end{proof}
+
+\begin{theorem}[Comparison of different lists]\label{thm:curvecompare}
+Take two lists of $n$ curves, each satisfying~\eqref{eq:curveslack}. For every distinct projective tangent-direction curve $D\subset\mathbb P(V)$ occurring in the combined lists, suppose at least one of the following holds.
+\begin{enumerate}[leftmargin=1.65em]
+\item Its projective linear span has dimension at least $n+1$.
+\item Its degree exceeds the number of slots in the two lists together with direction curve $D$.
+\end{enumerate}
+The two sum-image closures coincide if and only if the curves match by a permutation and translations whose total is zero. In that case all generic representations from the two lists are related by such matchings.
+\end{theorem}
+\begin{proof}
+If the images coincide, use a generic point of this common image. Both representations have the same translated tangent span $W$ of dimension $n$, so a generic hyperplane as above contains all the chosen directions. Each distinct direction curve $D$ contributes its own orbit of blocks. Indeed two distinct projective curves intersect in finitely many points, avoided by a generic hyperplane, and the branches in any one slot are transitive.
+
+In the second case there is an unused block by counting, since the generic hyperplane section of $D$ consists of $\deg D$ distinct points. In the first case the section spans the intersection of the span of $D$ with the hyperplane. For this familiar fact, pull the linear forms back to the normalized projective curve. A second form vanishing on the whole generic section, divided by the first form, gives a regular function on this projective curve and is therefore constant. Here a general hyperplane cuts the normalized curve in simple points, so the quotient has no poles, including at points lying over singularities avoided by that hyperplane. This proves the span assertion. The section cannot lie in $\mathbb P(W)$, which has dimension $n-1$. Thus in either case a block is unused. Lemma~\ref{lem:curveunused} now replaces balance in the proof of Theorem~\ref{thm:curves}. The converse follows by addition.
+\end{proof}
+
+For example, if the observed value is itself taken modulo a finite group of algebraic automorphisms of $G$, compare the list with each transformed list. When every curve spans at least $n+2$ tangent dimensions, the only additional possibilities come from automorphisms carrying the whole list to a translated permutation with zero total translation. The case of $n+1$ dimensions needs care. An unused block is a sufficient condition for comparing \emph{different} lists. Theorem~\ref{thm:curves} for the same list has no such restriction.
+
+\section{Removing the strict dimension hypothesis}
+The weak inequalities $d(J)\ge|J|$ are necessary and sufficient for the generic fibre of $\Sigma$ to be finite. This follows directly from the transversal argument and the generic differential rank. When an inequality fails, the dimension of the image is at most $d(J)+n-|J|<n$. At equality there is an exact reduction to the part of the problem with as many tangent dimensions as slots.
+
+Assume the weak inequalities. The union of two sets with $d(J)=|J|$ again has equality, by submodularity of $d$ and the inequalities for the intersection and union. Let $I$ be the largest such set, possibly empty. Let $A$ be the connected algebraic subgroup generated by differences of points taken within curves in $I$.
+
+\begin{lemma}\label{lem:curvegroup}
+The Lie algebra of $A$ is $\sum_{i\in I}V_i$.
+\end{lemma}
+\begin{proof}
+For each $i$ take the closure of $C_i-C_i$ and then the closure of their sum, an irreducible symmetric variety containing zero. The closures of its successive sums form an increasing chain. Once the dimensions agree, equality follows from irreducibility, and further sums give the same variety. The stabilized variety is a closed connected subgroup, hence $A$. All the tangent lines used to define $V_i$ for $i\in I$ lie in its Lie algebra. Conversely $A$ is dominated by a finite sum and difference map from copies of the $C_i$. Its generic differential has full rank in characteristic zero. The differential takes values in the indicated sum of tangent spans.
+\end{proof}
+
+Fix the quotient $\pi:G\to G/A$ and set $\bar C_j=\overline{\pi(C_j)}$ for $j\notin I$. Quotients by closed normal algebraic subgroups exist~\cite[Theorem 5.80]{MilneCurve}. Over $\CC$ the tangent map to the quotient has kernel $\operatorname{Lie}A$. Thus for every nonempty $J$ in the complement,
+\[
+            \bar d(J)=d(I\cup J)-d(I)\ge |J|+1 .
+\]
+All projected curves have dimension one. Write $\rho_j$ for the generic degree of $\pi:C_j\to\bar C_j$. The sum of the slots of $I$ is dominant onto a coset of $A$, since it lies in this coset and has generic rank $|I|=\dim A$. Call its generic degree $\delta_I$, using $\delta_\varnothing=1$.
+
+\begin{theorem}[Exact reduction]\label{thm:curvereduce}
+The generic ordered degree of $\Sigma$ is
+\[
+                     \delta_I \left(\prod_{j\notin I}\rho_j\right)
+                              \bar M ,
+\]
+where $\bar M$ is the finite expression in Corollary~\ref{cor:curvecount} for the projected list, equal to one for an empty list.
+\end{theorem}
+\begin{proof}
+In the quotient subtract the known, constant projected sum of the slots in $I$. The projected list has $\bar M$ representations by the strict theorem. All are generic, so lifting them gives exactly $\bar M\prod\rho_j$ choices. For each lift the missing sum in the prescribed coset of $A$ is a translate of the original sum over $I$ by a point depending algebraically only on the complementary inputs. That original sum is generic in its coset, independently of the other slots. Each of the finitely many translates therefore has $\delta_I$ preimages.
+\end{proof}
+
+The remaining degree $\delta_I$ cannot in general be inferred from the dimensions alone. Two copies of $(t,t^3)$ in the additive plane give one generic unordered answer, since the sum and the sum of cubes determine the product when the sum is nonzero. For $(t,t^4)$ the fourth-power equation is generically quadratic in the product at a fixed sum. The dimensions in both examples are identical.
+
+\section{Power sums, cyclic resultants and mixed measurements}
+Take distinct positive integers $m_1,\ldots,m_r$. Fix any nonempty set $S_j\subseteq [r]$ of measured rows for each input $x_j$, and a nonzero complex coefficient $a_{ij}$ on every incidence $i\in S_j$. Each row uses one of the two operations
+\begin{equation}\label{eq:curvepowers}
+      y_i=\sum_{j:i\in S_j} a_{ij}x_j^{m_i}
+      \qquad\text{or}\qquad
+      y_i=\prod_{j:i\in S_j}(1-a_{ij}x_j^{m_i}).
+\end{equation}
+Assume
+\begin{equation}\label{eq:curvehall}
+              \left|\bigcup_{j\in J}S_j\right|\ge |J|+1
+                     \qquad(\varnothing\ne J\subseteq[n]).
+\end{equation}
+The coefficients here are arbitrary fixed nonzero numbers on the stated pattern. Genericity is required only of the inputs.
+
+\begin{theorem}[Fixed coefficients with missing incidences]\label{thm:curvemixed}
+Every competitor to a generic $x$ in~\eqref{eq:curvepowers} is given by
+\[
+        x'_j=\gamma_j x_{\sigma(j)},\qquad
+        S_j=S_{\sigma(j)},\qquad
+        a_{ij}\gamma_j^{m_i}=a_{i,\sigma(j)}\quad(i\in S_j)
+\]
+for a permutation $\sigma$ and nonzero scalars $\gamma_j$. Each permitted assignment works. If $S_j=[r]$ for every $j$ and $r\ge n+2$, the same conclusion holds after the entries of $y$ are shuffled within the two operation types.
+\end{theorem}
+\begin{proof}
+Use $G=\mathbb G_a^{r_+}\times\mathbb G_m^{r_\times}$ with the indicated numbers of sum and product rows. A generic product value is nonzero, so any competitor also avoids all zero factors. In the column curve indexed by $j$, the nonzero coordinates of the translated derivative are
+\[
+       a_{ij}m_i t^{m_i-1}\quad\text{or}\quad
+       -\frac{a_{ij}m_i t^{m_i-1}}{1-a_{ij}t^{m_i}} .
+\]
+They are linearly independent as rational functions, by their distinct orders at zero. Hence $V_j$ is precisely the coordinate subspace on $S_j$, and~\eqref{eq:curvehall} gives~\eqref{eq:curveslack}.
+
+By Theorem~\ref{thm:curves} it remains to compare translated column curves. Translation preserves the set of nonconstant coordinates. With $b_j=\gcd_{i\in S_j}m_i$, the affine closure of the column has normalization the affine line in $u=t^{b_j}$. Indeed its coordinate ring is generated by constants and the powers $u^{m_i/b_j}$, its function field is $\CC(u)$, and $u$ is integral over that ring. Translation in $G$ extends to an invertible affine transformation on the surrounding affine space. It therefore gives an isomorphism of the normalizations of two matching columns, of the form $u\mapsto\alpha u+\beta$. At least one exponent after division by $b_j$ is at least two. Comparing the next-to-leading coefficient forces $\beta=0$. Both columns pass through the group identity at $u=0$, forcing zero translation. Extracting a $b_j$th root of the scaling gives precisely the displayed rule.
+
+In the full case with $r\ge n+2$ use Theorem~\ref{thm:curvecompare} to compare the original and each row-permuted list. The degrees of the individual coordinate functions on the affine normalizations must agree position by position. They are distinct, so the row permutation is the identity. With finitely many permutations, all exceptional sets can be excluded at once.
+\end{proof}
+
+For a fixed $\sigma$ the possible scalars in a nonempty matching class form a coset of the $b_j$th roots of unity. Equivalently, declare two columns equivalent when their supports coincide and their coefficient vectors are related by such a scaling. The exact number of generic ordered inputs is $\prod_j b_j$ times the product of the factorials of the class sizes.
+
+\paragraph{Consequences for labelled observations.}
+With full supports, $r\ge n+1$ and gcd one, the unweighted and positive-weight additive cases give the recovery statements in Conjectures 6 and 7 of Melánová, Sturmfels and Winter~\cite{MSWpow}, with permutations in the weighted case taken in the stabilizer of the weights. For the known positive weights $a_{ij}=w_j$, the equalities $\gamma_j^{m_i}=w_{\sigma(j)}/w_j$ force $|\gamma_j|=1$ by distinctness of the exponents, hence equal weights and $\gamma_j=1$. In the product case $a_{ij}=1$, changing a known sign gives cyclic resultants of monic degree-$n$ polynomials. Taking the first $n+1$ indices gives the generic statement in Conjecture 1.3 of Hillar and Levine~\cite{HLcyc} over $\CC$. These deductions concern the labeled questions. The final sections also treat lost row labels at one extra reading for the unmixed models specified there. The two-extra-row version above allows mixtures, with the operation type retained.
+
+\paragraph{A two-variable experiment in which each row helps.}
+With unknown $x,y$ take
+\[
+        A=x^2+y^2,\qquad B=(1-x^3)(1-y^3),\qquad C=x^5+y^5 .
+\]
+For generic data the pairs $(A,B)$, $(A,C)$ and $(B,C)$ admit six, five and fifteen unordered solutions, respectively. Indeed the leading forms of degrees $2,6,5$ are $x^2+y^2,x^3y^3,x^5+y^5$. No two have a common projective zero. Bézout gives the products of degrees, and we divide by two since generic pairs have distinct coordinates. Each two-coordinate map is finite, by homogenization with no point at infinity. Together the three rows give a single unordered pair by Theorem~\ref{thm:curvemixed}.
+
+Even all three row titles can be dropped \emph{in this example}. The image of the three-coordinate map is closed because the two-coordinate map is finite, so the three-coordinate map is finite as well. For $A=13,B=182,C=275$, corresponding to $(2,3)$, set $S=x+y$ and $D=(S^2-A)/2=xy$. The two equations for $S$ become
+\[
+        8(1-S^3+3DS+D^3-B)=0,\qquad
+        4(S^5-5DS^3+5D^2 S-C)=0.
+\]
+Their monic gcd is $S-5$. For the other five assignments of these readings the gcd is one. This is checked by exact rational polynomial division in \pkg{checks/curves.py}. The two polynomials in $S$ are explicitly $S^6-3AS^4+4S^3+3A^2S^2-12AS+8(1-B)-A^3$ and $-S^5+5A^2S-4C$. Thus the indicated gcds can also be obtained by the ordinary Euclidean algorithm in these two polynomials. Since the image is irreducible and closed, this single witness excludes invariance under every nonidentity permutation. Thus dropping the labels works generically, as well as on the given input.
+
+\paragraph{A visible stabilizer.}
+For $p\ge2$ take the curve $(t,1+t^p,1+2t^p)$ in $\mathbb G_m^3$, omitting zero coordinates. Its three logarithmic derivatives are independent by their poles. Its stabilizer is $(\xi,1,1)$ with $\xi^p=1$, by the first coordinate and coefficient comparison. For two inputs the three products determine $xy$ and the unordered pair $\{x^p,y^p\}$. There are precisely $p$ unordered answers, obtained by opposite root-of-unity scalings, exactly as in Corollary~\ref{cor:curvecount}.
+
+\paragraph{An abelian variety example.}
+If an irreducible curve $C$ generates a $g$-dimensional abelian variety by its differences, Lemma~\ref{lem:curvegroup} gives $\dim V_C=g$. For $n<g$ a generic sum of $n$ points of $C$ determines the unordered points up to translations in its finite stabilizer summing to zero. For trivial stabilizer the induced map from the $n$th symmetric product is birational onto its image. Here the observation is a sum of points over $\CC$.
+
+\section{A sparse design that tolerates missing rows}
+Here is one way to use the fixed-coefficient theorem as an observation design. Suppose at most $e$ labeled entries are erased and at most $c$ more can be changed arbitrarily. Put $t=e+2c$. Use $r=n+t+1$ rows, distinct pairwise coprime exponents, and
+\[
+                 S_j=\{j,j+1,\ldots,j+t+1\},\qquad
+                    a_{ij}=j\quad(i\in S_j).
+\]
+Every row can independently be designated additive or multiplicative, in advance and known to the decoder. For any $k$ distinct starts the union of the intervals has size at least $t+1+k$, since the first contributes $t+2$ positions and each later one adds at least its new right endpoint. On deleting any $t$ rows, the strict condition still holds and every slot is seen in at least two coprime rows. Even if two surviving supports become equal, distinct positive coefficients $j$ prevent matching by a common scaling across two different exponents. Thus every surviving set of $r-t$ rows recovers the ordered generic inputs uniquely. There are only finitely many exceptional sets to exclude. Two explanations of the corrupted data would agree on at least $r-t$ labeled entries, proving the guarantee. This uses exactly $n(t+2)$ incidences, the smallest number possible if the surviving strict condition is required for every singleton.
+
+For $n=3$ and $t=1$, the support matrix, with slots indexing columns, is
+\[
+      \begin{pmatrix}
+       1&0&0\\ 1&1&0\\ 1&1&1\\ 0&1&1\\ 0&0&1
+      \end{pmatrix}.
+\]
+One may use exponents $2,3,5,7,11$. Removing any one of the five measurements leaves enough information. No assertion that the strict condition is necessary for arbitrary labeled designs is made. A square linear system already shows why one should not impose such necessity. 
+
+\section{Losing all labels with one extra reading}
+\label{sec:shuffle}
+
+Assume in this section that $r\ge n+1$ and every column has full
+support. The strict tangent condition recovers a labelled fibre.
+For an unlabelled reading there are also finitely many possible
+permutations of the rows. A permutation can persist for generic
+inputs only if the irreducible image closure is unchanged: two
+different image closures of dimension $n$ meet in a proper
+closed subset of each. We show that distinct exponents forbid
+a nonidentity permutation in each of the two pure models.
+
+\begin{theorem}\label{thm:labels}
+If all rows in \eqref{eq:curvepowers} are additive, or all are
+multiplicative, with the given distinct positive exponents and
+full supports, the generic ordered fibre described in
+Theorem~\ref{thm:curvemixed} is unchanged by discarding the row
+labels. The coefficients can be any fixed nonzero entries.
+\end{theorem}
+
+\subsection{The additive case}
+
+Write $X$ for the image closure and $y$ for a generic point
+of $X$. A fixed vector $b$ satisfies $(b_i y_i)_i\in T_y X$
+generically if and only if $b$ is proportional to $(m_i)_i$.
+Scaling all variables gives one direction. For the converse
+first take $r=n+1$ with $m_r$ the largest exponent. Divide
+the rows of the augmented Jacobian by $m_i$, and multiply
+its $j$th input column by $x_j$. Tangency implies
+\[
+    \det\left[\ (a_{ij}x_j^{m_i})_{i,j}\ \ 
+         \left(\theta_i\sum_j a_{ij}x_j^{m_i}\right)_i\ \right]=0,
+                       \qquad \theta_i=b_i/m_i .
+\]
+For $i<r$ consider a term with $x_1$ raised to $m_i+m_r$
+and the $n-1$ other exponents assigned bijectively to the
+remaining variables. Since $m_i+m_r$ exceeds every individual
+exponent, $x_1$ is the doubled variable. The other variables
+identify the unused rows $i,r$. The coefficient is, up to sign,
+$\theta_i-\theta_r$ times a product of nonzero entries.
+This proves the claim. For more rows project the tangent
+equation to every $n+1$ coordinates; the generic Jacobian on
+each such projection has rank $n$. It follows that the two
+aligned exponent vectors of coincident images must be proportional.
+A permutation of distinct positive exponents has this property
+only for the identity.
+
+\subsection{A product criterion from a limiting normal}
+
+The next argument applies also to product coordinates other
+than those in \eqref{eq:curvepowers}. Write
+\[
+              y_i=\prod_{j=1}^n P_{ij}(x_j),\qquad
+              \deg P_{ij}=m_i>0,
+\]
+allowing nonzero constant coordinate multipliers. For every
+column $j$ assume that its $r$ logarithmic derivatives
+$P'_{ij}/P_{ij}$ are linearly independent over $\CC$ and that
+at each finite zero $\lambda$ of some $P_{ij}$ the vector
+\[
+                 b_{j,\lambda}
+                   =(\operatorname{ord}_\lambda P_{ij})_{i=1}^r
+\]
+is not proportional to the vector $m=(m_i)_i$.
+
+\begin{lemma}\label{lem:degrees}
+Suppose two such product models with $n$ variables and $r\ge n+1$
+coordinates have the same ordered image closure. For $r=n+1$
+their vectors of degrees are proportional. For $r>n+1$ the
+same conclusion holds provided the hypotheses hold on every
+projection to $n+1$ coordinates, ignoring zeros absent in
+that projection.
+\end{lemma}
+\begin{proof}
+It suffices to prove the assertion for $r=n+1$, by projecting the
+images. Work on the torus where the coordinates are nonzero.
+Each column curve has full logarithmic tangent span. Thus the
+common image is a hypersurface and its translated tangent
+hyperplane has a general normal $[u]\in\mathbb P^{r-1}$,
+by the hyperplane incidence argument above. More explicitly,
+$[u]$ annihilates all $n$ independent logarithmic tangent vectors
+of a general tuple. The fibres of the resulting normal map are
+generically finite because on each parameter line the equation
+\begin{equation}\label{eq:normal}
+ N_{j,u}(X)=
+ \prod_{\lambda\in\Lambda_j}(X-\lambda)
+            \sum_{\lambda\in\Lambda_j}
+                    \frac{u\cdot b_{j,\lambda}}{X-\lambda}=0
+\end{equation}
+has finitely many roots; $\Lambda_j$ is the union of the finite
+zero sets in column $j$. The linear independence excludes the
+zero polynomial. This proves dominance by dimension.
+
+After removal of any fixed common factor as described below, for general $[u]$ every root of \eqref{eq:normal} in the first
+column occurs as the first parameter of a good tuple whose
+output has a good representation in the second model. Here
+good means that the coordinates are nonzero, both differentials
+have rank $n$ and the common output is smooth. To justify the
+assertion, the incidence of one parameter away from $\Lambda_1$
+and a normal annihilating its nonzero tangent is a projective
+bundle over an open subset of the line and is irreducible.
+Projection of the good tuple incidence to it is dominant: the
+normal already varies densely and the two incidences have
+dimension $n$. The good tuples form a dense open after deleting
+the inverse image of a lower-dimensional exceptional set of the
+common image. The projection therefore contains a dense open
+of the one-parameter incidence. The complement of that open,
+and the exceptional finite parameter values where the tangent
+vanishes, do not supply additional generic roots provided the
+logarithmic derivative vector is nowhere zero away from
+$\Lambda_1$. When it has common zeros, first divide $N_{1,u}$
+by the fixed monic common polynomial factor of its coefficients
+as a linear form in $u$. This removes exactly those fixed
+roots with their common multiplicities. The assertion applies to
+the remaining, moving roots. The same division may be made in
+any column. It leaves the leading coefficient unchanged.
+
+Suppose now that the two degree vectors $m,m'$ are not
+proportional. The leading coefficient in \eqref{eq:normal}
+at degree $|\Lambda_j|-1$ is $u\cdot m$. Choose $[u_0]$
+general on $u\cdot m=0$. Then $u_0\cdot m'\ne0$ and
+$u_0\cdot b_{j,\lambda}\ne0$ for the first model, by the
+nonproportionality hypotheses. Thus no finite zero of any
+first-model factor is a root of the corresponding specialized
+numerator. For every column the numerator at $u_0$ is nonzero
+as a polynomial by independence.
+
+Approach $[u_0]$ through general normals in an affine chart.
+The degree of the first moving numerator drops at $u_0$,
+so some moving root tends to infinity along a subsequence.
+Indeed if all roots stayed bounded, the vanishing leading
+coefficient would force every coefficient to tend to zero.
+Choose this root as the first parameter and extend to matching
+good tuples as above. Passing to a further subsequence, every
+parameter in the first model tends to infinity or has a finite
+limit away from all zeroes in its column. At least one tends to
+infinity. Thus every output coordinate diverges in modulus. In
+the second model all parameters stay bounded by the polynomial
+root bound, since $u_0\cdot m'\ne0$. Its outputs stay bounded,
+a contradiction.
+\end{proof}
+
+For the multiplicative rows in \eqref{eq:curvepowers} the distinct
+orders at zero prove logarithmic independence on every projection.
+Every finite zero of a factor is simple, so its nonzero residue
+vector has entries zero or one. On at least two rows it cannot
+be proportional to the distinct positive degrees. Apply
+Lemma~\ref{lem:degrees} to the model and each row permutation.
+This completes the proof of Theorem~\ref{thm:labels}.
+
+\section{Cyclic resultants and reciprocal polynomials}
+\label{sec:cyc}
+
+For a monic polynomial $f$ put $r_m(f)=\operatorname{Res}(f,X^m-1)$.
+Writing its roots as $x_j$ gives $\prod_j(x_j^m-1)$, including
+multiplicities. In the ordinary degree-$n$ model the labelled
+conclusion already follows from Theorem~\ref{thm:curvemixed}.
+The row multipliers $(-1)^n$ are common, so the preceding
+unlabelled result applies as well.
+
+Consider also monic polynomials of the form
+\begin{equation}\label{eq:paired}
+       f(X)=\prod_{j=1}^n (X^2-Z_j X+Q),\qquad Q>0
+\end{equation}
+for a fixed real $Q$. For $Q=1$ these are exactly the monic
+reciprocal polynomials of even degree $2n$: after division by
+$X^n$ the symmetric Laurent polynomial is a monic polynomial
+in $X+X^{-1}$. For $Z=x+Q/x$ put
+\[
+       P_m(Z)=1+Q^m-x^m-Q^m x^{-m}.
+\]
+The recurrence for $x^m+(Q/x)^m$ shows that $P_m$ is a polynomial
+in $Z$ of degree $m$. The value $r_m$ is $\prod_jP_m(Z_j)$.
+
+\begin{theorem}\label{paired}
+Fix at least $n+1$ distinct positive indices with gcd $b$.
+For a generic polynomial in the ordinary or the paired model,
+the multiset of these cyclic resultants determines their labels
+and leaves exactly $b^n$ polynomials in the same model. For
+$b=1$ it determines the polynomial uniquely.
+\end{theorem}
+\begin{proof}
+For the paired case first divide the indices by $b$, replacing
+$x$ by $x^b$, $Q$ by $Q^b$ and $Z$ by $x^b+(Q/x)^b$.
+The last change is a polynomial in $Z$ of degree $b$ and is
+generically $b$-to-one. Hence it suffices to establish uniqueness
+at gcd one, including the row assignment. Generic distinct
+normalized nodes then have $b$ independent lifts each, giving
+$b^n$ unordered answers. In the ordinary case normalization
+uses $x^b$ and the same count follows directly.
+
+The roots of $P_m$ are the traces $\zeta+Q/\zeta$ for $\zeta^m=1$.
+Two such traces agree only for equal roots of unity or when
+their product is $Q$. For $Q\ne1$ the latter is impossible.
+For $Q=1$ precisely inverse pairs are identified. The
+multiplicities are one, except for inverse pairs of distinct
+roots at $Q=1$, where they are two. Indeed the polynomial is,
+up to its leading sign, the product over the $m$ roots of unity
+of the corresponding linear factors in $Z$, by evaluating
+$(x^m-1)((Q/x)^m-1)$. In particular a root of unity of order
+$l$ gives a residue vector proportional to the indicator of
+the indices divisible by $l$. Choosing one primitive root for
+each index gives a triangular matrix with nonzero diagonal
+after sorting. This proves logarithmic independence, including
+on all projections, and the nonproportionality in
+Lemma~\ref{lem:degrees}. Thus labels are recovered.
+
+For the labelled problem the repeated column curve has full
+tangent span. We verify that the parameter is generically
+one-to-one and the translation stabilizer of the curve in the
+torus is trivial. The degree of the field extension
+$\CC(Z)/\CC(P_{m_i}(Z):1\le i\le r)$ divides every $m_i$,
+so is one. The normalization of the affine closure is the
+affine line, since $Z$ is integral over the coordinate ring.
+Multiplication by a stabilizing torus point extends to an
+automorphism of that affine closure, hence to an affine change
+of parameter $Z\mapsto\alpha Z+\beta$. The only common zero
+is $s=1+Q$, by the gcd condition. It is simple in each row,
+so the affine change fixes $s$ and every coordinate multiplier
+equals $\alpha$ by differentiation there. At least one row
+has degree greater than one and $P_m''(s)\ne0$ for that row.
+Indeed
+\[
+             \frac{P_m''(s)}{2P_m'(s)}
+                 =\sum_{\lambda\ne s}\frac{1}{s-\lambda},
+\]
+over roots with multiplicity. For $\lambda=\zeta+Q/\zeta$
+with $\zeta\ne1$, its real part is $(1+Q)\Re\zeta<s$, so
+each summand has positive real part. Comparing second derivatives
+now gives $\alpha^2=\alpha$, hence $\alpha=1$. By
+Theorem~\ref{thm:curves} the generic unordered representation
+is unique. Every competitor lies in the torus since all observed
+products are nonzero. This completes the proof.
+\end{proof}
+
+For $Q=1$ and the first $n+1$ labelled readings, the generic
+reciprocal conclusion also appears in Graham~\cite{Graham}.
+The universal wording of Conjecture~1.2 in \cite{HLcyc} calls
+for a separate discussion. Generic recovery makes no assertion
+about exceptional inputs, even when none of their resultants
+vanishes.
+
+\begin{proposition}[Four equal nonzero readings]\label{prop:crcounter}
+For the two monic degree-six reciprocal polynomials $X^3h(X+X^{-1})$ with
+\[
+                  h_+(T)=T^3+4,\qquad h_-(T)=T^3+2T^2-4
+\]
+all cyclic resultants are nonzero. Their first five cyclic resultants are
+\[
+  \begin{array}{c|rrrrr}
+       &1&2&3&4&5\\\hline
+       +&12&48&108&768&12\\
+       -&12&48&108&768&972
+   \end{array}
+\]
+In every even degree $2d\ge6$ there are two distinct monic reciprocal polynomials with the first $d+1$ cyclic resultants equal, all cyclic resultants nonzero, and all their roots simple on the unit circle.
+\end{proposition}
+\begin{proof}
+For the two cubics the values at $2,-2$ are shared, those at $-1,0$ are opposite and the products on the roots of $T^2+T-1$ are $-1,9$. Multiplying the values at the roots of unity, including the factor $X^3$, gives the table. Both cubics are irreducible over $\QQ$ by the rational root test and each has a nonreal conjugate pair, by their discriminants. They therefore cannot contain a trace of a root of unity, all of whose conjugates are real.
+
+For $d\ge3$ write $S_m$ for the distinct primitive order-$m$ traces $\zeta+\zeta^{-1}$. For $m\ge3$ each trace occurs twice. The sets for different orders are disjoint. Choose one trace from each $S_m$, $3\le m\le d+1$, and one extra real point in $(-2,2)$ outside all these sets. Let $H_0$ be the monic degree-$d$ polynomial with these simple roots. In particular $H_0(-1)=H_0(0)=0$.
+
+Seek a pair of trace polynomials $H\pm tW$, where $H$ is monic of degree $d$ divisible by $T(T+1)$ and $W$ is monic of degree $d-1$ vanishing at $2,-2$. The first four orders then give the same resultants: at the first two traces the values agree and at the next two the values are opposite. For $5\le m\le d+1$ impose the equations
+\[
+  \frac{\prod_{\xi\in S_m}(H+tW)(\xi)-\prod_{\xi\in S_m}(H-tW)(\xi)}{2t}=0 ,
+\]
+which extend polynomially to $t=0$. At $(H_0,0)$ each is a nonzero multiple of the value of $W$ at the one chosen trace of that order. These $d-3$ conditions and the two endpoint conditions determine a monic $W_0$ of degree $d-1$ with distinct prescribed roots. The derivative in its lower coefficients is invertible by interpolation. The real implicit function theorem therefore gives $W=W(H,t)$ near $(H_0,0)$, including $d=3$ when there are no product conditions.
+
+Perturb the roots of $H_0$ other than $-1,0$ slightly to avoid all traces of roots of unity, a countable set. Keep this $H$ fixed. The values of $W(H,0)$ at $-1,0$ are still nonzero. Both polynomials $H\pm tW(H,t)$ have simple real roots in $(-2,2)$ for small real $t$. For each forbidden trace the equation of vanishing is a nonidentically zero real analytic equation in $t$: use the value at zero, or the first derivative for $-1,0$. Avoid the resulting countable union of discrete zero sets and take $t\ne0$. The two reciprocal polynomials now have all the claimed properties.
+\end{proof}
+
+
+\section{Scope and computational checks}
+
+The curve theorem concerns the geometric generic fibre over
+$\CC$. It counts actual representations for inputs on a dense
+open set and allows arbitrary competitors there. The reduction
+in the weak dimension case deliberately leaves the equal-dimension
+degree as a separate quantity. The reciprocal examples show why
+the generic quantifier cannot be dropped. For the mixed example,
+\texttt{checks/curves.py} computes the six gcds by rational
+polynomial arithmetic and tests small erasure designs. The file
+\texttt{checks/reciprocal.py} computes the two rows of the
+resultant table from the defining polynomials.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{MSWpow}
+H. Melánová, B. Sturmfels and R. Winter.
+\href{https://doi.org/10.1080/10586458.2022.2061650}{Recovery from power sums}.
+Experimental Mathematics. See \href{https://arxiv.org/pdf/2106.13981\#page=4}{Conjectures 6 and 7} and \href{https://arxiv.org/pdf/2106.13981\#page=10}{Theorem 21} in the arXiv version.
+\bibitem{HLcyc}
+C. J. Hillar and L. Levine.
+\href{https://arxiv.org/abs/math/0411414}{Polynomial recurrences and cyclic resultants}.
+See \href{https://lionellevine.github.io/hillarlevineAMSrevised.pdf\#page=2}{Theorem 1.1 and Conjectures 1.2 and 1.3}.
+
+\bibitem{RadoCurve}
+R. Rado. \href{https://academic.oup.com/jlms/article-abstract/s1-37/1/351/805147}{A combinatorial theorem on vector spaces}, Journal of the London Mathematical Society 37 (1962), 351--353. We include the transversal argument.
+\bibitem{EtaleCurve}
+The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/04JI}{Schemes étale over a point}, Section 58.2. Only the field case is used.
+\bibitem{MilneCurve}
+J. S. Milne. \href{https://www.jmilne.org/math/Books/iAG2022.pdf}{Algebraic Groups}, 2022 online edition. See in particular
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf\#page=131}{Theorem 5.80} on quotients.
+
+\bibitem{JKLM}
+A. Javanpeykar, T. Kr\"amer, C. Lehn and M. Maculan.
+\href{https://doi.org/10.1215/00127094-2024-0053}{The monodromy of families of subvarieties on abelian varieties}.
+Duke Math. J. 174 (2025), 1045--1149. See also
+\href{https://arxiv.org/pdf/2210.05166\#page=6}{Section 1.3 of the preprint}.
+
+
+\bibitem{Graham}
+P.~Graham. \href{https://hexagonmath.org/pdf/2612.01466v1}{Cyclic resultants of generic reciprocal polynomials}. Preprint, December 12, 2026.
+\end{thebibliography}
+\end{document}

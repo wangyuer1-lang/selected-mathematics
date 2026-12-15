@@ -1,0 +1,2 @@
+-- segre.py
+PASS 141582 projective subsets, 31655 normalized column families, 5740 trees, joined triangles through h=3

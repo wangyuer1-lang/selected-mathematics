@@ -1,0 +1,4 @@
+-- universal.py
+PASS. Small fibres: [64, 64, 64, 16, 8, 5, 1, 1] direct degrees: [27587, 3194] sample sizes: [4294705152, 274876858368, 1099483316224]
+-- low_multiples.py
+PASS. Polynomial degrees: [33268, 139445, 2694, 6394, 379068] squarefree masks: 171 symbolic masks: 168 truth tables: 16

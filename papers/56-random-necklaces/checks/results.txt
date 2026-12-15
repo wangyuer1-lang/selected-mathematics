@@ -1,0 +1,208 @@
+-- sieve.py
+{'split_ideals': [{'order': 3, 'phi': 2, 'short_length': 1, 'walk_length': 6, 'split_primes': 28, 'ideals': 56, 'summed_collision_pairs': 112, 'diagonal_pairs': 112, 'off_diagonal': 0, 'max_simultaneous_split_divisors': 0}, {'order': 4, 'phi': 2, 'short_length': 1, 'walk_length': 4, 'split_primes': 29, 'ideals': 58, 'summed_collision_pairs': 116, 'diagonal_pairs': 116, 'off_diagonal': 0, 'max_simultaneous_split_divisors': 0}, {'order': 5, 'phi': 4, 'short_length': 3, 'walk_length': 15, 'split_primes': 15, 'ideals': 60, 'summed_collision_pairs': 484, 'diagonal_pairs': 480, 'off_diagonal': 4, 'max_simultaneous_split_divisors': 1}, {'order': 6, 'phi': 2, 'short_length': 1, 'walk_length': 6, 'split_primes': 28, 'ideals': 56, 'summed_collision_pairs': 112, 'diagonal_pairs': 112, 'off_diagonal': 0, 'max_simultaneous_split_divisors': 0}, {'order': 7, 'phi': 6, 'short_length': 5, 'walk_length': 21, 'split_primes': 9, 'ideals': 54, 'summed_collision_pairs': 1896, 'diagonal_pairs': 1728, 'off_diagonal': 168, 'max_simultaneous_split_divisors': 1}, {'order': 8, 'phi': 4, 'short_length': 3, 'walk_length': 16, 'split_primes': 12, 'ideals': 48, 'summed_collision_pairs': 384, 'diagonal_pairs': 384, 'off_diagonal': 0, 'max_simultaneous_split_divisors': 0}, {'order': 9, 'phi': 6, 'short_length': 5, 'walk_length': 27, 'split_primes': 9, 'ideals': 54, 'summed_collision_pairs': 2008, 'diagonal_pairs': 1728, 'off_diagonal': 280, 'max_simultaneous_split_divisors': 1}, {'order': 10, 'phi': 4, 'short_length': 3, 'walk_length': 20, 'split_primes': 15, 'ideals': 60, 'summed_collision_pairs': 484, 'diagonal_pairs': 480, 'off_diagonal': 4, 'max_simultaneous_split_divisors': 1}, {'order': 11, 'phi': 10, 'short_length': 6, 'walk_length': 33, 'split_primes': 4, 'ideals': 40, 'summed_collision_pairs': 4672, 'diagonal_pairs': 2560, 'off_diagonal': 2112, 'max_simultaneous_split_divisors': 2}, {'order': 12, 'phi': 4, 'short_length': 3, 'walk_length': 12, 'split_primes': 12, 'ideals': 48, 'summed_collision_pairs': 384, 'diagonal_pairs': 384, 'off_diagonal': 0, 'max_simultaneous_split_divisors': 0}, {'order': 13, 'phi': 12, 'short_length': 6, 'walk_length': 26, 'split_primes': 4, 'ideals': 48, 'summed_collision_pairs': 4412, 'diagonal_pairs': 3072, 'off_diagonal': 1340, 'max_simultaneous_split_divisors': 2}, {'order': 14, 'phi': 6, 'short_length': 5, 'walk_length': 28, 'split_primes': 9, 'ideals': 54, 'summed_collision_pairs': 1896, 'diagonal_pairs': 1728, 'off_diagonal': 168, 'max_simultaneous_split_divisors': 1}, {'order': 15, 'phi': 8, 'short_length': 6, 'walk_length': 30, 'split_primes': 7, 'ideals': 56, 'summed_collision_pairs': 4984, 'diagonal_pairs': 3584, 'off_diagonal': 1400, 'max_simultaneous_split_divisors': 2}]}
+-- even.py
+{
+  "constants": {
+    "strict_entropy_checks": 3,
+    "strict_projection_checks": 3
+  },
+  "identities": {
+    "all_even_inputs_through_12": 5456,
+    "all_ternary_flips_both_wraps": 39050
+  },
+  "orbits": [
+    {
+      "length": 4,
+      "total": 16,
+      "balanced": 6,
+      "balanced_to_own_complement": 6,
+      "balanced_two_classes_only": 0,
+      "balanced_other_signed_ambiguity": 0,
+      "unbalanced_ambiguous": 0,
+      "spin_ambiguous": 0,
+      "binary_ambiguous": 0
+    },
+    {
+      "length": 6,
+      "total": 64,
+      "balanced": 20,
+      "balanced_to_own_complement": 20,
+      "balanced_two_classes_only": 0,
+      "balanced_other_signed_ambiguity": 0,
+      "unbalanced_ambiguous": 0,
+      "spin_ambiguous": 0,
+      "binary_ambiguous": 0
+    },
+    {
+      "length": 8,
+      "total": 256,
+      "balanced": 70,
+      "balanced_to_own_complement": 54,
+      "balanced_two_classes_only": 16,
+      "balanced_other_signed_ambiguity": 0,
+      "unbalanced_ambiguous": 0,
+      "spin_ambiguous": 0,
+      "binary_ambiguous": 16
+    },
+    {
+      "length": 10,
+      "total": 1024,
+      "balanced": 252,
+      "balanced_to_own_complement": 152,
+      "balanced_two_classes_only": 100,
+      "balanced_other_signed_ambiguity": 0,
+      "unbalanced_ambiguous": 0,
+      "spin_ambiguous": 0,
+      "binary_ambiguous": 100
+    },
+    {
+      "length": 12,
+      "total": 4096,
+      "balanced": 924,
+      "balanced_to_own_complement": 372,
+      "balanced_two_classes_only": 552,
+      "balanced_other_signed_ambiguity": 0,
+      "unbalanced_ambiguous": 312,
+      "spin_ambiguous": 312,
+      "binary_ambiguous": 864
+    },
+    {
+      "length": 14,
+      "total": 16384,
+      "balanced": 3432,
+      "balanced_to_own_complement": 912,
+      "balanced_two_classes_only": 2520,
+      "balanced_other_signed_ambiguity": 0,
+      "unbalanced_ambiguous": 1344,
+      "spin_ambiguous": 1344,
+      "binary_ambiguous": 3864
+    },
+    {
+      "length": 16,
+      "total": 65536,
+      "balanced": 12870,
+      "balanced_to_own_complement": 2102,
+      "balanced_two_classes_only": 10384,
+      "balanced_other_signed_ambiguity": 384,
+      "unbalanced_ambiguous": 11200,
+      "spin_ambiguous": 11584,
+      "binary_ambiguous": 21968
+    },
+    {
+      "length": 18,
+      "total": 262144,
+      "balanced": 48620,
+      "balanced_to_own_complement": 4808,
+      "balanced_two_classes_only": 35712,
+      "balanced_other_signed_ambiguity": 8604,
+      "unbalanced_ambiguous": 52812,
+      "spin_ambiguous": 61416,
+      "binary_ambiguous": 97128
+    },
+    {
+      "length": 20,
+      "total": 1048576,
+      "balanced": 184756,
+      "balanced_to_own_complement": 10776,
+      "balanced_two_classes_only": 152620,
+      "balanced_other_signed_ambiguity": 21880,
+      "unbalanced_ambiguous": 234800,
+      "spin_ambiguous": 256680,
+      "binary_ambiguous": 409300
+    },
+    {
+      "length": 22,
+      "total": 4194304,
+      "balanced": 705432,
+      "balanced_to_own_complement": 23872,
+      "balanced_two_classes_only": 609840,
+      "balanced_other_signed_ambiguity": 71940,
+      "unbalanced_ambiguous": 724020,
+      "spin_ambiguous": 795960,
+      "binary_ambiguous": 1405800
+    }
+  ]
+}
+-- third.py
+{
+  "certificates": {
+    "U25_at_276": {
+      "ceiling_at_1e8": 1025555,
+      "claimed_strict_upper_at_1e4": 103
+    },
+    "U25_at_390": {
+      "ceiling_at_1e8": 6774075,
+      "claimed_strict_upper_at_1e4": 678
+    },
+    "large_at_184": {
+      "ceiling_at_1e8": 28591151,
+      "claimed_strict_upper_at_1e4": 2860
+    },
+    "large_at_360": {
+      "ceiling_at_1e8": 29784584,
+      "claimed_strict_upper_at_1e4": 2979
+    }
+  },
+  "triple_words": 37448,
+  "phases": {
+    "total": 137560,
+    "first": 65092,
+    "first_and_second": 19696,
+    "all_three": 17968,
+    "integer_histograms": 17968
+  },
+  "trilinear_cases": 448,
+  "odd_lengths": [
+    {
+      "length": 3,
+      "total": 8,
+      "ambiguous": 0,
+      "maximum_orbits": 1,
+      "distinct_binary_records": 4
+    },
+    {
+      "length": 9,
+      "total": 512,
+      "ambiguous": 0,
+      "maximum_orbits": 1,
+      "distinct_binary_records": 46
+    },
+    {
+      "length": 15,
+      "total": 32768,
+      "ambiguous": 4770,
+      "maximum_orbits": 2,
+      "distinct_binary_records": 1144
+    },
+    {
+      "length": 21,
+      "total": 2097152,
+      "ambiguous": 388878,
+      "maximum_orbits": 4,
+      "distinct_binary_records": 46242
+    }
+  ]
+}
+-- quotients.py
+scale 18446744073709551616
+Q 11 factor 1 h 10 states 254 numerator 19653139462390277199263 strict upper exponent 503/5
+Q 11 factor 1 h 12 states 254 numerator 30244497854713290128516 strict upper exponent 641/5
+strict inequality at Q 11 PASS
+Q 13 factor 1 h 12 states 254 numerator 31192188279050570803656 strict upper exponent 1287/10
+Q 13 factor 1 h 14 states 254 numerator 43409882825627006927515 strict upper exponent 1569/10
+strict inequality at Q 13 PASS
+Q 17 factor 31/30 h 16 states 254 numerator 40318201295738845510807 strict upper exponent 888/5
+Q 17 factor 31/30 h 18 states 254 numerator 49874595726730959878111 strict upper exponent 2053/10
+strict inequality at Q 17 PASS
+Q 19 factor 23/22 h 18 states 254 numerator 44134378277835452219296 strict upper exponent 2021/10
+Q 19 factor 23/22 h 20 states 254 numerator 52672404417903393185066 strict upper exponent 1148/5
+strict inequality at Q 19 PASS
+base 5 1 patterns 51 factor 25/14 upper numerator 73411649955105747896 threshold 73786976294838206464
+base 5 7 patterns 1509893001 factor 60/49 upper numerator 74487159989333841452446 threshold 75557863725914323419136
+base 5 11 patterns 4307041366439901 factor 15/11 upper numerator 18089488919724568675825886 threshold 19342813113834066795298816
+one-coordinate base PASS
+3 x 3 arrays 31
+3 x 3 x 3 arrays 403 direct sum checked against nested bound
+univariate powers PASS
+cycle 15, primitive changes 990 rank checks PASS
+PASS

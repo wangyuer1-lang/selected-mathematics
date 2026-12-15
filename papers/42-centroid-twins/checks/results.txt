@@ -1,0 +1,43 @@
+-- branches.py
+First obstruction by direct cuts of the order-eleven subtrees: [4, 6, 3]
+Quadratic coefficient identities: 120185 above the tree order: 102560
+Direct edge-subset comparisons: 485
+Terminal low-variable identities: 2886
+order      all    sibling condition    local condition
+  1          1                    1                  1
+  2          1                    1                  1
+  3          2                    2                  2
+  4          4                    4                  4
+  5          9                    9                  9
+  6         20                   20                 20
+  7         48                   47                 48
+  8        115                  113                115
+  9        286                  275                286
+ 10        719                  694                719
+ 11       1842                 1741               1841
+ 12       4766                 4521               4763
+ 13      12486                11652              12474
+ 14      32973                30845              32941
+first outside the local condition: (11, (((), (), (), ()), (((),), ((),))))
+Mixed star and stem examples: 325
+assignments 2 0 0 1 0 exceptional pairs removed 0
+assignments 3 3 2 2 0 exceptional pairs removed 0
+assignments 4 9 6 4 0 exceptional pairs removed 0
+assignments 5 24 15 9 0 exceptional pairs removed 0
+assignments 6 58 34 20 0 exceptional pairs removed 0
+assignments 7 146 79 48 0 exceptional pairs removed 0
+assignments 8 369 181 115 0 exceptional pairs removed 0
+assignments 9 970 428 286 0 exceptional pairs removed 0
+assignments 10 2612 1024 719 0 exceptional pairs removed 0
+assignments 11 7231 2508 1842 0 exceptional pairs removed 0
+assignments 12 20468 6227 4765 1 exceptional pairs removed 1
+first obstruction to this test: (2, (((), (), ((),), ((), ()), (((),),)),), (((), (), (), (), (((),),), (((),),)),), ((((),), ((),), ((), ()), ((), ())),))
+assignments 13 59105 15741 12483 3 exceptional pairs removed 3
+first obstruction to this test: (2, ((), ((), (), ((),), ((), ()), (((),),))), ((), ((), (), (), (), (((),),), (((),),))), ((), (((),), ((),), ((), ()), ((), ()))))
+assignments 14 173585 40275 32961 12 exceptional pairs removed 12
+first obstruction to this test: (2, ((), (), ((), (), ((),), ((), ()), (((),),))), ((), (), ((), (), (), (), (((),),), (((),),))), ((), (), (((),), ((),), ((), ()), ((), ()))))
+Complete parameter scan up to order 22, d=2..10 and 0<=m<=d+1
+Eligible targets: 18042 all competitors including targets: 1297416
+PASS
+-- layers.py
+Two missing layers, distinct signatures at orders 2-11 [1, 2, 4, 9, 20, 48, 115, 286, 719, 1842]

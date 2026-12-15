@@ -1,0 +1,1115 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{05C05, 05C31, 05C60}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\wt}[2]{[#1]_{#2}}
+\newcommand{\dif}{\partial}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wtdeg}{\deg_{\rm wt}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\Aut}{\operatorname{Aut}}
+\title{Two identical centroid branches with an unknown remaining forest}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Two identical centroid branches with an unknown remaining forest},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tree has two largest branches at its centroid, both copies
+of a rooted tree \(A\). All other branches are unknown.
+The chromatic symmetric function identifies this tree if,
+at every vertex of \(A\), children of equal subtree order
+have isomorphic rooted subtrees. No bound is imposed on
+their multiplicities. Independently, if the two copies have
+order $d$ and the remaining branches have total order at least
+$d-2$, no condition on the shape of the copies is necessary.
+We give a more general finite test
+allowing unequal shapes of the same order. At the first
+order where two candidates differ, a logarithmic derivative
+recovers sums over vertex orbits. A second difference
+identity recovers sums of squares. A separate argument in
+characteristic two shows why a combined list at the root
+suffices, even while smaller subtrees are still invisible.
+\end{abstract}
+
+\section{The question and a sufficient condition}
+Consider finite unlabelled trees. For each set of edges to
+delete record the partition of the number of vertices given
+by the component orders. Retain the multiplicities of all
+partitions. Encode this table as the polynomial \(U_T\) with
+one factor \(h_i\) for each component of order \(i\).
+For a tree the chromatic symmetric function determines this
+table by Stanley's expansion~\cite[Theorem 2.5]{stanley}.
+By identification we mean uniqueness up to unrooted
+isomorphism among all trees.
+
+\begin{theorem}\label{th:simple}
+Attach two copies of a rooted tree \(A\) of order \(d\ge1\)
+to a new vertex by one edge to each root. Attach an arbitrary
+collection of further rooted trees of orders strictly less
+than \(d\) to the same vertex. Suppose that at each vertex
+of \(A\), any two children with the same number of vertices
+in their descendant subtrees have isomorphic rooted subtrees.
+Then \(U_T\) identifies the resulting tree \(T\).
+\end{theorem}
+
+The additional branches need not satisfy the hypothesis.
+They need not even be known in number. In fact we use only
+the one-edge splits and the partitions with some part
+strictly greater than \(d\).
+
+For example, the hypothesis holds if the children at every
+vertex have all different subtree orders. It also holds when
+a vertex has many children of each of several orders, as
+long as each group consists of copies of one type. The
+stronger criterion below also permits variation within groups.
+
+\subsection{Relation to earlier work}
+OpenAI Codex and Cinna Davis~\cite{twins} gave two criteria
+for the case without additional branches. One uses consecutive
+fringe orders, the other a combined list of children one
+level down. We allow the smaller branches to be unknown and use
+the two centroid identities derived in Section~\ref{sec:base}.
+These yield a second sufficient condition independent of
+Theorem~\ref{th:simple}.
+
+\begin{theorem}\label{th:mass}
+In the construction of Theorem~\ref{th:simple}, remove the
+condition on equal-sized child subtrees. Let $m$ be the sum of
+the orders of all additional branches. If $m\ge d-2$, then $U_T$
+identifies $T$ among all trees.
+\end{theorem}
+
+For example, attach two copies of any rooted tree of order
+$d\ge3$ to a new vertex and add $d-2$ leaves there. The theorem
+applies even if two children of a vertex have the same order
+and different rooted shapes. Conversely, two identical complete
+binary branches of order $d>2$ and no further branch satisfy
+Theorem~\ref{th:simple} outside this mass range. We prove the
+mass criterion first after deriving the identities. For smaller
+$m$ we refine a combined list one order at a time.
+
+\section{A test on a single rooted tree}\label{sec:test}
+For a vertex \(v\) of a rooted tree, let \(s_v\) be the
+order of its subtree including \(v\). Fix an integer
+\(2\le p<d\). Retain the vertices of \(A\) with \(s_v>p\).
+They form a rooted tree \(R\), with weights
+\[
+       b_v=s_v-\sum_{u\text{ child in }R} s_u .
+\]
+Thus \(b_v\) includes \(v\) and the orders of the omitted
+children there. We call \(R\) the tree above \(p\).
+All isomorphisms and automorphisms of such trees preserve
+weights and roots. Orbits below are under \(\Aut R\).
+
+To retain also the vertices with \(s_v=p\), attach \(a_v\)
+new leaves of weight \(p\) at \(v\) and reduce \(b_v\)
+by \(p a_v\), where \(a_v\) is the number of children of
+order \(p\) there in the original tree. A possible
+assignment consists of integers
+\begin{equation}\label{eq:cap}
+   0\le a_v\le c_v=\left\lfloor(b_v-1)/p\right\rfloor.
+\end{equation}
+Every such assignment can occur since unused weight at a
+vertex can be supplied by ordinary leaves. Let
+\[
+       T_v(a)=\sum_{u\text{ in the subtree of }v}a_u .
+\]
+It counts the subtrees of order \(p\) below \(v\).
+The result at this stage is the tree at and above \(p\).
+Its \emph{child list} consists of the weighted subtrees
+at the children of the root, with multiplicity, including
+the new leaves there.
+
+\begin{definition}[Test of two assignments]\label{def:test}
+Let \(a\) be the assignment in \(A\). Consider any two
+assignments \(\beta,\gamma\) satisfying \eqref{eq:cap}, writing
+\(T_v^A,T_v^B,T_v^C\) for the three sets of totals. Require
+\begin{align}
+ \sum_{v\in\OO}(T_v^B+T_v^C)&=2\sum_{v\in\OO}T_v^A
+        &&\text{for every orbit }\OO, \label{eq:mean}\\
+ \sum_{s_v=s}\big((T_v^B)^2+(T_v^C)^2\big)
+     &=2\sum_{s_v=s}(T_v^A)^2
+        &&\text{for every }s>p. \label{eq:variance}
+\end{align}
+The test passes if for every such pair the two child lists
+combined are exactly two copies of the child list for \(a\).
+Apply the test separately for every \(p\).
+\end{definition}
+
+The letters \(\beta,\gamma\) for assignments in this definition refer
+to two copies of the same fixed weighted tree. The capacities
+in \eqref{eq:cap} are computed before any assignment.
+
+\begin{theorem}[Two assignments]\label{th:general}
+The conclusion of Theorem~\ref{th:simple} holds if \(A\)
+passes the test in Definition~\ref{def:test} for all
+\(2\le p<d\).
+\end{theorem}
+The test does not involve the unknown smaller branches. It
+is a sufficient test, so failure need not give an example of
+two trees with equal tables.
+
+\begin{corollary}[A local test]\label{cor:local}
+The following conditions at every step \(p\) suffice.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On each orbit the totals \(T_v^A\) vary by at most one.
+Call an orbit variable if both values occur.
+\item For every \emph{nonroot} vertex \(v\) the children of
+\(v\) meet at most one variable orbit. If they meet one,
+then throughout the orbit of \(v\), either all the direct
+counts \(a_u\) vanish or all equal their capacities \(c_u\).
+\end{enumerate}
+There is no condition \textup{(ii)} at the root.
+\end{corollary}
+\begin{proof}
+Among integers of fixed sum the sum of squares is minimized
+precisely when all values differ by at most one. By
+\eqref{eq:mean} and (i), the contribution from each orbit
+on the left of \eqref{eq:variance} is at least the
+corresponding right-hand contribution. Each orbit has a
+fixed \(s_v\), so equality holds separately on every orbit.
+Thus the multiset of totals on the two copies of each
+orbit is already known.
+
+Orbit sums of the direct counts are known too, by subtracting
+the children's totals. Hence an extreme choice in (ii)
+holds on both copies. Given the total at a nonroot vertex,
+we can determine the refined subtree there by induction from
+the leaves. If the children's totals are all fixed, subtract
+them to find its direct count. Otherwise the direct count
+is fixed at the extreme and all but one child group have
+fixed totals. The remaining group takes two consecutive
+values with known sum, determining their multiplicities.
+Children in the same orbit at this vertex have identical
+old subtrees, so they can be permuted arbitrarily. This
+proves the induction. At the root the two copies together
+supply the total multiset for each child group and the total
+number of new leaves. That is the required combined list.
+\end{proof}
+
+\begin{proof}[Deduction of Theorem~\ref{th:simple}]
+Under its hypothesis every symmetry of \(R\) is realized by
+a symmetry of \(A\) on the retained vertices. Indeed a
+permutation of identical retained branches permutes
+children of the same order, which have isomorphic full
+subtrees. Continue recursively inside them. Thus every
+orbit has constant \(T_v^A\), and Corollary~\ref{cor:local}
+applies.
+\end{proof}
+
+\begin{example}\label{ex:mix}
+Fix \(q\ge2\). At the root of \(A\) attach arbitrarily many
+copies of each of two rooted trees of order \(q+1\), a star
+rooted at its center and a unary root above a star of order
+\(q\) rooted at its center. At \(p=q\) the old children form
+one orbit, with totals zero and one. Their parent is the
+root. At lower thresholds the two shapes are already
+distinguished. The local test passes. Taking \(q\ge 11\)
+and many copies allows arbitrarily many occurrences of
+large equal orders with unequal shapes.
+\end{example}
+
+\section{The two identities at the centroid}\label{sec:base}
+Give \(h_i\) weight \(i\). Use \(\wt{P}{j}\) for the part
+of weight \(j\) and \(\tau_j P\) for truncation through
+\(j\). Unless otherwise stated coefficients are rational.
+All inverses and logarithms used below are formal at a
+constant term of one.
+
+On a rooted tree \(D\) of order \(a\), define \(P_D\) by
+omitting the variable of the root component in each summand
+of \(U_D\). Write \(Q_D=P_D+U_D\). If \(J\) runs over the
+child subtrees then
+\begin{equation}\label{eq:Q}
+ P_D=\prod_J Q_J,\qquad
+ U_D=\wt{\big(\sum_{i\ge1} h_i\big)P_D}{a}.
+\end{equation}
+In the first formula keep or cut each attachment edge.
+In the second, restore the missing order. For a forest
+take the product of its \(Q\)'s. The polynomial \(Q_D\)
+has weight degree \(a\), constant term one and just one
+term involving \(h_a\), namely \(h_a\).
+
+Setting \(h_i=0\) for \(i\le p\) will be called projection
+above \(p\). Projection at and above \(p\) sets \(h_i=0\)
+for \(i<p\). Under either projection, every subtree below
+the cutoff contributes the unit. The remaining recursions
+are \eqref{eq:Q} with the weights of the retained tree,
+since each omitted branch stays in the root component of
+its attachment. For retained order \(a\), the projected
+\(Q_D\) is still irreducible, being monic of degree one in
+\(h_a\). Removing its part of weight \(a\) gives the projected
+child product, whose factors identify the weighted children.
+Subtraction gives the residual root weight. By induction, the
+projected polynomial and the retained tree determine each
+other. This works over both \(\mathbb Q\) and \(\FF_2\).
+The tree at and above two determines the whole unweighted
+tree by restoring leaves. A non-retained component of a
+forest at that stage is a singleton, and their number follows
+from the prescribed total order.
+
+Write \(F\) for the product of the smaller branches of
+\(T\), of total order \(m\). The one-edge cuts show that
+the greatest smaller side is \(d\), with multiplicity two,
+and the total order is \(n=2d+m+1\). Since there is no
+equal split, a competitor has a unique centroid. Orient
+edges away from it. The smaller sides are the descendant
+subtrees, and those of maximum order are direct branches.
+Write \(B,C\) for these two in the competitor, and \(G\)
+for the product of its other branches. A component larger
+than \(d\) must contain the centroid. Its variable can
+therefore be removed to read off each weight \(i\) of the
+centroid product when \(n-i>d\). This gives
+\begin{equation}\label{eq:obs}
+     \tau_{d+m}(Q_B Q_C G)=\tau_{d+m}(Q_A^2 F).
+\end{equation}
+The logarithmic derivative in \(h_d\) gives
+\begin{equation}\label{eq:inv}
+    \tau_m(1/Q_B+1/Q_C)=\tau_m(2/Q_A).
+\end{equation}
+All coefficients in these two identities are integers.
+
+
+\subsection{Two missing weight layers}
+
+\begin{lemma}\label{lem:twolayers}
+For a rooted tree $D$ of known order $d\ge2$, the truncation
+$\tau_{d-2}Q_D$ determines $D$, both over $\mathbb Q$ and over
+$\FF_2$.
+\end{lemma}
+\begin{proof}
+We give the specialization and factorization, related over
+the rationals to the layer argument in~\cite{layers}.
+For a connected vertex set $W$ containing the root let
+$\partial W$ be the edges with just one end in $W$. Put
+\[
+        S_D(y,z)=\sum_W y^{|W|}z^{|\partial W|}.
+\]
+In the part of $P_D$ of weight $j$, substitute
+$h_i=z(1-z)^{i-1}$ and multiply the result by $y^{d-j}$.
+Summing over $j$ gives $S_D$. Indeed, for a fixed root
+component $W$, each outside tree of order $l$ contributes,
+on summing over its internal cuts,
+\[
+          \sum_{q=0}^{l-1}\binom{l-1}q
+                   z^{q+1}(1-z)^{l-q-1}=z.
+\]
+There is one such tree per edge of $\partial W$. Since $U_D$
+is homogeneous of weight $d$, the stated truncation of $Q_D$
+therefore gives all terms of $S_D$ in degrees at least two
+in $y$. There is no constant term in $y$.
+
+The recursion $S_D=y\prod_J(z+S_J)$ over child subtrees gives
+$S_D(1-z,z)=1-z$ by induction. Substitution determines the
+missing coefficient of $y$, since $1-z$ is nonzero in both
+polynomial rings. Each $z+S_J$ is monic in $y$. Modulo $z$
+it reduces to $y^{|J|}$, and its constant coefficient in $y$
+is exactly $z$. Eisenstein at the prime $z$ and unique
+factorization recover the multiset of the $S_J$. Repeating
+at the children recovers the tree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mass}]
+For $d=1$ the one-edge splits already force the three-vertex
+path. Otherwise reduce \eqref{eq:inv} modulo two. Inversion
+preserves equality through weight $m$ for series with constant
+term one. Thus $Q_B$ and $Q_C$ agree through $m$ modulo two.
+Lemma~\ref{lem:twolayers} gives $B=C$. Returning to
+\eqref{eq:inv} over the rationals and dividing by two gives
+$B=C=A$ by the same lemma. Cancel $Q_A^2$ in \eqref{eq:obs}
+to obtain $G=F$ through weight $d+m$, which is a full equality
+since the weight degrees are at most $m$. Factorization recovers
+the smaller forest as well.
+\end{proof}
+
+For the rest of the proof we may assume $m<d$. We prove
+the order-by-order condition without using the stronger mass
+cutoff in the preceding lemma.
+
+\subsection{The induction}
+Assume at a step \(p\) that \(A,B,C\) have the same tree
+\(R\) above \(p\), and \(F,G\) agree after projection
+above \(p\). This holds initially for \(p=d-1\), since
+each of \(A,B,C\) then retains just the root with weight
+\(d\), and all smaller branches vanish into units.
+For \(d\le2\) there is just one possible rooted shape of
+order \(d\), so \eqref{eq:obs} already gives the result.
+
+We will prove \eqref{eq:mean} and \eqref{eq:variance}
+without any hypotheses on the distribution of subtree
+orders within \(A\). The test will then yield the combined
+list. Section~\ref{sec:allocation} shows that this list
+uniquely determines the allocation at this step.
+
+\section{First derivatives and orbits}\label{sec:first}
+Keep the variables of index greater than \(p\), set those
+below \(p\) to zero and denote \(h_p\) by \(x\).
+A subscript \(i\) on a polynomial in this section denotes
+the coefficient of \(x^i\). Use \(Q\) for the common
+constant part of \(Q_A,Q_B,Q_C\) in \(x\), and \(F_0=G_0\)
+for that of the smaller products. Write
+\[
+      N_D=[x]Q_D,\quad
+      \Delta N=N_B+N_C-2N_A .
+\]
+
+\begin{lemma}\label{lem:first}
+At the current step \(\Delta N=0\) and \(F_1=G_1\) as
+polynomials. In \(B,C\) taken together the direct counts
+of new leaves, summed over each old vertex orbit, equal
+twice the corresponding sums in \(A\). The analogous orbit
+sums are equal in the two smaller forests.
+In particular \eqref{eq:mean} holds.
+\end{lemma}
+\begin{proof}
+Take the coefficient of \(x\) in the logarithmic difference
+of \eqref{eq:obs}. It has the form
+\begin{equation}\label{eq:fractions}
+       \frac{\Delta N}{Q}
+           +\sum_J\frac{L_J}{Q_J^0}+e .
+\end{equation}
+The sum uses distinct retained rooted types in the smaller
+forests, \(Q_J^0\) their polynomials above \(p\), and \(L_J\)
+the difference of the sums of first coefficients for each
+type. A whole branch of order \(p\) contributes one to
+the first coefficient of its logarithm. The signed number
+of such branches is \(e\). We know \eqref{eq:fractions}
+is zero through weight \(d+m-p\).
+
+The distinct denominators have total degree at most \(d+m\)
+in weight. If \(e\ne0\), the total is at most \(d+m-p\),
+since a forest containing a whole branch of order \(p\)
+has at least that much order outside its retained trees.
+Each numerator has degree at most its denominator's degree
+minus \(p\). Thus after clearing denominators the numerator
+is zero exactly. Reduction modulo each irreducible
+denominator gives \(\Delta N=L_J=0\), and then \(e=0\).
+This also proves \(F_1=G_1\).
+
+In one fixed group of identical old rooted trees, suppose
+the signed sum of the first coefficients vanishes and the
+two lists have equal cardinality. The part in weights below
+the root order minus \(p\) is the sum of the first
+coefficients of their \(P\)'s. Divide by the common
+projected \(P\). The result is the difference in direct
+counts at the roots plus a sum of fractions for the groups
+of identical old children. As before, reduction modulo the
+distinct child factors gives zero for each numerator, and
+the constant difference is zero. Recursing down the tree
+gives exactly the vertex orbits, since siblings with the
+same weighted rooted type can be permuted arbitrarily.
+Summing direct counts over descendants proves
+\eqref{eq:mean}. Indeed each vertex orbit below a fixed
+orbit has a unique ancestor in it at the specified depth.
+\end{proof}
+
+\section{A second difference in subtree order}\label{sec:second}
+We give a coefficient formula for an arbitrary comparison
+of two forests with identical retained trees above \(p\)
+and equal orbit sums of direct counts. Use \(\Delta\)
+to denote the difference of sums over the two forests.
+Set
+\[
+             D_s=\Delta\sum_{v:s_v=s}T_v^2\qquad(s>p),
+\]
+with zero outside the range of subtree orders.
+Write \(Q_{\mathcal B}\) for the product of a forest.
+
+\begin{lemma}\label{lem:second}
+For every \(j>p\),
+\begin{equation}\label{eq:diff}
+  2[x^2h_j]\Delta\log Q_{\mathcal B}
+       =D_j-2D_{j+p}+D_{j+2p}.
+\end{equation}
+Here the coefficient uses no other variables.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:Q} the logarithm is a sum over vertices \(v\)
+of \(\log(1+U_v/P_v)\), using the rooted subtree there.
+Vertices of order at most \(p\) cannot contribute. After
+differentiation in \(h_j\), set all variables except \(x\)
+to zero. The summand becomes
+\[
+       \frac{\dif_j U_v}{Q_v}
+        -\frac{U_v\,\dif_j P_v}{P_v Q_v}.
+\]
+Let \(c_i(v)\) be the number of proper descendant
+subtrees of order \(i\) at \(v\). For \(s_v>p\) put
+\(\sigma_v=\sum_{u\text{ below or equal to }v,\ s_u=2p} T_u\).
+We have
+\[
+   Q_v=1+T_v x+\left(\binom{T_v}{2}+\sigma_v\right)x^2
+                    +O(x^3).
+\]
+Indeed two \(p\)-blocks outside the root component arise
+either as two separate \(p\)-subtrees or by dividing off a
+\(2p\)-subtree and splitting it. A split of the latter at
+\(v\) itself contributes through \(U_v\). Also \(U_v\)
+has no term below \(x^2\), and that coefficient is \(T_v\)
+if \(s_v=2p\), zero otherwise. Hence the second fraction
+has \(x^2\)-coefficient linear in the totals.
+
+For the first fraction, through order two the only
+possibilities for \(\dif_j U_v\) have \(s_v=j,j+p,j+2p\).
+The first gives \(1\), the second \(x(T_v+c_j(v))\).
+The last gives \(x^2\) times
+\begin{equation}\label{eq:three}
+ \binom{T_v}{2}+\sigma_v+T_v c_j(v)
+       -\sum_{u:s_u=j}T_u
+       +\sum_{u:s_u=j+p}\big(T_u+c_j(u)\big),
+\end{equation}
+where both sums are within the subtree at \(v\).
+If the root is in the \(j\)-block, the two \(p\)-blocks
+give the first two terms. If it is in a \(p\)-block,
+a separate \(j\)-subtree and \(p\)-subtree give the product
+with nested choices removed. The last sum instead cuts
+off a single subtree of order \(j+p\) and divides it.
+
+Dividing by \(Q_v\), the quadratic parts in the three
+cases are respectively \(T_v^2/2,-T_v^2,T_v^2/2\).
+Every term of lower degree cancels upon summation and
+subtraction. Its coefficients are fixed by the old
+weighted forest and constant on each orbit, and the
+sums of the totals agree there. This proves \eqref{eq:diff}.
+\end{proof}
+
+\section{Determining the sums of squares}\label{sec:var}
+Use \(D_s\) for \(B,C\) together minus two copies of \(A\),
+and \(D_s^0\) for the difference from the smaller forests.
+For \(p<s\le2p\) both are zero. Indeed \(T_v\) there is
+zero or one, since two distinct \(p\)-subtrees and their
+proper ancestor would need at least \(2p+1\) vertices.
+Apply Lemma~\ref{lem:first}. At the root, with \(t\) the
+total for \(B\) minus that for \(A\), we have
+\[
+                         D_d=2t^2 .
+\]
+
+\begin{proposition}\label{prop:var}
+For every \(s>p\), \(D_s=0\).
+\end{proposition}
+\begin{proof}
+First suppose \(m\ge2p\).
+Equations \eqref{eq:obs} and \eqref{eq:diff} give
+\[
+     (D+D^0)_j-2(D+D^0)_{j+p}+(D+D^0)_{j+2p}=0
+                       \qquad(p<j\le d).
+\]
+Starting above \(d\), downward substitution gives \(D+D^0=0\).
+Since \(D_d^0=0\), this implies \(t=0\).
+
+We now separate the smaller forest. In the notation of
+Section~\ref{sec:first} let
+\(N=N_B-N_A=-(N_C-N_A)\) and
+\(K=[x^2](Q_B+Q_C-2Q_A)\).
+Taking the coefficient of \(x^2\) in \eqref{eq:inv} gives
+\[
+             -K/Q^2+2N^2/Q^3=0
+                  \quad\text{through weight }m-2p.
+\]
+Consequently, through that same weight,
+\[
+ [x^2]\log(Q_BQ_C/Q_A^2)
+                =K/Q-N^2/Q^2=N^2/Q^2 .
+\]
+The last series has no constant or linear monomials in
+the remaining variables, since the constant of \(N\)
+is \(t=0\). By \eqref{eq:obs} the same vanishing through
+weight \(m-2p\) holds for
+\([x^2]\log(G/F)=(G_2-F_2)/F_0\). Since \(G_2-F_2\)
+has weight degree at most \(m-2p\), its constant and linear
+terms vanish exactly. So \(D^0\) satisfies the homogeneous
+recurrence \eqref{eq:diff} at all \(j>p\) and is zero.
+This proves the proposition for \(m\ge2p\).
+
+If \(m<2p\), both \(F_2,G_2\) vanish, hence
+\([x^2]\log(G/F)=0\) by Lemma~\ref{lem:first}. In particular
+\begin{equation}\label{eq:rec}
+  D_j-2D_{j+p}+D_{j+2p}=0\qquad(p<j\le d+m-2p).
+\end{equation}
+When \(d\le2p\) we already have the assertion. Let \(d>2p\).
+Any order \(s\ge d-p\) that occurs has just one vertex
+of that order, as \(s>d/2\). The outside has at most
+\(p\) vertices including the root when the subtree is
+proper. No \(p\)-subtree can be outside. Thus for
+\(d-p\le s\le d\), \(D_s\) is either zero or \(D_d\).
+
+For \(p\le m<2p\), take \(j=d-p\) in \eqref{eq:rec}.
+This gives \(D_{d-p}=2D_d\), forcing \(D_d=0\).
+For \(m<p\) and \(d>3p\), consider the progression
+\(d,d-p,d-2p,\ldots\) ending in \((p,2p]\).
+Its second differences vanish and its last value is zero.
+Its second value is either zero or the first, and there
+are at least three values. Hence the first is zero.
+In either case, once \(D_d=0\), each residue progression
+in \((p,d]\) has zero first and last values, by the
+bottom and top observations. Equation \eqref{eq:rec} then
+makes each entire progression zero.
+
+It remains to rule out \(t\ne0\) when \(m<p\) and
+\(2p<d\le3p\). This is done in the next lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal}
+In the remaining case \(m<p,\ 2p<d\le3p\) we also have
+\(t=0\).
+\end{lemma}
+\begin{proof}
+The root totals belong to \(\{0,1,2\}\). If they differ
+then, after interchanging the two copies, the totals in
+\(B,C,A\) are \(2,0,1\). In their common tree above \(p\),
+take the smallest subtree of order greater than \(d-p\),
+rooted at \(u\). The orders greater than \(d-p\) form a
+single chain. The subtree contains every \(p\)-subtree,
+as the outside has fewer than \(p\) vertices. Its order
+must therefore be \(a=2p+j\), \(1\le j\le p\). Every
+child has order at most \(d-p\le2p\), and so contains at
+most one \(p\)-subtree. In \(B\) the complement of any
+such child inside the subtree at \(u\) includes at least
+one \(p\)-subtree and \(u\). Hence all children have
+order strictly less than \(p+j\). This bound transfers
+to the other copies, since all orders above \(p\) agree.
+
+Use the original variables, including those below \(p\).
+For terms containing \(h_p\) of weight at most \(a\), the
+logarithmic identity \eqref{eq:obs} involves only
+\(\log Q_{B_u},\log Q_{C_u},2\log Q_{A_u}\).
+The smaller forests and branches outside the subtree
+cannot supply \(h_p\), and a term from an ancestor's
+\(\log(1+U_v/P_v)\) starts above weight \(a\).
+
+First let \(j<p\). For each child \(W\) of \(u\) put
+\(c_W=[h_p]Q_W\in\{0,1\}\) and
+\(e_W=[h_j]Q_W\). Its order is below \(p+j\) and \(2p\).
+Thus the two coefficients of \(\log Q_W\) at
+\(h_p h_j\) and \(h_p^2h_j\) are \(-c_W e_W\)
+and \(c_W^2 e_W\), respectively.
+Their sum is zero. At \(u\) itself the only contribution
+to this sum is \([h_p^2h_j]U_u\). Write \(T=T_u\).
+Directly counting the three blocks gives
+\[
+        [h_p^2h_j]U_u=\binom{T}{2}
+                  +T\sum_W e_W-\sum_W c_W e_W .
+\]
+If the root is in the \(j\)-block we choose the two
+\(p\)-subtrees. Otherwise choose the \(p\)- and \(j\)-subtrees
+in different children, as no one child can supply both.
+The bound on child orders also excludes nested cuts
+through a subtree of order \(2p\) or \(p+j\).
+
+The sums \(\sum c_W e_W\) cancel in the signed comparison
+by the separate coefficient of \(h_p h_j\). The middle
+terms give an even integer since the two candidate totals
+are \(2,0\). But the first terms give one, a contradiction.
+
+For \(j=p\) compare \([h_p^3]\log Q\).
+Each child now contributes \(c_W^3/3=c_W/3\), cancelling
+in the signed sum by the root totals. The contribution
+from \(U_u\) is \(\binom{T}{2}\), again giving one in the
+difference. This completes the proof.
+\end{proof}
+
+\section{Recovering the allocation at the root}\label{sec:allocation}
+Assume the test passes at this step. Lemma~\ref{lem:first}
+and Proposition~\ref{prop:var} show that the two refined
+child lists together are two copies of the target list.
+We show that each list separately is the target list.
+A point of the proof is that the root weight left over
+after the visible children need not yet be known in either
+copy.
+
+Use a bar for projection at and above \(p\). Then
+\begin{equation}\label{eq:child}
+     \overline P_B\overline P_C=\overline P_A^2,\qquad
+     \overline F=\overline G .
+\end{equation}
+The first equality is the combined-list assertion. The
+second follows by using \eqref{eq:obs} through \(d-1\),
+cancelling the common product and using \(m<d\).
+In weight \(d\) we thus also have
+\begin{equation}\label{eq:tops}
+       \overline U_B+\overline U_C=2\overline U_A.
+\end{equation}
+
+\begin{lemma}\label{lem:lift}
+Under the induction hypothesis and \eqref{eq:child},
+the trees \(B,C,A\) at and above \(p\) are isomorphic.
+\end{lemma}
+\begin{proof}
+We work over \(\FF_2\). By the combined list, write
+\(\overline P_B=L R_1^2,\ \overline P_C=L R_2^2\),
+taking the common multiplicities into \(L\). The other
+multiplicities are even. Suppose \(R_1\ne R_2\).
+Let \(r\) be the first weight of \(R_1+R_2\).
+Then \(r>0\) and the first weight of
+\(\overline P_B+\overline P_C\) is \(2r\).
+Put \(j=d-2r\ge1\), since \(2r\le d-1\).
+We use \(\dot H=\overline{\dif_{h_j}H}\) for any
+polynomial \(H\). The derivative is taken \emph{before}
+projection, even when \(j<p\).
+
+We claim
+\begin{equation}\label{eq:claim}
+                \dot P_B+\dot P_C
+                  \text{ has no terms of weight below }2r.
+\end{equation}
+If \(j\ge p\), the derivative commutes with projection and
+kills the square, giving the claim directly. Assume \(j<p\).
+
+First the smaller forests may be eliminated even in this
+direction. From \eqref{eq:inv} over \(\FF_2\),
+\(Q_B=Q_C\) through \(m\). Thus \eqref{eq:obs} implies
+\(FG\) is a square through \(m\), by multiplying by \(F\)
+and dividing by a square unit. It follows that
+\(\dif_{h_j}(FG)\) vanishes through \(m-j\).
+Using \(\overline F=\overline G\), this gives
+\(\dot F=\dot G\) exactly, since each has degree at most
+\(m-j\), and both vanish if \(j>m\).
+Differentiate \eqref{eq:obs} through weight \(d\) before
+projecting. The differentiated smaller-factor terms cancel
+through \(d-j\), since the two original products of the
+large factors agree through \(d\) after projection.
+Dividing by the projected common unit gives
+\begin{equation}\label{eq:dlog}
+             \dot P_B/\overline P_B+\dot P_C/\overline P_C
+                    =0 \quad\text{through }d-1-j.
+\end{equation}
+Here we used the identity one weight below the possible
+contribution of the differentiated \(U\)'s.
+
+It remains to turn \eqref{eq:dlog} into an exact identity.
+If \(L\) contained any retained factor, its degree would be
+at least \(p\), giving \(2r\le d-1-p\), contrary to \(j<p\).
+So \(L=1\). Put \(e_i=\wtdeg R_i\). We have
+\[
+    \max(e_1,e_2)\le (d-1)/2,\qquad \max(e_1,e_2)\ge r .
+\]
+The difference \(e_1-e_2\) is a multiple of \(p\).
+Indeed all children of order greater than \(p\) have
+the same list of orders in \(B,C\) by the induction
+hypothesis. These multiplicities are even in each, so
+halving them still gives identical contributions, and
+the other retained orders are \(p\).
+
+The left of \eqref{eq:dlog} is a sum of fractions with
+distinct retained child polynomials as denominators, plus
+a possible constant from hidden children. Logarithmic
+differentiation uses each distinct denominator only once.
+Their total degree \(D\) is at most \(e_1+e_2\). The
+numerator in each proper fraction has degree at most
+its denominator degree minus \(j\). If \(e_1\ne e_2\), then
+\[
+            D\le 2\max(e_1,e_2)-p\le d-1-j .
+\]
+If \(e_1=e_2\), the total order of hidden children at
+either root is \(d-1-2e_i\le j-1\). None can contribute a
+constant to the derivative, so the cleared numerator has
+degree at most \(D-j\le d-1-j\).
+Either way, \eqref{eq:dlog} holds exactly. Multiplying the
+common logarithmic derivative by
+\(\overline P_B+\overline P_C\) proves \eqref{eq:claim}.
+
+Finally differentiate the restoring formula \eqref{eq:Q}.
+In \(\dot U_B+\dot U_C\), the derivative on the restoring
+variable gives \(\wt{\overline P_B+\overline P_C}{2r}\),
+which is nonzero. The remaining contribution vanishes by
+\eqref{eq:claim}, since the restoring variable has positive
+weight. But the differentiated version of \eqref{eq:obs}
+through \(d-j\), with the smaller terms cancelled, gives
+\(\dot U_B+\dot U_C=0\) if \(j<p\).
+Indeed the derivative of \(P_B P_C\) is already zero after
+projection by the exact version of \eqref{eq:dlog}, and
+a term with an undifferentiated \(U\) has weight at least
+\(d\). For \(j\ge p\) the same vanishing follows directly
+from \eqref{eq:tops} in characteristic two. This contradiction
+proves \(R_1=R_2\).
+
+The projected child factors identify the weighted children
+also over \(\FF_2\). Thus the two lists are identical and
+their combined multiplicities over the integers give the
+target list. Subtraction from \(d\) fixes each root weight.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:general}]
+Equations \eqref{eq:child} and Lemma~\ref{lem:lift} give both
+induction hypotheses at the next step. At and above two,
+restore all ordinary leaves and the missing singleton
+branches as in Section~\ref{sec:base}. This determines the
+entire tree.
+\end{proof}
+
+
+\subsection{Testing the first discrepancy below the root}
+At a vertex orbit \(\OO\) of the tree above \(p\), collect
+the refined subtrees rooted at its vertices, including their
+new weights. Call the orbit \emph{different} if this multiset
+on the two candidates differs from twice the target multiset.
+If any orbit is different, take the least subtree order \(s\)
+at such an orbit.
+
+\begin{proposition}\label{prop:extension}
+In Definition~\ref{def:test} one may also discard a pair
+of assignments under the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At order \(s\) there is just one different orbit and
+it has just one vertex in the old tree.
+\item Either \(p=2\), or the two refined subtrees there
+share at least one rooted child type of order at least \(p\).
+\end{enumerate}
+Consequently Theorem~\ref{th:general} still holds with this
+relaxed test.
+\end{proposition}
+\begin{proof}
+For \(p>2\) project at and above \(p\). For \(p=2\) retain
+\emph{all} variables, restoring leaves from the weights.
+In the latter case the recorded refinements determine the
+actual unweighted trees. Denote the subtrees on the
+exceptional orbit by \(X,Y,Z\) in \(B,C,A\) respectively.
+
+At each orbit of order \(s\) the combined list of children
+is the doubled target list. Indeed, each old child orbit
+has order below \(s\) and has parents in a single orbit.
+The new leaves of order \(p\) match in total by
+Lemma~\ref{lem:first}. In the unprojected case the total
+number of additional leaves of order one then follows by
+subtracting child orders from the available order.
+The same argument applies to all other parent orbits
+when only their children of orders below \(s\) are counted,
+with one detail for ordinary leaves. For any parent orbit
+the total number of ordinary leaves at \(p=2\) follows from
+the old weights and the total new count on it.
+
+Expand \eqref{eq:Q} from the roots down to all vertices
+of order \(s\), ignoring the \(U\)'s at greater orders.
+This is exact through weight \(s\). Every factor from a
+child of order below \(s\) directly attached above the
+boundary matches in aggregate by the preceding paragraph.
+Every factor of order \(s\) also matches except at the
+specified orbit. Thus \(Q_BQ_C=Q_A^2\) through \(s-1\),
+and the difference at \(s\) is precisely \(U_X+U_Y-2U_Z\),
+in the chosen variables.
+
+Work over \(\FF_2\). If \(m<s\), the equality through \(s-1\)
+and \eqref{eq:obs} give \(F=G\) in these variables. Thus
+the difference at \(s\) vanishes. If \(m\ge s\), then
+\eqref{eq:inv} gives \(Q_B=Q_C\) through \(s\), so the
+difference at \(s\) is a square. In both cases
+\(U_X+U_Y\) is a square.
+
+As in Lemma~\ref{lem:lift}, write
+\(P_X=L R_1^2,\ P_Y=L R_2^2\). Distinct lists would give
+a first weight \(2r\le s-1-\wtdeg L\) for \(P_X+P_Y\).
+Then \(j=s-2r\) is available, since either all variables
+are retained or \(\wtdeg L\ge p\). Differentiation of the
+restoring formula for \(U_X+U_Y\) in \(h_j\) gives the
+nonzero part of weight \(2r\) of \(P_X+P_Y\). Indeed,
+\(\dif_j(P_X+P_Y)=(\dif_j L)(R_1+R_2)^2\) starts no lower
+than \(2r\). This contradicts the square condition. Equal
+lists force \(X=Y=Z\) in the refinement, contradicting the
+choice of the orbit.
+\end{proof}
+
+\section{Examples, limits and checks}
+For illustration, take the rooted tree of order eleven whose
+children are a star of order five rooted at its center and
+a root having two children of order two. At \(p=2\) the two
+old children have totals zero and two. The local condition
+fails. But their four totals in a competing pair, say \(t_i\),
+must satisfy
+\(\sum t_i=4,\ \sum t_i^2=8,\ 0\le t_i\le2\).
+Hence two are zero and two are two. These values determine
+the corresponding weighted children. The test of two
+assignments succeeds at this step.
+
+There is an obstruction to the test itself at order twelve.
+Write \(o\) for a single vertex, \(u\) for a path of order
+two, \(v\) for a cherry and \(w\) for a path of order three
+rooted at one end. Parentheses make a new root with the
+indicated children. Take
+\[
+ A=\big((o,o,u,v,w)\big),\qquad
+ B=\big((o,o,o,o,w,w)\big),\qquad
+ C=\big((u,u,v,v)\big).
+\]
+At \(p=2\) all three have a unary root above a vertex of
+weight five with two children of weight three, before the
+two-vertex subtrees are restored. The two upper vertices
+each have total two. The two lower vertices have totals
+\(0,1\) in \(A\), \(1,1\) in \(B\), and \(0,0\) in \(C\).
+Both equations of the test hold, but the refined child
+lists at the unary roots do not match in combination.
+The discrepancy first occurs at the single vertex of
+order eleven. Proposition~\ref{prop:extension} therefore
+rules out this pair.
+
+
+Here one can see the obstruction without computing any large
+polynomials. At the three vertices of order eleven consider
+the partition \(3,3,3,1,1\). Its counts are
+\[
+        \begin{array}{c|ccc}
+             & A & B & C\\ \hline
+        \text{two single leaves cut off} &3&6&1\\
+        \text{a detached two-vertex path split} &1&0&2\\ \hline
+        \text{total}&4&6&3
+        \end{array}
+\]
+The root of the eleven-vertex subtree must lie in a
+three-vertex block. The other two such blocks must be
+the two entire children of order three. To leave three
+vertices at the root, either detach two individual leaves
+or detach and split a child of order two. This gives the
+two rows of the table. The change \(6+3-2\cdot4=1\)
+is odd. In particular its monomial cannot be present in a
+square modulo two. This exhibits the contradiction at the
+boundary even though the first two moments are equal.
+
+\subsection{Finite checks}
+
+The accompanying program enumerates all rooted tree shapes
+through order fourteen. In the last column it tries all
+pairs of refinements of the same older tree satisfying the
+two moment constraints. The first three columns after the
+order give the number of shapes and the numbers satisfying
+the two simpler conditions.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Order & All & Theorem~\ref{th:simple} & Corollary~\ref{cor:local}
+    & Theorem~\ref{th:general} \\
+\midrule
+ 7 & 48 & 47 & 48 & 48 \\
+ 8 & 115 & 113 & 115 & 115 \\
+ 9 & 286 & 275 & 286 & 286 \\
+10 & 719 & 694 & 719 & 719 \\
+11 & 1842 & 1741 & 1841 & 1842 \\
+12 & 4766 & 4521 & 4763 & 4765 \\
+13 & 12486 & 11652 & 12474 & 12483 \\
+14 & 32973 & 30845 & 32941 & 32961 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All shapes through order six satisfy the simplest condition.
+Proposition~\ref{prop:extension} covers every exception to
+the last column in this range through fourteen. In each
+case the discrepancy first occurs at a singleton at \(p=2\).
+These counts describe the reach of the tests and do not
+purport to extend the known order range of exhaustive checks
+of Stanley's conjecture.
+
+The program compares the expansion used for \eqref{eq:diff}
+with direct logarithm coefficients in 120,185 cases and
+checks the terminal identities on 2,886 rooted examples.
+It also verifies the separation required by \eqref{eq:obs}
+in a finite parameter range, with 18,042 targets and
+1,297,416 possible selections of the rival branches,
+including the targets. It uses \(2\le d\le10,\ 0\le m\le d+1\)
+and \(2d+m+1\le22\).
+This separate check tests a fixed integer evaluation with
+weights retained. Different values certify a difference.
+The proofs do not depend on these computations.
+
+
+The additional truncation check builds the polynomials by
+keeping or cutting the edges below the root. For each order
+from two through eleven it checks that the odd coefficients
+through weight $d-2$ distinguish all rooted tree types at that
+order. The lemma holds in all orders by factorization.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{stanley} R.~P.~Stanley.
+\href{https://doi.org/10.1006/aima.1995.1020}{A symmetric
+function generalization of the chromatic polynomial of a graph}.
+\emph{Advances in Mathematics} 111 (1995), 166--194.
+\bibitem{twins} OpenAI Codex and
+\href{https://itsdavis.com/}{Cinna Davis}.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/two-branches/}{Recognizing trees with two copies of a rooted branch}.
+Public research note, 2026.
+\bibitem{layers}
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/centroid-layers/}{Three ways to identify a tree at its centroid}.
+Solved conjectures, public research note, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1419 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{43A75, 11B13, 20K01, 94A12}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{plain}
+\setlist{leftmargin=1.8em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\GG}{\Gamma}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\vv}[1]{\overline{#1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\st}{\operatorname{Stab}}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\title{Sharp Fourier density bounds and stability for reflection-averaged correlations}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Sharp Fourier density bounds and stability for reflection-averaged correlations},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a finite abelian group, observe all correlations of a real
+signal through order \(k\), averaged over the two orientations
+and allowing repeated offsets. For \(k\ge4\) a Fourier support
+density above \(3/k\), counting the mean, determines the signal
+up to translation and inversion. Every failure at the boundary
+lies on three complete cosets of a cyclic quotient of order \(k\).
+For \(k\ge5\) the same containment holds in an explicit interval
+below the boundary, with missing frequencies allowed. A phase
+test on these cosets decides between one and two orbits, and a
+single Fourier coefficient of the next correlation separates the
+two. We also obtain the sharp order \(2d+2\) in terms of the
+diameter \(d\) of the frequency Cayley graph. The proof uses
+an alternating square on this graph and separate additive
+arguments at the small orders.
+\end{abstract}
+
+\section{The observation and the sharp constants}\label{sec:main}
+
+Let \(G\) be a finite abelian group of order \(N\), with frequency
+group \(\GG=\widehat G\), written additively. For \(f:G\to\RR\) observe
+the functions
+\begin{equation}\label{eq:moment}
+ C_j^f(t_1,\dots,t_j)=\frac{1}{2N}
+ \sum_{x\in G}\sum_{\epsilon=\pm1}\prod_{i=1}^j f(x+\epsilon t_i),
+ \qquad 1\le j\le k.
+\end{equation}
+Every tuple of offsets is allowed, including repeated positions. We
+retain the index of each entry. Two signals are equivalent if one has
+the form \(x\mapsto f(y+\epsilon x)\) for some \(y\in G\) and a single
+choice of \(\epsilon\). A fibre is the set of equivalence classes having
+the same observations.
+
+Write \(z_a=\sum_x f(x)\vv{a(x)}\) and set
+\[
+ S=\{0\}\cup\{a\in\GG:z_a\ne0\},\qquad s=|S|.
+\]
+We count the mean even if it vanishes. The first observation recovers
+it. Adding the same constant to two signals preserves agreement
+through any given order, in both directions, by expansion of the
+products. Thus we may arrange \(z_0>0\). The set \(S\) is symmetric.
+
+\begin{theorem}[Density and the boundary]\label{thm:main}
+Let \(k\ge4\) and \(s\ge3N/k\). If the fibre of \(f\) contains more
+than one orbit, then \(s=3N/k\) and
+\begin{equation}\label{eq:three}
+ S=K\cup(a+K)\cup(-a+K),\qquad
+ \GG/K=\langle a+K\rangle\simeq\ZZ/k\ZZ,\qquad |K| >1.
+\end{equation}
+There are at most two orbits. Every support of the form
+\eqref{eq:three} admits a two-orbit fibre, even for strictly positive
+real signals. A single suitably chosen real Fourier entry of order
+\(k+1\) separates its two orbits.
+\end{theorem}
+
+The hypotheses concern exact observations. The additional entry is
+one Fourier coefficient of the full correlation tensor. Computing it
+may require many spatial entries. Section~\ref{sec:phase} specifies it
+and gives the phase test for a particular signal.
+
+\begin{theorem}[Diameter]\label{thm:diam}
+Let \(d\) be the least nonnegative integer with \(dS=\langle S\rangle\),
+where \(0S=\{0\}\). Correlations through order \(2d+2\) suffice.
+For each \(d\ge1\) some real signal requires this order.
+\end{theorem}
+
+For example, when \(k=7\), a signal retaining more than three
+sevenths of the frequencies is determined up to the stated
+symmetries. Section~\ref{sec:phase} gives a pair with six available
+frequencies out of fourteen. The two signals agree through order
+seven and differ at order eight.
+
+\begin{theorem}[Containment]\label{th:main}
+For \(k\ge5\) put
+\[
+ \delta_k=\begin{cases}10^{-5}&k=5,6,\\
+                       (10k^2)^{-1}&k\ge7.\end{cases}
+\]
+Suppose \(s/N\ge3/k-\delta_k\) and the fibre has more than one orbit.
+There is a surjection \(\pi:\Gamma\to\Z/k\Z\) such that
+\[
+ S\subseteq T_\pi=\pi^{-1}(\{0,1,-1\}),\qquad
+ |T_\pi\mathbin{\triangle} S|=3N/k-s.
+\]
+\end{theorem}
+
+In particular, the only possible errors in approximating the
+support by the three cosets are deletions. If \(k=7\) and
+\(7\nmid N\), recovery already holds at density
+\(3/7-1/490\), since no such quotient exists. The constants
+\(\delta_k\) are sufficient values. Stability here refers to
+the shape of the support under a change in the density bound.
+The observations themselves are exact.
+
+\subsection{Relation to earlier questions}
+Edidin and Katz~\cite{EK} study generic recovery for the reflection
+invariant bispectrum in the cyclic model. Here we allow exceptional
+phases and impose a density condition on the Fourier support.
+Casper and Orozco~\cite{CO} study rational signals with oriented
+autocorrelations. For a translation-only diameter bound see also
+Agulnick and Busick-Warner~\cite[Theorem 1.3]{AB}, who state the
+Adler--Konheim bound in terms of additive coverage of the frequency
+group. With the average in \eqref{eq:moment}, one must ensure that
+local comparisons choose the same orientation. The proof below uses
+the sumset theorem of Kneser in the form given by DeVos~\cite{DV}.
+
+\subsection{Structure of the proof}
+Sections~\ref{sec:phases} and~\ref{sec:diam} turn agreement into
+a choice between two phase ratios and prove the sharp diameter
+bound. Sections~\ref{sec:large}--\ref{sec:five} establish
+Theorem~\ref{th:main}. At order four we work at the boundary
+itself in Section~\ref{sec:four}. Finally, Section~\ref{sec:phase}
+treats the phases on all of these supports in one argument.
+The computations at the end are independent checks.
+
+\section{Two phase ratios}\label{sec:phases}
+
+Taking the unnormalised Fourier transform of \eqref{eq:moment} in
+all offsets gives \(\re\prod_i z_{a_i}\) when \(\sum_i a_i=0\) and
+zero otherwise. Averaging over translations imposes the sum condition.
+Inversion conjugates the product. In particular the second observation
+fixes all moduli.
+
+Let \(w_a\) be the Fourier coefficients of a second real signal with
+the same mean and moduli. On \(S\) define
+\[
+ u(a)=w_a/z_a,\qquad v(a)=w_a/\vv{z_a}.
+\]
+Each function takes values in the unit circle \(\TT\), takes value one
+at zero and sends a negative to the inverse value. Agreement through
+order \(k\) is equivalent to the condition that every zero-sum list in
+\(S\) of length at most \(k\) satisfy
+\begin{equation}\label{eq:rule}
+                  \prod_i u(a_i)=1\quad\text{or}\quad
+                  \prod_i v(a_i)=1 .
+\end{equation}
+Indeed two complex numbers with the same modulus and real part are
+equal or conjugate. A signal pair is equivalent precisely when \(u\)
+or \(v\) is the restriction of a character of \(\GG\). Every character
+of a subgroup extends to the whole finite abelian group. To see this,
+adjoin an element \(x\) whose coset has order \(e\), and choose an
+\(e\)-th root of the prescribed value at \(ex\). Repetition proves the
+assertion. Finite duality identifies the characters of \(\GG\) with
+translations of \(G\).
+
+We can work inside \(\langle S\rangle\). Passing to a proper subgroup
+raises the density by a factor of at least two. In particular,
+\(2(3/k-\delta_k)>3/k\) in Theorem~\ref{th:main}, whereas containment
+would give density at most \(3/k\) there. Thus it suffices to prove
+the results for
+generating \(S\), with \(N\) the order of this frequency group. We
+argue by assuming that neither ratio extends to a character.
+
+\subsection{What a variable product excludes}
+
+For \(p=u,v\) let \(D_p(j)\) be the set of sums for which two
+representations by \(j\) elements of \(S\) give different products of
+\(p\). Padding by zeros is permitted. Put
+\[
+ A=D_u(2),\qquad B=D_v(2),\qquad M=\GG\setminus S,\qquad m=|M|.
+\]
+All these sets are symmetric. At any fixed sum of \(j\) terms with
+\(2j\le k\), any two representations agree on the \(u\)-product or on
+the \(v\)-product. If two \(u\)-products differ, compare a third one
+with each of them to see that all \(v\)-products agree. Hence
+\begin{equation}\label{eq:dis}
+ D_u(j)\cap D_v(j)=\varnothing\quad (2j\le k),\qquad
+ (A+B)\cap (k-4)S=\varnothing .
+\end{equation}
+For the second assertion suppose \(a\in A,\ b\in B\) and fix a
+representation of \(-a-b\) by \(k-4\) terms. At \(a\) vary the
+\(u\)-product while the \(v\)-product stays fixed. At \(b\) vary the
+\(v\)-product independently. Both products can then be made different
+from one, contrary to \eqref{eq:rule}.
+
+For \(h\in\GG\) write
+\[
+ E_h=S\cap(S-h), \qquad F_{p,h}(x)=p(x+h)/p(x)\quad (x\in E_h).
+\]
+We have
+\begin{equation}\label{eq:Eh}
+ |E_h|=N-2m+|M\cap(M-h)|.
+\end{equation}
+The set \(A\) consists of directions with nonconstant \(F_{u,h}\).
+For \(h\in A\) cut \(E_h=X\sqcup Y\) into one value class of
+\(F_{u,h}\) and its complement. Then
+\begin{equation}\label{eq:cut}
+  \varnothing\ne P=X-Y\subseteq A,\qquad P=-P,\qquad
+  |P|\ge \max(|X|,|Y|).
+\end{equation}
+For \(x\in X,y\in Y\), the ratios along \(x-y\) at \(y\) and \(y+h\)
+differ. Symmetry follows since \(x\mapsto-h-x\) preserves every value
+class. If \(h\in S\), one may choose \(X\) to contain both \(0,-h\).
+The same facts hold with \(B,v\) in place of \(A,u\).
+
+A \emph{failed triangle for \(u\)} is a zero-sum triple in \(S\)
+whose \(u\)-product differs from one. Its possible entries are
+precisely \(A\cap S\), as seen by comparing \(F_{u,h}\) with its value
+at zero. This convention also applies to \(v\).
+
+\subsection{Additive estimates}
+
+For a finite nonempty subset \(T\) of an abelian group write
+\(\stab(T)=\{x:x+T=T\}\). Kneser's theorem~\cite{DV} gives
+\begin{equation}\label{eq:kneser}
+ |X+Y|\ge |X+H|+|Y+H|-|H|,\qquad H=\stab(X+Y)
+\end{equation}
+for finite nonempty \(X,Y\). The same statement holds for finite
+subsets of \(\GG\times\TT\), with multiplication in the second
+coordinate. In a quotient by the stabilizer the resulting sumset
+has trivial stabilizer, as do its summands. A period of any summand
+is a period of the sum. Thus for iterated sums one can apply the
+aperiodic bound successively in this quotient.
+
+We will also use the equality case
+\(|X|=|Y|=|X-Y|\). All translates \(X-y\) with \(y\in Y\) then give
+the same set. Thus \(Y-Y\) stabilizes \(X\). The size condition forces
+\(X,Y\) to be cosets of a common subgroup of size \(|X|\).
+
+
+\section{A path comparison on the Cayley graph}\label{sec:diam}
+
+Let \(\ell(x)\) be the least number of terms of \(S\) needed to sum to
+\(x\). Choose a tree of shortest paths from zero, and let \(U(x),V(x)\)
+be the products of \(u,v\) along the chosen path. Give the edge from
+\(x\) to \(y=x+s_0\), with \(s_0\in S\), the label
+\[
+ \left(U(x)u(s_0)U(y)^{-1},\,V(x)v(s_0)V(y)^{-1}\right).
+\]
+Labels on tree edges are trivial. Reversing an edge inverts its label.
+For \(k\ge2d+1\), closing an edge along the two tree paths proves by
+\eqref{eq:rule} that at most one coordinate is nontrivial. Call such
+an edge red for the first coordinate and blue for the second. Other
+edges are neutral.
+
+If two adjacent edges have different nontrivial colours, closing their
+two-step path by the tree paths to its external endpoints \(x,z\) gives
+a word on which both products fail. Consequently
+\begin{equation}\label{eq:adj}
+             \ell(x)+\ell(z)+2>k .
+\end{equation}
+
+\begin{lemma}\label{lem:squares}
+Assume \(k\ge 2d+1\). If neither phase ratio extends to a character,
+some square obtained by interchanging two steps has four alternating
+red and blue edges. In particular \(k=2d+1\), all its vertices have
+length \(d\), and no translation by an element of \(S\) moves three
+of its four positions to \((d-1)S\).
+\end{lemma}
+\begin{proof}
+Associate with a red label \((a,1)\) the rotation \(z\mapsto az\)
+and with a blue label \((1,b)\) the rotation
+\(z\mapsto 1+b(z-1)\). Neutral edges act trivially.
+The product around a square with steps \(s_0,t,-s_0,-t\) is one in
+each label coordinate by cancellation. If the square does not
+alternate, its ordered product of rotations is also the identity.
+Indeed if both colours occur, each must occur twice and like colours
+cancel in consecutive pairs after a cyclic change of starting point.
+
+If no square alternates, interchanging adjacent steps preserves the
+map of a path. In particular two closed paths based at zero commute
+as maps, since their two concatenations differ only in the order of
+steps. Closing each edge with tree paths gives its individual rotation
+as such a map. Nonidentity rotations with our two different centres
+do not commute, since commutation would imply \((a-1)(b-1)=0\).
+It follows that one colour is absent. If it is red, every edge obeys
+\(U(x+s_0)=U(x)u(s_0)\). Iterating along paths proves that \(U\)
+is a character extending \(u\). The other case is identical.
+
+For an alternating square, \eqref{eq:adj} gives \(k=2d+1\) and forces
+all four vertices to have length \(d\). A step from a square vertex
+to a point of length at most \(d-1\) must be neutral. Otherwise one
+of the two incident square edges gives a forbidden pair by
+\eqref{eq:adj}. If a translation by one step moved three vertices
+to \((d-1)S\), all three connecting edges would therefore be neutral.
+The two successive edges joining the three translated vertices have
+the same labels as their originals, by coordinate cancellation on
+the two intervening squares. This contradicts \eqref{eq:adj}.
+The argument counts the four positions of a square even when some
+vertices coincide.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diam}]
+The upper bound follows immediately from Lemma~\ref{lem:squares}.
+For \(d\ge2\), choose \(r,t\ge1\) with \(r+t=d\), set \(p=2r+1\),
+\(q=2t+1\), and take
+\[
+ \GG=\ZZ/p\ZZ\times\ZZ/q\ZZ,\qquad S=\{0,\pm e_1,\pm e_2\}.
+\]
+The diameter is \(r+t\). Use Fourier values
+\(z_{e_1}=\exp(\pi i/(2p))\) and \(z_{e_2}=\exp(\pi i/(2q))\),
+with conjugates at the negatives and \(z_0=5\). Conjugate only the
+first pair to obtain a second signal. In a zero-sum word the signed
+counts of the two generators are multiples of \(p,q\). Below length
+\(p+q\), one signed count is zero, so the real parts agree. At length
+\(p+q\), use \(p\) copies of \(e_1\) and \(q\) of \(e_2\). The two
+products are \(-1,1\).
+
+For \(d=1\) use all frequencies on \(\ZZ/5\ZZ\), with \(z_0=5\)
+and \(z_1=z_2=i\), and conjugate only the pair at \(\pm1\).
+Every triple of nonzero frequencies has purely imaginary product.
+The word \((1,1,1,2)\) separates the two signals at order four.
+\end{proof}
+
+\section{Orders at least seven}\label{sec:large}
+We prove the containment theorem first for \(k\ge7\).
+The diameter bound rules out failure if \(k\ge 2d+2\).
+For odd \(k=2d+1\), Lemma~\ref{lem:squares} gives the additional
+constraint needed at the outer layer. Positions of a square
+are counted with multiplicity.
+
+For any \(l\ge1\) with \(lS\ne\Gamma\), write
+\(H=\st(lS)\), \(Q=\Gamma/H\), \(q=|Q|\), \(T\) for the image of
+\(S\), and \(p=|T|\). Then \(p\ge3\), since a symmetric generating
+set of at most two elements containing zero already fills its group.
+By iterating~\eqref{eq:kneser} in \(Q\) and using our density hypothesis,
+\begin{equation}\label{eq:growth}
+ |lT|\ge l(p-1)+1,\qquad
+ l(p-1)+2\le q\le (k/3+1/80)p .
+\end{equation}
+Indeed \(N/s\le k/3+1/(90-3/k)\) for \(k\ge7\).
+
+For \(k=2r\ge8\), failure gives \((r-1)S\ne\Gamma\). In
+\eqref{eq:growth} the lower bound for \(q\) exceeds \(kp/3\)
+by \((r-3)(p-3)/3\), at least \(p/12\) for \(p\ge4\). Thus
+\(p=3\), and \(q=k\).
+
+Let \(k=2r+1\ge7\). With \(l=r\) the lower bound would exceed
+\(kp/3\) by at least \(p/3\). Hence \(rS=\Gamma\), and failure
+forces \(d=r\). Take \(l=r-1\) and \(c=q-|lT|\). For each of the
+\(p\) quotient steps at least two positions in Lemma~\ref{lem:squares}
+stay outside \(lT\), since \(lS\) is a union of \(H\)-cosets. Each
+position does so for at most \(c\) steps. Thus
+\[
+ p/2\le c\le 2-(r-4)(p-3)/3+p/80\le 1+p/3+p/80 .
+\]
+It follows that \(p\le6\). Now \(q\le kp/3\) by integrality, as
+\(p/80<1/3\). In particular the preceding upper bounds hold without
+\(p/80\). We give the remaining quotient check explicitly.
+\begin{itemize}[nosep]
+\item For \(p=3\), necessarily \(c=2\), \(q=k\).
+\item For \(p=4\), \(c=2\). At \(r=3\) we get \(q=9\), incompatible
+with a symmetric set of even size containing zero. At \(r=4\),
+\(q=12\) and \(|3T|=10\). Three involutions cannot generate this
+group, so \(T=\{0,t,\pm x\}\) with \(t\) an involution. If
+\(t\in\langle x\rangle\), then \(x\) has order twelve and \(t=6x\).
+Intervals in step \(x\) of radii three and two about \(0,t\) cover
+the group. Otherwise \(x\) has order six and the two intervals have
+eleven elements in total. Higher \(r\) give \(c<2\).
+\item For \(p=5\) the interval for \(c\) contains no integer. For
+\(p=6\) one must have \(r=3,q=14,c=3\). The unique involution
+belongs to \(T\) by symmetry. Thus \(2T\) contains both self-inverse
+elements and has even size, contradicting \(|2T|=11\).
+\end{itemize}
+In the surviving cases \(T\) consists of zero and two opposite
+generators of a cyclic group of order \(k\), since two involutions
+generate a group of order at most four. This proves containment
+for \(k\ge7\).
+
+\section{Order six}\label{sec:six}
+Here \(s\ge0.49999N\). By Lemma~\ref{lem:squares}, \(2S\ne\Gamma\),
+so \(s\le N/2\). Write \(R=\Gamma\setminus 2S\), \(r=|R|\).
+We distinguish the case of few missing sums from the case where
+the period of \(2S\) has bounded index.
+
+\subsection{A graph over the missing sums}
+We give a form of the graph argument which allows more than one
+missing sum. Suppose \(A=\varnothing\), so the pair product \(U_2\)
+is single valued on \(2S\). Let \(C_u\) comprise the points in \(3S\)
+with a single triple product \(U_3\). It contains \(S\), since a
+representation \(a+b+c=x\in S\) gives \(a+b=x-c\).
+Let \(W\) be the graph of \(u\) over \(S\) and \(Z\) the graph of
+\(U_3\) over \(C_u\), in \(\Gamma\times\T\).
+
+\begin{lemma}\label{lem:holes}
+If \(s+|C_u|>N+2r\), then \(Z-W\) is the graph of a function on
+all of \(\Gamma\), containing \(2W\). Its period group projects
+injectively to a subgroup \(L\) of \(\Gamma\). With \(l=[\Gamma:L]\)
+and \(a,b\) the numbers of \(L\)-cosets met by \(S,C_u\),
+\[
+ |L|\ge s+|C_u|-N,\qquad a+b\le l+1.
+\]
+If \(l=1\), the graph gives a character extending \(u\).
+\end{lemma}
+\begin{proof}
+We have \(W\subseteq Z\) and \(W=-W\). For \(h\in2S\) every
+value \(U_3(h+t)/u(t)\), where \(t\in S,\ h+t\in C_u\), equals
+\(U_2(h)\). For any \(h\in R\) there are more than \(2r\) admissible
+\(t\), and the same is true at \(-h\). Given two such \(t,t'\),
+choose \(y\in S\) with \(-h+y\in C_u\) and
+\(h+t-y,h+t'-y\in2S\), excluding at most \(2r\) choices. Then
+\[
+ U_3(h+t)=u(y)U_2(h+t-y),\qquad
+ U_3(-h+y)=u(t)U_2(-h+y-t).
+\]
+The last two pair products are inverses. Thus
+\(U_3(h+t)/u(t)=u(y)/U_3(-h+y)\), also valid for \(t'\).
+This gives a single value everywhere.
+
+A period with zero first coordinate is trivial. Moreover two
+points of the graph lie over the same \(L\)-coset if and only if
+they are translates by a period, by single-valuedness. Apply
+\eqref{eq:kneser} to \(Z-W\) for the two inequalities. At \(l=1\) the
+graph contains the identity and has the size of its period group,
+so it is itself a subgroup.
+\end{proof}
+
+\subsection{At most one per cent of pair sums missing}
+Suppose \(0<r\le N/100\). Here \(3S=\Gamma\) since \(s>r\).
+If \(A,B\) are both nonempty then \(A+B\subseteq R\), so each
+has size at most \(r\). Fix \(a\in A,b\in B\). By~\eqref{eq:cut}
+the two translates \(S+a,S-b\) each meet \(S\) in at most \(2r\)
+points. But they are disjoint because \(a+b\in R\), forcing
+\(2s\le N-s+4r\), impossible. Relabel so that \(A=\varnothing\).
+
+We claim \(|C_u|<0.55N\). Otherwise Lemma~\ref{lem:holes} gives
+\(|L|\ge0.04999N\), so \(2\le l\le20\). We have
+\(a\ge\lceil l/2\rceil,\ b>l/2,\ a+b\le l+1\). In particular
+\(a=\lceil l/2\rceil\). Write \(T\) for the image of \(S\)
+modulo \(L\).
+
+If \(l\) is even then the total deficit \(a|L|-s\le10^{-5}N\)
+inside the occupied cosets is less than \(|L|/2\). Every sum of two
+occupied cosets is entirely contained in \(2S\) by intersection.
+Thus \(|R|\) is a multiple of \(|L| >r\), impossible. If \(l\) is
+odd then \(2T=\Gamma/L\) and the total deficit is at most
+\((1/2+10^{-5}l)|L|<|L|\). Every sum of two \emph{distinct}
+occupied cosets is full. A nonzero occupied coset and its negative
+are distinct and have equal deficits, each less than \(|L|/2\).
+Thus doubling any nonzero occupied coset also gives a full coset.
+The zero coset is already covered as a sum of opposite nonzero
+cosets, since \(a\ge2\). This gives \(R=\varnothing\), proving the claim.
+
+If \(B=\varnothing\), the same bound holds for \(C_v\). These two
+sets contain \(S\) and must cover \(\Gamma\) by~\eqref{eq:dis},
+whereas their union has size less than \(1.10N-s<N\).
+If \(B\ne\varnothing\), then \(S+(B\cup\{0\})\subseteq C_u\)
+since a varying pair product of \(v\) remains variable on appending
+one term. For \(b\in B\) this gives
+\[
+ |E_b|\ge2s-|C_u| >0.4499N,\qquad |B| >0.2249N.
+\]
+By~\eqref{eq:kneser} the period group of \(S+(B\cup\{0\})\) has
+size greater than \(0.17N\), hence index \(l\le5\). The number of
+its cosets meeting \(S\) lies between \(0.49999l\) and \(0.55l\).
+This forces \(l=2,4\) and exactly \(l/2\) relevant cosets.
+Each is more than half full, again making \(r\) an impossible
+positive multiple of the period size.
+
+\subsection{Reduction to a half-set with one missing sum}
+Suppose \(r>N/100\) and put \(H=\st(2S)\), \(Q=\Gamma/H\),
+\(q=|Q|\), \(T=\ov S\), \(p=|T|\), where bars indicate images in \(Q\).
+Kneser's theorem gives \(|H|\ge 2s-N+r>0.00998N\), whence \(q\le100\).
+Also \(0.49999q\le p\) and \(2p-1\le|2T|\le q-1\). Consequently
+\(q=2p\), and \(2T\) omits one involution \(j\). In particular
+\begin{equation}\label{eq:half}
+ T+j=Q\setminus T,\qquad 2T=Q\setminus\{j\},\qquad \st(T)=\{0\}.
+\end{equation}
+The last equality follows from aperiodicity of \(2T\). Each
+occupied coset has density at least \(1-10^{-5}q\ge0.999\).
+Thus \(\ov{E_h}=T\cap(T-\bar h)\) for every lift \(h\).
+Here \(p\ge3\) as before. For \(p=3\) the desired cyclic quotient
+of order six follows at once.
+
+Both \(A,B\) cannot be nonempty. Otherwise
+\(\bar A+\bar B=\{j\}\), so both projections are symmetric
+singletons. Exactly one of the two singleton values belongs to \(T\)
+by~\eqref{eq:half}. Say \(a\in A,\ \bar a\in T\).
+The two parts of a cut of \(E_a\) project to singletons by
+\eqref{eq:cut}, although their union projects onto a set containing
+\(0,-\bar a\). If \(\bar a=0\) the union projects onto all of \(T\),
+impossible. Otherwise the class meeting the zero coset also meets
+\(-\bar a\), by the symmetry \(x\mapsto-a-x\), again impossible.
+This argument allows \(a\) itself to be missing from \(S\).
+
+Assume \(A=\varnothing\). The common ratios along \(h\in H\)
+form a character of \(H\). Indeed, for \(h,h'\in H\), three
+translates of an occupied slice intersect, so ratios multiply
+along a path with steps \(h,h'\). Divide \(u\) by an extension of
+this character. It now descends to a function on \(T\), still
+denoted by \(u\). Every projected representation by at least two
+terms can be lifted to any prescribed total in its coset, by
+choosing the last two terms in slices of density greater than
+one half. Thus pair products on \(T\) are single valued, and
+the set of sums with unique triple products upstairs is precisely
+the inverse image of the corresponding set \(C\) in \(Q\).
+A character extension on \(Q\) would extend the original ratio.
+
+For \(p=4\), if \(T\) contains three nonzero involutions, they
+generate a group of order eight and form a basis over \(\mathbb F_2\).
+The assigned signs extend. Otherwise \(T=\{0,t,\pm x\}\) with
+\(t\) an involution. The order of \(x\) cannot be eight since the
+unique involution would be \(j=t\). Hence it is four and
+\(t\notin\langle x\rangle\). Equality of products for \(x+x=-x-x\)
+gives \(u(x)^4=1\), again an extension.
+
+Suppose \(p\ge5\). We have \(3T=Q\) and \(T\subseteq C\). We claim
+\begin{equation}\label{eq:extra}
+ |C|\le p+2 .
+\end{equation}
+Otherwise apply Lemma~\ref{lem:holes} inside \(Q\) with one missing
+sum. It gives a period projecting to \(L\), of size at least three.
+For even \(l=[Q:L]\), \(a\ge l/2,\ b>l/2\) force \(a=l/2\), so
+\(T\) is \(L\)-periodic, impossible. For odd \(l\) we have \(j\in L\).
+Every \(L\)-coset meets \(T\) by~\eqref{eq:half}, so \(a=b=l\).
+This forces \(l=1\), and the lemma gives a character extension.
+
+If \(B=\varnothing\), the two projected unique-product sets must
+cover \(Q\), yet have union of size at most \(p+4<2p\). For
+\(B\ne\varnothing\), let \(D=\bar B\cup\{0\}\). Appending one term
+gives \(T+D\subseteq C\). Thus \(|D|\le3\). Indeed this follows
+from Kneser's theorem if \(T+D\) is aperiodic. If it has a nontrivial
+period group \(L\), then \(j\notin L\) since \(T+D\ne Q\).
+Some \(L\)-coset is partially occupied by \(T\) by~\eqref{eq:half}.
+This coset and its translate by \(j\) contain together \(|L|\)
+points of \(T\) and both meet \(T\). Hence
+\(|T+L|\ge p+|L|\), so Kneser's theorem gives \(|D+L|\le2\).
+
+We exclude the three possibilities for \(\bar B\).
+\begin{enumerate}
+\item If \(0\in\bar B\), cut at \(b\in B\cap H\). The two projected
+parts cover \(T\), and their difference lies in \(D\). Thus \(T\)
+lies in a coset of \(\langle D\rangle\), which must be all of \(Q\).
+A symmetric generating set of size at most three containing zero
+in this group is \(\{0,\pm c\}\) with \(c\) a generator. Each part
+has projected size at most three. If one has size three, it is a
+translate of \(D\), and the other has size one by aperiodicity of
+\(D\). In every case the union has size at most four.
+\item If \(\bar B\cap T=\varnothing\), each \(b'\in\bar B\) gives
+\(b',-b',j\in C\setminus T\). Indeed \(j-b'\in T\).
+We cannot have \(b'=j\), since \(T+D\ne Q\). By~\eqref{eq:extra}
+\(\bar B\) is a single involution. Both parts of a cut above it
+therefore project to singletons, yet their union has projected
+size \(|T\cap(T-b')|\ge p-2>2\).
+\item Otherwise take \(b\in B\) with \(b'=\bar b\in T\), where
+\(0\notin\bar B\). All elements of \(E_b\) projecting to zero
+have the same \(v\)-ratio, since a split would put \(0\in\bar B\).
+By symmetry that class also meets \(-b'\). A different class with
+projection \(y\) gives \(y,y+b'\in\bar B\) by~\eqref{eq:cut}.
+As \(\bar B\) has at most two elements and contains \(\pm b'\),
+we obtain \(\bar B=\{\pm b'\}\) with \(b'\) of order three.
+Now \(J=\langle b'\rangle\subseteq T\). The cut confines
+\(T\cap(T-b')\) to \(J\), because differences across parts lie
+in \(J\) and the union meets zero. Thus any other \(J\)-coset
+contains at most one point of \(T\). Outside \(J,j+J\) there is
+at least one pair of cosets exchanged by \(j\). Such a pair contains
+three points of \(T\) by~\eqref{eq:half}, impossible.
+\end{enumerate}
+This completes the order-six proof.
+
+\section{Order five}\label{sec:five}
+Write \(m=N-s\le0.40001N\) and \(\Delta=2s-N\ge0.19998N\).
+We have \(2S=\Gamma\) and \(A+B\subseteq M\) by~\eqref{eq:dis}.
+First, if \(A=\varnothing\), the graph \(W\) of \(u\) has \(2W\)
+single valued over \(\Gamma\). Its period group projects injectively
+to \(H\), and as \(W\subseteq2W\), the number of period cosets met
+by \(W\) equals the number \(t\) of \(H\)-cosets met by \(S\).
+For \(q=[\Gamma:H]\), Kneser's theorem gives
+\[
+ 0.59999q\le t,\qquad 2t-1\le q .
+\]
+Thus \(q\le5\). At \(q=1\) the graph extends \(u\) to a character.
+For \(q=2,4\) there is no integer \(t\). For \(q=3\) the required
+two-element image cannot be symmetric and contain zero. This leaves
+\(q=5,t=3\), as asserted. The argument applies also to \(B=\varnothing\).
+We assume both sets are nonempty below.
+
+\subsection{A size obstruction to a cut}
+The following numerical margins will let us pass to small quotients
+before using exact integer inequalities.
+
+\begin{lemma}\label{lem:cutsize}
+A cut as in~\eqref{eq:cut} cannot have
+\(|E_h|\ge0.3899N\) and \(|X-Y|\le0.2201N\).
+\end{lemma}
+\begin{proof}
+Its difference has a period group of size at least
+\((0.3899-0.2201)N>N/6\) by Kneser's theorem and at most
+\(0.2201N<N/4\). Hence the index is five and the difference
+is just one coset. This coset is symmetric and avoids zero,
+which is impossible in a quotient of order five.
+\end{proof}
+
+If neither ratio has a failed triangle, then \(A,B\subseteq M\).
+For \(a\in A\), both \(B,a+B\) lie in \(M\). Thus
+\(2|A|\ge |E_a|\ge\Delta+|B|\). The interchanged bound gives
+\(|A|,|B|\ge\Delta\). They are disjoint subsets of \(M\), so
+\(|A|\le0.20003N\) and \(|E_a|\ge0.39996N\), contradicting
+Lemma~\ref{lem:cutsize}.
+
+Suppose both ratios have failed triangles. For a leg \(a\) of a
+failed triangle for \(u\), two elements \(c,c+a\) belong to \(A\),
+using symmetry. Now \(c+B,c+a+B\subseteq M\), so the preceding
+lower bounds on \(|A|,|B|,|E_a|\) still hold. Put
+\(H=\st(A+B)\), \(q=[\Gamma:H]\), \(\alpha=|\bar A|\) and
+\(\beta=|\bar B|\), using bars for images modulo \(H\).
+We have \(\alpha+\beta-1\le0.40001q\). If \(q\ge100\),
+then \(|A|\le(0.40001+0.01-0.19998)N=0.21003N\), contradicting
+Lemma~\ref{lem:cutsize} again.
+
+For \(q<100\), all bounds with fractions in fifths below may
+be rounded to their critical values. More precisely, an integer
+bounded below by \(j/5-\gamma\), with \(j\in\Z,\ 0\le\gamma<1/5\),
+is at least \(j/5\), and similarly for upper bounds.
+Since \(c+B+H,c+a+B+H\subseteq M\), we get
+\begin{align}
+ \alpha,\beta&\ge q/5,\qquad \alpha+\beta-1\le2q/5,\label{eq:both}\\
+ 2\alpha&\ge|\ov{E_a}|\ge q/5+\beta,\qquad
+ 2\beta\ge q/5+\alpha .\nonumber
+\end{align}
+Indeed each projected part has size at most \(\alpha\) and
+\(|E_a|/|H|\ge0.19998q+\beta\), with rounding error at most
+\(0.00002q\). The last inequality follows using a leg for \(v\).
+If \(5\nmid q\), the sum bound forces both sizes to be \(\lceil q/5\rceil\)
+whenever feasible. If \(5\mid q\), the last two bounds exclude
+an increase of one in just one size. So in all cases
+\(\alpha=\beta=\lceil q/5\rceil\) and \(|\ov{E_a}|\ge2\alpha\).
+Taking the class \(X\) containing \(0,-a\), the projections must
+be disjoint of size \(\alpha\) each, with \(\bar X-\bar Y=\bar A\).
+They are distinct cosets of a common subgroup. But \(\bar a\)
+belongs to this subgroup by \(0,-\bar a\in\bar X\), and also lies
+in the nonzero difference coset, a contradiction.
+
+\subsection{Only one ratio has a failed triangle}
+Relabel so that \(u\) has a failed triangle and \(B\subseteq M\).
+Choose \(b\in B\), cut \(E_b=U\sqcup V\) by the \(v\)-ratios and
+write \(P=U-V\), \(A_0=A\cup\{0\}\). We have \(P+A_0\subseteq M\).
+This time use
+\[
+ H=\st(P+A_0),\quad q=[\Gamma:H],\quad p=|\bar P|,\quad
+ \alpha=|\ov{A_0}|,\quad l=|\bar P+\ov{A_0}|.
+\]
+Aperiodicity of the projected sum and its summands gives
+\begin{equation}\label{eq:one}
+ p\ge|\bar U|+|\bar V|-1\ge0.19998q-1,\qquad
+ \alpha+p-1\le l\le0.40001q.
+\end{equation}
+For each \(a\in A\), \(P+H,P+a+H\subseteq M\), so
+\[
+ 2\alpha\ge|\ov{E_a}|\ge |E_a|/|H|\ge0.19998q+p.
+\]
+If \(q\ge100\) then \(|A|\le0.22003N\) and
+\(|E_a|\ge0.38996N\), contrary to Lemma~\ref{lem:cutsize}.
+We can therefore use the integer bounds
+\begin{equation}\label{eq:short}
+ p\ge q/5-1,\quad \alpha+p-1\le l\le2q/5,\quad
+ 2\alpha\ge|\ov{E_a}|\ge q/5+p.
+\end{equation}
+
+Some leg \(a\) of a failed triangle lies outside \(H\). To see this,
+suppose every such leg lies in \(H\). Fix a failed triangle
+\((a_1,a_2,-a_1-a_2)\) there. In a nonzero coset the three points
+\(t,t+a_1,t+a_1+a_2\) cannot all belong to \(S\). The three
+triangle comparisons for these increments would all pass, since
+each involves an entry outside \(H\). Their ratios would force
+\(u(a_1)u(a_2)=u(a_1+a_2)\). Counting the three translates gives
+density at most \(2/3\) on every nonzero coset, and \(l\) cosets
+are empty. Thus
+\[
+ 0.59999q\le1+2(q-1-l)/3,\qquad
+ 1+q/5\ge2l\ge2\alpha+2p-2\ge q/5+3p-2 .
+\]
+The upper bound on \(2l\) uses rounding with error at most
+\(0.00003q\). We get \(p=1,\ 2l=1+q/5\), so \(q\) is odd.
+The symmetric singleton \(\bar P\) cannot avoid zero, yet
+\(P+H\subseteq M\). This proves the assertion.
+
+Choose that \(a\notin H\), and cut with \(0,-a\in X\). Since
+\(\bar P\) is aperiodic, \(\bar P\cup(\bar P-\bar a)\) has at
+least \(p+1\) elements. Its full inverse image lies in
+\(M\cap(M-a)\) by \(0,\pm a\in A_0\). Let
+\[
+ L=|\ov{E_a}|\ge q/5+p+1,\qquad R'=\bar X-\bar Y\subseteq\ov{A_0}.
+\]
+Again the lower bound uses rounding. Each projected part has size
+at most \(|R'|\). If \(R'=\ov{A_0}\), the difference is aperiodic
+and contains zero, so the two parts intersect after projection and
+\begin{equation}\label{eq:big}
+ \alpha\ge|\bar X|+|\bar Y|-1\ge L.
+\end{equation}
+If the inclusion is strict, \(L\le2(\alpha-1)\).
+
+Write \(j=\lfloor q/5\rfloor\). The following integer analysis
+completes the argument.
+\begin{enumerate}
+\item If \(5\nmid q\), \eqref{eq:short} gives \(p\ge j\),
+\(\alpha\le j+2,\ L\ge2j+2\). At \(j=0\), \(p\ge1\) gives
+\(\alpha\le1\), impossible since \(0,\bar a\) are distinct.
+For \(j\ge1\), \eqref{eq:big} is impossible. Thus \(|R'|\le j+1\),
+forcing disjoint parts of projected size \(j+1\) each and a difference
+of the same size. They are distinct cosets of a common subgroup and
+\(R'=\ov{A_0}\setminus\{0\}\). This puts \(\bar a\) in the nonzero
+difference coset despite \(0,-\bar a\in\bar X\).
+\item If \(q=5j,\ p\ge j\), then \(\alpha\le j+1,\ L\ge2j+1\),
+excluding both \eqref{eq:big} and \(L\le2(\alpha-1)\).
+\item Suppose \(q=5j,\ p=j-1\), so \(j\ge2,\ \alpha\le j+2\),
+\(L\ge2j\). For \(j=2\) the symmetric singleton \(\bar P\) is the
+unique involution of the group of order ten. It cannot belong to
+\(\ov{A_0}\), since their sum avoids zero. Hence \(\alpha\ne4\)
+by symmetry of \(\ov{A_0}\) and inclusion of zero. Thus
+\eqref{eq:big} is impossible for \(j=2\) as well as for \(j\ge3\).
+It follows that \(j\le|R'|\le j+1\). For \(|R'|=j\) equality
+forces two distinct cosets with a symmetric nonzero difference
+coset of index five, impossible.
+
+If \(|R'|=j+1\), then \(\alpha=j+2\) and \(j\ge3\). The period
+size of \(R'\) is at least \(2j-(j+1)=j-1\) by Kneser's theorem
+and divides both \(j+1\) and \(5j\). Thus it equals \(j+1\), since
+\(j-1>(j+1)/2\) for \(j>3\) and divisibility excludes a proper
+size at \(j=3\). Each projected part is confined to one coset of
+this period group. These cosets differ because \(L\ge2j>j+1\).
+Their difference avoids the period group, whereas \(0,\bar a\)
+are distinct elements of that group in \(\ov{A_0}\). Hence
+\(\alpha\ge|R'|+2\), a contradiction.
+\end{enumerate}
+This proves Theorem~\ref{th:main} in the last order.
+
+\section{Order four}\label{sec:four}
+
+Here \(m\le N/4\). If \(A=\varnothing\), define \(U(h)\) as the
+common ratio \(F_{u,h}\) on \(E_h\). For any \(a,b\) there is an
+\(x\) with \(x,x+a,x+a+b\in S\) since \(3m<N\). Hence
+\(U(a+b)=U(a)U(b)\), giving an extension. Similarly we exclude
+\(B=\varnothing\). Take \(0<|A|\le|B|\), so \(|A|<N/2\) since
+\(0\notin A\cup B\).
+
+If \(m=N/4\) and \(M\) is one coset, then that coset is fixed by
+negation and the quotient has order four. We first check the quotient
+of exponent two. Write \(K\) for the subgroup and \(a,b\)
+for representatives of the two nonzero occupied cosets.
+For \(h\in K\) the set of directions on which \(F_{u,h}\)
+is constant forms a subgroup of \(K\), by multiplying
+successive ratios. The corresponding subgroup for \(v\)
+and this one cover \(K\) by~\eqref{eq:dis}. Two proper
+subgroups cannot cover a group, as is seen by adding an
+element exclusive to each. After inversion of the second
+signal if necessary, \(v(x+h)=v(x)\xi(h)\) on \(S\) for
+a character \(\xi\) of \(K\). Inversion of frequencies gives
+\(v(a)^2=\xi(2a)\) and \(v(b)^2=\xi(2b)\). As the images
+of \(a,b\) form a basis of the quotient, these assignments
+extend \(v\) to a character, a contradiction. The cyclic
+quotient has precisely the required support shape and will
+be treated in Section~\ref{sec:phase}. We therefore exclude
+the one-coset case for \(M\) in the rest of this section.
+
+\subsection{Comparing two-step paths}
+
+\begin{lemma}\label{lem:R4}
+Let \(g\in A\), \(C=\GG\setminus A\), and \(R\subseteq C\cap(g-C)\).
+Then \(|R|\le m\). If \(m=N/4\), \(L=\stab(M)\) has size
+strictly below \(m/2\), and \(R=g-R\) has size \(m\), then
+\(g\in 2\cdot\GG+L\), where \(2\cdot\GG=\{2x:x\in\GG\}\).
+The same statements hold for \(B\).
+\end{lemma}
+\begin{proof}
+For \(p\in R\), the two increments \(p,g-p\) have constant ratios.
+Write \(c_p\) for their product. If the products are the same, choose
+\(x\in E_g\) whose ratio differs from this value. Then \(x+R\subseteq M\).
+If \(|R|=m\) and \(R=g-R\), the identity \(M=x+R=-M\)
+gives \(2x+g\in L\).
+
+If \(c_p\ne c_{p'}\), no \(x\in E_g\) can have both \(x+p,x+p'\)
+in \(S\). Hence \(E_g\subseteq(M-p)\cup(M-p')\). Since
+\(|E_g|\ge N-2m\ge2m\), necessarily \(m=N/4\), and the two sets
+partition \(E_g\). For any other index in \(R\), compare with one of
+these two having a different product. Its translate of \(M\) must be
+one of the same two sets. Thus \(|R|\le2|L|\le m\). The last
+inequality uses the exclusion of a single coset. In the stricter
+stabilizer range this case cannot give equality.
+\end{proof}
+
+Take a cut \(X,Y\) at any \(h\in A\) and let \(P=X-Y\),
+\(H=\stab(P)\), \(d_0=|H|\), \(q=N/d_0\). By \eqref{eq:cut} and
+\eqref{eq:kneser},
+\begin{equation}\label{eq:p4}
+     q/2>|\bar P|\ge|\bar X|+|\bar Y|-1\ge\lceil q/2\rceil-1 .
+\end{equation}
+Whenever \(|P| >m\), \(H\cap B=\varnothing\). Indeed for \(b\in H\)
+we have \(P=b-P\) and \(P\cap B=\varnothing\), so membership of
+\(b\) in \(B\) contradicts Lemma~\ref{lem:R4}. This argument works
+for any symmetric periodic subset of either variation set whose
+size exceeds \(m\).
+
+\subsection{Odd quotient sizes}
+
+If \(q\) is odd then \(|P|=(N-d_0)/2>m\). Since \(0\notin P\),
+\(P\) avoids \(H\), and \(B\) avoids both. Consequently
+\[
+ |P|\le |A|\le|B|\le N-|P|-d_0=|P|.
+\]
+Thus \(A=P\) and \(B=\GG\setminus(P\cup H)\) are both
+\(H\)-periodic.
+
+Write \(s_i\) for the fraction of the \(i\)-th \(H\)-coset in \(S\).
+For any nonzero quotient element \(t\),
+\(\sum_i(s_i+s_{i+t})\ge3q/2\). Since \(q\) is odd, at least
+\((q+1)/2\) of the summands exceed one. Each such \(i\) lies in
+\(\vv{E_g}\) for \emph{every} lift \(g\) of \(t\).
+
+For completeness, the reverse bound holds for every lift, even if
+a new cut has a different stabilizer. Cut \(E_g\) using the ratio
+which varies at \(g\), and denote the parts by \(X',Y'\). The full
+preimage \(P'\) of \(\vv{X'}-\vv{Y'}\) lies in the corresponding
+variation set by periodicity. Let \(H'=\stab(P')\), which contains
+\(H\). Its index \(q'\) is odd. Since the two parts together meet
+more than \(q/2\) cosets of \(H\), they meet more than \(q'/2\)
+cosets of \(H'\). Applying \eqref{eq:kneser} in this quotient and
+using \(|P'|<N/2\) gives \(|P'|=(N-|H'|)/2>m\).
+As above \(H'\) avoids the other variation set, so equality of the
+two sizes forces \(H'=\GG\setminus(A\cup B)=H\).
+Now \eqref{eq:kneser} gives
+\[
+             |\vv{E_g}|\le|\vv{X'}|+|\vv{Y'}|\le(q+1)/2 .
+\]
+
+All the projections for lifts of \(t\) therefore coincide.
+Their union is \(T\cap(T-t)\) for \(T=\bar S\), by taking the
+difference of any two available representatives. It follows that
+\[
+  |T\cap(T-t)|=(q+1)/2\quad(t\ne0),\qquad
+  3q/4\le |T|\le(3q+1)/4.
+\]
+Integrality forces \(q\equiv1\pmod4\) and equality on the right.
+The complement of \(T\) then has zero intersection with each of
+its nonzero translates. It has at most one element, so \(q=5\).
+A symmetric singleton in a group of odd order must be zero, whereas
+\(0\in T\). This rules out odd \(q\).
+
+\subsection{Even quotient sizes}
+
+For every cut on the smaller side \(A\), the even case of
+\eqref{eq:p4} gives \(|P|=N/2-d_0\) and
+\(|E_h|\le d_0(|\bar X|+|\bar Y|)\le N/2\).
+By \eqref{eq:Eh} this forces
+\begin{equation}\label{eq:even4}
+              m=N/4,\qquad A\cap(M-M)=\varnothing .
+\end{equation}
+In particular the strict-density assertion is already proved.
+
+\begin{claim}\label{claim:generate}
+The set \(\Delta=M-M\) generates \(\GG\), and
+\(|L|<m/2\) for \(L=\stab(M)\).
+\end{claim}
+\begin{proof}
+Suppose \(J=\langle\Delta\rangle\) is proper. All missing points
+are in one \(J\)-coset. Its index is two or three, since a single
+missing coset was excluded. The \(u\)-ratios along \(\Delta\) are
+constant by \eqref{eq:even4}. Choose a full coset in \(S\) and
+follow paths with steps in \(\Delta\) there. Their ratios define a
+character of \(J\), since they are independent of the starting point
+and telescope on closed paths. Divide \(u\) by an extension of this
+character. It is now constant on every full coset. In the partial
+coset the available portion has size at most \(m\), so any difference
+of two available points also lies in \(M-M\). Indeed the intersection
+of the missing portion with its translate is at least as large as
+the corresponding intersection of the available portion, by taking
+complements within that coset. Thus \(u\) descends to the quotient.
+
+For index two, inversion makes the descended function a character.
+For index three, the missing portion lies in the zero coset by
+symmetry. If the function is not a character, both nonzero cosets
+lie in \(A\). To see this compare the ratio from zero to \(h\) and
+from \(h\) to \(2h\) for every \(h\) in either full coset. This
+contradicts \(|A|<N/2\). Therefore \(\Delta\) generates \(\GG\).
+
+Since \(M\) is not one coset, \(|L|\le m/2\). Equality would make
+its image a symmetric pair in the quotient of order eight. Its
+differences generate a proper subgroup, since the two points are
+opposites or both involutions. This contradicts generation.
+\end{proof}
+
+There is \(h\in A\cap S\). Otherwise \(A\subseteq M\) and
+\eqref{eq:cut} forces the two parts and their difference to have
+size \(m\), making \(M\) one coset. Choose a cut at \(h\) with
+\(0,-h\in X\). If \(|P|=m\), the two parts again have size \(m\)
+and are cosets of the same subgroup. One is that subgroup itself.
+The difference is a symmetric nonzero coset. Their union is an
+index-two subgroup in \(S\), confining \(M\) to the other coset,
+contrary to Claim~\ref{claim:generate}. We may thus fix
+\[
+ |P|=2m-d_0>m,\qquad q\ge6,\qquad
+ B\subseteq B_0=\GG\setminus(P\cup H),\qquad |B_0|=2m .
+\]
+
+\begin{claim}\label{claim:B0}
+We have \(B=B_0\).
+\end{claim}
+\begin{proof}
+Suppose \(|B|<2m\). We first show \(|\Delta| >4m/3\).
+If \(|\Delta|\le4m/3\), Kneser's theorem gives
+\(|\Delta|\ge2m-|J'|\) for \(J'=\stab(\Delta)\), and hence
+\(|J'|\ge2m/3\). Since \(\Delta\)
+generates \(\GG\), it cannot be a single proper subgroup. The case
+\(|\Delta|\le4m/3\) would then force exactly two \(J'\)-cosets
+of size \(2m/3\) each. As \(\Delta\) is symmetric and contains
+zero, these two cosets form a subgroup, again impossible.
+Thus \(|\Delta| >4m/3\ge 2d_0\). Because \(A,B\) are disjoint
+with sizes at least \(2m-d_0\), their complement has size at most
+\(2d_0\). As \(A\) avoids \(\Delta\) by \eqref{eq:even4}, we obtain
+\(B\cap\Delta\ne\varnothing\).
+
+Cut at an element of \(B\cap\Delta\) and let \(P'\) be the new
+difference set, with period \(H'\) of size \(d'\). The cut now has
+total size strictly greater than \(N/2\). Since \(|B|<N/2\),
+\eqref{eq:p4} forces odd index and \(|P'|=2m-d'/2>m\).
+Thus \(H'\cap A=\varnothing\). Since \(P'+H\subseteq B_0\)
+and \(|P'|+d'>|B_0|\), periodicity by \(H'\) forces
+\(P'+H=P'\). Therefore \(H\subseteq H'\).
+The set \(A\) avoids both \(P'\) and \(H'\), whence
+\(2m-d_0\le |A|\le 2m-d'/2\). The two indices have opposite
+parity, so \(d'=2d_0\). Equality now forces
+\(P=A=\GG\setminus(P'\cup H')\), contradicting
+\(H=\stab(P)\subsetneq H'\).
+\end{proof}
+
+Finally, for \(g\notin H\) set \(r_g=|B\cap(g-B)|\). Since \(B\)
+and its complement have the same size, this also equals the
+corresponding intersection size for the complement. For \(g\in P\)
+apply Lemma~\ref{lem:R4} to \(B\cap(g-B)\) on the \(u\)-side.
+For \(g\in B\) use the complement intersection on the \(v\)-side.
+In both cases \(r_g\le m\), and equality requires
+\(g\in 2\cdot\GG+L\).
+
+In the quotient by \(H\), \(r_g/d_0\) is an integer depending
+only on \(\bar g\). Counting ordered pairs of \(\bar B\) gives
+\[
+ \sum_{\bar g\ne0}\left(\frac q4-\frac{r_g}{d_0}\right)
+  =(q-1)\frac q4-\left(\frac{q^2}4-\frac q2\right)=\frac q4 .
+\]
+All summands are nonnegative. If \(q/2\) is odd, each is at least
+\(1/2\), which is impossible. Otherwise all are integers. The
+subgroup \(2\cdot\GG+L\) is proper, as \(|\GG/L|=4m/|L|\)
+is even. At least \(q/2-1\) nonzero cosets of \(H\) meet its
+complement. Each then contributes at least one, contrary to
+\(q/2-1>q/4\). This proves the required support restriction at order four.
+
+\section{The two possible orbits}\label{sec:phase}
+For \(k\ge4\) let \(K\) be the kernel of a cyclic quotient of order \(k\), let
+\(a+K\) generate that quotient and suppose that
+\[
+ S=S_0\ \cup\ (a+P)\ \cup\ (-a-P),\qquad S_0,P\subseteq K,\qquad
+ |S_0|,|P| >3|K|/4 .
+\]
+At \(k=4\) assume further that \(S_0=P=K\).
+For \(k\ge5\) these slice bounds hold under Theorem~\ref{th:main}, since the
+total deficit is at most \(k\delta_k|K|<|K|/4\). Put
+\(R(t)=z_t/\ov{z_t}\) on \(S\), still using \(z_0>0\).
+The representative \(a\) need not itself belong to \(S\).
+
+\begin{theorem}[Phase test]\label{th:phase}
+The fibre has two orbits if and only if there are a character
+\(\chi\) of \(K\) and \(b\in\T\) such that
+\begin{align}
+ R(a+x)&= b\chi(x)\quad (x\in P), \label{eq:testa}\\
+ b^k&\ne\chi(ka),\qquad R(h)\ne\chi(h)
+         \quad\text{for some } h\in S_0 .\label{eq:testb}
+\end{align}
+Otherwise the fibre has one orbit. In the two-orbit case a second
+representative has transform
+\begin{equation}\label{eq:second}
+ w_t=z_t\quad(t\notin K),\qquad w_t=\chi(t)\ov{z_t}\quad(t\in K).
+\end{equation}
+One real Fourier entry of the order-\(k+1\) correlation separates the
+two orbits.
+\end{theorem}
+
+\begin{proof}
+We use a simple extension fact. If \(D\subseteq K\) has density
+greater than \(2/3\) and \(p:D\to\T\) has the same product on
+any two pairs of the same sum, then \(p(x)=c\psi(x)\) on \(D\)
+for a character \(\psi\) of \(K\). Indeed for each \(h\) the ratios
+\(p(x+h)/p(x)\) on available pairs have a single value, by comparing
+\((x+h,y)\) and \((x,y+h)\). These values multiply along a two-step
+path because three translates of \(D\) intersect. This defines
+\(\psi\), and division leaves a constant.
+
+Take a second orbit and its ratios \(u,v\). Our first aim
+is to find one ratio described by the same character on
+\(S_0\) and, up to a constant, on \(a+P\). If both slices
+are complete, the two subgroups of constant directions in
+\(K\) cover \(K\), exactly as in Section~\ref{sec:four}.
+This proves the claim for full slices, including \(k=4\).
+
+For the remaining case \(k\ge5\), restrict both ratios to
+\(S_0\). As \(2S_0=K\), Lemma~\ref{lem:squares} implies that
+at least one of them extends there to a character of \(K\)
+(the trivial subgroup is immediate). If both extend on \(S_0\), compare two outer terms
+\(a+x,a+y\) by completing their difference to zero with two central
+terms. After division by the corresponding characters on \(P\),
+the two functions \(u(a+x),v(a+x)\) must agree with their values
+at \(y\) in at least one coordinate. Pairwise agreement in one
+coordinate forces one coordinate to be constant throughout.
+
+Otherwise suppose \(v\) extends on \(S_0\) and \(u\) does not.
+Within \(K\) the variation set \(A_0'=D_{u|S_0}(2)\) is nonempty
+by the extension fact. A cut as in~\eqref{eq:cut} gives
+\[
+ |A_0'|\ge(2|S_0|-|K|)/2>|K|/4.
+\]
+Hence \(A_0'+S_0=K\). At every central sum the \(u\)-product
+on triples from \(S_0\) therefore varies. Complete
+\((a+x,-a-y)\) with such a triple summing to \(y-x\).
+The \(v\)-product of this triple is fixed. Since we can make
+the total \(u\)-product differ from one, \eqref{eq:rule} forces
+\(v(a+x)/v(a+y)\) to equal the central character at \(x-y\).
+This proves the claim, including the interchanged case.
+
+Inverting the second signal if necessary interchanges the roles of
+the ratios up to reciprocation. We may write
+\[
+ v(h)=\xi(h)\ (h\in S_0),\qquad v(a+x)=c\xi(x)\ (x\in P).
+\]
+If \(c^k=\xi(ka)\), prescribing \(a\mapsto c\) gives a global
+extension. Thus every zero-sum list of \(k\) terms in \(a+P\)
+has \(v\)-product \(c^k/\xi(ka)\ne1\), so its \(u\)-product is one.
+Since \(2P=K\), any two pairs with equal sum in \(P\) can be
+completed with the same \(k-2\) remaining terms. The extension
+fact gives \(u(a+x)=d\psi(x)\) on \(P\). The existence of a
+completed list gives \(d^k=\psi(ka)\). Thus \(u\) agrees on both
+outer slices with a global character.
+
+Translate the second signal to make \(u=1\) there. The new \(v\)
+still has the preceding form, with parameters now called \(\chi,b\).
+On the outer slice \(v=R\), and the central coefficients are forced
+by~\eqref{eq:second}. Nonextension gives both inequalities
+in~\eqref{eq:testb}. Equation~\eqref{eq:testa} determines \(\chi,b\)
+uniquely because \(P-P=K\). This proves the upper bound of two.
+
+Conversely define \(w\) by~\eqref{eq:second}. The negative-frequency
+symmetry holds. On a zero-sum list of length at most \(k\), the
+difference of the numbers of positive and negative outer terms
+is \(0\) or \(\pm k\). In the first case the total \(v\)-product is
+one by cancellation of the constants and multiplicativity on
+\(K\). In the other cases every term is outer, so the \(u\)-product
+is one. The first inequality in~\eqref{eq:testb} prevents extension
+of \(v\), and a character agreeing with \(u\) on the outer slices
+must be one on \(P-P=K\), contradicting the second inequality.
+
+Finally take \(h\) from~\eqref{eq:testb} and \(k\) outer terms
+\(a+x_i\) with \(\sum_i x_i=-ka-h\), possible as \(2P=K\).
+On this list together with \(h\), the products are \(\chi(h)/R(h)\)
+and \(b^k/\chi(ka)\), both different from one. This gives the
+claimed distinguishing entry.
+\end{proof}
+
+For complete slices this specializes to the explicit list
+\begin{equation}\label{eq:probe}
+               \underbrace{a,\ldots,a}_{k-1},\quad
+                   a-ka-h,\quad h .
+\end{equation}
+The two inequalities force \(|K| >1\). Together with the
+support restrictions already proved, this gives the necessity
+assertions in Theorem~\ref{thm:main}.
+
+\begin{corollary}[Sharpness and rational signals]\label{cor:rat}
+Every support of the displayed form with \(|K| >1\), \(0\in S_0=-S_0\)
+and the stated slice bounds admits a two-orbit fibre of strictly
+positive real signals. If the original signal is rational-valued,
+failure in Theorem~\ref{th:main} is possible only for \(k=6\).
+\end{corollary}
+\begin{proof}
+Choose a nontrivial character \(\chi\) of \(K\) and \(b\in\T\)
+with \(b^k\ne\chi(ka)\). Set the central nonzero frequencies equal
+to one on their support, and choose square roots of \(b\chi(x)\)
+on \(a+P\) with conjugates on its negative. A sufficiently large
+constant coefficient makes both inverse transforms positive.
+Since the kernel of \(\chi\) has size at most \(|K|/2\), the second
+inequality in~\eqref{eq:testb} holds. This also gives examples
+with arbitrarily small positive density deficit by deleting a
+symmetric pair in growing central slices. For any possible
+three-coset model the symmetric difference is bounded below by
+the absolute difference of sizes. Thus the linear error in
+Theorem~\ref{th:main} is exact.
+
+A rational input has support invariant under the action of
+the units modulo the group exponent. Since an occupied
+outer frequency must stay in the three cosets, these units
+reduce to \(\pm1\) modulo \(k\). The detailed argument and
+the examples attaining the boundary are given just below.
+\end{proof}
+
+\begin{example}\label{ex:small}
+On \(\ZZ/(2k)\ZZ\) take the nonzero coefficients to be
+\[
+ z_0=6,\qquad z_1=z_{2k-1}=1,\qquad
+ z_{k+1}=i,\qquad z_{k-1}=-i,\qquad z_k=\pm1 .
+\]
+The two choices satisfy Theorem~\ref{th:phase} with
+\(K=\{0,k\}\), \(a=1\) and \(\chi(k)=-1\). At order \(k+1\)
+the product on \(k\) copies of \(1\) and one copy of \(k\) is
+respectively \(1\) and \(-1\). In particular the density \(3/k\)
+is attained at every order.
+\end{example}
+
+\begin{corollary}[Rational boundary]\label{cor:rat-bound}
+For rational-valued signals with \(k\ge4\) and \(s=3N/k\),
+two-orbit fibres can occur exactly at orders four and six.
+\end{corollary}
+\begin{proof}
+Let \(e\) be the exponent of \(\GG\). For a unit \(t\) modulo \(e\),
+the automorphism of the \(e\)-th cyclotomic field taking a primitive
+root to its \(t\)-th power sends \(z_a\) to \(z_{ta}\).
+Hence the support is stable under all such units. In \eqref{eq:three}
+the induced action includes all units modulo \(k\), by lifting at
+each prime power. The units must therefore be contained in
+\(\{1,-1\}\) modulo \(k\). For \(k\ge4\) this requires \(k=4\)
+or \(k=6\), by the prime-power formula for Euler's totient.
+
+For the converse, use \(\ZZ/(2k)\ZZ\). For \(0\le j<k\) put
+\(D(2j)=D(2j+1)=p_j\) and let
+\[
+             f_\pm(x)=C+D(x)\pm(-1)^x.
+\]
+The following data give nonnegative integers. The last columns use
+\(L(f)=\sum_x f(x)^k(f(x-1)+f(x+1))\).
+\begin{center}
+\begin{tabular}{ccr rr}
+\toprule
+ \(k\)&\(p\)&\(C\)&\(L(f_+)\)&\(L(f_-)\)\\
+\midrule
+ \(4\)&\((1,2,-1,-2)\)&3&\(14\,568\)&\(14\,376\)\\
+ \(6\)&\((-3,-2,1,3,2,-1)\)&4&\(5\,107\,840\)&\(5\,110\,720\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each \(p\) has precisely frequencies \(1,-1\) modulo \(k\).
+For order six, the half-period changes the sign and the alternating
+sum vanishes. For order four the sign change suffices.
+Writing \(\omega=\exp(-2\pi i/(2k))\), we have
+\(\widehat D(t)=(1+\omega^t)\widehat p(t\bmod k)\). Thus
+\(S=\{0,k,\pm1,k\pm1\}\), and the phase ratios obey
+\(R(k+1)=-R(1)\), since \((1-\omega)/(1+\omega)\) is purely
+imaginary. The signals agree on the outer cosets. On the central
+subgroup they are related by \eqref{eq:second} with \(\chi(k)=-1\).
+The balanced-list argument of Theorem~\ref{th:phase} proves
+agreement through order \(k\). Direct substitution gives the
+different values of \(L\) above, proving inequivalence.
+\end{proof}
+
+
+\begin{example}[A family with deleted frequencies]\label{ex:deleted}
+Let \(\Gamma=\Z/k\Z\times\Z/m\Z\), \(a=(1,0)\), \(m\ge10\).
+Identify \(K\) with the second factor. Take \(S_0=K\setminus\{\pm1\}\)
+and \(P=K\setminus\{0,3\}\). Put
+\[
+ z_{a+x}=\exp\bigl(2\pi i(1/(4k)+x/(2m))\bigr)\quad(x\in P),
+\]
+using representatives \(0\le x<m\), and take the conjugates at
+the negatives. Put \(z_0=4m\) and \(z_h=1\) at the remaining
+occupied central frequencies. Equation~\eqref{eq:testa} holds
+with \(b=\exp(\pi i/k)\) and \(\chi(x)=\exp(2\pi ix/m)\).
+Here \(b^k=-1\) and \(h=2\) witnesses the second inequality.
+This gives two positive signals at density \(3/k-6/(km)\),
+reaching the stability range as \(m\) grows. The verification
+script checks the zero-sum products directly for several \(k\) at
+\(m=10\), where the phase theorem applies on its own.
+\end{example}
+
+\section{Finite checks and scope}\label{sec:checks}
+
+The checks below use integer arithmetic. No general conclusion
+depends on their outcomes.
+\begin{description}[nosep]
+\item[Support.] On the 39 abelian group types of orders two through
+twenty-six, test each symmetric generating support containing zero
+at the least \(k\ge7\) satisfying the density bound and, at equality,
+the next order. Of \(114\,101\) cases, the diameter resolves
+\(106\,347\) and the outer-coset count resolves \(7\,612\).
+The remaining \(142\) have the three-coset form, allowing trivial
+kernel.
+\item[Small orders.] At \(k=4,5,6\) on groups of order at most
+sixteen, \(8\,672\) critical generating support and order pairs give
+\(4\,131\,868\) fourth-root assignments with unit moduli. A binary
+rank check handles groups of exponent two. We find 36 two-orbit fibres.
+\item[Phases.] Nine cyclic grids give \(1\,072\) single-orbit and
+64 two-orbit fibres, all consistent with Theorem~\ref{th:phase}
+and \eqref{eq:probe}. Fixing one offset and sorting the rest, we
+also check all \(165\) and \(6\,188\) spatial entries through orders
+four and six in the integer examples.
+\item[Deleted frequencies.] For \(5\le k\le12\) and \(m=10\)
+in Example~\ref{ex:deleted}, track the attainable states consisting
+of the total frequency and the two phase sums modulo
+\(\operatorname{lcm}(4k,2m)\). In each of the eight cases a
+zero total first permits unequal real parts at order \(k+1\).
+These are checks of the phase criterion, whose slice hypotheses
+allow larger deficits than the containment theorem.
+\end{description}
+
+The bounds concern exact data with repetitions. They do not imply
+stability under noise or recovery from distinct offsets alone.
+
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB}
+A.~Agulnick and T.~Busick-Warner.
+\emph{Higher-order autocorrelations on finite abelian groups}.
+\href{https://arxiv.org/abs/2604.13310}{arXiv:2604.13310}, 2026.
+
+\bibitem{CO}
+W.~R.~Casper and B.~Orozco.
+\emph{Reconstructing rational functions on finite abelian groups with
+higher autocorrelations}.
+\href{https://arxiv.org/abs/2503.21022}{arXiv:2503.21022}, 2025.
+
+\bibitem{DV}
+M.~DeVos.
+\emph{A short proof of Kneser's addition theorem for abelian groups}.
+\href{https://arxiv.org/abs/1303.3539}{arXiv:1303.3539}, 2013.
+
+\bibitem{EK}
+D.~Edidin and J.~Katz.
+\emph{The reflection invariant bispectrum: signal recovery in the
+dihedral model}.
+\href{https://arxiv.org/abs/2408.09599}{arXiv:2408.09599}, 2024.
+\end{thebibliography}
+\end{document}

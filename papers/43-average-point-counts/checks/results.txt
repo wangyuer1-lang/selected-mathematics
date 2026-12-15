@@ -1,0 +1,7 @@
+Signed nonzero determinants checked: 8515
+One-direction certificates checked by cyclotomic traces: 51
+Certified dimensions 4..1024: 1021
+Upper order minus pointwise threshold: {0: 90, 1: 616, 2: 315}
+Closing arguments: {'one equation': 164, 'pointwise': 18, 'quadratic tie': 1, 'several equations': 838}
+Certified equality at the pointwise threshold: 4 5 6 7 8 9 12 13 14 15 24 25 26 27 29 44 45 64 65 66 67 68 69 70 71 92 93 94 95 160 161 162 163 164 165 166 167 169 204 205 206 207 300 301 302 303 305 306 307 360 361 484 485 486 487 488 489 490 491 492 493 494 495 556 557 558 559 792 793 794 795 796 797 798 799 800 801 802 803 804 980 981 982 983 984 985 986 987 988 989
+PASS. Generic recovery only. Search failures have no lower-bound meaning.

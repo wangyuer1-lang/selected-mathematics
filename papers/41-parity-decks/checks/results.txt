@@ -1,0 +1,9 @@
+n, k, r 14 7 2 edge differences [1, -6, 15, -20, 15, -6, 1] paired replacements 16 short products and first difference (19, 768)
+n, k, r 6 3 0 edge differences [-2, 6, -6, 2] paired replacements 1 short products and first difference cycle
+n, k, r 9 4 1 edge differences [2, -8, 12, -8, 2] paired replacements 4 short products and first difference (7, -8)
+n, k, r 16 5 1 edge differences [4, -24, 60, -80, 60, -24, 4] paired replacements 8 short products and first difference (19, 32)
+n, k, r 15 6 3 edge differences [2, -12, 30, -40, 30, -12, 2] paired replacements 64 short products and first difference (19, -92160)
+n, k, r 14 6 2 edge differences [2, -12, 30, -40, 30, -12, 2] paired replacements 16 short products and first difference (19, 128)
+n, k, r 6 4 0 edge differences [-1, 3, -3, 1] paired replacements 1 short products and first difference (4, 2)
+n, k, r 7 4 1 edge differences [-1, 3, -3, 1] paired replacements 4 short products and first difference (4, -48)
+n, k, r 2 2 0 edge differences [-1, 1] paired replacements 1 short products and first difference (1, 2)

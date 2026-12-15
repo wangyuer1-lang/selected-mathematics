@@ -1,0 +1,497 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{aliascnt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+% Tree-manuscript layout: e-jc.sty (2023/07/03), embedded for a standalone source.
+\makeatletter
+\renewcommand{\thefootnote}{\textit{\alph{footnote}}}
+\renewcommand{\thanks}[1]{\textbf{Please don't use ``thanks''.}}
+
+\def\get@fnmark#1{%
+  \begingroup
+     \c@footnote #1\relax
+     \unrestored@protected@xdef\@thisfnmark{\thefootnote}%
+  \endgroup
+  \@thisfnmark}
+\def\authornote#1{\unskip\kern0.03em\proc@anote#1,,,,\endproc@anote}
+\def\proc@anote#1,#2,#3,#4,#5\endproc@anote
+{\def\@anoteA{\get@fnmark{#1}}%
+  \ifx\relax#2\relax\let\@anoteB=\relax\else\def\@anoteB{,\get@fnmark{#2}}\fi
+  \ifx\relax#3\relax\let\@anoteC=\relax\else\def\@anoteC{,\get@fnmark{#3}}\fi
+  \ifx\relax#4\relax\let\@anoteD=\relax\else\def\@anoteD{,\get@fnmark{#4}}\fi
+  \rlap{\@textsuperscript{\normalfont\@anoteA\@anoteB\@anoteC\@anoteD}}}
+% \authortext accepts for its first argument either a number or {} or { }.
+% The last two cases and number 0 create a footnote with an empty label.
+\long\def\the@authortext{}
+\long\def\authortext#1#2{%
+  \ifx\relax#1\relax
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \ifx#1 % intentional space before percent
+  \g@addto@macro\the@authortext{\footnotetext[0]{\raggedright #2}}\else
+  \g@addto@macro\the@authortext{\footnotetext[#1]{\raggedright #2}}\fi\fi}
+
+\newcommand\email[1]{\texttt{#1}}
+
+% Use hanging indentation in footnotes
+\long\def\@makefntext#1{\parindent 1.02em\noindent
+   \everypar={\hangindent=1.02em}\hangindent=1.02em
+  \hb@xt@1em{\hss\@textsuperscript{\normalfont\@thefnmark}}\kern0.02em #1}
+
+\renewcommand\maketitle{\par
+  \begingroup
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage
+    \global\@topnum\z@   % Prevents figures from going at top of page.
+    \the@authortext
+    \@maketitle
+    \thispagestyle{plain} % \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax}
+
+
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{221mm}
+\setlength{\topmargin}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\footskip}{9mm}
+
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+
+
+\newcommand{\MSC}[1]{\def\the@MSC{#1}}
+\renewenvironment{abstract}{%
+  \small
+      \begin{center}%
+	{\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+      \end{center}%
+      \quotation}%
+  {\par\smallskip\noindent
+   \textbf{Mathematics Subject Classifications: }\the@MSC\endquotation} 
+
+
+\renewcommand\title[1]{\gdef\@title{\reset@font\Large\bfseries #1}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-2.5ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2ex \@plus.5ex \@minus.2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                     {2ex \@plus.5ex \@minus .2ex}%
+                                     {-1em}%
+                                     {\normalfont\normalsize\bfseries}}
+
+
+  \newlength{\BiblioSpacing}
+  \setlength{\BiblioSpacing}{0.4ex plus 0.1ex minus 0.1ex}
+  \newcommand{\SquashBibFurther}{%
+     \setlength{\BiblioSpacing}{0.2ex plus 0.1ex}}
+
+  \let\oldthebibliography\thebibliography
+  \let\endoldthebibliography\endthebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \begin{oldthebibliography}{#1}%
+      \setlength{\parskip}{\BiblioSpacing}
+      \setlength{\itemsep}{\BiblioSpacing}
+      \ifdefined\bibsep\setlength{\bibsep}{\BiblioSpacing}\fi% for natbib
+  }%
+  {%
+    \end{oldthebibliography}%
+  }
+
+
+\g@addto@macro\bfseries{\boldmath}
+\def\ps@plain{\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\SquashBibFurther
+\MSC{15B05, 15A03, 94A12}
+% End of shared layout definitions.
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setcounter{secnumdepth}{2}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pkg}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\title{Permutation collisions and generic rank in unlabelled Toeplitz sensing}
+\author{Yue Wang}
+\authortext{}{Tohoku University, Japan (\email{wang.yue.r1@dc.tohoku.ac.jp}).}
+\date{}
+\hypersetup{pdftitle={Permutation collisions and generic rank in unlabelled Toeplitz sensing},pdfauthor={Yue Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+There is a permutation of 46 positions for which every full-rank $46\times23$ Toeplitz matrix has a nontrivial collision, although every truncated shift test is strict. This contradicts Conjecture 5 of Hong and Tsakiris in arXiv:2502.12778v2. We compute generic ranks using reduced polynomial filters and give a certificate for a more general functional model.
+\end{abstract}
+
+\section{Introduction}
+The shift tests examine dependencies between translated coordinate windows. A permutation can create a dependency between two filters without producing a deficient individual shift. We begin with an explicit permutation, then isolate the common-filter obstruction and show how it gives an exact rank calculation. The distinction between a fixed full-rank matrix and a generic matrix is kept throughout.
+
+A Toeplitz measurement takes successive overlapping windows of
+one sequence of parameters. Reversing the input order makes each
+measurement the pairing of a polynomial with a shifted copy of
+that sequence. If there are more collision pairs than a dimension
+count permits, we will prove that their two input polynomials all
+have the same reduced quotient. A test of shifts alone inspects
+only monomial quotients. Two different cubic polynomials will
+supply the missing obstruction.
+
+
+\section{A permutation missed by the shift tests}
+
+\label{sec:toe}
+Fix an infinite field $K$, $n\ge 2d$, an $n\times d$ Toeplitz matrix $V$ and an $n\times n$ permutation matrix $\Pi$. The question of Hong and Tsakiris~\cite{HTtoe} asks when
+\[
+           u,v\in\operatorname{col} V,\quad u=\Pi v
+                      \quad\Longrightarrow\quad u=v.              \tag{USP}
+\]
+We index from zero and use $\Pi e_i=e_{\pi(i)}$. Generic means on a nonempty Zariski open set of the free diagonal parameters. In particular the input pair in a counterexample may depend on those parameters.
+
+Let $J$ be the lower shift, $Je_i=e_{i+1}$ with $Je_{n-1}=0$. For $t\ge0$ let $r_t$ be the rank of $\Pi-J^t$ after deleting the first $t$ rows. For $t<0$ use $\Pi-(J^\top)^{|t|}$ and delete the last $|t|$ rows. Conjecture 5 in version 2 of~\cite{HTtoe} predicts generic (USP) when
+\begin{equation}\label{eq:toeshifts}
+           r_t+2|t|>d\qquad \text{for every integer } |t|\le d/2 .
+\end{equation}
+
+\begin{theorem}[A block permutation]\label{thm:toeexample}
+For $b\ge 1$ let $n=5b+1$ and let $\pi$ fix the multiples of five and act on each intervening block by
+\[
+          (5j+1\;\;5j+4\;\;5j+2\;\;5j+3),\qquad 0\le j<b.
+\]
+Whenever $2b+4<d\le(5b+1)/2$, all the inequalities \eqref{eq:toeshifts} hold, yet (USP) fails for \emph{every} full-column-rank Toeplitz $V$. In particular $(b,n,d)=(9,46,23)$ is a counterexample.
+\end{theorem}
+
+\begin{proof}
+The row at index $\pi(i)$ of the truncated matrix is $e_i^\top-e_{\pi(i)-t}^\top$ whenever $0\le\pi(i)-t<n$. Thus $r_t$ is the incidence rank of the partial permutation $i\mapsto\pi(i)-t$. A path contributes its number of edges and a cycle contributes one less, including a loop or a two-cycle. This follows by taking a spanning forest in each component, over any field.
+
+For $t\notin\{-2,0,1,3\}$ there are no loops. Therefore $r_t\ge (n-|t|)/2$ and \eqref{eq:toeshifts} follows. For the four remaining shifts the ranks are
+\[
+\begin{array}{c|rrrr}
+ t&-2&0&1&3\\\hline
+ r_t&3b-1&3b&4b&4b-2 .
+\end{array}
+\]
+For $-2$ and $3$ all moves have the same weak direction, with respectively $2b$ and $b$ loops. For $0$ there are $b$ four-cycles and $b+1$ fixed points. For $1$ there are $b$ loops at residue $2$. The other residues follow $1,3,0,4,1$ modulo five, losing five in four steps unless the path ends. This proves the table and hence \eqref{eq:toeshifts}.
+
+Reverse the columns to get $H_{ij}=a_{i+j}$, a Hankel matrix with the same image. Identify a vector with its coefficient polynomial, and put $L(z^i)=a_i$ for $0\le i\le n+d-2$. Thus $(Hx)_i=L(z^i x)$. Use
+\[
+      P=1+z+z^3,\qquad Q=1+z^2+z^3,\qquad
+      F_i=z^iP-z^{\pi(i)}Q .
+\]
+For each $k=5j+s$ with $0\le j<b$ and $s=0,1,2$, the permutation takes
+\[
+             \{k,k+2,k+3\}\quad\text{onto}\quad\{k,k+1,k+3\}.
+\]
+Consequently
+\[
+           F_k+F_{k+2}+F_{k+3}=z^k QP-z^k PQ=0.
+\]
+These $3b$ relations are independent because their coefficient vectors $z^k Q$ have different first nonzero coordinates. In fact the $F_i$ span exactly $2b+1$ dimensions. The $b+1$ rows $F_{5j}=z^{5j+1}(1-z)$ and the $b$ rows $F_{5j+2}=z^{5j+2}(1-z^4)$ have distinct lowest powers.
+
+Now take $h$ of degree $<d-3$. The equality
+\begin{equation}\label{eq:toefilter}
+            H(Qh)=\Pi H(Ph)
+           \quad\Longleftrightarrow\quad L(hF_i)=0\quad(0\le i<n)
+\end{equation}
+puts at most $2b+1$ linear conditions on $d-3>2b+1$ coefficients. A nonzero $h$ exists for every $L$. Since $Ph\ne Qh$, injectivity of $H$ gives distinct outputs. Full column rank is generic, as seen by choosing $a_{d-1}=1$ and all other $a_i=0$.
+\end{proof}
+
+\paragraph{The rank deficit.}
+For $46$ rows the smallest value of $r_t+2|t|$ is $27$, at $t=0$. The two filters leave $20$ free coefficients subject to at most $19$ equations. Neither calculation requires a generic-rank heuristic.
+
+\paragraph{An integer witness with four nonzero moments.}
+Put $a_i=1$ for $i=10,23,45,51$ and zero elsewhere, with $(n,d)=(46,23)$. Already $h=1$ works. The two outputs are binary, with supports
+\begin{align*}
+   \supp HP&=\{7,9,10,\ 20,22,23,\ 42,44,45\},\\
+   \supp HQ&=\{7,8,10,\ 20,21,23,\ 42,43,45\}.
+\end{align*}
+The permutation sends the first set to the second. For an independent rank certificate let $M$ have row $i$ equal to $[\,H_{i,*}\ \ {-H_{\pi(i),*}}\,]$, with row and column numbers starting at zero. The following minors use increasing index order.
+\begin{center}\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Matrix & Retained rows & Deleted columns & Size & Determinant\\ \midrule
+$H$ & $\{0,\ldots,23\}\setminus\{13\}$ & none & 23 & $-1$\\
+$M$ & all except $37$ & $26$ & 45 & $3$\\
+$M$ & all except $37,45$ & $26,45$ & 44 & $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Integer elimination for this table is included with the paper. Together with the filter upper bound, the middle line gives generic rank $45$ in every characteristic except three. In characteristic three cancelling the common factor $z-1$ gives an extra dimension of kernel and the last line certifies rank $44$. The universal counterexample above does not require computing any determinant.
+
+\section{The complete generic test}
+For a full-column-rank \emph{specified} $V$, (USP) holds exactly when
+\begin{equation}\label{eq:toefixed}
+       \rank[\,V\ \ \Pi V\,]=d+\rank((I-\Pi)V).
+\end{equation}
+Indeed the kernel of $[\,V\ \ -\Pi V\,]$ contains the pairs $(x,x)$ with $(I-\Pi)Vx=0$. Equality of their dimensions is precisely (USP). For generic $V$ the following test depends only on the permutation and $d$.
+
+For any pair of nonzero relatively prime polynomials $P,Q$ over $\overline K$, identify pairs differing by common nonzero scale. Set
+\[
+ k=\max(\deg P,\deg Q),\qquad
+ r(P,Q)=\dim\spn\{z^iP-z^{\pi(i)}Q:0\le i<n\}.
+\]
+Here and in subsequent generic rank tests dimensions of fixed polynomial spaces may be taken after extension to an algebraic closure.
+
+\begin{theorem}[Filter criterion]\label{thm:toefilter}
+For generic Toeplitz $V$ and $n\ge 2d$,
+\[
+  2d-\rank[\,V\ \ \Pi V\,]
+      =\max\big(\{0\}\cup\{d-k-r(P,Q): k<d\}\big).
+\]
+There is at most one ratio $P/Q$ with $k<d$ and $r(P,Q)<d$. If the displayed maximum is positive, all nonzero collision pairs, in reversed input coordinates, are given by \eqref{eq:toefilter} for that ratio. In particular (USP) fails generically exactly when
+\[
+             P\ne Q,\qquad k+r(P,Q)<d
+\]
+for some such pair.
+\end{theorem}
+
+One point in the formula deserves emphasis. A positive nullity
+can be harmless. For $\Pi=I$ the ratio $1$ has $k=r(1,1)=0$,
+the concatenated matrix has nullity $d$, and every pair consists
+of identical inputs. The condition $P\ne Q$ distinguishes this
+case from a failure of recovery.
+
+The proof follows from Theorem~\ref{thm:toegeneral} below. This criterion answers the generic part of Question 2 of~\cite{HTtoe}. For \emph{all} permutations acting as possible relative matches, take the intersection of their finitely many generic open sets. The criterion must then pass for each permitted relative match.
+
+\paragraph{Where the shift tests enter.}
+Take $P=z^t,Q=1$ for $t\ge0$, and $P=1,Q=z^{-t}$ otherwise. Then
+\[
+               r(P,Q)=|t|+r_t,\qquad d-k-r(P,Q)=d-2|t|-r_t .
+\]
+Indeed after removal of a common Laurent monomial the differences have endpoints $i,\pi(i)-t$. The $|t|$ edges meeting a vertex outside $[0,n-1]$ have distinct degree-one outer vertices. The remaining rank is $r_t$. This recovers the cases of Theorem 4 of~\cite{HTtoe} with strict rank savings. If $r_t+2|t|=d$ with $t\ne0$, the ratio has $r(P,Q)<d$ and excludes every competing ratio. If $r_0=d$, a second ratio with rank $<d$ is also impossible by intersection of the two relation spaces, of dimensions $n-d$ and $>n-d$.
+
+\paragraph{A necessary symmetry of the filters.}
+There is a further restriction for complete permutations. If $k<n$ and $r(P,Q)<n/2$, then
+\begin{equation}\label{eq:toeunit}
+      P(z)P(z^{-1})=Q(z)Q(z^{-1}),\qquad
+      Q(z)=\pm z^k P(z^{-1}) .
+\end{equation}
+In particular the two inputs in every nontrivial generic collision have identical \emph{aperiodic} autocorrelations. This links the unlabeled problem to one-dimensional phase retrieval over the reals.
+
+To prove it, regard a coefficient vector $c$ as a polynomial of degree $<n$. A relation on the rows $F_i$ has $Pc=Q(\Pi c)$, so $c=Qh$ and $\Pi c=Ph$ with $\deg h<n-k$. The space of such $h$ has dimension $n-r(P,Q)>n/2$. Since $\Pi$ preserves the bilinear dot product, the form
+\[
+     (h,g)\longmapsto (Ph)^\top(Pg)-(Qh)^\top(Qg)
+\]
+vanishes on this space times itself. Its matrix on $N=n-k$ coefficients is symmetric Toeplitz, with diagonals given by the Laurent coefficients in the difference of the two products in \eqref{eq:toeunit}. If the outermost nonzero lag is $j\le k$, the first $N-j$ rows and last $N-j$ columns form a triangular block with nonzero diagonal. Here $N>n/2$, since the $h$-space has dimension $>n/2$. Thus the radical has dimension at most $j$. Any totally isotropic space has dimension at most $(N+j)/2\le n/2$, a contradiction. This uses the bilinear form itself, also in characteristic two.
+
+Finally, equality of Laurent products gives equality of the widths (highest minus lowest exponent) of $P,Q$. Since they are relatively prime, one starts at degree zero. In the Laurent polynomial ring $P$ divides $Q(z^{-1})$. Equality of widths makes the quotient a scalar times a monomial. The endpoint exponents give the power $k$ in \eqref{eq:toeunit}, and the scalar has square one.
+
+\paragraph{Exact dimension for the example.}
+For the two cubics the only possible common root is $1$, since $P-Q=z(1-z)$. In characteristic different from three they are coprime. In characteristic three the common factor is exactly $z-1$. Cancelling it preserves $r(P,Q)$ by injectivity of multiplication. Thus the generic nullity is $d-2b-4$ outside characteristic three and $d-2b-3$ in characteristic three, in the range of Theorem~\ref{thm:toeexample}. Over the reals at $(46,23)$ the concatenated rank is exactly $45$. There is a single line of pairs. This is a failure of \emph{uniform} recovery even though almost every individual input avoids this particular ambiguity.
+
+\section{Two blocks with a common measurement law}
+\label{sec:toerank}
+Here is a formulation covering more than permutations. Work over an algebraically closed field $K$ first. Let $F=K(z_1,\ldots,z_s)$ be a rational function field. Let $U,V$ be finite-dimensional $K$-subspaces of $F$, and let $A_1,\ldots,A_m$ and $B_1,\ldots,B_m$ be two lists in $F$, each linearly independent over $K$. No independence between the lists is required. Let $W$ contain all products $A_iU,B_iV$ and be finite-dimensional. A single functional $L\in W^*$ supplies all entries of
+\[
+          M_L(x,y)=\big(L(A_i x-B_i y)\big)_{i=1}^m .
+\]
+Allow a linear constraint $(x,y)\in D\le U\oplus V$. Set
+\[
+ p=\dim D,\quad a=\min(\dim\operatorname{pr}_1 D,\dim\operatorname{pr}_2 D),
+                   \qquad k_0=\max(0,p-m).
+\]
+Assume $a\le m/2+k_0$. This always holds for $D=U\oplus V$ of \emph{any} dimensions, and for every restriction when $m\ge 2\min(\dim U,\dim V)$.
+
+For $\rho\in F^\times$ define
+\begin{align*}
+       D_\rho&=\{(\rho y,y)\in D\},\qquad \ell_\rho=\dim D_\rho,\\
+       r_\rho&=\dim_K\spn\{\rho A_i-B_i:1\le i\le m\}.
+\end{align*}
+
+\begin{theorem}[Common functional, two lists]\label{thm:toegeneral}
+The generic nullity on $D$ is
+\begin{equation}\label{eq:toeminmax}
+       k=\max\big(\{k_0\}\cup\{\ell_\rho-r_\rho:\rho\in F^\times\}\big).
+\end{equation}
+If $k>k_0$, there is exactly one maximizing ratio. It has $r_\rho<m/2$ and contains the whole generic kernel in $D_\rho$. For any fixed linear subspace $T\le D$ the generic kernel then lies in $T$ if and only if $D_\rho\subseteq T$.
+\end{theorem}
+
+\begin{proof}
+\emph{A fixed ratio.}
+For $(x,y)=(\rho y,y)$ the rows are products $(\rho A_i-B_i)y$. Their span has dimension $r_\rho$ for each nonzero $y$, by cancellation. Hence the nullity on $D_\rho$ is at least $\ell_\rho-r_\rho$ for every $L$, giving one inequality. In fact the generic restriction to any fixed subspace of $D_\rho$ of dimension $u$ has rank $\min(u,r_\rho)$. To see this, take that many independent row factors and independent $y$'s. For either list, evaluation at a general tuple of that many points gives an invertible matrix, since evaluations off the poles separate a finite-dimensional space of rational functions. The two nonempty open sets of tuples intersect. Take $L$ to be the sum of the evaluations there, avoiding also the poles of a basis of $W$. The minor in these row and column bases is the product of the two evaluation determinants.
+
+\emph{Counting the possible variations.}
+Assume $k>k_0$. Put $N=\dim W$ and restrict to a nonempty open set of $L$ on which the rank is maximal with a chosen maximal minor nonzero. The incidence space of these $L$ and all $u=(x,y)\in D$ satisfying $M_Lu=0$ is irreducible of dimension $N+k$. Indeed elimination with this minor leaves $k$ free coordinates. For a fixed $u$ let
+\[
+              r(u)=\dim_K\spn\{A_i x-B_i y:1\le i\le m\}.
+\]
+Write $r$ for its maximum on this incidence space. The locus attaining $r$ is nonempty and open there, by the minor test. On that locus, fixing $u$ imposes $r$ independent linear constraints on the $N$ coordinates of $L$. Thus if the possible $u$ lie in a set of dimension at most $q$, then
+\[
+                       N+k\le q+N-r .
+\]
+This bound also follows by covering the rank-$r$ locus by finitely many nonzero minor charts and solving for $r$ entries of $L$ on each.
+
+If $r=m$, using $q=p$ gives $k\le p-m$, impossible. The cone
+\[
+                         C=\{u\in D:r(u)<m\}
+\]
+is closed and meets either coordinate kernel $x=0$ or $y=0$ only at zero, by separate independence of the lists. Hence $\dim C\le a$. Indeed each component is a cone through the origin and cutting by $\dim\operatorname{pr}_1D$ linear equations gives just the origin. Apply the affine dimension inequality~\cite{ToeStacks} and repeat for the other projection. We may now take $q=a$ and obtain
+\[
+                      r\le a-k\le m/2+k_0-k<m/2 .
+\]
+
+\emph{Rigidity of the ratio.}
+Every nonzero solution in the incidence space now has $x,y\ne0$ and ratio $\rho=x/y$, with $r_\rho=r(u)<m/2$. For each such ratio the space of relations
+\[
+       C_\rho=\left\{c\in K^m:
+       \rho\sum_i c_i A_i=\sum_i c_i B_i\right\}
+\]
+has dimension $m-r_\rho>m/2$. Two such spaces meet in a nonzero $c$. Independence gives $\sum_i c_i A_i\ne0$, so the two ratios coincide. The intersection argument compares ratios even at different
+values of the functional $L$, because the relation vectors are in
+the common space $K^m$. This proves that the entire kernel on the open set lies in one \emph{fixed} $D_\rho$. The fixed-ratio calculation gives $k=\ell_\rho-r_\rho$. Any ratio beating $k_0$ has $r_\rho< m/2$ already from $\ell_\rho\le a$, proving uniqueness. Finally, if $T$ cuts $D_\rho$ properly the generic nullity on $T\cap D_\rho$ is strictly smaller than $k$, by the same fixed-ratio calculation.
+\end{proof}
+
+For an arbitrary infinite field one first extends the coefficient field to its algebraic closure. Generic ranks are determined by polynomial minors and are unchanged. Nonempty opens given by nonvanishing of these minors contain points over the original field. In the excess-nullity case, taking any nonzero kernel vector at a point of maximal rank yields the same ratio by the proof, so it too is defined over the original field.
+
+\begin{proof}[Proof of Theorem~\ref{thm:toefilter}]
+Take $A_i=z^i$, $B_i=z^{\pi(i)}$ and $U=V=K[z]_{<d}$ with the full direct sum as domain. The equation is $Hy=\Pi Hx$. For $\rho=P/Q$ in lowest terms, $x/y=P/Q$ is equivalent to $(x,y)=(Ph,Qh)$ with $\deg h<d-k$. Thus $\ell_\rho=\max(0,d-k)$ and $r_\rho=r(P,Q)$. The harmless subspace is $x=y$, which contains the nonzero $D_\rho$ precisely for $\rho=1$. The uniqueness statement at rank $<d$ follows from $d\le n/2$.
+\end{proof}
+
+\section{Consequences and certificates}
+\paragraph{Partial matching, signs and several dimensions.}
+If two observations can be matched after discarding entries, take the two lists of retained monomials in the candidate matching order. Known nonzero row weights may be absorbed into each list. In particular signed matches are allowed. For two copies of the same $d$-dimensional input space and $m\ge 2d$, any nonzero generic collision must have the one exceptional ratio. Exact recovery needs ratio $1$, and recovery up to a sign permits both $1$ and $-1$. Distinct monomials $z^\alpha$ on a multidimensional grid give the same test for arrays of translated windows with an independently variable sample at each sum index. Tying samples by cyclic reduction can create zero divisors and is outside the argument.
+
+\paragraph{Why the restriction on $D$ matters.}
+Take $m=3$, $A=(1,z,z^2)$, $B=(1,z^2,z^4)$ and $D=\{(c\cdot B,c\cdot A):c\in K^3\}$. The matrix on $c$ is alternating with three independent upper entries, since $z^2-z,z^4-z^2,z^5-z^4$ are independent. It has generic rank two. For every nonzero $c$, however, the three row polynomials span two dimensions and their only relation is proportional to $c$. Thus the ratio determines the line of $c$, $\ell_\rho=1$ for each realized ratio, and no fixed ratio explains the kernel. Here $a=3>3/2$.
+
+\paragraph{A min--max identity.}
+Write $\mathcal M=\{M_L|_D:L\in W^*\}$ and $\mathcal M(S)=\spn\{Ms:M\in\mathcal M,\ s\in S\}$. Under the hypotheses of Theorem~\ref{thm:toegeneral},
+\[
+     \max_{M\in\mathcal M}\rank M
+             =\min_{S\le D}\{p-\dim S+\dim\mathcal M(S)\}.
+\]
+The inequality from left to right follows by restriction. For maximal possible rank use $S=0$ or $D$. In the remaining case $S=D_\rho$ works, since the common row relations have codimension $r_\rho$ and any one nonzero element of $S$ already gives an image of that dimension as $L$ varies. Thus the ordinary and noncommutative ranks agree here, using the shrunk-subspace characterization~\cite{ToeIQS}. Padding rectangular matrices by zero rows or columns leaves the rank and the displayed minimum unchanged. This permits deterministic computation by the algorithm of~\cite{ToeIQS} under its field and arithmetic assumptions. In the Toeplitz case compare with \eqref{eq:toefixed}, where the generic second rank on the right is $\min(d,r_0)$ by the fixed-ratio argument for $1$.
+
+\paragraph{A short check for one permutation.}
+At $n\ge 2d$, choose values of the moments and compute the concatenated rank $R$ exactly. If $R=2d$ the test ends. Otherwise take any nonzero kernel pair satisfying $Hy=\Pi Hx$. Discard a trial with a zero component. Cancel the polynomial gcd to obtain $P,Q$, and compute $k$ and $r(P,Q)$. Accept if
+\[
+                        2d-R=d-k-r(P,Q).
+\]
+The specialization gives the upper bound on generic nullity and the filter gives the matching lower bound. A maximal-rank specialization always succeeds by the proof above. Sampling independently from a set of $s>2d$ distinct field elements misses a chosen nonzero maximal minor with probability at most $2d/s$ by the polynomial zero bound. An accepted answer is exact. A single nonzero minor modulo a prime also proves an integer minor nonzero over the rationals. A \emph{vanishing} minor modulo a prime gives no corresponding upper bound over the rationals.
+
+\paragraph{Reproduction.}
+The small standalone file \pkg{checks/toeplitz.py} checks the two independent ways of obtaining the shift ranks, the row relations, and an explicit integer specialization. The table \pkg{checks/toeplitz.csv} records the full profile for $(46,23)$. The wrapper \pkg{checks/verify.py} regenerates all $23$ rows,
+checks the three integer minors and tests all permutations on
+$2$ through $8$ positions at $d=\lfloor n/2\rfloor$. The finite
+tests for small permutations provide a consistency check. The
+general rank formula follows from the incidence argument.
+
+\clearpage
+\paragraph{Scope.}
+No lower bound on the size of a counterexample follows from the
+block construction. Nor does the collision for each full-rank
+matrix give a single pair of inputs that works for all such
+matrices. Its common feature is the reduced quotient of the two
+inputs, while the additional factor may vary with the matrix.
+
+\section*{Acknowledgements}
+OpenAI models assisted with mathematical exploration, proof
+development, manuscript preparation and checks. This manuscript
+is intended for independent review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{HTtoe}
+X. Hong and M. C. Tsakiris.
+\href{https://arxiv.org/abs/2502.12778v2}{Toeplitz Unlabeled Sensing: Algebraic Theory}.
+arXiv:2502.12778v2, 7 August 2026. See \href{https://arxiv.org/pdf/2502.12778v2\#page=2}{Question 2, Definition 3 and Theorem 4} and \href{https://arxiv.org/pdf/2502.12778v2\#page=3}{Conjecture 5}. The rank formulation also occurs in \href{https://arxiv.org/pdf/2502.12778v1}{version 1}.
+\bibitem{ToeStacks}
+The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/0B2N}{Projective space}, Section 33.34, Lemmas 33.34.2 and 33.34.3.
+\bibitem{ToeIQS}
+G. Ivanyos, Y. Qiao and K. V. Subrahmanyam.
+\href{https://arxiv.org/abs/1512.03531}{Constructive noncommutative rank computation is in deterministic polynomial time}.
+See the discussion of shrunk subspaces in Section 1 and Theorem 1.5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+-- space.py
+{'edge_squares': (2, 2, 4, 6, 6, 8), 'faces': [{'squares': '2 2 4', 'X': 0, 'Y': 1}, {'squares': '2 4 6', 'X': 2, 'Y': 0}, {'squares': '2 6 8', 'X': 2, 'Y': 2}, {'squares': '4 6 6', 'X': 0, 'Y': 1}], 'translation_ranks': [{'size': 2, 'nonzero': 60, 'dimension': 38, 'rank': '19/24'}, {'size': 3, 'nonzero': 144, 'dimension': 48, 'rank': '1/1'}, {'size': 4, 'nonzero': 48, 'dimension': 48, 'rank': '1/1'}, {'size': 5, 'nonzero': 0, 'dimension': 48, 'rank': '1/1'}], 'denominators': [{'conductor': 1, 'primes': 1391, 'gcd': 48, 'bound': 103}, {'conductor': 5, 'primes': 690, 'gcd': 240, 'bound': 487}, {'conductor': 7, 'primes': 466, 'gcd': 336, 'bound': 679}, {'conductor': 8, 'primes': 687, 'gcd': 96, 'bound': 199}, {'conductor': 9, 'primes': 460, 'gcd': 144, 'bound': 295}, {'conductor': 11, 'primes': 278, 'gcd': 528, 'bound': 1063}, {'conductor': 12, 'primes': 688, 'gcd': 48, 'bound': 103}, {'conductor': 13, 'primes': 231, 'gcd': 624, 'bound': 1255}, {'conductor': 15, 'primes': 348, 'gcd': 240, 'bound': 487}, {'conductor': 16, 'primes': 343, 'gcd': 192, 'bound': 391}, {'conductor': 20, 'primes': 345, 'gcd': 240, 'bound': 487}, {'conductor': 24, 'primes': 338, 'gcd': 96, 'bound': 199}, {'conductor': 28, 'primes': 233, 'gcd': 336, 'bound': 679}, {'conductor': 35, 'primes': 115, 'gcd': 1680, 'bound': 3367}, {'conductor': 60, 'primes': 172, 'gcd': 240, 'bound': 487}, {'conductor': 90, 'primes': 120, 'gcd': 720, 'bound': 1447}, {'conductor': 105, 'primes': 58, 'gcd': 1680, 'bound': 3367}], 'finite_orders': [{'prime': 3, 'full': 48, 'direct': 24}, {'prime': 5, 'full': 240, 'direct': 120}, {'prime': 7, 'full': 672, 'direct': 336}, {'prime': 11, 'full': 2640, 'direct': 1320}]}
+-- frames.py
+Binary jet spaces: 821 onto, total target dimensions 16224
+Sn orbit (0, 1, 2, 4) size 24 splits (4, 3, 2) bound 8 full rank mod 1009 by degree 6
+Sn orbit (0, 2, 4, 16, 32) size 120 splits (5, 4, 3, 2) bound 18 full rank mod 1009 by degree 10
+Sn orbit (2, 2, 6, 6, 18, 18) size 90 splits (15, 6) bound 7 full rank mod 1009 by degree 6
+Sn orbit (4, 8, 12, 16, 20) size 120 splits (10, 6, 2) bound 11 full rank mod 1009 by degree 10
+cyclic orbit size 11 bound 3 full rank mod 1009 by degree 1
+cyclic orbit size 13 bound 3 full rank mod 1009 by degree 1
+cyclic orbit size 31 bound 4 full rank mod 1009 by degree 1
+cyclic moduli 1..256, residues covered by unit words: 32896
+two binary tags on cyclic order 4 lists 256 distinct orbits and through-six signatures 70
+two binary tags on cyclic order 5 lists 1024 distinct orbits and through-six signatures 208
+e=3 L= 1 points 14 placements 144 lattice determinant valuation -2 chosen frames 3 anchor sites 5 remaining placements 16 order of generated finite group 16
+e=3 L= 2 points 30 placements 336 lattice determinant valuation -4 chosen frames 3 anchor sites 6 remaining placements 16 order of generated finite group 16
+e=3 L= 3 points 66 placements 768 lattice determinant valuation -7 chosen frames 4 anchor sites 8 remaining placements 16 order of generated finite group 16
+PASS. Finite examples only.

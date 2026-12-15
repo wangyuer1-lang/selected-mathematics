@@ -1,0 +1,8 @@
+/tmp/
+/build/
+/.venv/
+__pycache__/
+*.pyc
+*.synctex.gz
+.DS_Store
+Thumbs.db

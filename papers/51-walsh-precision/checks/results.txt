@@ -1,0 +1,21 @@
+-- binary.py
+d=4 mod 4 weight parity 1 orbits 2048 records 2048 largest list 1
+d=4 mod 4 weight parity 0 orbits 2288 records 607 largest list 120
+quadratic parts of rank-6 alignment checked: 32768 survivors: 1
+divided powers compared with integer Walsh products: 560
+nonlinear-to-linear mask tests: 60
+inclusion kernels (L <= 13): 420 blocks, 196 equalities below middle
+limiting constant with rank allowance: 0.9838405893
+All finite checks passed.
+-- alphabet.py
+A (0, 1) inputs 256 histogram symmetric 70 with rival 0 outside both orbits 0
+A (-2, 0, 2) inputs 6561 histogram symmetric 1107 with rival 784 outside both orbits 112
+A (0, 1, 3) inputs 6561 histogram symmetric 70 with rival 0 outside both orbits 0
+A (0, 1, 2, 3) inputs 65536 histogram symmetric 4900 with rival 8848 outside both orbits 6160
+digit top-degree identities: 192
+cubic spaces supported on a quadratic level: 21
+extreme-pattern tests (0, 1, 2) 54
+extreme-pattern tests (0, 1, 3) 72
+extreme-pattern tests (0, 2, 5) 108
+extreme-pattern tests (0, 4, 6, 9) 320
+All finite checks passed.

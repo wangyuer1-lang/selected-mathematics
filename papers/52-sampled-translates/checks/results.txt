@@ -1,0 +1,36 @@
+array (7,) k 3 ordered tuples 343 nonzero first variations 301
+lists (7,) 3 (0, 1) inputs 128 classes of sets 5 input orbits 20 ambiguous orbits 3 balanced inequivalent negative inputs 0
+lists (7,) 3 (-1, 1) inputs 128 classes of sets 5 input orbits 20 ambiguous orbits 0 balanced inequivalent negative inputs 0
+array (7,) k 4 ordered tuples 2401 nonzero first variations 2401
+lists (7,) 4 (0, 1) inputs 128 classes of sets 5 input orbits 20 ambiguous orbits 8 balanced inequivalent negative inputs 0
+lists (7,) 4 (-1, 1) inputs 128 classes of sets 5 input orbits 20 ambiguous orbits 0 balanced inequivalent negative inputs 0
+cubic (7,) directions 98 |G[2]| 1 mean square / energy range 2.8 3.2
+alternating cubic (7,) distinct corner choices 37 exact variance range before normalization 14 140
+array (8,) k 3 ordered tuples 512 nonzero first variations 512
+lists (8,) 3 (0, 1) inputs 256 classes of sets 7 input orbits 36 ambiguous orbits 4 balanced inequivalent negative inputs 0
+lists (8,) 3 (-1, 1) inputs 256 classes of sets 7 input orbits 36 ambiguous orbits 4 balanced inequivalent negative inputs 0
+array (8,) k 4 ordered tuples 4096 nonzero first variations 3808
+lists (8,) 4 (0, 1) inputs 256 classes of sets 10 input orbits 36 ambiguous orbits 11 balanced inequivalent negative inputs 0
+lists (8,) 4 (-1, 1) inputs 256 classes of sets 10 input orbits 36 ambiguous orbits 10 balanced inequivalent negative inputs 48
+cubic (8,) directions 128 |G[2]| 2 mean square / energy range 2.5714285714285716 3.4285714285714284
+alternating cubic (8,) distinct corner choices 148 exact variance range before normalization 0 102
+array (2, 2, 2) k 3 ordered tuples 512 nonzero first variations 512
+lists (2, 2, 2) 3 (0, 1) inputs 256 classes of sets 7 input orbits 46 ambiguous orbits 7 balanced inequivalent negative inputs 0
+lists (2, 2, 2) 3 (-1, 1) inputs 256 classes of sets 7 input orbits 46 ambiguous orbits 14 balanced inequivalent negative inputs 0
+array (2, 2, 2) k 4 ordered tuples 4096 nonzero first variations 3808
+lists (2, 2, 2) 4 (0, 1) inputs 256 classes of sets 14 input orbits 46 ambiguous orbits 14 balanced inequivalent negative inputs 0
+lists (2, 2, 2) 4 (-1, 1) inputs 256 classes of sets 14 input orbits 46 ambiguous orbits 14 balanced inequivalent negative inputs 0
+cubic (2, 2, 2) directions 128 |G[2]| 8 mean square / energy range 2.5714285714285716 3.4285714285714284
+alternating cubic (2, 2, 2) distinct corner choices 148 exact variance range before normalization 0 0
+array (3, 3) k 3 ordered tuples 729 nonzero first variations 729
+lists (3, 3) 3 (0, 1) inputs 512 classes of sets 12 input orbits 64 ambiguous orbits 4 balanced inequivalent negative inputs 0
+lists (3, 3) 3 (-1, 1) inputs 512 classes of sets 12 input orbits 64 ambiguous orbits 0 balanced inequivalent negative inputs 0
+array (3, 3) k 4 ordered tuples 6561 nonzero first variations 6561
+lists (3, 3) 4 (0, 1) inputs 512 classes of sets 14 input orbits 64 ambiguous orbits 16 balanced inequivalent negative inputs 0
+lists (3, 3) 4 (-1, 1) inputs 512 classes of sets 14 input orbits 64 ambiguous orbits 0 balanced inequivalent negative inputs 0
+cubic (3, 3) directions 162 |G[2]| 1 mean square / energy range 3.857142857142857 3.857142857142857
+alternating cubic (3, 3) distinct corner choices 442 exact variance range before normalization 12 162
+layer shift k 3 one-layer sets 168 equal overall 312 all sets 816
+layer shift k 4 one-layer sets 252 equal overall 1593 all sets 3060
+layer shift k 5 one-layer sets 252 equal overall 6786 all sets 8568
+All checks passed.
